@@ -42,8 +42,8 @@ struct MemoriaView: View {
         }
         rotulo("Aplicar a")
         grade(2) {
-            botao("Esta aba", on: naAba) { ml.escolher(url, aba: true) }
-            botao("Este site", on: !naAba) { ml.escolher(url, aba: false) }
+            botao("Esta aba", on: naAba) { ml.escolher(url, aba: true); preencher(url) }
+            botao("Este site", on: !naAba) { ml.escolher(url, aba: false); preencher(url) }
         }
         rotulo("Economia sem suspender")
         grade(3) {
@@ -54,7 +54,7 @@ struct MemoriaView: View {
         rotulo("Suspender ou recarregar após")
         let explicito = ml.tempoExplicito(url)
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 6), spacing: 5) {
-            botao(naAba ? "Do site" : "Padrão", on: explicito == nil) { ml.ajustar(url) { $0.tempo = nil } }
+            botao(naAba ? "Do site" : "Padrão", on: explicito == nil) { ml.ajustar(url) { $0.tempo = nil; $0.modo = nil } }
             botao("Desl.", on: explicito == 0) { ml.ajustar(url) { $0.tempo = 0 } }
             ForEach(MemoriaLeve.tempos, id: \.self) { n in
                 botao(fmt(n), on: explicito == n) { ml.ajustar(url) { $0.tempo = n } }
@@ -65,10 +65,13 @@ struct MemoriaView: View {
             campo($segundos, "0"); Text("seg").font(.system(size: 12)).foregroundStyle(.secondary)
             botao("Aplicar", on: false) {
                 let n = (Int(minutos) ?? 0) * 60 + (Int(segundos) ?? 0)
-                if n >= 10 { ml.ajustar(url) { $0.tempo = n }; minutos = ""; segundos = "" }
-                else { state.show("Escolha pelo menos 10 segundos. Para desligar, use Desl.") }
+                if n >= 10 && n <= MemoriaLeve.maximo { ml.ajustar(url) { $0.tempo = n }; preencher(url) }
+                else { ml.status = "Escolha entre 10 segundos e 35.791 minutos. Para desativar, use Desl." }
             }
-        }.padding(.top, 6)
+        }
+        .padding(.top, 6)
+        .onAppear { preencher(url) }
+        .onChange(of: "\(url)|\(ml.tempo(url))") { preencher(url) }
 
         rotulo("Ação programada")
         grade(2) {
@@ -83,6 +86,7 @@ struct MemoriaView: View {
                  tp > 0 ? "\(ml.modo(url) == .susp ? "Suspende" : "Recarrega") após \(fmt(tp)) em segundo plano. Tempo \(origem)." :
                  "Suspensão e recarga automáticas desligadas.")
             if let r = ml.resumo[url] { Text(r).foregroundStyle(.secondary) }
+            if let st = ml.status { Text(st).foregroundStyle(st.hasPrefix("Escolha") ? Color.orange : Color.accentColor) }
             if ml.jsPermitido[BrowserBridge.preferred ?? .safari] == false {
                 Text("Para limpar mídia e proteger formulários, ligue “Permitir JavaScript dos Eventos Apple” no menu Desenvolvedor do navegador. Sem isso, a suspensão continua funcionando.")
                     .foregroundStyle(.orange)
@@ -101,6 +105,11 @@ struct MemoriaView: View {
     }
 
     // MARK: Peças
+
+    private func preencher(_ url: String) {
+        let t = ml.tempo(url)
+        minutos = String(t / 60); segundos = String(t % 60)
+    }
 
     private func fmt(_ s: Int) -> String { s < 60 ? "\(s)s" : s % 60 == 0 ? "\(s / 60)m" : "\(s / 60)m \(s % 60)s" }
 
@@ -162,5 +171,5 @@ final class MemoriaPanelController {
         Task { await AppState.shared.refreshTabs() }
     }
 
-    func hide() { panel?.orderOut(nil); AppState.shared.showMemoria = false }
+    func hide() { panel?.orderOut(nil); AppState.shared.showMemoria = false; MemoriaLeve.shared.status = nil }
 }

@@ -189,6 +189,12 @@ enum BrowserBridge {
         queue.async { _ = run(script) }
     }
 
+    /// Fecha exatamente esta aba, só se ela ainda estiver no mesmo lugar com a mesma URL.
+    static func closeChecked(_ t: LiveTab) {
+        let s = "tell application id \"\(t.browser.rawValue)\"\nset tb to tab \(t.index) of window \(t.window)\nif (URL of tb) is \(asString(t.url)) then close tb\nend tell"
+        queue.async { _ = run(s) }
+    }
+
     static func close(_ t: LiveTab) {
         queue.async { _ = run("tell application id \"\(t.browser.rawValue)\" to close tab \(t.index) of window \(t.window)") }
     }

@@ -2,9 +2,10 @@ import Foundation
 import AppKit
 
 /// Memória Leve: porte nativo do userscript "Safari Memória Leve" do usuário.
-/// Mesmas regras (exceções, sites intensivos, três níveis, tempos, suspender ou recarregar, por aba ou por site),
-/// mas a suspensão é um descarte de verdade: a aba fecha no navegador (libera o processo e a RAM)
-/// e continua na barra, esmaecida, para reabrir com um clique na mesma posição de rolagem.
+/// Mesmas regras (exceções, sites intensivos, três níveis, tempos, suspender ou recarregar, por aba ou por site,
+/// proteções de formulário e mídia, limitação de rede no nível Alto), mas a suspensão é um descarte de verdade:
+/// a aba fecha no navegador (libera o processo e a RAM) e continua na barra, esmaecida, para reabrir com um
+/// clique na mesma posição de rolagem.
 enum Modo: String, Codable { case susp, rec }
 
 struct RegraSite: Codable, Equatable {
@@ -15,7 +16,9 @@ struct RegraSite: Codable, Equatable {
 }
 
 struct MemoriaConfig: Codable, Equatable {
-    var padrao = 1800                    // tempo padrão em segundo plano até suspender (30 min)
+    /// Tempo padrão em segundo plano até suspender. O script vem desligado (0); na Beira a suspensão
+    /// guarda a aba na barra, então o padrão é 30 min. Ajustável nos Ajustes.
+    var padrao = 1800
     var excecoes = ["youtube.com", "youtu.be", "spotify.com", "meet.google.com", "zoom.us", "teams.microsoft.com", "discord.com"]
     var intensivos = ["adsmanager.facebook.com", "chatgpt.com", "publish.mlabs.io"]
     var sites: [String: RegraSite] = [:] // por host
@@ -29,16 +32,19 @@ final class MemoriaLeve: ObservableObject {
 
     static let atrasos = [45, 10, 5]                                  // segundos até a limpeza por nível
     static let tempos = [30, 60, 120, 180, 300, 600, 1200, 1800, 3600]
+    static let maximo = 2_147_483                                     // mesmo teto do script (35.791 min)
     static let ajudaNivel = ["Limpa mídia após 45s.", "Após 10s, inclui imagens responsivas e vídeos mudos.",
-                             "Após 5s, inclui todos os quadros externos e mais vídeos."]
+                             "Após 5s, pode interromper respostas, conexões e salvamentos."]
 
     @Published var config: MemoriaConfig { didSet { save() } }
     /// Navegadores em que o JavaScript dos Eventos Apple está liberado (nil = ainda não testado).
     @Published var jsPermitido: [Browser: Bool] = [:]
     @Published var resumo: [String: String] = [:]   // por URL: última ação, para o painel
+    @Published var status: String?                  // confirmação da última mudança no painel
 
-    private struct Estado { var ocultaDesde: Date?; var limpou = false; var agiu = false }
+    private struct Estado { var ocultaDesde: Date?; var limpou = false; var agiu = false; var preparado = false }
     private var estados: [String: Estado] = [:]
+    private var jsTeste: [Browser: Date] = [:]
     private var timer: Timer?
     private let url: URL
 
@@ -52,7 +58,7 @@ final class MemoriaLeve: ObservableObject {
 
     private func save() { try? JSONEncoder().encode(config).write(to: url, options: .atomic) }
 
-    // MARK: Regras
+    // MARK: Regras (mesma precedência do script: aba > site > padrão)
 
     static func pertence(_ h: String, _ d: String) -> Bool { h == d || h.hasSuffix("." + d) }
     static func host(_ url: String) -> String { URL(string: url)?.host?.lowercased() ?? "" }
@@ -77,30 +83,62 @@ final class MemoriaLeve: ObservableObject {
     func tempoExplicito(_ url: String) -> Int? { naAba(url) ? config.abas[url]?.tempo : config.sites[Self.host(url)]?.tempo }
 
     func ajustar(_ url: String, _ mudar: (inout RegraSite) -> Void) {
+        let nivelAntes = nivel(url)
         if naAba(url) {
             var r = config.abas[url] ?? RegraSite(); mudar(&r); config.abas[url] = r
+            status = "Aplicado só a esta aba."
         } else {
             let h = Self.host(url)
-            var r = config.sites[h] ?? RegraSite(); mudar(&r); config.sites[h] = r
+            let antes = config.sites[h] ?? RegraSite()
+            var r = antes; mudar(&r); config.sites[h] = r
+            // Como no script: o que muda no site deixa de ser sobrescrito pela aba.
+            if var a = config.abas[url] {
+                if r.tempo != antes.tempo || r.tempo == nil { a.tempo = nil }
+                if r.modo != antes.modo || r.modo == nil { a.modo = nil }
+                if r.nivel != antes.nivel { a.nivel = nil }
+                config.abas[url] = a
+            }
+            status = "Preferência aplicada a este site."
         }
-        estados[url] = nil
+        estados[url]?.agiu = false
+        estados[url]?.ocultaDesde = nil
+        reaplicar(url, restaurar: nivelAntes != nivel(url))
     }
 
     func escolher(_ url: String, aba: Bool) {
+        guard aba != naAba(url) else { return }
+        let nivelAntes = nivel(url)
         if aba { config.alvoAba.insert(url) } else { config.alvoAba.remove(url) }
+        status = nil
+        reaplicar(url, restaurar: nivelAntes != nivel(url))
     }
 
     func alternarPausa(_ url: String) {
         let h = Self.host(url)
         var r = config.sites[h] ?? RegraSite(); r.pausa.toggle(); config.sites[h] = r
+        status = r.pausa ? "Automação pausada neste site." : "Automação ativada neste site."
+        reaplicar(url, restaurar: r.pausa)
     }
 
     func adicionarExcecao(_ url: String) {
         let h = Self.host(url).replacingOccurrences(of: "www.", with: "")
         if !h.isEmpty && !excecao(h) { config.excecoes.append(h) }
+        reaplicar(url, restaurar: true)
     }
 
-    // MARK: Motor
+    /// Mesma ideia do `reprogramar()` do script: ao mudar o nível ou pausar, devolve o que foi limpo
+    /// e liga ou desliga a limitação de rede na aba aberta.
+    private func reaplicar(_ url: String, restaurar: Bool) {
+        estados[url]?.limpou = false
+        guard let t = abaAtual, t.url == url, jsLiberado(t.browser) else { return }
+        let ativo = nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url))
+        Task {
+            if restaurar { _ = await js(t, Self.jsRestaurar) }
+            _ = await js(t, Self.jsPreparar(rede: ativo))
+        }
+    }
+
+    // MARK: Motor (o script usa um temporizador por aba; aqui uma passada a cada 5 s cobre todas)
 
     func start() {
         timer?.invalidate()
@@ -110,6 +148,10 @@ final class MemoriaLeve: ObservableObject {
     }
 
     private var rodando = false
+
+    private func jsLiberado(_ b: Browser) -> Bool {
+        jsPermitido[b] != false || Date().timeIntervalSince(jsTeste[b] ?? .distantPast) > 60
+    }
 
     func tick() async {
         guard Prefs.liveTabs, !rodando, !Browser.running.isEmpty else { return }
@@ -121,43 +163,60 @@ final class MemoriaLeve: ObservableObject {
             let k = t.url
             vistas.insert(k)
             var e = estados[k] ?? Estado()
+            let host = Self.host(t.url)
+            let ativa = t.url.hasPrefix("http") && !excecao(host) && !pausado(t.url)
+            // Prepara a página assim que aparece: anota campos editados e, no Alto, a limitação de rede.
+            if !e.preparado && t.url.hasPrefix("http") && !excecao(host) && jsLiberado(t.browser) {
+                if await js(t, Self.jsPreparar(rede: ativa && nivel(t.url) == 2)) != nil { e.preparado = true }
+            }
             if t.active {
                 if e.limpou { await restaurar(t) }
-                estados[k] = Estado()
+                estados[k] = Estado(preparado: e.preparado)
                 continue
             }
             if e.ocultaDesde == nil { e.ocultaDesde = agora }
             estados[k] = e
-            let host = Self.host(t.url)
-            guard t.url.hasPrefix("http"), !excecao(host), !pausado(t.url) else { continue }
+            guard ativa else { continue }
             let decorrido = Int(agora.timeIntervalSince(e.ocultaDesde!))
             let nv = nivel(t.url)
-            if !e.limpou && decorrido >= Self.atrasos[nv] && jsPermitido[t.browser] != false {
-                estados[k]?.limpou = true
-                await liberar(t, nivel: nv)
-            }
             let tp = tempo(t.url)
             if tp > 0 && decorrido >= tp && !e.agiu {
-                if await executar(t, modo: modo(t.url), manual: false) { estados[k]?.agiu = true }
+                if await executar(t, modo: modo(t.url), manual: false) { estados[k]?.agiu = true; continue }
+            }
+            if !e.limpou && decorrido >= Self.atrasos[nv] && jsLiberado(t.browser) {
+                estados[k]?.limpou = true
+                await liberar(t, nivel: nv)
             }
         }
         estados = estados.filter { vistas.contains($0.key) }
     }
 
+    // MARK: JavaScript nas abas
+
+    /// Executa e registra se o navegador permite JavaScript dos Eventos Apple. nil = não rodou.
+    private func js(_ t: LiveTab, _ code: String) async -> String? {
+        switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: code) {
+        case .ok(let r): jsPermitido[t.browser] = true; return r
+        case .notAllowed: jsPermitido[t.browser] = false; jsTeste[t.browser] = Date(); return nil
+        case .moved: return nil
+        }
+    }
+
     // MARK: Ações
 
-    /// Suspender (fecha e guarda na barra) ou recarregar. Respeita as proteções do script, salvo se manual.
+    /// Suspender (fecha e guarda na barra) ou recarregar. Respeita as proteções do script;
+    /// numa ação manual com impedimento, pergunta antes, como o `confirm()` do script.
     @discardableResult
     func executar(_ t: LiveTab, modo: Modo, manual: Bool) async -> Bool {
         var rolagem: Int?
         switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsImpedimento) {
         case .moved: return false
         case .notAllowed:
-            jsPermitido[t.browser] = false
+            jsPermitido[t.browser] = false; jsTeste[t.browser] = Date()
             // Sem JavaScript não dá para conferir mídia e formulários: no automático, só abas já salvas.
             let k = t.url.urlKey
             let salva = Store.shared.library.spaces.flatMap(\.links).contains { !$0.isTrashed && $0.url.urlKey == k }
-            if !manual && !salva && modo == .susp {
+            if !manual && (!salva || modo == .rec) {
                 resumo[t.url] = "Adiada: sem JavaScript dos Eventos Apple não consigo conferir mídia e formulários."
                 return false
             }
@@ -166,37 +225,43 @@ final class MemoriaLeve: ObservableObject {
             let partes = r.components(separatedBy: "|")
             let motivo = partes.first ?? ""
             rolagem = partes.count > 1 ? Int(partes[1]) : nil
-            if !motivo.isEmpty && !manual {
-                resumo[t.url] = "Ação adiada por \(motivo)."
-                return false
+            if !motivo.isEmpty {
+                if !manual { resumo[t.url] = "Ação adiada por \(motivo)."; return false }
+                if !confirmar(motivo) { return false }
             }
         }
         let hora = Date().formatted(date: .omitted, time: .shortened)
         switch modo {
         case .susp:
             Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: rolagem)
-            BrowserBridge.closeTabs(t.browser, urls: [t.url])
+            BrowserBridge.closeChecked(t)
             resumo[t.url] = "Suspensa às \(hora)."
         case .rec:
-            _ = await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: "location.reload();'ok'")
+            _ = await js(t, "location.reload();'ok'")
             resumo[t.url] = "Recarregada às \(hora)."
+            estados[t.url]?.limpou = false
+            estados[t.url]?.preparado = false
         }
         Task { try? await Task.sleep(for: .milliseconds(400)); await AppState.shared.refreshTabs() }
         return true
     }
 
+    private func confirmar(_ motivo: String) -> Bool {
+        let a = NSAlert()
+        a.messageText = "Detectei \(motivo)."
+        a.informativeText = "Você pode perder alterações ou interromper a reprodução. Continuar?"
+        a.addButton(withTitle: "Continuar")
+        a.addButton(withTitle: "Cancelar")
+        NSApp.activate(ignoringOtherApps: true)
+        return a.runModal() == .alertFirstButtonReturn
+    }
+
     func liberar(_ t: LiveTab, nivel: Int) async {
-        switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsLiberar(nivel: nivel, oculta: !t.active)) {
-        case .ok(let r): jsPermitido[t.browser] = true; if !r.isEmpty { resumo[t.url] = r }
-        case .notAllowed: jsPermitido[t.browser] = false
-        case .moved: break
-        }
+        if let r = await js(t, Self.jsLiberar(nivel: nivel)), !r.isEmpty { resumo[t.url] = r }
     }
 
     func restaurar(_ t: LiveTab) async {
-        if case .ok(let r) = await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsRestaurar), !r.isEmpty {
-            resumo[t.url] = r
-        }
+        if let r = await js(t, Self.jsRestaurar), !r.isEmpty { resumo[t.url] = r }
     }
 
     /// Aba da frente do navegador ao lado (para o painel e os atalhos).
@@ -207,7 +272,7 @@ final class MemoriaLeve: ObservableObject {
 
     func suspenderAgora() {
         guard let t = abaAtual else { return AppState.shared.show("Nenhuma aba em foco") }
-        Task { await executar(t, modo: .susp, manual: true); AppState.shared.show("Aba suspensa · memória liberada") }
+        Task { if await executar(t, modo: .susp, manual: true) { AppState.shared.show("Aba suspensa · memória liberada") } }
     }
 
     func recarregarAgora() {
@@ -236,80 +301,148 @@ final class MemoriaLeve: ObservableObject {
         }
     }
 
-    // MARK: JavaScript (portado do script; sem aspas duplas para caber no AppleScript com segurança)
+    // MARK: JavaScript portado do script
+    //
+    // `jsNucleo` instala uma vez por página (em `window.__beiraML`) o mesmo estado do script:
+    // anotação de campos editados por quem usa (só referências fracas, nunca o conteúdo),
+    // `impedimento()`, o mapa de itens soltos e o controle de rede do nível Alto.
+    // Diferente do script, roda pelo navegador e não por uma tag <script>, então a CSP do site não bloqueia.
 
-    /// Mesmo critério de `impedimento()` do script: campo em uso, edição não salva, mídia tocando.
-    /// Retorna "motivo|rolagem".
-    static let jsImpedimento = """
-    (function(){var d=document,a=d.activeElement,y=Math.round(scrollY);
-    var ed=function(e){return e&&(e.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));};
-    if(ed(a)&&!d.hidden)return 'campo em uso|'+y;
-    var f=d.querySelectorAll('input,textarea,select');
-    for(var i=0;i<f.length&&i<500;i++){var t=f[i];
-    if(/^(hidden|submit|button|reset|image|file|password|search)$/.test(t.type))continue;
-    if(t.tagName==='SELECT'){for(var j=0;j<t.options.length;j++)if(t.options[j].selected!==t.options[j].defaultSelected)return 'possível edição não salva|'+y;}
-    else if(/^(checkbox|radio)$/.test(t.type)){if(t.checked!==t.defaultChecked)return 'possível edição não salva|'+y;}
-    else if(t.value!==t.defaultValue)return 'possível edição não salva|'+y;}
-    var ce=d.querySelectorAll('[contenteditable=true],[contenteditable=plaintext-only]');
-    for(var k=0;k<ce.length&&k<20;k++)if(ce[k].textContent.trim().length>0&&ce[k]===a)return 'campo em uso|'+y;
-    if(d.pictureInPictureElement||(navigator.mediaSession&&navigator.mediaSession.playbackState==='playing'))return 'mídia em reprodução|'+y;
+    static let jsNucleo = """
+    (function(){var W=window,d=document;
+    if(W.__beiraML&&W.__beiraML.v===2)return W.__beiraML;
+    var S={v:2,mapa:new Map(),alt:new Set(),campos:new WeakSet(),ctl:null};
+    var ed=function(e){return !!e&&(e.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));};
+    S.mudou=function(t){if(t.isContentEditable)return t.textContent.trim().length>0;
+    if(/^(checkbox|radio)$/.test(t.type))return t.checked!==t.defaultChecked;
+    if(t.tagName==='SELECT'){for(var j=0;j<t.options.length;j++)if(t.options[j].selected!==t.options[j].defaultSelected)return true;return false;}
+    return t.value!==t.defaultValue;};
+    S.anotar=function(t){if(!ed(t)||S.campos.has(t))return;S.campos.add(t);S.alt.add(new WeakRef(t));
+    if(S.alt.size>32)S.alt.forEach(function(r){if(!r.deref())S.alt.delete(r);});};
+    d.addEventListener('input',function(e){if(e.isTrusted)S.anotar(e.composedPath()[0]);},true);
+    if(performance.now()>15000){var f=d.querySelectorAll('input,textarea,select,[contenteditable=true],[contenteditable=plaintext-only]');
+    for(var i=0;i<f.length&&i<500;i++){var t=f[i];if(/^(hidden|submit|button|reset|image|file)$/.test(t.type))continue;try{if(S.mudou(t))S.anotar(t);}catch(x){}}}
+    S.impedimento=function(){var a=d.activeElement;
+    if(a&&a.tagName==='IFRAME')return 'campo ou quadro em uso';
+    if(ed(a)&&(!d.hidden||S.mudou(a)))return 'campo ou quadro em uso';
+    var r='';S.alt.forEach(function(ref){if(r)return;var t=ref.deref();
+    if(!t||!t.isConnected){if(t)S.campos.delete(t);S.alt.delete(ref);return;}
+    try{if(S.mudou(t))r='possível edição não salva';}catch(x){}});
+    if(r)return r;
+    if(d.pictureInPictureElement||(navigator.mediaSession&&navigator.mediaSession.playbackState==='playing'))return 'mídia em reprodução';
     var m=d.querySelectorAll('audio,video');
-    for(var n=0;n<m.length;n++){var v=m[n];if((v.srcObject&&v.srcObject.active)||v.webkitPresentationMode==='picture-in-picture'||(!v.paused&&!v.ended&&!v.muted&&v.volume>0))return 'mídia em reprodução|'+y;}
-    return '|'+y;})()
+    for(var n=0;n<m.length;n++){var v=m[n];if((v.srcObject&&v.srcObject.active)||v.webkitPresentationMode==='picture-in-picture'||(!v.paused&&!v.ended&&!v.muted&&v.volume>0))return 'mídia em reprodução';}
+    return '';};
+    S.rede=function(){if(S.ctl)return S.ctl;
+    var conexoes=new Set(),permanentes=[],temporarios=[],dormindo=false,encerrar=null;
+    function trocar(obj,chave,criar,pilha){try{var original=obj[chave];if(typeof original!=='function')return;
+    var novo=criar(original);var antes=Object.getOwnPropertyDescriptor(obj,chave);obj[chave]=novo;if(obj[chave]!==novo)return;
+    pilha.push(function(){if(obj[chave]!==novo)return;if(antes)Object.defineProperty(obj,chave,antes);else delete obj[chave];});}catch(x){}}
+    function desfazer(p){while(p.length)try{p.pop()();}catch(x){}}
+    var cancelada=function(){return new DOMException('Memória Leve · aba oculta','AbortError');};
+    ['WebSocket','EventSource'].forEach(function(nome){trocar(W,nome,function(Original){return new Proxy(Original,{construct:function(alvo,args,construtor){
+    if(dormindo)throw cancelada();var c=Reflect.construct(alvo,args,construtor);
+    if(conexoes.size>=64)conexoes.forEach(function(r){var x=r.deref();if(!x||x.readyState===x.CLOSED)conexoes.delete(r);});
+    if(conexoes.size<64)conexoes.add(new WeakRef(c));return c;}});},permanentes);});
+    trocar(W,'setInterval',function(original){return function(fn,ms){
+    if(typeof fn!=='function')return original.apply(W,arguments);
+    var args=Array.prototype.slice.call(arguments,2);
+    return original.apply(W,[function(){if(!dormindo)return fn.apply(this,arguments);},ms].concat(args));};},permanentes);
+    function dormir(){if(!d.hidden||dormindo)return;dormindo=true;var espera;
+    trocar(W,'fetch',function(original){return function(){if(!dormindo)return original.apply(this,arguments);
+    if(!espera){espera=new Promise(function(_,rej){encerrar=rej;});espera.catch(function(){});}return espera;};},temporarios);
+    trocar(XMLHttpRequest.prototype,'send',function(original){return function(){if(dormindo)throw cancelada();return original.apply(this,arguments);};},temporarios);
+    trocar(navigator,'sendBeacon',function(original){return function(){return dormindo?false:original.apply(this,arguments);};},temporarios);
+    conexoes.forEach(function(r){try{var x=r.deref();if(x)x.close();}catch(e){}});conexoes.clear();}
+    function acordar(){if(!dormindo)return;dormindo=false;desfazer(temporarios);if(encerrar){encerrar(cancelada());encerrar=null;}}
+    var verificar=function(){if(!d.hidden)acordar();};
+    function remover(){acordar();desfazer(permanentes);conexoes.clear();
+    d.removeEventListener('visibilitychange',verificar,true);W.removeEventListener('pagehide',acordar,true);S.ctl=null;}
+    d.addEventListener('visibilitychange',verificar,true);W.addEventListener('pagehide',acordar,true);
+    S.ctl={dormir:dormir,acordar:acordar,remover:remover,pronto:permanentes.length,ativo:function(){return temporarios.length;}};
+    return S.ctl;};
+    Object.defineProperty(W,'__beiraML',{value:S,configurable:true,writable:true});
+    return S;})()
     """
 
-    /// Porte de `liberar()`: troca imagens fora da tela por um GIF vazio, descarrega vídeos parados ou mudos
-    /// e esvazia quadros de anúncios (e de redes sociais no Médio, todos os externos no Alto). Tudo é reversível.
-    static func jsLiberar(nivel: Int, oculta: Bool) -> String {
+    /// Ao ver a página pela primeira vez: instala o núcleo e liga ou desliga a limitação de rede (nível Alto).
+    static func jsPreparar(rede: Bool) -> String {
+        "(function(){var S=\(jsNucleo);" + (rede ? "S.rede();" : "if(S.ctl)S.ctl.remover();") + "return 'ok';})()"
+    }
+
+    /// Mesmo critério de `impedimento()` do script. Retorna "motivo|rolagem".
+    static let jsImpedimento = "(function(){var S=\(jsNucleo);return S.impedimento()+'|'+Math.round(scrollY);})()"
+
+    /// Porte de `liberar()`: troca imagens fora da tela por um GIF vazio, descarrega vídeos parados ou mudos,
+    /// esvazia quadros de anúncios (e de redes sociais no Médio, todos os externos no Alto) e, no Alto com a aba
+    /// oculta, limita rede e intervalos. Tudo é reversível com `jsRestaurar`.
+    static func jsLiberar(nivel: Int) -> String {
         """
-        (function(){var d=document,W=window;if(!W.__beiraML)W.__beiraML={itens:[]};var S=W.__beiraML;
-        if(S.itens.length)return '';
-        var grau=\(nivel),forte=grau>=1,max=grau===2&&\(oculta ? "true" : "false");
-        var vazio='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+        (function(){var S=\(jsNucleo),W=window,d=document;
+        var VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
         var per=function(h,s){return h===s||h.slice(-(s.length+1))==='.'+s;};
-        var ads=['doubleclick.net','googlesyndication.com','googleadservices.com','adnxs.com','amazon-adsystem.com','taboola.com','outbrain.com','criteo.com','criteo.net','moatads.com','adsrvr.org','rubiconproject.com','pubmatic.com'];
-        var soc=['instagram.com','tiktok.com','platform.twitter.com','disqus.com'];
-        var total=max?120:forte?80:40,min=forte?4096:25600,imgs=d.images,n=0;
-        for(var i=Math.min(imgs.length,forte?1600:600)-1;i>=0&&n<total;i--){var g=imgs[i];
-        if(!g.complete||g.naturalWidth*g.naturalHeight<min||!/^https?:/.test(g.currentSrc||g.src))continue;
-        var pic=g.parentElement&&g.parentElement.tagName==='PICTURE';
-        if(!forte&&(pic||g.hasAttribute('srcset')||!g.hasAttribute('src')))continue;
-        if(!max){var r=g.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)continue;}
-        var it={e:g,src:g.getAttribute('src'),set:g.getAttribute('srcset'),fontes:[]};
-        if(!max&&g.offsetWidth&&g.offsetHeight){if(!g.hasAttribute('width')){g.setAttribute('width',it.w=String(g.offsetWidth));}if(!g.hasAttribute('height')){g.setAttribute('height',it.h=String(g.offsetHeight));}}
-        if(pic){var ss=g.parentElement.querySelectorAll('source[srcset]');for(var s=0;s<ss.length;s++){it.fontes.push([ss[s],ss[s].getAttribute('srcset')]);ss[s].setAttribute('srcset',vazio);}}
-        g.src=vazio;if(it.set!=null)g.removeAttribute('srcset');S.itens.push(it);n++;}
-        var vids=0,vs=d.querySelectorAll('video');
-        for(var j=0;j<vs.length&&vids<(max?16:forte?8:3);j++){var v=vs[j];
-        if(v.srcObject||v.webkitDisplayingFullscreen||v===d.pictureInPictureElement)continue;
-        var toc=!v.paused&&!v.ended;if(toc&&!(forte&&(max||v.muted||v.volume===0)))continue;
-        if(v.autoplay&&!forte)continue;
-        var it2={e:v,video:true,toc:toc,t:v.currentTime,src:v.getAttribute('src'),fontes:[]};
-        var fs=v.querySelectorAll('source[src]');var soltar=/^https?:/.test(v.currentSrc)&&v.readyState&&(it2.src!=null||fs.length);
-        if(!soltar&&!toc)continue;if(toc)v.pause();
-        if(soltar){it2.solto=true;it2.auto=v.getAttribute('autoplay');v.removeAttribute('autoplay');for(var q=0;q<fs.length;q++){it2.fontes.push([fs[q],fs[q].getAttribute('src')]);fs[q].removeAttribute('src');}v.removeAttribute('src');v.load();}
-        S.itens.push(it2);vids++;}
-        var qd=0,fr=d.querySelectorAll('iframe[src]:not([srcdoc])');
-        for(var k=0;k<fr.length&&qd<(max?16:forte?10:4);k++){var f=fr[k],u;try{u=new URL(f.src);}catch(e){continue;}
-        if(!/^https?:$/.test(u.protocol)||u.origin===location.origin||f===d.activeElement)continue;
-        var ok=max||ads.some(function(a){return per(u.hostname,a);})||(forte&&soc.some(function(a){return per(u.hostname,a);}));
-        if(!ok)continue;S.itens.push({e:f,quadro:true,src:f.getAttribute('src')});f.src='about:blank';qd++;}
-        var h=new Date().toTimeString().slice(0,5);
-        return S.itens.length?('Às '+h+' · '+n+' imagens, '+vids+' vídeos e '+qd+' quadros externos.'):'';})()
+        var grau=\(nivel),forte=grau>=1,max=grau===2&&d.hidden,extra='';
+        if(max){var c=S.rede();c.dormir();
+        extra=(c.pronto===3&&c.ativo()===3)?' Última limpeza com limitação de rede e intervalos.':' Limitação de rede parcial ou indisponível neste site.';
+        if(d.readyState==='complete')try{W.stop();}catch(x){}}
+        else{var imp=S.impedimento();if(imp)return 'Limpeza adiada por '+imp+'.';}
+        if(S.mapa.size&&!max)return 'Use Restaurar para trazer os itens de volta.';
+        var total=max?120:forte?80:40,lista=[],imgs=d.images,min=forte?4096:25600;
+        for(var i=Math.min(imgs.length,forte?1600:600)-1;i>=0&&lista.length<total;i--){var img=imgs[i];
+        if(S.mapa.has(img)||!img.complete||img.naturalWidth*img.naturalHeight<min||!/^https?:/.test(img.currentSrc||img.src)||img.isContentEditable)continue;
+        var pic=!!img.parentElement&&img.parentElement.tagName==='PICTURE';
+        if(!forte&&(pic||img.hasAttribute('srcset')||!img.hasAttribute('src')))continue;
+        if(!forte||!d.hidden){var r=img.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)continue;}
+        lista.push([img,max?0:img.offsetWidth,max?0:img.offsetHeight,pic]);}
+        lista.forEach(function(x){var img=x[0],w=x[1],h=x[2],dd={src:img.getAttribute('src'),conjunto:img.getAttribute('srcset')};
+        if(w&&h){if(!img.hasAttribute('width'))img.setAttribute('width',dd.fixoW=String(w));if(!img.hasAttribute('height'))img.setAttribute('height',dd.fixoH=String(h));}
+        S.mapa.set(img,dd);
+        if(x[3]){dd.fontes=[];img.parentElement.querySelectorAll('source[srcset]').forEach(function(s){dd.fontes.push([s,s.getAttribute('srcset')]);s.setAttribute('srcset',VAZIO);});}
+        img.src=VAZIO;if(dd.conjunto!=null)img.removeAttribute('srcset');});
+        var videos=0,quadros=0,vs=d.querySelectorAll('video');
+        for(var j=0;j<vs.length;j++){if(videos>=(max?16:forte?8:3))break;var v=vs[j];
+        if(S.mapa.has(v)||v.srcObject||v.webkitDisplayingFullscreen||v.isContentEditable||v===d.pictureInPictureElement||v.webkitPresentationMode==='picture-in-picture')continue;
+        var toc=!v.paused&&!v.ended;
+        if(toc&&!(d.hidden&&forte&&(max||v.muted||v.volume===0)))continue;
+        if(v.autoplay&&!(forte&&d.hidden))continue;
+        var dv={tocava:toc,t:v.currentTime,src:v.getAttribute('src'),atual:v.currentSrc};
+        var fs=v.querySelectorAll('source[src]');
+        var soltar=/^https?:/.test(v.currentSrc)&&v.readyState&&(dv.src!=null||fs.length)&&(!fs.length||(forte&&Array.prototype.every.call(fs,function(s){return /^https?:/.test(s.src);})));
+        if(!soltar&&!toc)continue;
+        if(toc)v.pause();
+        S.mapa.set(v,dv);
+        if(soltar){dv.fontes=[];dv.auto=v.getAttribute('autoplay');v.removeAttribute('autoplay');
+        fs.forEach(function(s){dv.fontes.push([s,s.getAttribute('src')]);s.removeAttribute('src');});v.removeAttribute('src');v.load();}
+        videos++;}
+        var ADS=['doubleclick.net','googlesyndication.com','googleadservices.com','adnxs.com','amazon-adsystem.com','taboola.com','outbrain.com','criteo.com','criteo.net','moatads.com','adsrvr.org','rubiconproject.com','pubmatic.com'];
+        var SOC=['instagram.com','tiktok.com','platform.twitter.com','disqus.com'];
+        var fr=d.querySelectorAll('iframe[src]:not([srcdoc])');
+        for(var k=0;k<fr.length;k++){if(quadros>=(max?16:forte?10:4))break;var f=fr[k],u;
+        if(S.mapa.has(f)||f.isContentEditable||f===d.activeElement||(!max&&f.hasAttribute('allowfullscreen')))continue;
+        try{u=new URL(f.src);}catch(x){continue;}
+        if(!/^https?:$/.test(u.protocol)||u.origin===location.origin)continue;
+        if(!max&&!ADS.some(function(s){return per(u.hostname,s);})&&!(forte&&SOC.some(function(s){return per(u.hostname,s);})))continue;
+        S.mapa.set(f,{src:f.getAttribute('src')});f.src='about:blank';quadros++;}
+        return 'Às '+new Date().toTimeString().slice(0,5)+' · '+lista.length+' imagens, '+videos+' vídeos e '+quadros+' quadros externos.'+extra;})()
         """
     }
 
     /// Porte de `restaurar()`.
     static let jsRestaurar = """
-    (function(){var S=window.__beiraML;if(!S||!S.itens.length)return '';
-    var vazio='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-    S.itens.forEach(function(it){try{var e=it.e;
-    if(it.quadro){if(e.getAttribute('src')==='about:blank')e.setAttribute('src',it.src);return;}
-    if(it.video){if(it.solto){if(it.src!=null)e.setAttribute('src',it.src);it.fontes.forEach(function(p){if(e.contains(p[0]))p[0].setAttribute('src',p[1]);});if(it.auto!=null)e.setAttribute('autoplay',it.auto);e.load();if(it.t>0)e.currentTime=it.t;}
-    if(it.toc&&e.isConnected){var p=e.play();if(p&&p.catch)p.catch(function(){});}return;}
-    it.fontes.forEach(function(p){if(p[0].getAttribute('srcset')===vazio)p[0].setAttribute('srcset',p[1]);});
-    if(e.getAttribute('src')===vazio){if(it.set!=null&&!e.hasAttribute('srcset'))e.setAttribute('srcset',it.set);if(it.src==null)e.removeAttribute('src');else e.setAttribute('src',it.src);}
-    if(it.w&&e.getAttribute('width')===it.w)e.removeAttribute('width');if(it.h&&e.getAttribute('height')===it.h)e.removeAttribute('height');
-    }catch(x){}});S.itens=[];return 'Itens restaurados.';})()
+    (function(){var S=\(jsNucleo);if(S.ctl)S.ctl.acordar();if(!S.mapa.size)return '';
+    var VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    S.mapa.forEach(function(dd,e){try{
+    if(e.tagName==='IMG'){(dd.fontes||[]).forEach(function(p){if(p[0].getAttribute('srcset')===VAZIO)p[0].setAttribute('srcset',p[1]);});
+    if(e.getAttribute('src')===VAZIO){if(dd.conjunto!=null&&!e.hasAttribute('srcset'))e.setAttribute('srcset',dd.conjunto);if(dd.src==null)e.removeAttribute('src');else e.setAttribute('src',dd.src);}
+    if(dd.fixoW&&e.getAttribute('width')===dd.fixoW)e.removeAttribute('width');if(dd.fixoH&&e.getAttribute('height')===dd.fixoH)e.removeAttribute('height');}
+    else if(e.tagName==='VIDEO'){if(e.srcObject)return;
+    if(dd.fontes){if(e.hasAttribute('src')||e.querySelector('source[src]'))return;if(dd.src!=null)e.setAttribute('src',dd.src);
+    dd.fontes.forEach(function(p){if(e.contains(p[0]))p[0].setAttribute('src',p[1]);});if(dd.auto!=null)e.setAttribute('autoplay',dd.auto);
+    e.load();if(!dd.tocava)e.pause();if(dd.t>0)e.currentTime=dd.t;}
+    else if(dd.atual!==e.currentSrc)return;
+    if(dd.tocava&&e.isConnected){var p=e.play();if(p&&p.catch)p.catch(function(){});}}
+    else if(e.getAttribute('src')==='about:blank')e.setAttribute('src',dd.src);
+    }catch(x){}});
+    S.mapa.clear();return 'Itens restaurados.';})()
     """
 }
