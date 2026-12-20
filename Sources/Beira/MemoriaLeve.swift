@@ -126,11 +126,16 @@ final class MemoriaLeve: ObservableObject {
         reaplicar(url, restaurar: true)
     }
 
+    func removerExcecao(_ url: String) {
+        let h = Self.host(url)
+        config.excecoes.removeAll { Self.pertence(h, $0) }
+    }
+
     /// Mesma ideia do `reprogramar()` do script: ao mudar o nível ou pausar, devolve o que foi limpo
     /// e liga ou desliga a limitação de rede na aba aberta.
     private func reaplicar(_ url: String, restaurar: Bool) {
         estados[url]?.limpou = false
-        guard let t = abaAtual, t.url == url, jsLiberado(t.browser) else { return }
+        guard let t = AppState.shared.liveTabs.first(where: { $0.url == url }), jsLiberado(t.browser) else { return }
         let ativo = nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url))
         Task {
             if restaurar { _ = await js(t, Self.jsRestaurar) }
@@ -269,6 +274,14 @@ final class MemoriaLeve: ObservableObject {
         let b = BrowserBridge.preferred
         return AppState.shared.liveTabs.first { $0.active && $0.window == 1 && $0.browser == b }
     }
+
+    // Ações numa aba qualquer (opções da folha na linha da aba)
+    func suspender(_ t: LiveTab) {
+        Task { if await executar(t, modo: .susp, manual: true) { AppState.shared.show("Aba suspensa · memória liberada") } }
+    }
+    func recarregar(_ t: LiveTab) { Task { await executar(t, modo: .rec, manual: true) } }
+    func liberarAba(_ t: LiveTab) { Task { await liberar(t, nivel: nivel(t.url)) } }
+    func restaurarAba(_ t: LiveTab) { Task { await restaurar(t) } }
 
     func suspenderAgora() {
         guard let t = abaAtual else { return AppState.shared.show("Nenhuma aba em foco") }

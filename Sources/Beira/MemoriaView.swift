@@ -1,144 +1,292 @@
 import SwiftUI
 import AppKit
 
-/// Painel "Memória Leve" da aba em foco: os mesmos controles do painel do script, em SwiftUI.
-struct MemoriaView: View {
+// MARK: - Regras de uma URL (tudo fica salvo em memoria.json assim que muda)
+
+@MainActor
+struct MemoriaRegras {
+    let url: String
+    static let padrao = -2, personalizado = -1
+    private var ml: MemoriaLeve { .shared }
+
+    var nivel: Binding<Int> {
+        Binding(get: { ml.nivel(url) }, set: { n in ml.ajustar(url) { $0.nivel = n } })
+    }
+    var modo: Binding<Modo> {
+        Binding(get: { ml.modo(url) }, set: { m in ml.ajustar(url) { $0.modo = m } })
+    }
+    var naAba: Binding<Bool> {
+        Binding(get: { ml.naAba(url) }, set: { ml.escolher(url, aba: $0) })
+    }
+    var automatico: Binding<Bool> {
+        Binding(get: { !ml.pausado(url) }, set: { if $0 == ml.pausado(url) { ml.alternarPausa(url) } })
+    }
+    /// -2 = padrão, 0 = desligado, >0 = segundos. "Padrão" também volta a ação ao padrão, como no script.
+    var tempo: Binding<Int> {
+        Binding(get: { ml.tempoExplicito(url) ?? Self.padrao }, set: { n in
+            guard n != Self.personalizado else { return }
+            ml.ajustar(url) { r in
+                if n == Self.padrao { r.tempo = nil; r.modo = nil } else { r.tempo = n }
+            }
+        })
+    }
+}
+
+extension MemoriaLeve {
+    static func fmt(_ s: Int) -> String {
+        s < 60 ? "\(s) s" : s % 60 == 0 ? "\(s / 60) min" : "\(s / 60) min \(s % 60) s"
+    }
+}
+
+// MARK: - Opções compactas de uma aba (botão da folha na linha da aba e painel ⌃⌥R)
+
+struct MemoriaCompacta: View {
     @ObservedObject var ml = MemoriaLeve.shared
     @EnvironmentObject var state: AppState
+    let url: String
+    var fechar: (() -> Void)?
+    @Local private var custom = false
     @Local private var minutos = ""
     @Local private var segundos = ""
     @Environment(\.colorScheme) private var cs
 
-    private var tab: LiveTab? { ml.abaAtual }
+    private var regras: MemoriaRegras { MemoriaRegras(url: url) }
+    private var hostPuro: String { MemoriaLeve.host(url) }
+    private var host: String { hostPuro.replacingOccurrences(of: "www.", with: "") }
+    private var tab: LiveTab? { state.liveTabs.first { $0.url == url } }
+    private var navegador: Browser { tab?.browser ?? BrowserBridge.preferred ?? .safari }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Memória Leve").font(.system(size: 15, weight: .semibold))
-                    Text(tab.map { MemoriaLeve.host($0.url) } ?? "Nenhuma aba em foco")
-                        .font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
-                }
-                Spacer()
-                Button { MemoriaPanelController.shared.hide() } label: {
-                    Image(systemName: "xmark").font(.system(size: 12, weight: .semibold)).frame(width: 24, height: 24)
-                }.buttonStyle(.plain).foregroundStyle(.secondary)
-            }
-            if let t = tab { controles(t.url) } else {
-                Text("Abra uma página no navegador para ajustar a economia dela.")
-                    .font(.system(size: 12)).foregroundStyle(.secondary).padding(.top, 12)
+            cabecalho
+            if ml.excecao(hostPuro) {
+                Text("Este site está na lista “Nunca suspender”: não é limpo nem suspenso.")
+                    .font(.system(size: 11.5)).foregroundStyle(.secondary).padding(.top, 12)
+                Button("Remover das exceções") { ml.removerExcecao(url) }
+                    .controlSize(.small).padding(.top, 8)
+            } else {
+                controles
             }
         }
         .padding(14)
-        .frame(width: 332)
-        .fixedSize(horizontal: false, vertical: true)
-    }
-
-    @ViewBuilder private func controles(_ url: String) -> some View {
-        let host = MemoriaLeve.host(url)
-        let naAba = ml.naAba(url)
-        if ml.excecao(host) {
-            nota("Este site está nas exceções: nunca é limpo nem suspenso. Mude nos Ajustes.", aviso: false)
-        }
-        rotulo("Aplicar a")
-        grade(2) {
-            botao("Esta aba", on: naAba) { ml.escolher(url, aba: true); preencher(url) }
-            botao("Este site", on: !naAba) { ml.escolher(url, aba: false); preencher(url) }
-        }
-        rotulo("Economia sem suspender")
-        grade(3) {
-            ForEach(0..<3) { i in botao(["Baixo", "Médio", "Alto"][i], on: ml.nivel(url) == i) { ml.ajustar(url) { $0.nivel = i } } }
-        }
-        Text(MemoriaLeve.ajudaNivel[ml.nivel(url)]).font(.system(size: 11.5)).foregroundStyle(.secondary).padding(.top, 4)
-
-        rotulo("Suspender ou recarregar após")
-        let explicito = ml.tempoExplicito(url)
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 6), spacing: 5) {
-            botao(naAba ? "Do site" : "Padrão", on: explicito == nil) { ml.ajustar(url) { $0.tempo = nil; $0.modo = nil } }
-            botao("Desl.", on: explicito == 0) { ml.ajustar(url) { $0.tempo = 0 } }
-            ForEach(MemoriaLeve.tempos, id: \.self) { n in
-                botao(fmt(n), on: explicito == n) { ml.ajustar(url) { $0.tempo = n } }
-            }
-        }
-        HStack(spacing: 5) {
-            campo($minutos, "0"); Text("min").font(.system(size: 12)).foregroundStyle(.secondary)
-            campo($segundos, "0"); Text("seg").font(.system(size: 12)).foregroundStyle(.secondary)
-            botao("Aplicar", on: false) {
-                let n = (Int(minutos) ?? 0) * 60 + (Int(segundos) ?? 0)
-                if n >= 10 && n <= MemoriaLeve.maximo { ml.ajustar(url) { $0.tempo = n }; preencher(url) }
-                else { ml.status = "Escolha entre 10 segundos e 35.791 minutos. Para desativar, use Desl." }
-            }
-        }
-        .padding(.top, 6)
-        .onAppear { preencher(url) }
-        .onChange(of: "\(url)|\(ml.tempo(url))") { preencher(url) }
-
-        rotulo("Ação programada")
-        grade(2) {
-            botao("💤 Suspender", on: ml.modo(url) == .susp) { ml.ajustar(url) { $0.modo = .susp } }
-            botao("↻ Recarregar", on: ml.modo(url) == .rec) { ml.ajustar(url) { $0.modo = .rec } }
-        }
-
-        let tp = ml.tempo(url)
-        let origem = naAba && ml.config.abas[url]?.tempo != nil ? "desta aba" : ml.config.sites[host]?.tempo != nil ? "do site" : "padrão"
-        VStack(alignment: .leading, spacing: 3) {
-            Text(ml.pausado(url) ? "Automação pausada neste site." :
-                 tp > 0 ? "\(ml.modo(url) == .susp ? "Suspende" : "Recarrega") após \(fmt(tp)) em segundo plano. Tempo \(origem)." :
-                 "Suspensão e recarga automáticas desligadas.")
-            if let r = ml.resumo[url] { Text(r).foregroundStyle(.secondary) }
-            if let st = ml.status { Text(st).foregroundStyle(st.hasPrefix("Escolha") ? Color.orange : Color.accentColor) }
-            if ml.jsPermitido[BrowserBridge.preferred ?? .safari] == false {
-                Text("Para limpar mídia e proteger formulários, ligue “Permitir JavaScript dos Eventos Apple” no menu Desenvolvedor do navegador. Sem isso, a suspensão continua funcionando.")
-                    .foregroundStyle(.orange)
-            }
-        }
-        .font(.system(size: 12)).padding(.vertical, 10)
-
-        grade(2) {
-            botao("Liberar agora", on: false) { ml.liberarAgora() }
-            botao("Restaurar", on: false) { ml.restaurarAgora() }
-            botao("Suspender agora", on: false) { ml.suspenderAgora() }
-            botao("Recarregar agora", on: false) { ml.recarregarAgora() }
-            botao(ml.pausado(url) ? "Ativar neste site" : "Pausar neste site", on: ml.pausado(url)) { ml.alternarPausa(url) }
-            botao("Nunca suspender", on: false) { ml.adicionarExcecao(url); state.show("\(host) adicionado às exceções") }
+        .frame(width: 276, alignment: .leading)
+        .onAppear {
+            custom = ml.tempoExplicito(url).map { $0 > 0 && !MemoriaLeve.tempos.contains($0) } ?? false
+            preencher()
         }
     }
 
-    // MARK: Peças
+    private var cabecalho: some View {
+        HStack(spacing: 10) {
+            Favicon(url: url, size: 16).frame(width: 18)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(host.isEmpty ? "Esta página" : host).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                Text(resumoLinha).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
+            }
+            Spacer(minLength: 0)
+            if let fechar {
+                Button(action: fechar) {
+                    Image(systemName: "xmark").font(.system(size: 10, weight: .semibold)).frame(width: 22, height: 22)
+                        .background(Theme.fill(.tile, cs), in: Circle())
+                }.buttonStyle(.plain).foregroundStyle(.secondary)
+            }
+        }
+    }
 
-    private func preencher(_ url: String) {
+    private var resumoLinha: String {
+        if ml.excecao(hostPuro) { return "Nunca suspender" }
+        if ml.pausado(url) { return "Automático pausado neste site" }
+        let t = ml.tempo(url)
+        guard t > 0 else { return "Só economia, sem suspender" }
+        return "\(ml.modo(url) == .susp ? "Suspende" : "Recarrega") após \(MemoriaLeve.fmt(t)) em segundo plano"
+    }
+
+    @ViewBuilder private var controles: some View {
+        Divider().padding(.vertical, 12)
+        VStack(alignment: .leading, spacing: 12) {
+            linha("Economia sem suspender") {
+                Picker("", selection: regras.nivel) {
+                    Text("Baixo").tag(0); Text("Médio").tag(1); Text("Alto").tag(2)
+                }.pickerStyle(.segmented).labelsHidden()
+                Text(MemoriaLeve.ajudaNivel[ml.nivel(url)]).font(.system(size: 11)).foregroundStyle(.secondary)
+            }
+            linha("Suspender ou recarregar após") {
+                Picker("", selection: Binding(
+                    get: { custom ? MemoriaRegras.personalizado : regras.tempo.wrappedValue },
+                    set: { n in
+                        if n == MemoriaRegras.personalizado { custom = true; preencher() }
+                        else { custom = false; regras.tempo.wrappedValue = n }
+                    })) {
+                    Text(ml.config.padrao > 0 ? "Padrão (\(MemoriaLeve.fmt(ml.config.padrao)))" : "Padrão (desligado)").tag(MemoriaRegras.padrao)
+                    Text("Desligado").tag(0)
+                    Divider()
+                    ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
+                    if let e = ml.tempoExplicito(url), e > 0, !MemoriaLeve.tempos.contains(e), !custom {
+                        Text(MemoriaLeve.fmt(e)).tag(e)
+                    }
+                    Divider()
+                    Text("Personalizado…").tag(MemoriaRegras.personalizado)
+                }.pickerStyle(.menu).labelsHidden()
+                if custom {
+                    HStack(spacing: 6) {
+                        campo($minutos); Text("min").foregroundStyle(.secondary)
+                        campo($segundos); Text("s").foregroundStyle(.secondary)
+                        Spacer(minLength: 0)
+                        Button("Aplicar") {
+                            let n = (Int(minutos) ?? 0) * 60 + (Int(segundos) ?? 0)
+                            if n >= 10 && n <= MemoriaLeve.maximo { regras.tempo.wrappedValue = n }
+                            else { ml.status = "Escolha entre 10 segundos e 35.791 minutos. Para desativar, use Desligado." }
+                        }.controlSize(.small)
+                    }.font(.system(size: 12))
+                }
+            }
+            linha("Quando chegar a hora") {
+                Picker("", selection: regras.modo) {
+                    Text("Suspender").tag(Modo.susp); Text("Recarregar").tag(Modo.rec)
+                }.pickerStyle(.segmented).labelsHidden()
+            }
+            linha("Vale para") {
+                Picker("", selection: regras.naAba) {
+                    Text("Este site").tag(false); Text("Só esta aba").tag(true)
+                }.pickerStyle(.segmented).labelsHidden()
+            }
+            HStack {
+                Text("Automático neste site").font(.system(size: 12))
+                Spacer(minLength: 0)
+                Toggle("", isOn: regras.automatico).toggleStyle(.switch).controlSize(.mini).labelsHidden()
+            }
+
+            let avisos = [ml.status, ml.resumo[url]].compactMap { $0 }
+            let semJS = ml.jsPermitido[navegador] == false
+            if !avisos.isEmpty || semJS {
+                VStack(alignment: .leading, spacing: 3) {
+                    ForEach(avisos, id: \.self) { Text($0) }
+                    if semJS {
+                        Text("Para limpar mídia e proteger formulários, ligue “Permitir JavaScript dos Eventos Apple” no menu Desenvolvedor.")
+                            .foregroundStyle(.orange)
+                    }
+                }.font(.system(size: 11)).foregroundStyle(.secondary)
+            }
+        }
+        Divider().padding(.vertical, 12)
+        HStack(spacing: 8) {
+            if let tab {
+                Button { ml.suspender(tab) } label: { Label("Suspender agora", systemImage: "moon.zzz") }
+                    .buttonStyle(.borderedProminent).controlSize(.small)
+            } else {
+                Text("Fechada · abre com um clique na barra").font(.system(size: 11)).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            Menu {
+                if let tab {
+                    Button("Recarregar agora") { ml.recarregar(tab) }
+                    Button("Liberar memória agora") { ml.liberarAba(tab) }
+                    Button("Restaurar itens") { ml.restaurarAba(tab) }
+                    Divider()
+                }
+                Button("Nunca suspender este site") { ml.adicionarExcecao(url) }
+                Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show() }
+            } label: { Image(systemName: "ellipsis.circle") }
+                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
+        }
+    }
+
+    private func linha<C: View>(_ titulo: String, @ViewBuilder _ c: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(titulo).font(.system(size: 11.5, weight: .medium)).foregroundStyle(.secondary)
+            c()
+        }
+    }
+
+    private func preencher() {
         let t = ml.tempo(url)
         minutos = String(t / 60); segundos = String(t % 60)
     }
 
-    private func fmt(_ s: Int) -> String { s < 60 ? "\(s)s" : s % 60 == 0 ? "\(s / 60)m" : "\(s / 60)m \(s % 60)s" }
-
-    private func rotulo(_ t: String) -> some View {
-        Text(t).font(.system(size: 12)).foregroundStyle(.secondary).padding(.top, 12).padding(.bottom, 5)
+    private func campo(_ b: Binding<String>) -> some View {
+        TextField("0", text: b).textFieldStyle(.plain).multilineTextAlignment(.center)
+            .frame(width: 42, height: 24)
+            .background(Theme.fill(.tile, cs), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
     }
+}
 
-    private func nota(_ t: String, aviso: Bool) -> some View {
-        Text(t).font(.system(size: 11.5)).foregroundStyle(aviso ? .orange : .secondary).padding(.top, 8)
+// MARK: - As mesmas opções em menu (clique com o botão direito numa aba)
+
+struct MemoriaMenu: View {
+    @ObservedObject var ml = MemoriaLeve.shared
+    let url: String
+    var tab: LiveTab?
+
+    var body: some View {
+        let r = MemoriaRegras(url: url)
+        Menu("Memória Leve") {
+            if ml.excecao(MemoriaLeve.host(url)) {
+                Button("Remover de “Nunca suspender”") { ml.removerExcecao(url) }
+            } else {
+                Picker("Economia", selection: r.nivel) {
+                    Text("Baixo").tag(0); Text("Médio").tag(1); Text("Alto").tag(2)
+                }
+                Picker("Suspender após", selection: r.tempo) {
+                    Text("Padrão").tag(MemoriaRegras.padrao)
+                    Text("Desligado").tag(0)
+                    ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
+                }
+                Picker("Quando chegar a hora", selection: r.modo) {
+                    Text("Suspender").tag(Modo.susp); Text("Recarregar").tag(Modo.rec)
+                }
+                Picker("Vale para", selection: r.naAba) {
+                    Text("Este site").tag(false); Text("Só esta aba").tag(true)
+                }
+                Toggle("Automático neste site", isOn: r.automatico)
+                Divider()
+                if let tab { Button("Suspender agora") { ml.suspender(tab) } }
+                Button("Nunca suspender este site") { ml.adicionarExcecao(url) }
+            }
+        }
     }
+}
 
-    private func grade<C: View>(_ n: Int, @ViewBuilder _ c: () -> C) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: n), spacing: 5, content: c)
+/// Botão da folha que aparece na linha da aba e abre as opções compactas.
+struct MemoriaBotao: View {
+    @EnvironmentObject var state: AppState
+    let url: String
+    @Binding var aberto: Bool
+    @Environment(\.colorScheme) private var cs
+
+    var body: some View {
+        Button { aberto.toggle() } label: {
+            Image(systemName: "leaf").font(.system(size: 10, weight: .medium))
+                .frame(width: 20, height: 20)
+                .background(Theme.fill(.hover, cs).opacity(aberto ? 1 : 0.0001), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+        }
+        .buttonStyle(.plain).foregroundStyle(aberto ? .primary : .secondary).help("Memória Leve desta aba")
+        .popover(isPresented: $aberto, arrowEdge: Prefs.side == .left ? .trailing : .leading) {
+            MemoriaCompacta(url: url).environmentObject(state)
+        }
     }
+}
 
-    private func campo(_ b: Binding<String>, _ p: String) -> some View {
-        TextField(p, text: b).textFieldStyle(.plain).font(.system(size: 12)).multilineTextAlignment(.center)
-            .frame(width: 44, height: 28)
-            .background(Theme.fill(.tile, cs), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-    }
+// MARK: - Painel flutuante da aba em foco (⌃⌥R)
 
-    private func botao(_ t: String, on: Bool, _ acao: @escaping () -> Void) -> some View {
-        Button(action: acao) {
-            Text(t).font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity).frame(height: 29)
-                .background(on ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Theme.fill(.tile, cs)),
-                            in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-                .foregroundStyle(on ? .white : .primary)
-        }.buttonStyle(.plain)
+struct MemoriaView: View {
+    @EnvironmentObject var state: AppState
+    @ObservedObject var ml = MemoriaLeve.shared
+    var tamanho: (CGSize) -> Void = { _ in }
+
+    var body: some View {
+        Group {
+            if let t = ml.abaAtual {
+                MemoriaCompacta(url: t.url, fechar: { MemoriaPanelController.shared.hide() }).id(t.url)
+            } else {
+                Text("Abra uma página no navegador para ajustar a economia dela.")
+                    .font(.system(size: 12)).foregroundStyle(.secondary).padding(16).frame(width: 276)
+            }
+        }
+        .fixedSize()
+        .background(GeometryReader { g in
+            Color.clear.onAppear { tamanho(g.size) }.onChange(of: g.size) { _, n in tamanho(n) }
+        })
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
 
@@ -149,15 +297,24 @@ final class MemoriaPanelController {
 
     func toggle() { panel?.isVisible == true ? hide() : show() }
 
+    fileprivate func ajustar(_ s: CGSize) {
+        guard let panel, s.height > 40 else { return }
+        var f = panel.frame
+        let topo = f.maxY
+        f.size = NSSize(width: ceil(s.width), height: ceil(s.height))
+        f.origin.y = topo - f.height
+        panel.setFrame(f, display: true)
+    }
+
     func show() {
         if panel == nil {
-            panel = makeGlassPanel(size: NSSize(width: 332, height: 560), radius: 15) {
-                MemoriaView().environmentObject(AppState.shared)
+            panel = makeGlassPanel(size: NSSize(width: 304, height: 420), radius: 15) {
+                MemoriaView(tamanho: { s in MemoriaPanelController.shared.ajustar(s) })
+                    .environmentObject(AppState.shared)
             }
             panel?.onEscape = { [weak self] in self?.hide() }
         }
         guard let panel else { return }
-        if let size = panel.contentView?.fittingSize, size.height > 100 { panel.setContentSize(size) }
         let anchor = SidebarController.shared.frame
         let screen = NSScreen.screens.first { $0.frame.intersects(anchor) }?.visibleFrame ?? NSScreen.main!.visibleFrame
         var x = Prefs.side == .left ? anchor.maxX + 8 : anchor.minX - panel.frame.width - 8

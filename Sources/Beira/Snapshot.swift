@@ -45,8 +45,8 @@ enum Snapshot {
             NSApp.appearance = NSAppearance(named: appearance)
             render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
                    size: NSSize(width: 248, height: 600), to: "\(dir)/sidebar-\(name).png", appearance: appearance)
-            render(MemoriaView().environmentObject(AppState.shared),
-                   size: NSSize(width: 332, height: 640), to: "\(dir)/memoria-\(name).png", appearance: appearance)
+            render(MemoriaCompacta(url: "https://github.com").environmentObject(AppState.shared),
+                   size: NSSize(width: 276, height: 470), to: "\(dir)/memoria-\(name).png", appearance: appearance)
             let model = CommandModel(); model.query = "sw"
             render(CommandView(model: model).environmentObject(store),
                    size: NSSize(width: 640, height: 420), to: "\(dir)/command-\(name).png", appearance: appearance)

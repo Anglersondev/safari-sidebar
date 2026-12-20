@@ -87,7 +87,18 @@ struct SidebarView: View {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
                 Button("Salvar todas as abas numa pasta") { state.saveAllTabs() }
-                Button("Suspender abas salvas abertas") { state.suspendAllSaved() }
+                Menu("Memória Leve") {
+                    Picker("Suspender abas após", selection: Binding(
+                        get: { MemoriaLeve.shared.config.padrao },
+                        set: { MemoriaLeve.shared.config.padrao = $0 })) {
+                        Text("Nunca").tag(0)
+                        ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
+                    }
+                    Button("Opções da aba atual  \(HotKeys.memoriaPainel.label)") { MemoriaPanelController.shared.show() }
+                    Button("Suspender abas salvas abertas") { state.suspendAllSaved() }
+                    Divider()
+                    Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show() }
+                }
                 Divider()
                 Button("Importar backup…") { state.importBackup() }
                 Button("Exportar biblioteca…") { state.exportLibrary() }
@@ -415,6 +426,7 @@ struct LinkRow: View {
     @Environment(\.colorScheme) private var cs
     let link: Link
     @Local private var hover = false
+    @Local private var folha = false
 
     var body: some View {
         let matches = state.liveMatches(link)
@@ -430,6 +442,9 @@ struct LinkRow: View {
                     .foregroundStyle(open ? .primary : .secondary)
             }
             Spacer(minLength: 0)
+            if hover || folha {
+                MemoriaBotao(url: matches.first?.url ?? link.url, aberto: $folha)
+            }
             if hover && open {
                 Button { state.suspend(link) } label: {
                     Image(systemName: "moon.zzz").font(.system(size: 10.5, weight: .medium))
@@ -457,6 +472,7 @@ struct LinkMenu: View {
         if !state.liveMatches(link).isEmpty {
             Button("Suspender (libera memória)") { state.suspend(link) }
         }
+        MemoriaMenu(url: state.liveMatches(link).first?.url ?? link.url, tab: state.liveMatches(link).first)
         Button("Copiar link") { state.copy(link) }
         Button(link.pinned ? "Remover dos favoritos" : "Adicionar aos favoritos") {
             withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
@@ -481,6 +497,7 @@ struct TabRow: View {
     @Environment(\.colorScheme) private var cs
     let tab: LiveTab
     @Local private var hover = false
+    @Local private var folha = false
     private var isFront: Bool { tab.active && tab.window == 1 && tab.browser == BrowserBridge.preferred }
 
     var body: some View {
@@ -488,6 +505,9 @@ struct TabRow: View {
             Favicon(url: tab.url, size: 16).frame(width: 18)
             Text(tab.title).font(.system(size: 13)).lineLimit(1)
             Spacer(minLength: 0)
+            if (hover || folha) && tab.url.hasPrefix("http") {
+                MemoriaBotao(url: tab.url, aberto: $folha)
+            }
             if hover || isFront {
                 Button {
                     if store.save(title: tab.title, url: tab.url) != nil { state.show("Salvo em \(store.active.name)") }
@@ -516,8 +536,7 @@ struct TabRow: View {
                 }
             }
             Button("Adicionar aos favoritos") { _ = store.save(title: tab.title, url: tab.url, pinned: true) }
-            Button("Suspender agora (libera memória)") { state.suspend(tab: tab) }
-            Button("Nunca suspender este site") { MemoriaLeve.shared.adicionarExcecao(tab.url) }
+            if tab.url.hasPrefix("http") { MemoriaMenu(url: tab.url, tab: tab) }
             Divider()
             Button("Fechar aba") { BrowserBridge.close(tab) }
         }
@@ -550,6 +569,7 @@ struct ParkedRow: View {
         .contextMenu {
             Button("Reabrir") { state.reopen(link) }
             Button("Salvar no espaço") { store.unpark(link.id); _ = store.save(title: link.title, url: link.url) }
+            MemoriaMenu(url: link.url)
             Button("Descartar", role: .destructive) { store.unpark(link.id) }
         }
     }
