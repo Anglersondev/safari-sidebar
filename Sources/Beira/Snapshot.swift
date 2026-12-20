@@ -13,6 +13,8 @@ enum Snapshot {
             store.save(title: "Apple", url: "https://apple.com", pinned: true)
             store.save(title: "YouTube", url: "https://youtube.com", pinned: true)
             store.save(title: "Notion", url: "https://notion.so", pinned: true)
+            store.save(title: "ChatGPT", url: "https://chatgpt.com", pinned: true)
+            store.save(title: "Figma", url: "https://figma.com", pinned: true)
             let work = store.addFolder(name: "Trabalho")
             store.save(title: "Swift Documentation", url: "https://swift.org/documentation", folder: work.id)
             store.save(title: "Human Interface Guidelines", url: "https://developer.apple.com/design/human-interface-guidelines", folder: work.id)
@@ -38,7 +40,7 @@ enum Snapshot {
         for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             NSApp.appearance = NSAppearance(named: appearance)
             render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
-                   size: NSSize(width: 272, height: 640), to: "\(dir)/sidebar-\(name).png", appearance: appearance)
+                   size: NSSize(width: 248, height: 600), to: "\(dir)/sidebar-\(name).png", appearance: appearance)
             let model = CommandModel(); model.query = "sw"
             render(CommandView(model: model).environmentObject(store),
                    size: NSSize(width: 640, height: 420), to: "\(dir)/command-\(name).png", appearance: appearance)
@@ -52,7 +54,9 @@ enum Snapshot {
         panel.contentView?.appearance = NSAppearance(named: appearance)
         // Fundo opaco para o PNG (o vidro real depende do que está atrás da janela).
         let host = panel.contentView!
-        host.layer?.backgroundColor = (appearance == .darkAqua ? NSColor(white: 0.16, alpha: 1) : NSColor(white: 0.95, alpha: 1)).cgColor
+        // Simula o vidro sobre um papel de parede (o desfoque real só existe na tela).
+        host.layer?.backgroundColor = (appearance == .darkAqua ? NSColor(red: 0.20, green: 0.24, blue: 0.27, alpha: 1)
+                                                               : NSColor(red: 0.80, green: 0.85, blue: 0.89, alpha: 1)).cgColor
         panel.setFrameOrigin(NSPoint(x: -10_000, y: -10_000))
         panel.orderFrontRegardless()
         RunLoop.current.run(until: Date().addingTimeInterval(1.5)) // deixa favicons e layout carregarem

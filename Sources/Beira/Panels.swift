@@ -34,7 +34,7 @@ func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, @ViewBuilder co
     panel.animationBehavior = .none
 
     let glass = NSVisualEffectView()
-    glass.material = .popover
+    glass.material = .hudWindow
     glass.blendingMode = .behindWindow
     glass.state = .active
     glass.wantsLayer = true
@@ -71,11 +71,18 @@ final class SidebarController {
     private var hideWork: DispatchWorkItem?
     private let state = AppState.shared
 
+    /// Modo grudado: escondida pelo atalho até o usuário pedir de novo.
+    private var collapsed = false
+    private var followTimer: Timer?
+    private var attachedWindow: Int?
+    private let gap: CGFloat = 6
+    private let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
+
     func setUp() {
-        panel = makeGlassPanel(size: NSSize(width: Prefs.width, height: 600)) {
+        panel = makeGlassPanel(size: NSSize(width: Prefs.width, height: 600), radius: 12) {
             SidebarView().environmentObject(AppState.shared).environmentObject(Store.shared)
         }
-        panel.onEscape = { [weak self] in self?.hide() }
+        panel.onEscape = { [weak self] in if Prefs.placement == .screenEdge { self?.hide() } }
         panel.onKey = { [weak self] e in self?.handleKey(e) ?? false }
         let handler: (NSEvent) -> Void = { [weak self] _ in self?.mouseMoved() }
         if let g = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged], handler: handler) { monitors.append(g) }
@@ -85,31 +92,105 @@ final class SidebarController {
             self?.handleScroll(e); return e
         } as Any)
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { if self?.visible == true { self?.place(animated: false) } }
+            MainActor.assumeIsolated { self?.relayout() }
         }
-        if Prefs.trigger == .always { show() }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.follow() }
+        }
+        relayout()
     }
 
-    private func targetFrame(on screen: NSScreen) -> NSRect {
+    // MARK: Posição
+
+    private func edgeFrame(on screen: NSScreen) -> NSRect {
         let vf = screen.visibleFrame.insetBy(dx: 8, dy: 8)
         let w = CGFloat(Prefs.width)
         let x = Prefs.side == .left ? vf.minX : vf.maxX - w
         return NSRect(x: x, y: vf.minY, width: w, height: vf.height)
     }
 
-    private func place(animated: Bool) {
-        panel.setFrame(targetFrame(on: panel.screen ?? screenWithMouse()), display: true, animate: false)
+    /// Janela da frente do navegador, lida do servidor de janelas (não precisa de permissão).
+    private func browserWindow() -> (frame: NSRect, number: Int)? {
+        guard let b = BrowserBridge.preferred, let pid = b.app?.processIdentifier,
+              let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]]
+        else { return nil }
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        for w in list {
+            guard (w[kCGWindowOwnerPID as String] as? pid_t) == pid,
+                  (w[kCGWindowLayer as String] as? Int) == 0,
+                  ((w[kCGWindowAlpha as String] as? Double) ?? 1) > 0.1,
+                  let dict = w[kCGWindowBounds as String] as? NSDictionary,
+                  let r = CGRect(dictionaryRepresentation: dict as CFDictionary),
+                  r.width >= 480, r.height >= 320 else { continue }
+            let number = w[kCGWindowNumber as String] as? Int ?? 0
+            return (NSRect(x: r.minX, y: primaryHeight - r.maxY, width: r.width, height: r.height), number)
+        }
+        return nil
     }
 
-    func toggle() { visible ? hide() : show(focus: true) }
+    private func attachedFrame(to win: NSRect) -> NSRect {
+        let w = CGFloat(Prefs.width)
+        let screen = NSScreen.screens.first { $0.frame.intersects(win) }?.visibleFrame ?? win
+        var x = Prefs.side == .left ? win.minX - w - gap : win.maxX + gap
+        // Sem espaço (ex.: navegador em tela cheia): a barra fica por cima da borda da janela.
+        if x < screen.minX { x = win.minX + gap }
+        if x + w > screen.maxX { x = win.maxX - w - gap }
+        return NSRect(x: x, y: win.minY, width: w, height: win.height)
+    }
+
+    /// Empurra a janela do navegador para abrir espaço para a barra, uma vez por janela.
+    private func makeRoom(for win: NSRect) {
+        guard Prefs.makeRoom, let b = BrowserBridge.preferred,
+              let display = NSScreen.screens.first(where: { $0.frame.intersects(win) }) else { return }
+        // Tela cheia: não mexe na janela.
+        if win.height >= display.frame.height - 1 { return }
+        let screen = display.visibleFrame
+        let need = CGFloat(Prefs.width) + gap + 4
+        var target = win
+        if Prefs.side == .left {
+            guard win.minX - need < screen.minX else { return }
+            target.origin.x = screen.minX + need
+            target.size.width = min(win.maxX, screen.maxX) - target.minX
+        } else {
+            guard win.maxX + need > screen.maxX else { return }
+            target.size.width = screen.maxX - need - max(win.minX, screen.minX)
+            target.origin.x = max(win.minX, screen.minX)
+        }
+        guard target.width >= 640 else { return }
+        BrowserBridge.setBounds(b, target)
+    }
+
+    private func targetFrame() -> NSRect? {
+        if Prefs.placement == .attached {
+            guard let win = browserWindow() else { return nil }
+            return attachedFrame(to: win.frame)
+        }
+        return edgeFrame(on: screenWithMouse())
+    }
+
+    // MARK: Mostrar e esconder
+
+    func toggle() {
+        if Prefs.placement == .attached {
+            collapsed = visible
+            if collapsed { hide() } else { follow(); panel.makeKey() }
+        } else {
+            visible ? hide() : show(focus: true)
+        }
+    }
 
     func show(focus: Bool = false) {
         hideWork?.cancel()
-        let screen = screenWithMouse()
-        let frame = targetFrame(on: screen)
+        collapsed = false
+        guard let frame = targetFrame() ?? (Prefs.placement == .attached ? edgeFrame(on: screenWithMouse()) : nil) else { return }
+        present(at: frame)
+        if focus { panel.makeKey() }
+    }
+
+    private func present(at frame: NSRect) {
         if !visible {
             visible = true
-            let offset: CGFloat = Prefs.side == .left ? -16 : 16
+            let offset: CGFloat = Prefs.side == .left ? -12 : 12
             panel.setFrame(frame.offsetBy(dx: offset, dy: 0), display: false)
             panel.alphaValue = 0
             panel.orderFrontRegardless()
@@ -123,15 +204,15 @@ final class SidebarController {
         } else if panel.frame != frame {
             panel.setFrame(frame, display: true)
         }
-        if focus { panel.makeKey() }
     }
 
     func hide() {
-        guard visible, Prefs.trigger != .always else { return }
+        guard visible else { return }
+        if Prefs.placement == .screenEdge && Prefs.trigger == .always { return }
         visible = false
         state.stopPolling()
         state.editingID = nil
-        let offset: CGFloat = Prefs.side == .left ? -16 : 16
+        let offset: CGFloat = Prefs.side == .left ? -12 : 12
         let end = panel.frame.offsetBy(dx: offset, dy: 0)
         NSAnimationContext.runAnimationGroup({ ctx in
             ctx.duration = 0.14
@@ -143,14 +224,45 @@ final class SidebarController {
         })
     }
 
+    /// Reaplica as preferências (lado, largura, posição).
     func relayout() {
-        if Prefs.trigger == .always { show() }
-        if visible { place(animated: false) }
+        followTimer?.invalidate(); followTimer = nil
+        attachedWindow = nil
+        if Prefs.placement == .attached {
+            followTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 20, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated { self?.follow() }
+            }
+            follow()
+        } else if Prefs.trigger == .always {
+            show()
+        } else if visible, let f = targetFrame() {
+            panel.setFrame(f, display: true)
+        }
     }
 
-    /// Gatilho de borda: encosta o mouse na borda para abrir; afasta para fechar.
+    /// Modo grudado: aparece junto do navegador quando ele está na frente e acompanha a janela.
+    private func follow() {
+        guard Prefs.placement == .attached else { return }
+        let front = NSWorkspace.shared.frontmostApplication
+        let ours = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier
+        let browserFront = front?.bundleIdentifier.flatMap(Browser.init(rawValue:)) != nil
+        // Apps sem janela principal (diálogos do sistema, utilitários da barra de menus) não mudam nada.
+        if ours || front?.activationPolicy != .regular { return }
+        if debug { NSLog("Beira follow front=\(front?.bundleIdentifier ?? "-") browserFront=\(browserFront) collapsed=\(collapsed) win=\(String(describing: browserWindow()))") }
+        guard browserFront, !collapsed, let win = browserWindow() else {
+            if visible { hide() }
+            return
+        }
+        if win.number != attachedWindow {
+            attachedWindow = win.number
+            makeRoom(for: win.frame)
+        }
+        present(at: attachedFrame(to: win.frame))
+    }
+
+    /// Gatilho de borda (modo "borda da tela"): encosta o mouse na borda para abrir; afasta para fechar.
     private func mouseMoved() {
-        guard Prefs.trigger == .edge else { return }
+        guard Prefs.placement == .screenEdge, Prefs.trigger == .edge else { return }
         let p = NSEvent.mouseLocation
         let screen = screenWithMouse().frame
         if !visible {

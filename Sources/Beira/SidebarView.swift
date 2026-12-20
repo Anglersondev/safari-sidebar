@@ -4,29 +4,28 @@ import UniformTypeIdentifiers
 struct SidebarView: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
-    @Local private var showTrash = false
     @Environment(\.colorScheme) private var cs
 
     var body: some View {
         VStack(spacing: 0) {
             topBar
             AddressPill()
-                .padding(.horizontal, 10).padding(.bottom, 10)
+                .padding(.horizontal, 8).padding(.bottom, 8)
             if !store.pinned.isEmpty {
                 FavoritesGrid(links: store.pinned)
-                    .padding(.horizontal, 10).padding(.bottom, 6)
+                    .padding(.horizontal, 8).padding(.bottom, 8)
                     .id("fav-" + store.active.id.uuidString)
                     .transition(spaceTransition)
             }
             ScrollView {
                 Group {
-                    if showTrash {
-                        TrashView(open: $showTrash)
+                    if state.showTrash {
+                        TrashView(open: $state.showTrash)
                     } else {
                         spaceContent
                     }
                 }
-                .padding(.horizontal, 10).padding(.bottom, 12)
+                .padding(.horizontal, 8).padding(.bottom, 12)
             }
             .scrollIndicators(.never)
             .dropDestination(for: URL.self) { urls, _ in saveDropped(urls) }
@@ -48,22 +47,15 @@ struct SidebarView: View {
     // MARK: Topo
 
     private var topBar: some View {
-        HStack(spacing: 2) {
-            IconButton("sidebar.left", help: "Ocultar barra (\(HotKeys.toggleSidebar.label))") { SidebarController.shared.hide() }
+        HStack(spacing: 0) {
+            IconButton("sidebar.left", size: 12, help: "Esconder barra (\(HotKeys.toggleSidebar.label))") { SidebarController.shared.toggle() }
+            IconButton("chevron.left", size: 12, help: "Voltar") { state.navigate(.back) }
+            IconButton("chevron.right", size: 12, help: "Avançar") { state.navigate(.forward) }
+            IconButton("arrow.clockwise", size: 12, help: "Recarregar") { state.navigate(.reload) }
             Spacer()
-            IconButton("plus", help: "Salvar a aba atual (\(HotKeys.smartSave.label))") { state.smartSave() }
-            Menu {
-                Button("Ajustes…") { SettingsWindow.shared.show() }
-                Button("Importar backup…") { state.importBackup() }
-                Button("Exportar biblioteca…") { state.exportLibrary() }
-                Divider()
-                Button("Sair da Beira") { NSApp.terminate(nil) }
-            } label: {
-                Image(systemName: "ellipsis").font(.system(size: 13, weight: .semibold)).frame(width: 26, height: 26)
-            }
-            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
+            IconButton("plus", size: 12, help: "Salvar a aba atual (\(HotKeys.smartSave.label))") { state.smartSave() }
         }
-        .padding(.horizontal, 8).padding(.top, 8).frame(height: 40)
+        .padding(.horizontal, 6).padding(.top, 6).frame(height: 38)
     }
 
     // MARK: Conteúdo do espaço
@@ -88,18 +80,30 @@ struct SidebarView: View {
 
     private var bottomBar: some View {
         HStack(spacing: 0) {
-            IconButton(showTrash ? "archivebox.fill" : "archivebox", size: 13,
-                       help: "Lixeira\(store.trashed.isEmpty ? "" : " (\(store.trashed.count))")") {
-                withAnimation(.easeOut(duration: 0.15)) { showTrash.toggle() }
+            Menu {
+                Button("Ajustes…") { SettingsWindow.shared.show() }
+                Button(state.showTrash ? "Fechar lixeira" : "Lixeira\(store.trashed.isEmpty ? "" : " (\(store.trashed.count))")") {
+                    withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
+                }
+                Button("Salvar todas as abas numa pasta") { state.saveAllTabs() }
+                Divider()
+                Button("Importar backup…") { state.importBackup() }
+                Button("Exportar biblioteca…") { state.exportLibrary() }
+                Divider()
+                Button("Sair da Beira") { NSApp.terminate(nil) }
+            } label: {
+                Image(systemName: "gearshape").font(.system(size: 12.5)).frame(width: 26, height: 26)
             }
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
             Spacer(minLength: 4)
-            HStack(spacing: 2) {
+            HStack(spacing: 0) {
                 ForEach(store.library.spaces) { SpaceDot(space: $0) }
+                IconButton("plus", size: 10, help: "Novo espaço") { state.newSpace() }.opacity(0.7)
             }
             Spacer(minLength: 4)
-            IconButton("plus", size: 13, help: "Novo espaço") { state.newSpace() }
+            IconButton("arrow.down.circle", size: 12.5, help: "Abrir Downloads") { state.openDownloads() }
         }
-        .padding(.horizontal, 8).frame(height: 44)
+        .padding(.horizontal, 6).frame(height: 40)
     }
 
     private func saveDropped(_ urls: [URL]) -> Bool {
@@ -120,18 +124,23 @@ struct AddressPill: View {
     var body: some View {
         let url = state.activeURL.flatMap(URL.init(string:))
         HStack(spacing: 8) {
-            Image(systemName: url?.scheme == "https" ? "lock.fill" : "magnifyingglass")
-                .font(.system(size: 10.5, weight: .semibold)).foregroundStyle(.secondary)
-            Text(url?.host?.replacingOccurrences(of: "www.", with: "") ?? "Buscar ou digitar endereço")
-                .font(.system(size: 12.5, weight: url == nil ? .regular : .medium))
-                .foregroundStyle(url == nil ? .secondary : .primary)
-                .lineLimit(1)
+            if let host = url?.host {
+                Text(host).font(.system(size: 12, weight: .medium)).lineLimit(1).truncationMode(.middle)
+            } else {
+                Image(systemName: "magnifyingglass").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(.secondary)
+                Text("Buscar ou digitar endereço").font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+            }
             Spacer(minLength: 0)
-            if hover {
-                Text(HotKeys.commandPanel.label).font(.system(size: 10.5)).foregroundStyle(.tertiary)
+            if url != nil {
+                Button { state.copyCurrentURL() } label: {
+                    Image(systemName: "link").font(.system(size: 10.5, weight: .semibold))
+                        .frame(width: 20, height: 20)
+                        .background(Theme.fill(.hover, cs), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                }
+                .buttonStyle(.plain).foregroundStyle(.secondary).help("Copiar link (\(HotKeys.smartCopy.label))")
             }
         }
-        .padding(.horizontal, 12).frame(height: 36)
+        .padding(.leading, 10).padding(.trailing, 6).frame(height: 32)
         .background(Theme.fill(.field, cs).opacity(hover ? 1.4 : 1), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .contentShape(Rectangle())
         .onHover { hover = $0 }
@@ -145,7 +154,7 @@ struct AddressPill: View {
 struct FavoritesGrid: View {
     let links: [Link]
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: min(max(links.count, 3), 4)), spacing: 8) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
             ForEach(Array(links.enumerated()), id: \.element.id) { i, link in
                 FavoriteTile(link: link, number: i + 1)
             }
@@ -163,10 +172,10 @@ struct FavoriteTile: View {
 
     var body: some View {
         let active = state.activeURL?.urlKey == link.url.urlKey
-        Favicon(url: link.url, size: 22)
-            .frame(maxWidth: .infinity).frame(height: 50)
+        Favicon(url: link.url, size: 16)
+            .frame(maxWidth: .infinity).frame(height: 38)
             .background {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(Theme.fill(active ? .selected : hover ? .tileHover : .tile, cs))
                     .shadow(color: .black.opacity(active ? 0.12 : 0), radius: 3, y: 1)
             }
@@ -199,11 +208,13 @@ struct SpaceTitle: View {
 
     var body: some View {
         HStack(spacing: 7) {
-            Image(systemName: store.active.symbol).font(.system(size: 11, weight: .semibold))
+            Image(systemName: store.active.symbol + ".fill").font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Color(hex: store.active.colorHex))
+                .frame(width: 16)
             if state.editingID == store.active.id {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
-                Text(store.active.name).font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                Text(store.active.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
                     .onTapGesture(count: 2) { state.editingID = store.active.id }
             }
             Spacer(minLength: 0)
@@ -214,7 +225,7 @@ struct SpaceTitle: View {
             }
         }
         .foregroundStyle(.secondary)
-        .padding(.horizontal, 10).frame(height: 30)
+        .padding(.horizontal, 9).frame(height: 28)
         .contentShape(Rectangle())
         .onHover { hover = $0 }
         .contextMenu { SpaceMenu(space: store.active) }
@@ -258,12 +269,12 @@ struct SpaceDot: View {
         let active = space.id == store.active.id
         Image(systemName: active ? space.symbol + ".fill" : space.symbol)
             .symbolRenderingMode(.hierarchical)
-            .font(.system(size: 12.5, weight: active ? .semibold : .regular))
-            .foregroundStyle(active ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
+            .font(.system(size: 11, weight: active ? .semibold : .regular))
+            .foregroundStyle(active ? AnyShapeStyle(Color(hex: space.colorHex)) : AnyShapeStyle(.secondary))
             .opacity(active || hover ? 1 : 0.6)
-            .frame(width: 28, height: 28)
+            .frame(width: 24, height: 24)
             .background {
-                Circle().fill(Theme.fill(active ? .selected : .hover, cs)).opacity(active ? 0.7 : hover ? 1 : 0)
+                Circle().fill(Theme.fill(.hover, cs)).opacity(hover ? 1 : 0)
             }
             .scaleEffect(active ? 1 : hover ? 1.08 : 1)
             .animation(Theme.spring, value: active)
@@ -285,27 +296,14 @@ struct SpaceDot: View {
 // MARK: - Separador "Hoje" e abas abertas
 
 struct TodaySeparator: View {
-    @EnvironmentObject var state: AppState
-    var body: some View {
-        HStack(spacing: 8) {
-            Rectangle().fill(.primary.opacity(0.12)).frame(height: 1)
-            if Prefs.liveTabs && !state.liveTabs.isEmpty {
-                Button { state.saveAllTabs() } label: {
-                    Label("Salvar tudo", systemImage: "arrow.down").font(.system(size: 10.5, weight: .medium))
-                }
-                .buttonStyle(.plain).foregroundStyle(.secondary)
-                .help("Salvar todas as abas numa pasta nova (\(HotKeys.saveAllTabs.label))")
-            }
-        }
-        .padding(.horizontal, 10).padding(.vertical, 10)
-    }
+    var body: some View { Color.clear.frame(height: 16) }
 }
 
 struct NewTabRow: View {
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "plus").font(.system(size: 12, weight: .medium)).frame(width: 16)
-            Text("Nova aba").font(.system(size: 13))
+            Image(systemName: "plus").font(.system(size: 11, weight: .medium)).frame(width: 16)
+            Text("Nova aba").font(.system(size: 12))
             Spacer(minLength: 0)
         }
         .foregroundStyle(.secondary)
@@ -350,11 +348,11 @@ struct FolderNode: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 10) {
                 Image(systemName: folder.collapsed ? "folder" : "folder.fill")
-                    .font(.system(size: 12.5)).frame(width: 16).foregroundStyle(.secondary)
+                    .font(.system(size: 11.5)).frame(width: 16).foregroundStyle(.secondary)
                 if state.editingID == folder.id {
                     InlineRename(initial: folder.name) { store.renameFolder(folder.id, to: $0) }
                 } else {
-                    Text(folder.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                    Text(folder.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
@@ -403,11 +401,11 @@ struct LinkRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Favicon(url: link.url, size: 16)
+            Favicon(url: link.url, size: 14).frame(width: 16)
             if state.editingID == link.id {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
-                Text(link.title).font(.system(size: 13)).lineLimit(1).truncationMode(.tail)
+                Text(link.title).font(.system(size: 12)).lineLimit(1).truncationMode(.tail)
             }
             Spacer(minLength: 0)
         }
@@ -449,28 +447,29 @@ struct TabRow: View {
     @Environment(\.colorScheme) private var cs
     let tab: LiveTab
     @Local private var hover = false
+    private var isFront: Bool { tab.active && tab.window == 1 && tab.browser == BrowserBridge.preferred }
 
     var body: some View {
         HStack(spacing: 10) {
-            Favicon(url: tab.url, size: 16)
-            Text(tab.title).font(.system(size: 13)).lineLimit(1)
+            Favicon(url: tab.url, size: 14).frame(width: 16)
+            Text(tab.title).font(.system(size: 12)).lineLimit(1)
             Spacer(minLength: 0)
-            if hover {
+            if hover || isFront {
                 Button {
                     if store.save(title: tab.title, url: tab.url) != nil { state.show("Salvo em \(store.active.name)") }
                 } label: { Image(systemName: "pin").font(.system(size: 10.5, weight: .medium)) }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help("Salvar no espaço")
+                .buttonStyle(.plain).foregroundStyle(.secondary).help("Salvar no espaço").opacity(hover ? 1 : 0)
                 Button {
                     BrowserBridge.close(tab)
                     Task { try? await Task.sleep(for: .milliseconds(300)); await state.refreshTabs() }
                 } label: {
-                    Image(systemName: "xmark").font(.system(size: 9, weight: .bold))
-                        .frame(width: 18, height: 18).background(Theme.fill(.hover, cs), in: Circle())
+                    Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
+                        .frame(width: 18, height: 18).background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                 }
                 .buttonStyle(.plain).foregroundStyle(.secondary).help("Fechar aba")
             }
         }
-        .surfaceRow(selected: tab.active && tab.window == 1 && tab.browser == BrowserBridge.preferred)
+        .surfaceRow(selected: isFront)
         .onHover { hover = $0 }
         .help(tab.url)
         .onTapGesture { BrowserBridge.focus(tab) }

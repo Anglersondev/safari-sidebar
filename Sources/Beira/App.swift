@@ -38,8 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         if !UserDefaults.standard.bool(forKey: "welcomed") {
             UserDefaults.standard.set(true, forKey: "welcomed")
-            SidebarController.shared.show()
-            AppState.shared.show("Encoste o mouse na borda esquerda ou use \(HotKeys.toggleSidebar.label)")
+            AppState.shared.show("A Beira aparece ao lado do seu navegador. \(HotKeys.toggleSidebar.label) mostra e esconde.")
         }
     }
 
@@ -99,7 +98,7 @@ final class SettingsWindow {
 
     func show() {
         if window == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 440, height: 420),
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 480),
                              styleMask: [.titled, .closable], backing: .buffered, defer: true)
             w.title = "Ajustes da Beira"
             w.isReleasedWhenClosed = false
@@ -116,19 +115,29 @@ struct SettingsView: View {
     @EnvironmentObject var state: AppState
     @AppStorage("side") private var side: SidebarSide = .left
     @AppStorage("trigger") private var trigger: TriggerMode = .edge
-    @AppStorage("width") private var width: Double = 272
-    @AppStorage("liveTabs") private var liveTabs = false
+    @AppStorage("width") private var width: Double = 248
+    @AppStorage("liveTabs") private var liveTabs = true
+    @AppStorage("placement") private var placement: Placement = .attached
+    @AppStorage("makeRoom") private var makeRoom = true
 
     var body: some View {
         Form {
             Section("Barra lateral") {
+                Picker("Posição", selection: $placement) {
+                    Text("Grudada no navegador").tag(Placement.attached)
+                    Text("Na borda da tela").tag(Placement.screenEdge)
+                }
                 Picker("Lado", selection: $side) {
                     Text("Esquerda").tag(SidebarSide.left); Text("Direita").tag(SidebarSide.right)
                 }.pickerStyle(.segmented)
-                Picker("Quando mostrar", selection: $trigger) {
-                    Text("Ao encostar o mouse na borda").tag(TriggerMode.edge)
-                    Text("Só pelo atalho").tag(TriggerMode.shortcut)
-                    Text("Sempre visível").tag(TriggerMode.always)
+                if placement == .attached {
+                    Toggle("Abrir espaço empurrando a janela do navegador", isOn: $makeRoom)
+                } else {
+                    Picker("Quando mostrar", selection: $trigger) {
+                        Text("Ao encostar o mouse na borda").tag(TriggerMode.edge)
+                        Text("Só pelo atalho").tag(TriggerMode.shortcut)
+                        Text("Sempre visível").tag(TriggerMode.always)
+                    }
                 }
                 Slider(value: $width, in: 220...380, step: 4) { Text("Largura") }
                 Toggle("Mostrar abas abertas dos navegadores", isOn: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
@@ -151,11 +160,12 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 440, height: 420)
+        .frame(width: 460, height: 480)
         .onChange(of: side) { SidebarController.shared.relayout() }
         .onChange(of: width) { SidebarController.shared.relayout() }
         .onChange(of: trigger) { _, v in
             if v == .always { SidebarController.shared.show() } else { SidebarController.shared.hide() }
         }
+        .onChange(of: placement) { SidebarController.shared.hide(); SidebarController.shared.relayout() }
     }
 }

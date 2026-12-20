@@ -12,7 +12,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 
 ## Recursos
 
-- Painel de vidro flutuante na borda esquerda ou direita; aparece ao encostar o mouse na borda, pelo atalho, ou fica sempre visível.
+- Grudada no navegador (padrão): a barra acompanha a janela da frente do Safari ou Chrome e empurra a janela para abrir espaço. Também pode ficar na borda da tela.
 - Espaços (troque pelo menu ou deslizando no cabeçalho), pastas aninhadas, links, itens fixados com ⌘1…⌘9.
 - Abas abertas do Safari, Safari TP, Chrome, Brave, Edge, Vivaldi e Arc: clicar foca a aba, ＋ salva, ✕ fecha.
 - **Smart Save** ⌥⌘S salva a aba atual · **Smart Copy** ⇧⌥⌘C copia o link · ⌥⌘T salva todas as abas numa pasta nova.

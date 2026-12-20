@@ -5,12 +5,15 @@ import UniformTypeIdentifiers
 
 enum SidebarSide: String, CaseIterable { case left, right }
 enum TriggerMode: String, CaseIterable { case edge, shortcut, always }
+enum Placement: String, CaseIterable { case attached, screenEdge }
 
 enum Prefs {
     @AppStorage("side") static var side: SidebarSide = .left
     @AppStorage("trigger") static var trigger: TriggerMode = .edge
-    @AppStorage("width") static var width: Double = 272
-    @AppStorage("liveTabs") static var liveTabs = false
+    @AppStorage("width") static var width: Double = 248
+    @AppStorage("liveTabs") static var liveTabs = true
+    @AppStorage("placement") static var placement: Placement = .attached
+    @AppStorage("makeRoom") static var makeRoom = true
 }
 
 /// Estado compartilhado e ações de alto nível (Smart Save, Smart Copy...).
@@ -24,6 +27,7 @@ final class AppState: ObservableObject {
     @Published var filter = ""
     /// +1 quando o próximo espaço entra pela direita, -1 pela esquerda (direção da transição).
     @Published var spaceDirection = 1
+    @Published var showTrash = false
 
     private var pollTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
@@ -36,15 +40,21 @@ final class AppState: ObservableObject {
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refreshTabs()
-                try? await Task.sleep(for: .seconds(3))
+                try? await Task.sleep(for: .seconds(Prefs.placement == .attached ? 1.2 : 3))
             }
         }
     }
 
     func stopPolling() { pollTask?.cancel(); pollTask = nil }
 
+    /// Grudada: só as abas da janela da frente do navegador ao lado. Borda da tela: todos os navegadores.
     func refreshTabs() async {
-        let tabs = await BrowserBridge.liveTabs(Browser.running)
+        var tabs: [LiveTab]
+        if Prefs.placement == .attached, let b = BrowserBridge.preferred {
+            tabs = await BrowserBridge.liveTabs([b]).filter { $0.window == 1 }
+        } else {
+            tabs = await BrowserBridge.liveTabs(Browser.running)
+        }
         if tabs != liveTabs { liveTabs = tabs }
     }
 
@@ -116,6 +126,29 @@ final class AppState: ObservableObject {
             let n = store.saveAll(tabs, folderName: "Abas de \(f.string(from: Date()))")
             show("\(n) abas salvas numa pasta nova")
         }
+    }
+
+    func navigate(_ nav: BrowserBridge.Nav) {
+        guard let b = BrowserBridge.preferred else { return }
+        Task {
+            let ok = await BrowserBridge.navigate(b, nav)
+            if !ok && b.isSafari && nav != .reload {
+                show("No Safari: Desenvolvedor > Permitir JavaScript dos Eventos Apple")
+            }
+            try? await Task.sleep(for: .milliseconds(400))
+            await refreshTabs()
+        }
+    }
+
+    func openDownloads() {
+        NSWorkspace.shared.open(FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0])
+    }
+
+    func copyCurrentURL() {
+        guard let url = activeURL else { return smartCopy() }
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(url, forType: .string)
+        show("Link copiado")
     }
 
     func open(_ link: Link) {

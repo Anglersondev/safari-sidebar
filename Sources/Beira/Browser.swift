@@ -127,6 +127,39 @@ enum BrowserBridge {
         queue.async { _ = run("tell application id \"\(t.browser.rawValue)\" to close tab \(t.index) of window \(t.window)") }
     }
 
+    /// Move/redimensiona a janela da frente (coordenadas Cocoa convertidas para as do AppleScript, origem no topo).
+    @MainActor static func setBounds(_ b: Browser, _ r: NSRect) {
+        let h = NSScreen.screens.first?.frame.height ?? 0
+        let l = Int(r.minX), t = Int(h - r.maxY), rr = Int(r.maxX), bb = Int(h - r.minY)
+        queue.async { _ = run("tell application id \"\(b.rawValue)\" to set bounds of front window to {\(l), \(t), \(rr), \(bb)}") }
+    }
+
+    enum Nav { case back, forward, reload }
+
+    /// Voltar / avançar / recarregar a aba da frente. No Safari, voltar e avançar usam JavaScript,
+    /// que exige "Permitir JavaScript dos Eventos Apple" no menu Desenvolvedor.
+    static func navigate(_ b: Browser, _ nav: Nav) async -> Bool {
+        let id = b.rawValue
+        let script: String
+        if b.isSafari {
+            switch nav {
+            case .back: script = "tell application id \"\(id)\" to do JavaScript \"history.back()\" in current tab of front window"
+            case .forward: script = "tell application id \"\(id)\" to do JavaScript \"history.forward()\" in current tab of front window"
+            case .reload: script = "tell application id \"\(id)\" to set URL of current tab of front window to (URL of current tab of front window)"
+            }
+        } else {
+            let verb = nav == .back ? "go back" : nav == .forward ? "go forward" : "reload"
+            script = "tell application id \"\(id)\" to \(verb) active tab of front window"
+        }
+        return await withCheckedContinuation { cont in
+            queue.async {
+                var err: NSDictionary?
+                _ = NSAppleScript(source: script)?.executeAndReturnError(&err)
+                cont.resume(returning: err == nil)
+            }
+        }
+    }
+
     /// Abre no último navegador usado (ou no padrão do sistema).
     @MainActor static func open(_ urlString: String, newWindow: Bool = false) {
         guard let url = URL(string: urlString) else { return }

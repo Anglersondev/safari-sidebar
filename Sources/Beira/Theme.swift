@@ -15,16 +15,16 @@ enum Theme {
     static func fill(_ s: Surface, _ cs: ColorScheme) -> Color {
         let dark = cs == .dark
         switch s {
-        case .tile: return .white.opacity(dark ? 0.08 : 0.45)
-        case .tileHover: return .white.opacity(dark ? 0.13 : 0.62)
-        case .hover: return .white.opacity(dark ? 0.07 : 0.32)
-        case .selected: return .white.opacity(dark ? 0.17 : 0.88)
-        case .field: return dark ? .black.opacity(0.22) : .white.opacity(0.42)
+        case .tile: return .white.opacity(dark ? 0.065 : 0.38)
+        case .tileHover: return .white.opacity(dark ? 0.11 : 0.55)
+        case .hover: return .white.opacity(dark ? 0.06 : 0.28)
+        case .selected: return .white.opacity(dark ? 0.13 : 0.78)
+        case .field: return .white.opacity(dark ? 0.075 : 0.42)
         }
     }
 
-    static let rowHeight: CGFloat = 34
-    static let radius: CGFloat = 10
+    static let rowHeight: CGFloat = 30
+    static let radius: CGFloat = 8
     static let spring = Animation.spring(response: 0.34, dampingFraction: 0.86)
 }
 
@@ -37,13 +37,14 @@ struct SpaceBackground: View {
         let c = Color(hex: hex)
         let dark = cs == .dark
         ZStack {
-            LinearGradient(colors: [c.opacity(dark ? 0.50 : 0.55), c.opacity(dark ? 0.22 : 0.26)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-            LinearGradient(colors: [.white.opacity(dark ? 0.05 : 0.28), .clear], startPoint: .top, endPoint: .init(x: 0.5, y: 0.45))
+            // Vidro quase neutro: a cor do espaço é só um véu, o fundo da mesa continua aparecendo.
+            (dark ? Color.black.opacity(0.18) : Color.white.opacity(0.10))
+            LinearGradient(colors: [c.opacity(dark ? 0.16 : 0.22), c.opacity(dark ? 0.04 : 0.06)],
+                           startPoint: .top, endPoint: .bottom)
         }
         .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(.white.opacity(dark ? 0.12 : 0.45), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(.white.opacity(dark ? 0.10 : 0.40), lineWidth: 1)
         )
         .animation(.easeInOut(duration: 0.3), value: hex)
     }
@@ -59,7 +60,7 @@ struct SurfaceRow: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .padding(.horizontal, 10).frame(height: height)
+            .padding(.horizontal, 9).frame(height: height)
             .background {
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .fill(selected ? Theme.fill(.selected, cs) : targeted ? Color.accentColor.opacity(0.3) : Theme.fill(.hover, cs))
