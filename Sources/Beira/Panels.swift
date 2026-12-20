@@ -41,8 +41,6 @@ func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, @ViewBuilder co
     glass.layer?.cornerRadius = radius
     glass.layer?.cornerCurve = .continuous
     glass.layer?.masksToBounds = true
-    glass.layer?.borderWidth = 0.5
-    glass.layer?.borderColor = NSColor.separatorColor.cgColor
 
     let host = NSHostingView(rootView: content())
     host.translatesAutoresizingMaskIntoConstraints = false
@@ -82,6 +80,10 @@ final class SidebarController {
         let handler: (NSEvent) -> Void = { [weak self] _ in self?.mouseMoved() }
         if let g = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged], handler: handler) { monitors.append(g) }
         monitors.append(NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved]) { handler($0); return $0 } as Any)
+        // Deslize horizontal com dois dedos troca de espaço.
+        monitors.append(NSEvent.addLocalMonitorForEvents(matching: [.scrollWheel]) { [weak self] e in
+            self?.handleScroll(e); return e
+        } as Any)
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { if self?.visible == true { self?.place(animated: false) } }
         }
@@ -166,6 +168,23 @@ final class SidebarController {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: work)
         }
     }
+
+    private var swipeX: CGFloat = 0
+    private var swipeLocked = false
+
+    private func handleScroll(_ e: NSEvent) {
+        guard e.window === panel, e.hasPreciseScrollingDeltas else { return }
+        if e.phase == .began { swipeX = 0; swipeLocked = false }
+        if abs(e.scrollingDeltaX) > abs(e.scrollingDeltaY) * 1.5 { swipeX += e.scrollingDeltaX }
+        if !swipeLocked && abs(swipeX) > 70 {
+            swipeLocked = true
+            state.switchSpace(by: swipeX < 0 ? 1 : -1)
+        }
+        if e.phase == .ended || e.phase == .cancelled { swipeX = 0 }
+    }
+
+    /// Edição inline precisa do painel como janela-chave.
+    func focusForTyping() { panel.makeKey() }
 
     private var hasOpenMenu: Bool {
         NSApp.windows.contains { $0.isVisible && $0.className.contains("Menu") && $0 !== panel }

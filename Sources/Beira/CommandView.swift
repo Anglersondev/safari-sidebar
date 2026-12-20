@@ -83,7 +83,7 @@ struct CommandView: View {
                 ScrollView {
                     LazyVStack(spacing: 2) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                            CommandRow(item: item, selected: i == model.selection)
+                            CommandRow(item: item, selected: i == model.selection, tint: Color(hex: store.active.colorHex))
                                 .id(i)
                                 .onTapGesture { model.run(item) }
                                 .onHover { if $0 { model.selection = i } }
@@ -102,6 +102,7 @@ struct CommandView: View {
             }
             .padding(.horizontal, 16).frame(height: 30)
         }
+        .background(SpaceBackground(hex: store.active.colorHex).opacity(0.55))
         .onAppear { focused = true }
         .onKeyPress(.downArrow) { model.selection = min(model.selection + 1, max(items.count - 1, 0)); return .handled }
         .onKeyPress(.upArrow) { model.selection = max(model.selection - 1, 0); return .handled }
@@ -123,10 +124,13 @@ private struct Hint: View {
 private struct CommandRow: View {
     let item: CommandModel.Item
     let selected: Bool
+    let tint: Color
 
     var body: some View {
         HStack(spacing: 10) {
             icon.frame(width: 18, height: 18)
+                .frame(width: 30, height: 30)
+                .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.system(size: 13.5)).lineLimit(1)
                 if let subtitle { Text(subtitle).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1) }
@@ -134,8 +138,8 @@ private struct CommandRow: View {
             Spacer()
             Text(kind).font(.system(size: 10.5)).foregroundStyle(.tertiary)
         }
-        .padding(.horizontal, 10).frame(height: 40)
-        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? Color.accentColor.opacity(0.22) : .clear))
+        .padding(.horizontal, 10).frame(height: 46)
+        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? tint.opacity(0.32) : .clear))
         .contentShape(Rectangle())
     }
 

@@ -38,8 +38,9 @@ enum BrowserBridge {
         }
     }
 
+    @MainActor static var snapshotMode = false
     @MainActor static var preferred: Browser? {
-        if let b = lastBrowser, b.isRunning { return b }
+        if let b = lastBrowser, b.isRunning || snapshotMode { return b }
         return Browser.running.first
     }
 

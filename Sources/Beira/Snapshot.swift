@@ -21,12 +21,20 @@ enum Snapshot {
             let trip = store.addFolder(name: "Viagem Paraty")
             store.save(title: "Previsão do tempo", url: "https://weather.com", folder: trip.id)
             store.save(title: "Hacker News", url: "https://news.ycombinator.com")
+            let active = store.library.activeSpaceID!
+            store.setSpace(active, color: "#9D7BFF", symbol: "house")
+            store.renameSpace(active, to: "Pessoal")
+            store.addSpace(name: "Trabalho")
+            store.addSpace(name: "Estudos")
+            store.selectSpace(active)
         }
         AppState.shared.liveTabs = [
-            LiveTab(browser: .safari, window: 1, index: 1, title: "Supabase Dashboard", url: "https://supabase.com", active: true),
+            LiveTab(browser: .safari, window: 1, index: 1, title: "Supabase Dashboard", url: "https://supabase.com", active: false),
+            LiveTab(browser: .safari, window: 1, index: 3, title: "GitHub", url: "https://github.com", active: true),
             LiveTab(browser: .safari, window: 1, index: 2, title: "MDN Web Docs", url: "https://developer.mozilla.org", active: false),
         ]
         Prefs.liveTabs = true
+        BrowserBridge.lastBrowser = .safari; BrowserBridge.snapshotMode = true
         for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             NSApp.appearance = NSAppearance(named: appearance)
             render(SidebarView().environmentObject(AppState.shared).environmentObject(store),

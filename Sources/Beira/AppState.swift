@@ -22,6 +22,8 @@ final class AppState: ObservableObject {
     @Published var toast: String?
     @Published var editingID: UUID?
     @Published var filter = ""
+    /// +1 quando o próximo espaço entra pela direita, -1 pela esquerda (direção da transição).
+    @Published var spaceDirection = 1
 
     private var pollTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
@@ -50,6 +52,34 @@ final class AppState: ObservableObject {
         Prefs.liveTabs = on
         objectWillChange.send()
         if on { startPolling() } else { stopPolling(); liveTabs = [] }
+    }
+
+    // MARK: Espaços
+
+    func selectSpace(_ id: UUID) {
+        let spaces = store.library.spaces
+        guard let to = spaces.firstIndex(where: { $0.id == id }), id != store.active.id else { return }
+        spaceDirection = to > store.activeIndex ? 1 : -1
+        editingID = nil
+        withAnimation(Theme.spring) { store.selectSpace(id) }
+    }
+
+    func switchSpace(by delta: Int) {
+        let spaces = store.library.spaces
+        let next = store.activeIndex + delta
+        if spaces.indices.contains(next) { selectSpace(spaces[next].id) }
+    }
+
+    func newSpace() {
+        let s = store.addSpace(name: "Espaço \(store.library.spaces.count + 1)")
+        selectSpace(s.id)
+        editingID = s.id
+    }
+
+    /// URL da aba em foco na janela da frente do último navegador usado.
+    var activeURL: String? {
+        let b = BrowserBridge.preferred
+        return liveTabs.first { $0.active && $0.window == 1 && $0.browser == b }?.url
     }
 
     // MARK: Ações

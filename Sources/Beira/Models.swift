@@ -2,7 +2,7 @@ import Foundation
 
 struct Library: Codable, Equatable {
     var version = 1
-    var spaces: [Space] = [Space(name: "Pessoal", colorHex: "#0A84FF", symbol: "person.crop.circle")]
+    var spaces: [Space] = [Space(name: "Pessoal", colorHex: "#5E8BFF", symbol: "house")]
     var activeSpaceID: UUID?
 }
 

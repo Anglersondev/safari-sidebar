@@ -78,11 +78,19 @@ final class Store: ObservableObject {
 
     func selectSpace(_ id: UUID) { library.activeSpaceID = id }
 
-    func addSpace(name: String) {
-        let palette = ["#0A84FF", "#30D158", "#FF9F0A", "#BF5AF2", "#FF375F", "#64D2FF"]
-        let s = Space(name: name, colorHex: palette[library.spaces.count % palette.count])
+    @discardableResult
+    func addSpace(name: String) -> Space {
+        let n = library.spaces.count
+        let s = Space(name: name, colorHex: Theme.palette[n % Theme.palette.count].hex,
+                      symbol: Theme.symbols[n % Theme.symbols.count])
         library.spaces.append(s)
-        library.activeSpaceID = s.id
+        return s
+    }
+
+    func setSpace(_ id: UUID, color: String? = nil, symbol: String? = nil) {
+        guard let i = library.spaces.firstIndex(where: { $0.id == id }) else { return }
+        if let color { library.spaces[i].colorHex = color }
+        if let symbol { library.spaces[i].symbol = symbol }
     }
 
     func renameSpace(_ id: UUID, to name: String) {
@@ -115,6 +123,19 @@ final class Store: ObservableObject {
         for s in library.spaces.indices {
             if let l = library.spaces[s].links.firstIndex(where: { $0.id == id }) {
                 change(&library.spaces[s].links[l]); return
+            }
+        }
+    }
+
+    /// Move um link para outro espaço (fica sem pasta no destino).
+    func moveLink(_ id: UUID, toSpace target: UUID) {
+        guard let to = library.spaces.firstIndex(where: { $0.id == target }) else { return }
+        for s in library.spaces.indices where s != to {
+            if let l = library.spaces[s].links.firstIndex(where: { $0.id == id }) {
+                var link = library.spaces[s].links.remove(at: l)
+                link.folderID = nil
+                library.spaces[to].links.append(link)
+                return
             }
         }
     }
