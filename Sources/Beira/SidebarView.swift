@@ -53,6 +53,7 @@ struct SidebarView: View {
             IconButton("chevron.right", size: 12, help: "Avançar") { state.navigate(.forward) }
             IconButton("arrow.clockwise", size: 12, help: "Recarregar") { state.navigate(.reload) }
             Spacer()
+            IconButton("leaf", size: 12, help: "Memória Leve (\(HotKeys.memoriaPainel.label))") { MemoriaPanelController.shared.toggle() }
             IconButton("plus", size: 12, help: "Salvar a aba atual (\(HotKeys.smartSave.label))") { state.smartSave() }
         }
         .padding(.horizontal, 6).padding(.top, 6).frame(height: 38)
@@ -86,6 +87,7 @@ struct SidebarView: View {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
                 Button("Salvar todas as abas numa pasta") { state.saveAllTabs() }
+                Button("Suspender abas salvas abertas") { state.suspendAllSaved() }
                 Divider()
                 Button("Importar backup…") { state.importBackup() }
                 Button("Exportar biblioteca…") { state.exportLibrary() }
@@ -125,13 +127,14 @@ struct AddressPill: View {
         let url = state.activeURL.flatMap(URL.init(string:))
         HStack(spacing: 8) {
             if let host = url?.host {
-                Text(host).font(.system(size: 12, weight: .medium)).lineLimit(1).truncationMode(.middle)
+                Image(systemName: url?.scheme == "https" ? "lock" : "globe").font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)
+                Text(host.replacingOccurrences(of: "www.", with: "")).font(.system(size: 14, weight: .medium)).lineLimit(1).truncationMode(.middle)
             } else {
-                Image(systemName: "magnifyingglass").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(.secondary)
-                Text("Buscar ou digitar endereço").font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+                Image(systemName: "magnifyingglass").font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)
+                Text("Buscar ou digitar endereço").font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 0)
-            if url != nil {
+            if url != nil && hover {
                 Button { state.copyCurrentURL() } label: {
                     Image(systemName: "link").font(.system(size: 10.5, weight: .semibold))
                         .frame(width: 20, height: 20)
@@ -140,7 +143,7 @@ struct AddressPill: View {
                 .buttonStyle(.plain).foregroundStyle(.secondary).help("Copiar link (\(HotKeys.smartCopy.label))")
             }
         }
-        .padding(.leading, 10).padding(.trailing, 6).frame(height: 32)
+        .padding(.leading, 12).padding(.trailing, 6).frame(height: 40)
         .background(Theme.fill(.field, cs).opacity(hover ? 1.4 : 1), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .contentShape(Rectangle())
         .onHover { hover = $0 }
@@ -154,7 +157,7 @@ struct AddressPill: View {
 struct FavoritesGrid: View {
     let links: [Link]
     var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: links.count <= 2 ? max(links.count, 1) : 3), spacing: 8) {
             ForEach(Array(links.enumerated()), id: \.element.id) { i, link in
                 FavoriteTile(link: link, number: i + 1)
             }
@@ -172,12 +175,18 @@ struct FavoriteTile: View {
 
     var body: some View {
         let active = state.activeURL?.urlKey == link.url.urlKey
-        Favicon(url: link.url, size: 16)
-            .frame(maxWidth: .infinity).frame(height: 38)
+        let open = !state.liveMatches(link).isEmpty
+        let tint = Color(hex: Store.shared.active.colorHex)
+        Favicon(url: link.url, size: 17)
+            .opacity(open || active ? 1 : 0.75)
+            .frame(maxWidth: .infinity).frame(height: 44)
             .background {
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(Theme.fill(active ? .selected : hover ? .tileHover : .tile, cs))
-                    .shadow(color: .black.opacity(active ? 0.12 : 0), radius: 3, y: 1)
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .fill(active ? AnyShapeStyle(tint.opacity(cs == .dark ? 0.28 : 0.22)) : AnyShapeStyle(Theme.fill(hover ? .tileHover : .tile, cs)))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .strokeBorder(tint.opacity(0.9), lineWidth: 2).opacity(active ? 1 : 0)
             }
             .overlay(alignment: .topTrailing) {
                 if hover && number <= 9 {
@@ -192,7 +201,7 @@ struct FavoriteTile: View {
             .onTapGesture {
                 pressed = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { pressed = false }
-                state.open(link)
+                state.activate(link)
             }
             .draggable(link.id.uuidString)
             .contextMenu { LinkMenu(link: link) }
@@ -208,13 +217,12 @@ struct SpaceTitle: View {
 
     var body: some View {
         HStack(spacing: 7) {
-            Image(systemName: store.active.symbol + ".fill").font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(Color(hex: store.active.colorHex))
-                .frame(width: 16)
+            SpaceIcon(symbol: store.active.symbol, size: 15, tint: Color(hex: store.active.colorHex), filled: true)
+                .frame(width: 20)
             if state.editingID == store.active.id {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
-                Text(store.active.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
+                Text(store.active.name).font(.system(size: 15, weight: .semibold)).lineLimit(1)
                     .onTapGesture(count: 2) { state.editingID = store.active.id }
             }
             Spacer(minLength: 0)
@@ -225,7 +233,7 @@ struct SpaceTitle: View {
             }
         }
         .foregroundStyle(.secondary)
-        .padding(.horizontal, 9).frame(height: 28)
+        .padding(.horizontal, 9).padding(.top, 6).padding(.bottom, 8).frame(height: 44)
         .contentShape(Rectangle())
         .onHover { hover = $0 }
         .contextMenu { SpaceMenu(space: store.active) }
@@ -246,6 +254,10 @@ struct SpaceMenu: View {
             }
         }
         Menu("Ícone") {
+            ForEach(Theme.emojis, id: \.self) { e in
+                Button(e) { store.setSpace(space.id, symbol: e) }
+            }
+            Divider()
             ForEach(Theme.symbols, id: \.self) { s in
                 Button { store.setSpace(space.id, symbol: s) } label: { Label(s, systemImage: s) }
             }
@@ -267,12 +279,10 @@ struct SpaceDot: View {
 
     var body: some View {
         let active = space.id == store.active.id
-        Image(systemName: active ? space.symbol + ".fill" : space.symbol)
-            .symbolRenderingMode(.hierarchical)
-            .font(.system(size: 11, weight: active ? .semibold : .regular))
-            .foregroundStyle(active ? AnyShapeStyle(Color(hex: space.colorHex)) : AnyShapeStyle(.secondary))
-            .opacity(active || hover ? 1 : 0.6)
-            .frame(width: 24, height: 24)
+        SpaceIcon(symbol: space.symbol, size: 13, tint: active ? Color(hex: space.colorHex) : .secondary, filled: active)
+            .grayscale(active || hover ? 0 : 0.6)
+            .opacity(active || hover ? 1 : 0.55)
+            .frame(width: 28, height: 28)
             .background {
                 Circle().fill(Theme.fill(.hover, cs)).opacity(hover ? 1 : 0)
             }
@@ -296,14 +306,17 @@ struct SpaceDot: View {
 // MARK: - Separador "Hoje" e abas abertas
 
 struct TodaySeparator: View {
-    var body: some View { Color.clear.frame(height: 16) }
+    var body: some View {
+        Rectangle().fill(.primary.opacity(0.12)).frame(height: 1)
+            .padding(.horizontal, 2).padding(.vertical, 12)
+    }
 }
 
 struct NewTabRow: View {
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "plus").font(.system(size: 11, weight: .medium)).frame(width: 16)
-            Text("Nova aba").font(.system(size: 12))
+            Image(systemName: "plus").font(.system(size: 13, weight: .regular)).frame(width: 18)
+            Text("Nova aba").font(.system(size: 13))
             Spacer(minLength: 0)
         }
         .foregroundStyle(.secondary)
@@ -331,7 +344,8 @@ struct LiveTabsList: View {
             .background(Theme.fill(.tile, cs), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .padding(.top, 4)
         } else {
-            ForEach(state.liveTabs) { TabRow(tab: $0) }
+            ForEach(state.unsavedTabs) { TabRow(tab: $0) }
+            ForEach(Store.shared.parked) { ParkedRow(link: $0) }
         }
     }
 }
@@ -348,11 +362,11 @@ struct FolderNode: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 10) {
                 Image(systemName: folder.collapsed ? "folder" : "folder.fill")
-                    .font(.system(size: 11.5)).frame(width: 16).foregroundStyle(.secondary)
+                    .font(.system(size: 13)).frame(width: 18).foregroundStyle(.secondary)
                 if state.editingID == folder.id {
                     InlineRename(initial: folder.name) { store.renameFolder(folder.id, to: $0) }
                 } else {
-                    Text(folder.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
+                    Text(folder.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
@@ -394,24 +408,41 @@ struct FolderNode: View {
     }
 }
 
+/// Aba salva no espaço. Aberta no navegador = normal; suspensa (fechada, sem gastar RAM) = esmaecida.
 struct LinkRow: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
+    @Environment(\.colorScheme) private var cs
     let link: Link
+    @Local private var hover = false
 
     var body: some View {
-        HStack(spacing: 10) {
-            Favicon(url: link.url, size: 14).frame(width: 16)
+        let matches = state.liveMatches(link)
+        let open = !matches.isEmpty
+        let front = state.activeURL?.urlKey == link.url.urlKey
+        HStack(spacing: 12) {
+            Favicon(url: link.url, size: 16).frame(width: 18)
+                .saturation(open ? 1 : 0.35).opacity(open ? 1 : 0.7)
             if state.editingID == link.id {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
-                Text(link.title).font(.system(size: 12)).lineLimit(1).truncationMode(.tail)
+                Text(link.title).font(.system(size: 13)).lineLimit(1).truncationMode(.tail)
+                    .foregroundStyle(open ? .primary : .secondary)
             }
             Spacer(minLength: 0)
+            if hover && open {
+                Button { state.suspend(link) } label: {
+                    Image(systemName: "moon.zzz").font(.system(size: 10.5, weight: .medium))
+                        .frame(width: 20, height: 20)
+                        .background(Theme.fill(.hover, cs), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                }
+                .buttonStyle(.plain).foregroundStyle(.secondary).help("Suspender: fecha no navegador e mantém salva")
+            }
         }
-        .surfaceRow(selected: state.activeURL?.urlKey == link.url.urlKey)
-        .help(link.url)
-        .onTapGesture { state.open(link) }
+        .surfaceRow(selected: front)
+        .onHover { hover = $0 }
+        .help(open ? link.url : "Suspensa · \(link.url)")
+        .onTapGesture { state.activate(link) }
         .draggable(link.id.uuidString)
         .contextMenu { LinkMenu(link: link) }
     }
@@ -422,7 +453,10 @@ struct LinkMenu: View {
     @EnvironmentObject var state: AppState
     let link: Link
     var body: some View {
-        Button("Abrir") { state.open(link) }
+        Button("Abrir") { state.activate(link) }
+        if !state.liveMatches(link).isEmpty {
+            Button("Suspender (libera memória)") { state.suspend(link) }
+        }
         Button("Copiar link") { state.copy(link) }
         Button(link.pinned ? "Remover dos favoritos" : "Adicionar aos favoritos") {
             withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
@@ -451,8 +485,8 @@ struct TabRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Favicon(url: tab.url, size: 14).frame(width: 16)
-            Text(tab.title).font(.system(size: 12)).lineLimit(1)
+            Favicon(url: tab.url, size: 16).frame(width: 18)
+            Text(tab.title).font(.system(size: 13)).lineLimit(1)
             Spacer(minLength: 0)
             if hover || isFront {
                 Button {
@@ -473,7 +507,51 @@ struct TabRow: View {
         .onHover { hover = $0 }
         .help(tab.url)
         .onTapGesture { BrowserBridge.focus(tab) }
+        .contextMenu {
+            Button("Salvar no espaço") { _ = store.save(title: tab.title, url: tab.url) }
+            Button("Salvar e suspender") {
+                if store.save(title: tab.title, url: tab.url) != nil {
+                    BrowserBridge.closeTabs(tab.browser, urls: [tab.url])
+                    state.show("Salva e suspensa")
+                }
+            }
+            Button("Adicionar aos favoritos") { _ = store.save(title: tab.title, url: tab.url, pinned: true) }
+            Button("Suspender agora (libera memória)") { state.suspend(tab: tab) }
+            Button("Nunca suspender este site") { MemoriaLeve.shared.adicionarExcecao(tab.url) }
+            Divider()
+            Button("Fechar aba") { BrowserBridge.close(tab) }
+        }
         .draggable(URL(string: tab.url) ?? URL(string: "about:blank")!)
+    }
+}
+
+/// Aba suspensa (não salva): fechada no navegador, guardada aqui. Clique reabre na mesma rolagem.
+struct ParkedRow: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var state: AppState
+    let link: Link
+    @Local private var hover = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Favicon(url: link.url, size: 16).frame(width: 18).saturation(0.3).opacity(0.65)
+            Text(link.title).font(.system(size: 13)).lineLimit(1).foregroundStyle(.secondary)
+            Spacer(minLength: 0)
+            if hover {
+                IconButton("xmark", size: 9, help: "Descartar") { withAnimation(Theme.spring) { store.unpark(link.id) } }
+            } else {
+                Text("💤").font(.system(size: 10)).opacity(0.7)
+            }
+        }
+        .surfaceRow()
+        .onHover { hover = $0 }
+        .help("Suspensa · \(link.url)")
+        .onTapGesture { state.reopen(link) }
+        .contextMenu {
+            Button("Reabrir") { state.reopen(link) }
+            Button("Salvar no espaço") { store.unpark(link.id); _ = store.save(title: link.title, url: link.url) }
+            Button("Descartar", role: .destructive) { store.unpark(link.id) }
+        }
     }
 }
 

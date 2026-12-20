@@ -15,6 +15,8 @@ final class HotKeys {
     static let commandPanel = Combo(key: kVK_ANSI_K, mods: cmdKey | optionKey, label: "⌥⌘K")
     static let smartSave = Combo(key: kVK_ANSI_S, mods: cmdKey | optionKey, label: "⌥⌘S")
     static let smartCopy = Combo(key: kVK_ANSI_C, mods: cmdKey | optionKey | shiftKey, label: "⇧⌥⌘C")
+    static let memoriaPainel = Combo(key: kVK_ANSI_R, mods: controlKey | optionKey, label: "⌃⌥R")
+    static let suspenderAgora = Combo(key: kVK_ANSI_S, mods: controlKey | optionKey, label: "⌃⌥S")
     static let saveAllTabs = Combo(key: kVK_ANSI_T, mods: cmdKey | optionKey, label: "⌥⌘T")
 
     func register(_ combo: Combo, _ action: @escaping () -> Void) {

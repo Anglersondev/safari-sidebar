@@ -28,7 +28,10 @@ final class AppState: ObservableObject {
     /// +1 quando o próximo espaço entra pela direita, -1 pela esquerda (direção da transição).
     @Published var spaceDirection = 1
     @Published var showTrash = false
+    @Published var showMemoria = false
 
+    /// Última vez que cada URL (chave tolerante) esteve em foco, para a suspensão automática.
+    private var lastActive: [String: Date] = [:]
     private var pollTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
     let store = Store.shared
@@ -55,7 +58,80 @@ final class AppState: ObservableObject {
         } else {
             tabs = await BrowserBridge.liveTabs(Browser.running)
         }
+        track(tabs)
         if tabs != liveTabs { liveTabs = tabs }
+    }
+
+    // MARK: Abas salvas e suspensão
+
+    private func track(_ tabs: [LiveTab]) {
+        let now = Date()
+        for t in tabs {
+            let k = t.url.urlKey
+            if t.active || lastActive[k] == nil { lastActive[k] = now }
+        }
+    }
+
+    /// Abas abertas no navegador que correspondem a este link salvo.
+    func liveMatches(_ link: Link) -> [LiveTab] {
+        let k = link.url.urlKey
+        return liveTabs.filter { $0.url.urlKey == k }
+    }
+
+    /// Abas abertas que não estão salvas no espaço atual (aparecem abaixo da divisória).
+    var unsavedTabs: [LiveTab] {
+        let saved = Set(store.active.links.filter { !$0.isTrashed }.map { $0.url.urlKey })
+        return liveTabs.filter { !saved.contains($0.url.urlKey) }
+    }
+
+    /// Clique numa aba salva: se já está aberta, vai até ela; se está suspensa, abre.
+    func activate(_ link: Link) {
+        store.markOpened(link.id)
+        let matches = liveMatches(link)
+        if let t = matches.first(where: \.active) ?? matches.first {
+            BrowserBridge.focus(t)
+        } else {
+            BrowserBridge.open(link.url)
+            MemoriaLeve.shared.restaurarRolagem(link.scrollY, url: link.url)
+        }
+        Task { try? await Task.sleep(for: .milliseconds(500)); await refreshTabs() }
+    }
+
+    /// Fecha no navegador todas as abas deste link; ele continua salvo no espaço.
+    func suspend(_ link: Link) {
+        let urls = Set(liveMatches(link).map(\.url))
+        guard !urls.isEmpty else { return }
+        suspend(urls: urls, in: Browser.running)
+        show("Aba suspensa · memória liberada")
+    }
+
+    /// Reabre uma aba suspensa (não salva) e a tira da lista.
+    func reopen(_ parked: Link) {
+        store.unpark(parked.id)
+        BrowserBridge.open(parked.url)
+        MemoriaLeve.shared.restaurarRolagem(parked.scrollY, url: parked.url)
+        Task { try? await Task.sleep(for: .milliseconds(600)); await refreshTabs() }
+    }
+
+    /// Suspende uma aba aberta qualquer (fica guardada na barra).
+    func suspend(tab: LiveTab) {
+        Task { await MemoriaLeve.shared.executar(tab, modo: .susp, manual: true); show("Aba suspensa · memória liberada") }
+    }
+
+    func suspendAllSaved() {
+        let saved = Set(store.library.spaces.flatMap(\.links).filter { !$0.isTrashed }.map { $0.url.urlKey })
+        Task {
+            let all = await BrowserBridge.liveTabs(Browser.running)
+            let urls = Set(all.filter { saved.contains($0.url.urlKey) && !($0.active && $0.window == 1) }.map(\.url))
+            guard !urls.isEmpty else { return show("Nenhuma aba salva aberta para suspender") }
+            suspend(urls: urls, in: Browser.running)
+            show("\(urls.count) abas suspensas")
+        }
+    }
+
+    private func suspend(urls: Set<String>, in browsers: [Browser]) {
+        for b in browsers { BrowserBridge.closeTabs(b, urls: urls) }
+        Task { try? await Task.sleep(for: .milliseconds(400)); await refreshTabs() }
     }
 
     func setLiveTabs(_ on: Bool) {
@@ -159,7 +235,7 @@ final class AppState: ObservableObject {
     func openPinned(number n: Int) {
         let pins = store.pinned
         guard pins.indices.contains(n - 1) else { return }
-        open(pins[n - 1])
+        activate(pins[n - 1])
     }
 
     func copy(_ link: Link) {

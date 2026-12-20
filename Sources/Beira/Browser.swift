@@ -49,7 +49,7 @@ enum BrowserBridge {
     private static func run(_ source: String) -> String? {
         var err: NSDictionary?
         let result = NSAppleScript(source: source)?.executeAndReturnError(&err)
-        if let err { NSLog("Beira AppleScript: \(err[NSAppleScript.errorMessage] ?? err)") }
+        if let err { NSLog("Beira AppleScript: \(err[NSAppleScript.errorMessage] ?? err) :: \(source.prefix(120))") }
         return result?.stringValue
     }
 
@@ -120,6 +120,72 @@ enum BrowserBridge {
         let script = t.browser.isSafari
             ? "tell application id \"\(t.browser.rawValue)\"\nset current tab of window \(t.window) to tab \(t.index) of window \(t.window)\nset index of window \(t.window) to 1\nactivate\nend tell"
             : "tell application id \"\(t.browser.rawValue)\"\nset active tab index of window \(t.window) to \(t.index)\nset index of window \(t.window) to 1\nactivate\nend tell"
+        queue.async { _ = run(script) }
+    }
+
+    // MARK: JavaScript nas abas (exige "Permitir JavaScript dos Eventos Apple" no navegador)
+
+    static func asString(_ s: String) -> String {
+        "\"" + s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
+    }
+
+    enum JSResult { case ok(String), moved, notAllowed }
+
+    /// Executa JS numa aba específica, conferindo antes se a URL ainda é a mesma.
+    static func runJS(_ b: Browser, window: Int, index: Int, url: String, js: String) async -> JSResult {
+        let tab = "tab \(index) of window \(window)"
+        let exec = b.isSafari ? "do JavaScript \(asString(js)) in t" : "execute t javascript \(asString(js))"
+        let script = """
+        tell application id "\(b.rawValue)"
+          set t to \(tab)
+          if (URL of t) is not \(asString(url)) then return "__beira_moved__"
+          set r to \(exec)
+          if r is missing value then return ""
+          return r as text
+        end tell
+        """
+        return await withCheckedContinuation { cont in
+            queue.async {
+                var err: NSDictionary?
+                let out = NSAppleScript(source: script)?.executeAndReturnError(&err)
+                if err != nil { return cont.resume(returning: .notAllowed) }
+                let v = out?.stringValue ?? ""
+                cont.resume(returning: v == "__beira_moved__" ? .moved : .ok(v))
+            }
+        }
+    }
+
+    /// JS na aba da frente da janela da frente.
+    static func runJSFront(_ b: Browser, js: String) async -> JSResult {
+        let tab = b.isSafari ? "current tab of front window" : "active tab of front window"
+        let exec = b.isSafari ? "do JavaScript \(asString(js)) in t" : "execute t javascript \(asString(js))"
+        let script = "tell application id \"\(b.rawValue)\"\nset t to \(tab)\nset r to \(exec)\nif r is missing value then return \"\"\nreturn r as text\nend tell"
+        return await withCheckedContinuation { cont in
+            queue.async {
+                var err: NSDictionary?
+                let out = NSAppleScript(source: script)?.executeAndReturnError(&err)
+                cont.resume(returning: err != nil ? .notAllowed : .ok(out?.stringValue ?? ""))
+            }
+        }
+    }
+
+    /// Fecha (em todas as janelas) as abas cujas URLs estão no conjunto.
+    static func closeTabs(_ b: Browser, urls: Set<String>) {
+        guard !urls.isEmpty else { return }
+        let list = urls.map { "\"" + $0.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\"" }.joined(separator: ", ")
+        let script = """
+        tell application id "\(b.rawValue)"
+          set targets to {\(list)}
+          repeat with w in windows
+            set n to count of tabs of w
+            repeat with i from n to 1 by -1
+              try
+                if (URL of tab i of w) is in targets then close tab i of w
+              end try
+            end repeat
+          end repeat
+        end tell
+        """
         queue.async { _ = run(script) }
     }
 

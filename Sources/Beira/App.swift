@@ -24,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         BrowserBridge.startWatching()
         Store.shared.dailyBackup()
         SidebarController.shared.setUp()
+        MemoriaLeve.shared.start()
 
         let hk = HotKeys.shared
         hk.register(HotKeys.toggleSidebar) { SidebarController.shared.toggle() }
@@ -31,6 +32,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hk.register(HotKeys.smartSave) { AppState.shared.smartSave() }
         hk.register(HotKeys.smartCopy) { AppState.shared.smartCopy() }
         hk.register(HotKeys.saveAllTabs) { AppState.shared.saveAllTabs() }
+        // Mesmos atalhos do script: ⌃⌥R abre o painel, ⌃⌥S suspende a aba agora.
+        hk.register(HotKeys.memoriaPainel) { MemoriaPanelController.shared.toggle() }
+        hk.register(HotKeys.suspenderAgora) { MemoriaLeve.shared.suspenderAgora() }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: "Beira")
@@ -98,7 +102,7 @@ final class SettingsWindow {
 
     func show() {
         if window == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 480),
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 480, height: 620),
                              styleMask: [.titled, .closable], backing: .buffered, defer: true)
             w.title = "Ajustes da Beira"
             w.isReleasedWhenClosed = false
@@ -142,12 +146,15 @@ struct SettingsView: View {
                 Slider(value: $width, in: 220...380, step: 4) { Text("Largura") }
                 Toggle("Mostrar abas abertas dos navegadores", isOn: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             }
+            MemoriaSettings()
             Section("Atalhos globais") {
                 LabeledContent("Mostrar / ocultar barra", value: HotKeys.toggleSidebar.label)
                 LabeledContent("Command Panel", value: HotKeys.commandPanel.label)
                 LabeledContent("Salvar aba atual (Smart Save)", value: HotKeys.smartSave.label)
                 LabeledContent("Copiar link atual (Smart Copy)", value: HotKeys.smartCopy.label)
                 LabeledContent("Salvar todas as abas", value: HotKeys.saveAllTabs.label)
+                LabeledContent("Painel Memória Leve", value: HotKeys.memoriaPainel.label)
+                LabeledContent("Suspender a aba agora", value: HotKeys.suspenderAgora.label)
                 LabeledContent("Abrir item fixado (barra em foco)", value: "⌘1 … ⌘9")
             }
             Section("Sistema") {
@@ -160,12 +167,34 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 460, height: 480)
+        .frame(width: 480, height: 620)
         .onChange(of: side) { SidebarController.shared.relayout() }
         .onChange(of: width) { SidebarController.shared.relayout() }
         .onChange(of: trigger) { _, v in
             if v == .always { SidebarController.shared.show() } else { SidebarController.shared.hide() }
         }
         .onChange(of: placement) { SidebarController.shared.hide(); SidebarController.shared.relayout() }
+    }
+}
+
+struct MemoriaSettings: View {
+    @ObservedObject var ml = MemoriaLeve.shared
+
+    private func lista(_ kp: ReferenceWritableKeyPath<MemoriaLeve, [String]>) -> Binding<String> {
+        Binding(get: { ml[keyPath: kp].joined(separator: ", ") },
+                set: { ml[keyPath: kp] = $0.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } })
+    }
+
+    var body: some View {
+        Section("Memória Leve") {
+            Picker("Suspender abas em segundo plano após", selection: $ml.config.padrao) {
+                Text("Nunca").tag(0)
+                ForEach(MemoriaLeve.tempos, id: \.self) { n in Text(n < 60 ? "\(n) s" : "\(n / 60) min").tag(n) }
+            }
+            TextField("Nunca suspender (exceções)", text: lista(\.excecoes), axis: .vertical)
+            TextField("Sites intensivos (economia Alta)", text: lista(\.intensivos), axis: .vertical)
+            Text("Suspender fecha a aba no navegador (libera a memória de verdade) e a deixa na barra para reabrir na mesma posição. Ajustes por site: \(HotKeys.memoriaPainel.label).")
+                .font(.caption).foregroundStyle(.secondary)
+        }
     }
 }

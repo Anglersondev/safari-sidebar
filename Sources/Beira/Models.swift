@@ -2,7 +2,7 @@ import Foundation
 
 struct Library: Codable, Equatable {
     var version = 1
-    var spaces: [Space] = [Space(name: "Pessoal", colorHex: "#5E8BFF", symbol: "house")]
+    var spaces: [Space] = [Space(name: "Pessoal", colorHex: "#9D7BFF", symbol: "😴")]
     var activeSpaceID: UUID?
 }
 
@@ -13,6 +13,8 @@ struct Space: Codable, Identifiable, Equatable {
     var symbol: String = "square.stack"
     var folders: [Folder] = []
     var links: [Link] = []
+    /// Abas suspensas que não estavam salvas: ficam na barra, esmaecidas, até serem reabertas.
+    var parked: [Link]?
 }
 
 struct Folder: Codable, Identifiable, Equatable {
@@ -33,6 +35,8 @@ struct Link: Codable, Identifiable, Equatable {
     var createdAt = Date()
     var lastOpenedAt: Date?
     var deletedAt: Date?
+    /// Posição de rolagem guardada na suspensão, restaurada ao reabrir.
+    var scrollY: Int?
 
     var host: String { URL(string: url)?.host?.replacingOccurrences(of: "www.", with: "") ?? url }
     var isTrashed: Bool { deletedAt != nil }

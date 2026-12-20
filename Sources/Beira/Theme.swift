@@ -10,6 +10,8 @@ enum Theme {
     static let symbols = ["house", "briefcase", "star", "book", "heart", "leaf", "airplane",
                           "gamecontroller", "cart", "graduationcap", "sparkles", "music.note", "camera", "hammer"]
 
+    static let emojis = ["😴", "🏠", "💼", "📚", "🎮", "✈️", "🌿", "🎵", "⭐️", "❤️", "🛒", "🎓", "🍕", "🔥", "🧠", "🏝️"]
+
     enum Surface { case tile, tileHover, hover, selected, field }
 
     static func fill(_ s: Surface, _ cs: ColorScheme) -> Color {
@@ -23,8 +25,8 @@ enum Theme {
         }
     }
 
-    static let rowHeight: CGFloat = 30
-    static let radius: CGFloat = 8
+    static let rowHeight: CGFloat = 36
+    static let radius: CGFloat = 10
     static let spring = Animation.spring(response: 0.34, dampingFraction: 0.86)
 }
 
@@ -85,5 +87,27 @@ extension String {
         var s = lowercased().replacingOccurrences(of: "://www.", with: "://")
         while s.hasSuffix("/") { s.removeLast() }
         return s
+    }
+}
+
+/// Ícone de espaço: aceita emoji (estilo Zen) ou nome de SF Symbol.
+struct SpaceIcon: View {
+    let symbol: String
+    var size: CGFloat = 13
+    var tint: Color = .secondary
+    var filled = false
+
+    static func isEmoji(_ s: String) -> Bool {
+        guard let first = s.unicodeScalars.first else { return false }
+        return first.properties.isEmojiPresentation || (first.properties.isEmoji && first.value > 0x238C)
+    }
+
+    var body: some View {
+        if Self.isEmoji(symbol) {
+            Text(symbol).font(.system(size: size))
+        } else {
+            Image(systemName: filled ? symbol + ".fill" : symbol)
+                .font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(tint)
+        }
     }
 }

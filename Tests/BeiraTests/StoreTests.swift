@@ -72,3 +72,34 @@ struct StoreTests {
         #expect(tabs[1].title == "https://x.com")
     }
 }
+
+@MainActor
+struct MemoriaTests {
+    @Test func regrasDoScript() {
+        let ml = MemoriaLeve.shared
+        ml.config = MemoriaConfig()
+        #expect(ml.excecao("music.youtube.com"))
+        #expect(!ml.excecao("notyoutube.com"))
+        #expect(ml.nivel("https://chatgpt.com/c/1") == 2)        // intensivo
+        #expect(ml.nivel("https://g1.globo.com") == 0)
+        #expect(ml.tempo("https://g1.globo.com") == 1800)          // padrão
+        ml.ajustar("https://g1.globo.com/a") { $0.tempo = 60 }     // este site
+        #expect(ml.tempo("https://g1.globo.com/b") == 60)
+        ml.escolher("https://g1.globo.com/a", aba: true)
+        ml.ajustar("https://g1.globo.com/a") { $0.tempo = 300; $0.modo = .rec } // só esta aba
+        #expect(ml.tempo("https://g1.globo.com/a") == 300)
+        #expect(ml.modo("https://g1.globo.com/a") == .rec)
+        #expect(ml.tempo("https://g1.globo.com/b") == 60)
+        ml.config = MemoriaConfig()
+    }
+
+    @Test func parkGuardaAbaNaoSalva() {
+        let s = Store(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        s.park(title: "Notícia", url: "https://g1.globo.com/x", scrollY: 900)
+        #expect(s.parked.first?.scrollY == 900)
+        s.save(title: "Salva", url: "https://salva.com")
+        s.park(title: "Salva", url: "https://salva.com/", scrollY: 50)
+        #expect(s.parked.count == 1)                               // salva não vira "suspensa"
+        #expect(s.active.links.first?.scrollY == 50)
+    }
+}

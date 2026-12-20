@@ -82,7 +82,7 @@ final class Store: ObservableObject {
     func addSpace(name: String) -> Space {
         let n = library.spaces.count
         let s = Space(name: name, colorHex: Theme.palette[n % Theme.palette.count].hex,
-                      symbol: Theme.symbols[n % Theme.symbols.count])
+                      symbol: Theme.emojis[n % Theme.emojis.count])
         library.spaces.append(s)
         return s
     }
@@ -138,6 +138,26 @@ final class Store: ObservableObject {
                 return
             }
         }
+    }
+
+    // MARK: Abas suspensas (não salvas)
+
+    var parked: [Link] { active.parked ?? [] }
+
+    func park(title: String, url: String, scrollY: Int?) {
+        let k = url.urlKey
+        if active.links.contains(where: { $0.url.urlKey == k && !$0.isTrashed }) {
+            // Já é uma aba salva: só guarda a rolagem.
+            for l in active.links.indices where active.links[l].url.urlKey == k { library.spaces[activeIndex].links[l].scrollY = scrollY }
+            return
+        }
+        var list = parked.filter { $0.url.urlKey != k }
+        list.insert(Link(title: title, url: url, scrollY: scrollY), at: 0)
+        library.spaces[activeIndex].parked = Array(list.prefix(60))
+    }
+
+    func unpark(_ id: UUID) {
+        library.spaces[activeIndex].parked = parked.filter { $0.id != id }
     }
 
     func trash(_ id: UUID) { update(id) { $0.deletedAt = Date(); $0.pinned = false } }

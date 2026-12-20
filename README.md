@@ -18,6 +18,8 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - **Smart Save** ⌥⌘S salva a aba atual · **Smart Copy** ⇧⌥⌘C copia o link · ⌥⌘T salva todas as abas numa pasta nova.
 - **Command Panel** ⌥⌘K: busca aproximada em salvos e abas, abre endereços digitados, pesquisa na web, ações rápidas.
 - Arraste links para a barra ou para uma pasta; arraste links entre pastas.
+- **Abas salvas e suspensas** (estilo Zen): o que está salvo no espaço fica na barra mesmo fechado no navegador. Aberta = normal; suspensa = esmaecida, sem gastar RAM. A lua 🌙 suspende na hora.
+- **Memória Leve** (porte nativo do userscript do usuário): exceções, sites intensivos, níveis Baixo/Médio/Alto de limpeza de mídia, suspender ou recarregar após 30 s a 60 min, por aba ou por site, protegendo mídia tocando e formulários editados. Suspender aqui fecha a aba de verdade (libera o processo) e a guarda na barra com a posição de rolagem. Painel ⌃⌥R, suspender agora ⌃⌥S.
 - Lixeira de 30 dias, backup diário automático (10 últimos), importação do backup `.ssb` e exportação JSON.
 - Light/Dark automático, animações só de opacidade e deslocamento.
 - Esquema `beira://save?url=…&title=…` para salvar de atalhos ou scripts.

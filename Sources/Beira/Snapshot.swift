@@ -29,10 +29,14 @@ enum Snapshot {
             store.addSpace(name: "Trabalho")
             store.addSpace(name: "Estudos")
             store.selectSpace(active)
+            store.setSpace(active, symbol: "😴")
+            store.park(title: "Notícias do dia", url: "https://g1.globo.com", scrollY: 1200)
+            store.park(title: "Reddit", url: "https://reddit.com", scrollY: nil)
         }
         AppState.shared.liveTabs = [
             LiveTab(browser: .safari, window: 1, index: 1, title: "Supabase Dashboard", url: "https://supabase.com", active: false),
             LiveTab(browser: .safari, window: 1, index: 3, title: "GitHub", url: "https://github.com", active: true),
+            LiveTab(browser: .safari, window: 1, index: 4, title: "Swift Documentation", url: "https://swift.org/documentation", active: false),
             LiveTab(browser: .safari, window: 1, index: 2, title: "MDN Web Docs", url: "https://developer.mozilla.org", active: false),
         ]
         Prefs.liveTabs = true
@@ -41,6 +45,8 @@ enum Snapshot {
             NSApp.appearance = NSAppearance(named: appearance)
             render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
                    size: NSSize(width: 248, height: 600), to: "\(dir)/sidebar-\(name).png", appearance: appearance)
+            render(MemoriaView().environmentObject(AppState.shared),
+                   size: NSSize(width: 332, height: 640), to: "\(dir)/memoria-\(name).png", appearance: appearance)
             let model = CommandModel(); model.query = "sw"
             render(CommandView(model: model).environmentObject(store),
                    size: NSSize(width: 640, height: 420), to: "\(dir)/command-\(name).png", appearance: appearance)

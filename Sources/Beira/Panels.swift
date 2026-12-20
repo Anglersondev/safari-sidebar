@@ -157,6 +157,7 @@ final class SidebarController {
             target.origin.x = max(win.minX, screen.minX)
         }
         guard target.width >= 640 else { return }
+        if debug { NSLog("Beira makeRoom \(win) -> \(target)") }
         BrowserBridge.setBounds(b, target)
     }
 
@@ -206,8 +207,11 @@ final class SidebarController {
         }
     }
 
+    var frame: NSRect { panel.frame }
+
     func hide() {
         guard visible else { return }
+        MemoriaPanelController.shared.hide()
         if Prefs.placement == .screenEdge && Prefs.trigger == .always { return }
         visible = false
         state.stopPolling()
