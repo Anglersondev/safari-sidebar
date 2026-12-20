@@ -87,6 +87,16 @@ struct SidebarView: View {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
                 Button("Salvar todas as abas numa pasta") { state.saveAllTabs() }
+                Menu("Aparência") {
+                    Picker("Fundo", selection: Binding(
+                        get: { Prefs.fundo },
+                        set: { Prefs.fundo = $0; Aparencia.aplicarTodos() })) {
+                        Text("Vidro").tag(Fundo.vidro)
+                        Text("Sólido").tag(Fundo.solido)
+                    }
+                    Divider()
+                    Button("Personalizar cor…") { SettingsWindow.shared.show() }
+                }
                 Menu("Memória Leve") {
                     Picker("Suspender abas após", selection: Binding(
                         get: { MemoriaLeve.shared.config.padrao },

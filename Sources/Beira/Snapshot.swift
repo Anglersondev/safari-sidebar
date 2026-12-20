@@ -51,6 +51,16 @@ enum Snapshot {
             render(CommandView(model: model).environmentObject(store),
                    size: NSSize(width: 640, height: 420), to: "\(dir)/command-\(name).png", appearance: appearance)
         }
+        // Variações sem vidro: cor do sistema e cor personalizada.
+        let antes = (Prefs.fundo, Prefs.corFundo)
+        for (name, appearance, cor) in [("solido-light", NSAppearance.Name.aqua, ""), ("solido-dark", .darkAqua, ""),
+                                         ("personalizado", .darkAqua, "#1F3A4D")] {
+            Prefs.fundo = .solido; Prefs.corFundo = cor
+            NSApp.appearance = NSAppearance(named: appearance)
+            render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
+                   size: NSSize(width: 248, height: 600), to: "\(dir)/sidebar-\(name).png", appearance: appearance)
+        }
+        Prefs.fundo = antes.0; Prefs.corFundo = antes.1
         print("snapshots em \(dir)")
     }
 

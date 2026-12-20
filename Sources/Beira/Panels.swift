@@ -42,6 +42,11 @@ func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, @ViewBuilder co
     glass.layer?.cornerCurve = .continuous
     glass.layer?.masksToBounds = true
 
+    // Camada de cor entre o vidro e o conteúdo: transparente no vidro puro, tingida ou sólida conforme os Ajustes.
+    let tinta = Tinta(frame: NSRect(origin: .zero, size: size))
+    tinta.autoresizingMask = [.width, .height]
+    glass.addSubview(tinta)
+
     let host = NSHostingView(rootView: content())
     host.translatesAutoresizingMaskIntoConstraints = false
     glass.addSubview(host)
@@ -52,7 +57,75 @@ func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, @ViewBuilder co
         host.bottomAnchor.constraint(equalTo: glass.bottomAnchor),
     ])
     panel.contentView = glass
+    Aparencia.registrar(panel, tinta)
     return panel
+}
+
+/// Fundo pintado com cor dinâmica (acompanha claro/escuro sem reabrir a janela).
+final class Tinta: NSView {
+    var cor: NSColor = .clear { didSet { needsDisplay = true } }
+    override var wantsUpdateLayer: Bool { true }
+    override init(frame: NSRect) { super.init(frame: frame); wantsLayer = true }
+    required init?(coder: NSCoder) { fatalError() }
+    override func updateLayer() {
+        effectiveAppearance.performAsCurrentDrawingAppearance { layer?.backgroundColor = cor.cgColor }
+    }
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+}
+
+/// Aplica "Vidro" ou "Sólido" e a cor personalizada a todas as janelas da Beira.
+@MainActor
+enum Aparencia {
+    private final class Caixa { weak var panel: NSPanel?; weak var tinta: Tinta? }
+    private static var caixas: [Caixa] = []
+
+    static func registrar(_ panel: NSPanel, _ tinta: Tinta) {
+        let c = Caixa(); c.panel = panel; c.tinta = tinta
+        caixas.append(c)
+        aplicar(c)
+    }
+
+    static func aplicarTodos() {
+        caixas.removeAll { $0.panel == nil }
+        caixas.forEach(aplicar)
+    }
+
+    static var corPersonalizada: NSColor? { NSColor(hex: Prefs.corFundo) }
+
+    private static func aplicar(_ c: Caixa) {
+        guard let panel = c.panel, let tinta = c.tinta else { return }
+        let cor = corPersonalizada
+        let solido = Prefs.fundo == .solido
+        let forca = solido ? 1 : min(max(Prefs.intensidade, 0), 1)
+        if solido {
+            tinta.cor = cor ?? .windowBackgroundColor
+        } else {
+            tinta.cor = cor?.withAlphaComponent(forca) ?? .clear
+        }
+        // Com cor forte, o texto acompanha a cor (escuro sobre cor clara e vice-versa).
+        if let cor, forca >= 0.5, let rgb = cor.usingColorSpace(.sRGB) {
+            let lum = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent
+            panel.appearance = NSAppearance(named: lum < 0.5 ? .darkAqua : .aqua)
+        } else {
+            panel.appearance = nil
+        }
+        tinta.needsDisplay = true
+    }
+}
+
+extension NSColor {
+    convenience init?(hex: String) {
+        var s = hex.trimmingCharacters(in: .whitespaces)
+        if s.hasPrefix("#") { s.removeFirst() }
+        guard s.count == 6, let v = UInt32(s, radix: 16) else { return nil }
+        self.init(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255,
+                  blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+    }
+
+    var hex: String {
+        guard let c = usingColorSpace(.sRGB) else { return "" }
+        return String(format: "#%02X%02X%02X", Int(round(c.redComponent * 255)), Int(round(c.greenComponent * 255)), Int(round(c.blueComponent * 255)))
+    }
 }
 
 private func screenWithMouse() -> NSScreen {

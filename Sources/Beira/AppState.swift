@@ -14,7 +14,13 @@ enum Prefs {
     @AppStorage("liveTabs") static var liveTabs = true
     @AppStorage("placement") static var placement: Placement = .attached
     @AppStorage("makeRoom") static var makeRoom = true
+    /// Aparência das janelas: vidro (translúcido) ou sólido, com cor do sistema ou personalizada.
+    @AppStorage("fundo") static var fundo: Fundo = .vidro
+    @AppStorage("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
+    @AppStorage("intensidade") static var intensidade = 0.35  // força da cor sobre o vidro
 }
+
+enum Fundo: String { case vidro, solido }
 
 /// Estado compartilhado e ações de alto nível (Smart Save, Smart Copy...).
 @MainActor

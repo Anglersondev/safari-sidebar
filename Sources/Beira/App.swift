@@ -146,6 +146,7 @@ struct SettingsView: View {
                 Slider(value: $width, in: 220...380, step: 4) { Text("Largura") }
                 Toggle("Mostrar abas abertas dos navegadores", isOn: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             }
+            AparenciaSettings()
             MemoriaSettings()
             Section("Atalhos globais") {
                 LabeledContent("Mostrar / ocultar barra", value: HotKeys.toggleSidebar.label)
@@ -196,5 +197,41 @@ struct MemoriaSettings: View {
             Text("Suspender fecha a aba no navegador (libera a memória de verdade) e a deixa na barra para reabrir na mesma posição. Ajustes por site: \(HotKeys.memoriaPainel.label).")
                 .font(.caption).foregroundStyle(.secondary)
         }
+    }
+}
+
+struct AparenciaSettings: View {
+    @AppStorage("fundo") private var fundo: Fundo = .vidro
+    @AppStorage("corFundo") private var corFundo = ""
+    @AppStorage("intensidade") private var intensidade = 0.35
+
+    private var personalizada: Binding<Bool> {
+        Binding(get: { !corFundo.isEmpty }, set: { corFundo = $0 ? (corFundo.isEmpty ? "#2B2F3A" : corFundo) : "" })
+    }
+    private var cor: Binding<Color> {
+        Binding(get: { Color(nsColor: NSColor(hex: corFundo) ?? .windowBackgroundColor) },
+                set: { corFundo = NSColor($0).hex })
+    }
+
+    var body: some View {
+        Section("Aparência") {
+            Picker("Fundo", selection: $fundo) {
+                Text("Vidro").tag(Fundo.vidro)
+                Text("Sólido").tag(Fundo.solido)
+            }.pickerStyle(.segmented)
+            Picker("Cor", selection: personalizada) {
+                Text("Do sistema").tag(false)
+                Text("Personalizada").tag(true)
+            }
+            if !corFundo.isEmpty {
+                ColorPicker("Escolher a cor", selection: cor, supportsOpacity: false)
+                if fundo == .vidro {
+                    Slider(value: $intensidade, in: 0.05...0.95) { Text("Intensidade sobre o vidro") }
+                }
+            }
+        }
+        .onChange(of: fundo) { Aparencia.aplicarTodos() }
+        .onChange(of: corFundo) { Aparencia.aplicarTodos() }
+        .onChange(of: intensidade) { Aparencia.aplicarTodos() }
     }
 }
