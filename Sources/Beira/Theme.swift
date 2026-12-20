@@ -25,7 +25,7 @@ enum Theme {
         }
     }
 
-    static let rowHeight: CGFloat = 36
+    static let rowHeight: CGFloat = 38
     static let radius: CGFloat = 10
     static let spring = Animation.spring(response: 0.34, dampingFraction: 0.86)
 }
@@ -38,17 +38,13 @@ struct SpaceBackground: View {
     var body: some View {
         let c = Color(hex: hex)
         let dark = cs == .dark
-        ZStack {
-            // Vidro quase neutro: a cor do espaço é só um véu, o fundo da mesa continua aparecendo.
-            (dark ? Color.black.opacity(0.18) : Color.white.opacity(0.10))
-            LinearGradient(colors: [c.opacity(dark ? 0.16 : 0.22), c.opacity(dark ? 0.04 : 0.06)],
-                           startPoint: .top, endPoint: .bottom)
-        }
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(.white.opacity(dark ? 0.10 : 0.40), lineWidth: 1)
-        )
-        .animation(.easeInOut(duration: 0.3), value: hex)
+        // Estilo Zen: o próprio vidro do macOS, com só um sopro da cor do espaço no topo.
+        LinearGradient(colors: [c.opacity(dark ? 0.07 : 0.08), .clear], startPoint: .top, endPoint: .center)
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(.white.opacity(dark ? 0.07 : 0.25), lineWidth: 1)
+            )
+            .animation(.easeInOut(duration: 0.3), value: hex)
     }
 }
 

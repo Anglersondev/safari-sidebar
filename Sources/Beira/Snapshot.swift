@@ -9,35 +9,22 @@ enum Snapshot {
         _ = NSApplication.shared
         let store = Store.shared
         if store.active.links.isEmpty {
-            store.save(title: "GitHub", url: "https://github.com", pinned: true)
-            store.save(title: "Apple", url: "https://apple.com", pinned: true)
-            store.save(title: "YouTube", url: "https://youtube.com", pinned: true)
-            store.save(title: "Notion", url: "https://notion.so", pinned: true)
-            store.save(title: "ChatGPT", url: "https://chatgpt.com", pinned: true)
-            store.save(title: "Figma", url: "https://figma.com", pinned: true)
-            let work = store.addFolder(name: "Trabalho")
-            store.save(title: "Swift Documentation", url: "https://swift.org/documentation", folder: work.id)
-            store.save(title: "Human Interface Guidelines", url: "https://developer.apple.com/design/human-interface-guidelines", folder: work.id)
-            let sub = store.addFolder(name: "Leituras", parent: work.id)
-            store.save(title: "WebKit Blog", url: "https://webkit.org/blog", folder: sub.id)
-            let trip = store.addFolder(name: "Viagem Paraty")
-            store.save(title: "Previsão do tempo", url: "https://weather.com", folder: trip.id)
-            store.save(title: "Hacker News", url: "https://news.ycombinator.com")
+            store.save(title: "Discord", url: "https://discord.com", pinned: true)
+            store.save(title: "Google", url: "https://www.google.com", pinned: true)
+            store.save(title: "Reddit", url: "https://www.reddit.com")
+            store.save(title: "Element | build", url: "https://element.io")
+            store.save(title: "GitHub: Beira", url: "https://github.com")
             let active = store.library.activeSpaceID!
-            store.setSpace(active, color: "#9D7BFF", symbol: "house")
+            store.setSpace(active, color: "#9D7BFF", symbol: "😴")
             store.renameSpace(active, to: "Pessoal")
-            store.addSpace(name: "Trabalho")
-            store.addSpace(name: "Estudos")
+            let trabalho = store.addSpace(name: "Trabalho")
+            store.setSpace(trabalho.id, symbol: "🏢")
             store.selectSpace(active)
-            store.setSpace(active, symbol: "😴")
-            store.park(title: "Notícias do dia", url: "https://g1.globo.com", scrollY: 1200)
-            store.park(title: "Reddit", url: "https://reddit.com", scrollY: nil)
         }
         AppState.shared.liveTabs = [
-            LiveTab(browser: .safari, window: 1, index: 1, title: "Supabase Dashboard", url: "https://supabase.com", active: false),
-            LiveTab(browser: .safari, window: 1, index: 3, title: "GitHub", url: "https://github.com", active: true),
-            LiveTab(browser: .safari, window: 1, index: 4, title: "Swift Documentation", url: "https://swift.org/documentation", active: false),
-            LiveTab(browser: .safari, window: 1, index: 2, title: "MDN Web Docs", url: "https://developer.mozilla.org", active: false),
+            LiveTab(browser: .safari, window: 1, index: 1, title: "Discord", url: "https://discord.com", active: true),
+            LiveTab(browser: .safari, window: 1, index: 2, title: "Google", url: "https://www.google.com/search?q=zen", active: false),
+            LiveTab(browser: .safari, window: 1, index: 3, title: "YouTube", url: "https://www.youtube.com", active: false),
         ]
         Prefs.liveTabs = true
         BrowserBridge.lastBrowser = .safari; BrowserBridge.snapshotMode = true
@@ -71,8 +58,8 @@ enum Snapshot {
         // Fundo opaco para o PNG (o vidro real depende do que está atrás da janela).
         let host = panel.contentView!
         // Simula o vidro sobre um papel de parede (o desfoque real só existe na tela).
-        host.layer?.backgroundColor = (appearance == .darkAqua ? NSColor(red: 0.20, green: 0.24, blue: 0.27, alpha: 1)
-                                                               : NSColor(red: 0.80, green: 0.85, blue: 0.89, alpha: 1)).cgColor
+        host.layer?.backgroundColor = (appearance == .darkAqua ? NSColor(red: 0.29, green: 0.25, blue: 0.22, alpha: 1)
+                                                               : NSColor(red: 0.86, green: 0.83, blue: 0.79, alpha: 1)).cgColor
         panel.setFrameOrigin(NSPoint(x: -10_000, y: -10_000))
         panel.orderFrontRegardless()
         RunLoop.current.run(until: Date().addingTimeInterval(1.5)) // deixa favicons e layout carregarem

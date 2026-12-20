@@ -19,7 +19,8 @@ final class KeyablePanel: NSPanel {
 }
 
 @MainActor
-func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, @ViewBuilder content: () -> V) -> KeyablePanel {
+func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, material: NSVisualEffectView.Material = .hudWindow,
+                             @ViewBuilder content: () -> V) -> KeyablePanel {
     let panel = KeyablePanel(contentRect: NSRect(origin: .zero, size: size),
                              styleMask: [.borderless, .nonactivatingPanel, .fullSizeContentView],
                              backing: .buffered, defer: true)
@@ -34,7 +35,7 @@ func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, @ViewBuilder co
     panel.animationBehavior = .none
 
     let glass = NSVisualEffectView()
-    glass.material = .hudWindow
+    glass.material = material
     glass.blendingMode = .behindWindow
     glass.state = .active
     glass.wantsLayer = true
@@ -152,7 +153,8 @@ final class SidebarController {
     private let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
 
     func setUp() {
-        panel = makeGlassPanel(size: NSSize(width: Prefs.width, height: 600), radius: 12) {
+        // Material de barra lateral do macOS: deixa a cor do papel de parede atravessar, como no Zen.
+        panel = makeGlassPanel(size: NSSize(width: Prefs.width, height: 600), radius: 12, material: .sidebar) {
             SidebarView().environmentObject(AppState.shared).environmentObject(Store.shared)
         }
         panel.onEscape = { [weak self] in if Prefs.placement == .screenEdge { self?.hide() } }

@@ -47,16 +47,14 @@ struct SidebarView: View {
     // MARK: Topo
 
     private var topBar: some View {
-        HStack(spacing: 0) {
-            IconButton("sidebar.left", size: 12, help: "Esconder barra (\(HotKeys.toggleSidebar.label))") { SidebarController.shared.toggle() }
-            IconButton("chevron.left", size: 12, help: "Voltar") { state.navigate(.back) }
-            IconButton("chevron.right", size: 12, help: "Avançar") { state.navigate(.forward) }
-            IconButton("arrow.clockwise", size: 12, help: "Recarregar") { state.navigate(.reload) }
-            Spacer()
-            IconButton("leaf", size: 12, help: "Memória Leve (\(HotKeys.memoriaPainel.label))") { MemoriaPanelController.shared.toggle() }
-            IconButton("plus", size: 12, help: "Salvar a aba atual (\(HotKeys.smartSave.label))") { state.smartSave() }
+        HStack(spacing: 6) {
+            IconButton("sidebar.left", size: 13, help: "Esconder barra (\(HotKeys.toggleSidebar.label))") { SidebarController.shared.toggle() }
+            Spacer(minLength: 0)
+            IconButton("arrow.left", size: 13, help: "Voltar") { state.navigate(.back) }
+            IconButton("arrow.right", size: 13, help: "Avançar") { state.navigate(.forward) }
+            IconButton("arrow.clockwise", size: 13, help: "Recarregar") { state.navigate(.reload) }
         }
-        .padding(.horizontal, 6).padding(.top, 6).frame(height: 38)
+        .padding(.horizontal, 6).padding(.top, 8).frame(height: 42)
     }
 
     // MARK: Conteúdo do espaço
@@ -83,6 +81,7 @@ struct SidebarView: View {
         HStack(spacing: 0) {
             Menu {
                 Button("Ajustes…") { SettingsWindow.shared.show() }
+                Button("Novo espaço") { state.newSpace() }
                 Button(state.showTrash ? "Fechar lixeira" : "Lixeira\(store.trashed.isEmpty ? "" : " (\(store.trashed.count))")") {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
@@ -115,18 +114,17 @@ struct SidebarView: View {
                 Divider()
                 Button("Sair da Beira") { NSApp.terminate(nil) }
             } label: {
-                Image(systemName: "gearshape").font(.system(size: 12.5)).frame(width: 26, height: 26)
+                Image(systemName: "gearshape").font(.system(size: 14)).frame(width: 28, height: 28)
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
             Spacer(minLength: 4)
-            HStack(spacing: 0) {
+            HStack(spacing: 2) {
                 ForEach(store.library.spaces) { SpaceDot(space: $0) }
-                IconButton("plus", size: 10, help: "Novo espaço") { state.newSpace() }.opacity(0.7)
             }
             Spacer(minLength: 4)
-            IconButton("arrow.down.circle", size: 12.5, help: "Abrir Downloads") { state.openDownloads() }
+            IconButton("square.and.arrow.down", size: 14, help: "Abrir Downloads") { state.openDownloads() }
         }
-        .padding(.horizontal, 6).frame(height: 40)
+        .padding(.horizontal, 6).frame(height: 44)
     }
 
     private func saveDropped(_ urls: [URL]) -> Bool {
@@ -164,7 +162,7 @@ struct AddressPill: View {
                 .buttonStyle(.plain).foregroundStyle(.secondary).help("Copiar link (\(HotKeys.smartCopy.label))")
             }
         }
-        .padding(.leading, 12).padding(.trailing, 6).frame(height: 40)
+        .padding(.leading, 12).padding(.trailing, 6).frame(height: 38)
         .background(Theme.fill(.field, cs).opacity(hover ? 1.4 : 1), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .contentShape(Rectangle())
         .onHover { hover = $0 }
@@ -254,7 +252,7 @@ struct SpaceTitle: View {
             }
         }
         .foregroundStyle(.secondary)
-        .padding(.horizontal, 9).padding(.top, 6).padding(.bottom, 8).frame(height: 44)
+        .padding(.horizontal, 9).padding(.top, 10).padding(.bottom, 6).frame(height: 50)
         .contentShape(Rectangle())
         .onHover { hover = $0 }
         .contextMenu { SpaceMenu(space: store.active) }
@@ -329,7 +327,7 @@ struct SpaceDot: View {
 struct TodaySeparator: View {
     var body: some View {
         Rectangle().fill(.primary.opacity(0.12)).frame(height: 1)
-            .padding(.horizontal, 2).padding(.vertical, 12)
+            .padding(.horizontal, 2).padding(.vertical, 8)
     }
 }
 
@@ -337,7 +335,7 @@ struct NewTabRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "plus").font(.system(size: 13, weight: .regular)).frame(width: 18)
-            Text("Nova aba").font(.system(size: 13))
+            Text("Nova aba").font(.system(size: 13.5))
             Spacer(minLength: 0)
         }
         .foregroundStyle(.secondary)
@@ -409,10 +407,7 @@ struct FolderNode: View {
                     ForEach(store.folders(parent: folder.id)) { FolderNode(folder: $0) }
                     ForEach(store.links(in: folder.id)) { LinkRow(link: $0) }
                 }
-                .padding(.leading, 16)
-                .overlay(alignment: .leading) {
-                    Rectangle().fill(.primary.opacity(0.08)).frame(width: 1).padding(.leading, 17).padding(.vertical, 4)
-                }
+                .padding(.leading, 14)
                 .transition(.opacity.combined(with: .offset(y: -6)))
             }
         }
@@ -443,13 +438,14 @@ struct LinkRow: View {
         let open = !matches.isEmpty
         let front = state.activeURL?.urlKey == link.url.urlKey
         HStack(spacing: 12) {
+            // Suspensa: quase igual a uma aba aberta, como no Zen, só um pouco mais apagada.
             Favicon(url: link.url, size: 16).frame(width: 18)
-                .saturation(open ? 1 : 0.35).opacity(open ? 1 : 0.7)
+                .opacity(open ? 1 : 0.8)
             if state.editingID == link.id {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
-                Text(link.title).font(.system(size: 13)).lineLimit(1).truncationMode(.tail)
-                    .foregroundStyle(open ? .primary : .secondary)
+                Text(link.title).font(.system(size: 13.5)).lineLimit(1).truncationMode(.tail)
+                    .foregroundStyle(.primary.opacity(open ? 1 : 0.78))
             }
             Spacer(minLength: 0)
             if hover || folha {
@@ -513,7 +509,7 @@ struct TabRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Favicon(url: tab.url, size: 16).frame(width: 18)
-            Text(tab.title).font(.system(size: 13)).lineLimit(1)
+            Text(tab.title).font(.system(size: 13.5)).lineLimit(1)
             Spacer(minLength: 0)
             if (hover || folha) && tab.url.hasPrefix("http") {
                 MemoriaBotao(url: tab.url, aberto: $folha)
