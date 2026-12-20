@@ -1,0 +1,57 @@
+import AppKit
+import SwiftUI
+
+/// `Beira --snapshot <pasta>`: renderiza a barra e o Command Panel em PNG (claro e escuro) com dados de exemplo.
+/// Use com BEIRA_DATA_DIR apontando para uma pasta temporária para não tocar na biblioteca real.
+@MainActor
+enum Snapshot {
+    static func run(to dir: String) {
+        _ = NSApplication.shared
+        let store = Store.shared
+        if store.active.links.isEmpty {
+            store.save(title: "GitHub", url: "https://github.com", pinned: true)
+            store.save(title: "Apple", url: "https://apple.com", pinned: true)
+            store.save(title: "YouTube", url: "https://youtube.com", pinned: true)
+            store.save(title: "Notion", url: "https://notion.so", pinned: true)
+            let work = store.addFolder(name: "Trabalho")
+            store.save(title: "Swift Documentation", url: "https://swift.org/documentation", folder: work.id)
+            store.save(title: "Human Interface Guidelines", url: "https://developer.apple.com/design/human-interface-guidelines", folder: work.id)
+            let sub = store.addFolder(name: "Leituras", parent: work.id)
+            store.save(title: "WebKit Blog", url: "https://webkit.org/blog", folder: sub.id)
+            let trip = store.addFolder(name: "Viagem Paraty")
+            store.save(title: "Previsão do tempo", url: "https://weather.com", folder: trip.id)
+            store.save(title: "Hacker News", url: "https://news.ycombinator.com")
+        }
+        AppState.shared.liveTabs = [
+            LiveTab(browser: .safari, window: 1, index: 1, title: "Supabase Dashboard", url: "https://supabase.com", active: true),
+            LiveTab(browser: .safari, window: 1, index: 2, title: "MDN Web Docs", url: "https://developer.mozilla.org", active: false),
+        ]
+        Prefs.liveTabs = true
+        for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
+            NSApp.appearance = NSAppearance(named: appearance)
+            render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
+                   size: NSSize(width: 272, height: 640), to: "\(dir)/sidebar-\(name).png", appearance: appearance)
+            let model = CommandModel(); model.query = "sw"
+            render(CommandView(model: model).environmentObject(store),
+                   size: NSSize(width: 640, height: 420), to: "\(dir)/command-\(name).png", appearance: appearance)
+        }
+        print("snapshots em \(dir)")
+    }
+
+    private static func render<V: View>(_ view: V, size: NSSize, to path: String, appearance: NSAppearance.Name) {
+        let panel = makeGlassPanel(size: size) { view }
+        panel.appearance = NSAppearance(named: appearance)
+        panel.contentView?.appearance = NSAppearance(named: appearance)
+        // Fundo opaco para o PNG (o vidro real depende do que está atrás da janela).
+        let host = panel.contentView!
+        host.layer?.backgroundColor = (appearance == .darkAqua ? NSColor(white: 0.16, alpha: 1) : NSColor(white: 0.95, alpha: 1)).cgColor
+        panel.setFrameOrigin(NSPoint(x: -10_000, y: -10_000))
+        panel.orderFrontRegardless()
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5)) // deixa favicons e layout carregarem
+        host.layoutSubtreeIfNeeded()
+        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
+        host.cacheDisplay(in: host.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+        panel.orderOut(nil)
+    }
+}

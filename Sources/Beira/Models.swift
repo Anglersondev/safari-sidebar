@@ -1,0 +1,55 @@
+import Foundation
+
+struct Library: Codable, Equatable {
+    var version = 1
+    var spaces: [Space] = [Space(name: "Pessoal", colorHex: "#0A84FF", symbol: "person.crop.circle")]
+    var activeSpaceID: UUID?
+}
+
+struct Space: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var name: String
+    var colorHex: String = "#0A84FF"
+    var symbol: String = "square.stack"
+    var folders: [Folder] = []
+    var links: [Link] = []
+}
+
+struct Folder: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var name: String
+    var parentID: UUID?
+    var order: Int = 0
+    var collapsed = false
+}
+
+struct Link: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var title: String
+    var url: String
+    var folderID: UUID?
+    var pinned = false
+    var order: Int = 0
+    var createdAt = Date()
+    var lastOpenedAt: Date?
+    var deletedAt: Date?
+
+    var host: String { URL(string: url)?.host?.replacingOccurrences(of: "www.", with: "") ?? url }
+    var isTrashed: Bool { deletedAt != nil }
+}
+
+/// Uma aba aberta num navegador, lida por AppleScript.
+struct LiveTab: Identifiable, Hashable {
+    var id: String { "\(browser.rawValue)-\(window)-\(index)" }
+    let browser: Browser
+    let window: Int
+    let index: Int
+    let title: String
+    let url: String
+    let active: Bool
+}
+
+import SwiftUI
+/// O SDK atual expõe `@State` como macro, cujo plugin só vem com o Xcode completo.
+/// Este alias aponta direto para o property wrapper, permitindo compilar só com as Command Line Tools.
+typealias Local<Value> = SwiftUI.State<Value>

@@ -1,0 +1,1 @@
+{"code":"COMMAND_NOT_FOUND","message":"'inspect-macho /Applications/supasidebar.app/Contents/MacOS/supasidebar' is not a command for 'rea'.","cta":{"description":"Suggested command:","commands":[{"command":"rea --help","description":"see all available commands"}]}}

@@ -1,0 +1,74 @@
+import Foundation
+import Testing
+@testable import Beira
+
+@MainActor
+struct StoreTests {
+    func tempStore() -> Store {
+        Store(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+    }
+
+    @Test func normalizeURLs() {
+        #expect(Store.normalize("apple.com") == "https://apple.com")
+        #expect(Store.normalize("https://x.dev/a?b=1") == "https://x.dev/a?b=1")
+        #expect(Store.normalize("não é url") == nil)
+        #expect(Store.normalize("") == nil)
+    }
+
+    @Test func saveDeduplicatesAndPersists() throws {
+        let s = tempStore()
+        s.save(title: "Apple", url: "https://apple.com")
+        s.save(title: "Apple 2", url: "https://apple.com")
+        #expect(s.active.links.count == 1)
+        s.saveNow()
+        let reloaded = Store(directory: s.directory)
+        #expect(reloaded.active.links.first?.title == "Apple")
+    }
+
+    @Test func foldersTrashAndSearch() {
+        let s = tempStore()
+        let parent = s.addFolder(name: "Trabalho")
+        let child = s.addFolder(name: "Docs", parent: parent.id)
+        s.save(title: "Swift Docs", url: "https://swift.org/documentation", folder: child.id)
+        s.save(title: "GitHub", url: "https://github.com", folder: parent.id)
+        #expect(s.search("swift").first?.title == "Swift Docs")
+        #expect(s.search("gthb").first?.title == "GitHub") // fuzzy
+        s.deleteFolder(parent.id)
+        #expect(s.active.folders.isEmpty)
+        #expect(s.trashed.count == 2)
+        s.restore(s.trashed[0].id)
+        #expect(s.trashed.count == 1)
+    }
+
+    @Test func pinnedOrderingAndMove() {
+        let s = tempStore()
+        let a = s.save(title: "A", url: "https://a.com", pinned: true)!
+        let b = s.save(title: "B", url: "https://b.com", pinned: true)!
+        #expect(s.pinned.map(\.title) == ["A", "B"])
+        s.move(b.id, by: -1)
+        #expect(s.pinned.map(\.title) == ["B", "A"])
+        _ = a
+    }
+
+    @Test func importsSSBFormat() throws {
+        let json = """
+        {"format_version":2,"app_version":"1.8.0","exported_at":"2026-12-20T00:00:00Z","spaces":[{"space_id":"x","space_name":"Work","color_hex":"#FF0000","icon_name":"","icon_type":"","created_at":"","folder_count":2,"item_count":2,
+         "folders":[{"id":"f1","name":"Dev","order":0,"precise_order":0,"created_at":"","source_object_uri":""},{"id":"f2","name":"Sub","order":1,"parent_id":"f1","precise_order":0,"created_at":"","source_object_uri":""}],
+         "items":[{"title":"Swift","url":"https://swift.org","link_type":"web","link_status":"saved","order":0,"folderId":"f2"},{"title":"Pin","url":"https://pin.com","link_type":"web","link_status":"spacePinned","order":1}]}]}
+        """
+        let spaces = try SSBImporter.parse(Data(json.utf8))
+        #expect(spaces.count == 1 && spaces[0].name == "Work")
+        let sub = spaces[0].folders.first { $0.name == "Sub" }!
+        #expect(sub.parentID == spaces[0].folders.first { $0.name == "Dev" }!.id)
+        #expect(spaces[0].links.first { $0.title == "Swift" }?.folderID == sub.id)
+        #expect(spaces[0].links.first { $0.title == "Pin" }?.pinned == true)
+    }
+
+    @Test func parsesAppleScriptTabs() {
+        let raw = "1\u{1F}1\u{1F}true\u{1F}Apple\u{1F}https://apple.com\u{1E}1\u{1F}2\u{1F}false\u{1F}\u{1F}https://x.com\u{1E}"
+        let tabs = BrowserBridge.parse(raw, browser: .safari)
+        #expect(tabs.count == 2)
+        #expect(tabs[0].active && tabs[0].title == "Apple")
+        #expect(tabs[1].title == "https://x.com")
+    }
+}

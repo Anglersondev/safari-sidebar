@@ -1,0 +1,50 @@
+# Beira
+
+Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as abas abertas do navegador, a um gesto de distância. Recriação clean-room guiada pelo mapeamento em [`docs/rea-blueprint.md`](docs/rea-blueprint.md).
+
+| | Referência mapeada | Beira |
+|---|---|---|
+| Pacote | 95 MB | **1,4 MB** (universal) |
+| Binário | 80,8 MB | 1,3 MB |
+| Dependências | Sentry, PostHog, Sparkle, MLX, transformers, CloudKit | nenhuma |
+| Telemetria | sim | **nenhuma** |
+| Permissão de Acessibilidade | obrigatória | não precisa |
+
+## Recursos
+
+- Painel de vidro flutuante na borda esquerda ou direita; aparece ao encostar o mouse na borda, pelo atalho, ou fica sempre visível.
+- Espaços (troque pelo menu ou deslizando no cabeçalho), pastas aninhadas, links, itens fixados com ⌘1…⌘9.
+- Abas abertas do Safari, Safari TP, Chrome, Brave, Edge, Vivaldi e Arc: clicar foca a aba, ＋ salva, ✕ fecha.
+- **Smart Save** ⌥⌘S salva a aba atual · **Smart Copy** ⇧⌥⌘C copia o link · ⌥⌘T salva todas as abas numa pasta nova.
+- **Command Panel** ⌥⌘K: busca aproximada em salvos e abas, abre endereços digitados, pesquisa na web, ações rápidas.
+- Arraste links para a barra ou para uma pasta; arraste links entre pastas.
+- Lixeira de 30 dias, backup diário automático (10 últimos), importação do backup `.ssb` e exportação JSON.
+- Light/Dark automático, animações só de opacidade e deslocamento.
+- Esquema `beira://save?url=…&title=…` para salvar de atalhos ou scripts.
+
+Dados: `~/Library/Application Support/Beira/library.json`.
+
+## Compilar
+
+Só precisa das Command Line Tools (não precisa do Xcode):
+
+```bash
+./build.sh            # gera build/Beira.app
+swift test            # 6 testes da biblioteca, importador e leitor de abas
+```
+
+`BEIRA_DATA_DIR=/tmp/x .build/release/Beira --snapshot docs/screenshots` renderiza as capturas em `docs/screenshots/`.
+
+## Estrutura
+
+```
+Sources/Beira/
+  App.swift          entrada, menu da barra, ajustes
+  Panels.swift       painel lateral, Command Panel, toast (AppKit)
+  SidebarView.swift  interface da barra (SwiftUI)
+  CommandView.swift  Command Panel
+  Store.swift        biblioteca JSON, busca, lixeira, import/export
+  Browser.swift      ponte AppleScript com os navegadores
+  HotKeys.swift      atalhos globais (Carbon, sem permissão)
+  Favicon.swift      favicons direto do site, com cache
+```

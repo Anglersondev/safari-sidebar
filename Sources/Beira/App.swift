@@ -1,0 +1,161 @@
+import AppKit
+import SwiftUI
+
+@main
+enum BeiraMain {
+    static func main() {
+        let app = NSApplication.shared
+        if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > i + 1 {
+            MainActor.assumeIsolated { Snapshot.run(to: CommandLine.arguments[i + 1]) }
+            return
+        }
+        let delegate = AppDelegate()
+        app.delegate = delegate
+        app.setActivationPolicy(.accessory)
+        app.run()
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var statusItem: NSStatusItem!
+
+    func applicationDidFinishLaunching(_ note: Notification) {
+        BrowserBridge.startWatching()
+        Store.shared.dailyBackup()
+        SidebarController.shared.setUp()
+
+        let hk = HotKeys.shared
+        hk.register(HotKeys.toggleSidebar) { SidebarController.shared.toggle() }
+        hk.register(HotKeys.commandPanel) { CommandPanelController.shared.toggle() }
+        hk.register(HotKeys.smartSave) { AppState.shared.smartSave() }
+        hk.register(HotKeys.smartCopy) { AppState.shared.smartCopy() }
+        hk.register(HotKeys.saveAllTabs) { AppState.shared.saveAllTabs() }
+
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        statusItem.button?.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: "Beira")
+        statusItem.menu = buildMenu()
+
+        if !UserDefaults.standard.bool(forKey: "welcomed") {
+            UserDefaults.standard.set(true, forKey: "welcomed")
+            SidebarController.shared.show()
+            AppState.shared.show("Encoste o mouse na borda esquerda ou use \(HotKeys.toggleSidebar.label)")
+        }
+    }
+
+    func applicationWillTerminate(_ note: Notification) { Store.shared.saveNow() }
+
+    /// Links abertos pelo esquema beira://save?url=…&title=…
+    func application(_ app: NSApplication, open urls: [URL]) {
+        for u in urls where u.scheme == "beira" {
+            let items = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            if let link = items.first(where: { $0.name == "url" })?.value {
+                Store.shared.save(title: items.first(where: { $0.name == "title" })?.value ?? link, url: link)
+                AppState.shared.show("Salvo em \(Store.shared.active.name)")
+            }
+        }
+    }
+
+    private func buildMenu() -> NSMenu {
+        let m = NSMenu()
+        func add(_ title: String, _ key: String = "", _ mods: NSEvent.ModifierFlags = [.command, .option], _ action: @escaping () -> Void) {
+            let item = ClosureMenuItem(title: title, keyEquivalent: key, action: action)
+            item.keyEquivalentModifierMask = mods
+            m.addItem(item)
+        }
+        add("Mostrar barra lateral", "b") { SidebarController.shared.show(focus: true) }
+        add("Command Panel", "k") { CommandPanelController.shared.show() }
+        m.addItem(.separator())
+        add("Salvar a aba atual", "s") { AppState.shared.smartSave() }
+        add("Copiar link da aba atual", "c", [.command, .option, .shift]) { AppState.shared.smartCopy() }
+        add("Salvar todas as abas", "t") { AppState.shared.saveAllTabs() }
+        m.addItem(.separator())
+        add("Importar backup…") { AppState.shared.importBackup() }
+        add("Exportar biblioteca…") { AppState.shared.exportLibrary() }
+        add("Ajustes…", ",", [.command]) { SettingsWindow.shared.show() }
+        m.addItem(.separator())
+        add("Sair", "q", [.command]) { NSApp.terminate(nil) }
+        return m
+    }
+}
+
+final class ClosureMenuItem: NSMenuItem {
+    private let handler: () -> Void
+    init(title: String, keyEquivalent: String, action: @escaping () -> Void) {
+        handler = action
+        super.init(title: title, action: #selector(fire), keyEquivalent: keyEquivalent)
+        target = self
+    }
+    required init(coder: NSCoder) { fatalError() }
+    @objc private func fire() { handler() }
+}
+
+// MARK: - Ajustes
+
+@MainActor
+final class SettingsWindow {
+    static let shared = SettingsWindow()
+    private var window: NSWindow?
+
+    func show() {
+        if window == nil {
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 440, height: 420),
+                             styleMask: [.titled, .closable], backing: .buffered, defer: true)
+            w.title = "Ajustes da Beira"
+            w.isReleasedWhenClosed = false
+            w.contentView = NSHostingView(rootView: SettingsView().environmentObject(AppState.shared))
+            w.center()
+            window = w
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        window?.makeKeyAndOrderFront(nil)
+    }
+}
+
+struct SettingsView: View {
+    @EnvironmentObject var state: AppState
+    @AppStorage("side") private var side: SidebarSide = .left
+    @AppStorage("trigger") private var trigger: TriggerMode = .edge
+    @AppStorage("width") private var width: Double = 272
+    @AppStorage("liveTabs") private var liveTabs = false
+
+    var body: some View {
+        Form {
+            Section("Barra lateral") {
+                Picker("Lado", selection: $side) {
+                    Text("Esquerda").tag(SidebarSide.left); Text("Direita").tag(SidebarSide.right)
+                }.pickerStyle(.segmented)
+                Picker("Quando mostrar", selection: $trigger) {
+                    Text("Ao encostar o mouse na borda").tag(TriggerMode.edge)
+                    Text("Só pelo atalho").tag(TriggerMode.shortcut)
+                    Text("Sempre visível").tag(TriggerMode.always)
+                }
+                Slider(value: $width, in: 220...380, step: 4) { Text("Largura") }
+                Toggle("Mostrar abas abertas dos navegadores", isOn: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
+            }
+            Section("Atalhos globais") {
+                LabeledContent("Mostrar / ocultar barra", value: HotKeys.toggleSidebar.label)
+                LabeledContent("Command Panel", value: HotKeys.commandPanel.label)
+                LabeledContent("Salvar aba atual (Smart Save)", value: HotKeys.smartSave.label)
+                LabeledContent("Copiar link atual (Smart Copy)", value: HotKeys.smartCopy.label)
+                LabeledContent("Salvar todas as abas", value: HotKeys.saveAllTabs.label)
+                LabeledContent("Abrir item fixado (barra em foco)", value: "⌘1 … ⌘9")
+            }
+            Section("Sistema") {
+                Toggle("Abrir ao iniciar sessão", isOn: Binding(get: { state.launchAtLogin }, set: { state.launchAtLogin = $0 }))
+                HStack {
+                    Button("Mostrar dados no Finder") { NSWorkspace.shared.activateFileViewerSelecting([Store.shared.directory]) }
+                    Spacer()
+                    Text("Sem telemetria. Tudo fica neste Mac.").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .frame(width: 440, height: 420)
+        .onChange(of: side) { SidebarController.shared.relayout() }
+        .onChange(of: width) { SidebarController.shared.relayout() }
+        .onChange(of: trigger) { _, v in
+            if v == .always { SidebarController.shared.show() } else { SidebarController.shared.hide() }
+        }
+    }
+}

@@ -1,0 +1,175 @@
+import SwiftUI
+
+@MainActor
+final class CommandModel: ObservableObject {
+    enum Item: Identifiable {
+        case link(Link), tab(LiveTab), openURL(String), web(String), action(String, String, () -> Void)
+        var id: String {
+            switch self {
+            case .link(let l): return "l" + l.id.uuidString
+            case .tab(let t): return "t" + t.id
+            case .openURL(let u): return "u" + u
+            case .web(let q): return "w" + q
+            case .action(let t, _, _): return "a" + t
+            }
+        }
+    }
+
+    @Published var query = "" { didSet { selection = 0 } }
+    @Published var selection = 0
+    @Published var tabs: [LiveTab] = []
+
+    func reset() { query = ""; selection = 0 }
+
+    func loadTabs() async {
+        tabs = Prefs.liveTabs ? await BrowserBridge.liveTabs(Browser.running) : []
+    }
+
+    var items: [Item] {
+        let store = Store.shared
+        let q = query.trimmingCharacters(in: .whitespaces)
+        var out: [Item] = store.search(q).map(Item.link)
+        let lq = q.lowercased()
+        out += tabs.filter { lq.isEmpty || $0.title.lowercased().contains(lq) || $0.url.lowercased().contains(lq) }.prefix(12).map(Item.tab)
+        if !q.isEmpty {
+            if let u = Store.normalize(q), q.contains(".") { out.insert(.openURL(u), at: 0) }
+            out.append(.web(q))
+        } else {
+            let s = AppState.shared
+            out.insert(contentsOf: [
+                .action("Salvar a aba atual", "plus.circle") { s.smartSave() },
+                .action("Copiar link da aba atual", "link") { s.smartCopy() },
+                .action("Salvar todas as abas numa pasta", "tray.and.arrow.down") { s.saveAllTabs() },
+                .action("Mostrar / ocultar barra lateral", "sidebar.left") { SidebarController.shared.toggle() },
+            ], at: 0)
+        }
+        return out
+    }
+
+    func run(_ item: Item) {
+        CommandPanelController.shared.hide()
+        let s = AppState.shared
+        switch item {
+        case .link(let l): s.open(l)
+        case .tab(let t): BrowserBridge.focus(t)
+        case .openURL(let u): BrowserBridge.open(u)
+        case .web(let q):
+            var c = URLComponents(string: "https://duckduckgo.com/")!
+            c.queryItems = [URLQueryItem(name: "q", value: q)]
+            BrowserBridge.open(c.url!.absoluteString)
+        case .action(_, _, let f): f()
+        }
+    }
+}
+
+struct CommandView: View {
+    @ObservedObject var model: CommandModel
+    @EnvironmentObject var store: Store
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        let items = model.items
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass").font(.system(size: 17)).foregroundStyle(.secondary)
+                TextField("Buscar salvos e abas, ou digitar um endereço", text: $model.query)
+                    .textFieldStyle(.plain).font(.system(size: 19))
+                    .focused($focused)
+                    .onSubmit { if items.indices.contains(model.selection) { model.run(items[model.selection]) } }
+            }
+            .padding(.horizontal, 18).frame(height: 56)
+            Divider().opacity(0.5)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(spacing: 2) {
+                        ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
+                            CommandRow(item: item, selected: i == model.selection)
+                                .id(i)
+                                .onTapGesture { model.run(item) }
+                                .onHover { if $0 { model.selection = i } }
+                        }
+                    }
+                    .padding(8)
+                }
+                .scrollIndicators(.never)
+                .onChange(of: model.selection) { _, v in proxy.scrollTo(v) }
+            }
+            Divider().opacity(0.5)
+            HStack(spacing: 14) {
+                Hint("↩", "abrir"); Hint("↑↓", "navegar"); Hint("esc", "fechar")
+                Spacer()
+                Text(store.active.name).font(.system(size: 11)).foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 16).frame(height: 30)
+        }
+        .onAppear { focused = true }
+        .onKeyPress(.downArrow) { model.selection = min(model.selection + 1, max(items.count - 1, 0)); return .handled }
+        .onKeyPress(.upArrow) { model.selection = max(model.selection - 1, 0); return .handled }
+    }
+}
+
+private struct Hint: View {
+    let key: String, label: String
+    init(_ k: String, _ l: String) { key = k; label = l }
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(key).font(.system(size: 10, weight: .semibold)).padding(.horizontal, 4).padding(.vertical, 1)
+                .background(.quaternary, in: RoundedRectangle(cornerRadius: 4))
+            Text(label).font(.system(size: 11))
+        }.foregroundStyle(.secondary)
+    }
+}
+
+private struct CommandRow: View {
+    let item: CommandModel.Item
+    let selected: Bool
+
+    var body: some View {
+        HStack(spacing: 10) {
+            icon.frame(width: 18, height: 18)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.system(size: 13.5)).lineLimit(1)
+                if let subtitle { Text(subtitle).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1) }
+            }
+            Spacer()
+            Text(kind).font(.system(size: 10.5)).foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 10).frame(height: 40)
+        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? Color.accentColor.opacity(0.22) : .clear))
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder private var icon: some View {
+        switch item {
+        case .link(let l): Favicon(url: l.url, size: 18)
+        case .tab(let t): Favicon(url: t.url, size: 18)
+        case .openURL: Image(systemName: "globe").foregroundStyle(.secondary)
+        case .web: Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+        case .action(_, let s, _): Image(systemName: s).foregroundStyle(.secondary)
+        }
+    }
+    private var title: String {
+        switch item {
+        case .link(let l): return l.title
+        case .tab(let t): return t.title
+        case .openURL(let u): return "Abrir \(u)"
+        case .web(let q): return "Pesquisar “\(q)” na web"
+        case .action(let t, _, _): return t
+        }
+    }
+    private var subtitle: String? {
+        switch item {
+        case .link(let l): return l.host
+        case .tab(let t): return URL(string: t.url)?.host
+        default: return nil
+        }
+    }
+    private var kind: String {
+        switch item {
+        case .link(let l): return l.pinned ? "Fixado" : "Salvo"
+        case .tab(let t): return t.browser.name
+        case .openURL, .web: return "Web"
+        case .action: return "Ação"
+        }
+    }
+}

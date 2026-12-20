@@ -1,0 +1,139 @@
+import AppKit
+
+/// Navegadores suportados via Apple Events. Nunca abrimos um navegador só para ler abas:
+/// os scripts rodam apenas nos que já estão em execução.
+enum Browser: String, CaseIterable {
+    case safari = "com.apple.Safari"
+    case safariTP = "com.apple.SafariTechnologyPreview"
+    case chrome = "com.google.Chrome"
+    case brave = "com.brave.Browser"
+    case edge = "com.microsoft.edgemac"
+    case vivaldi = "com.vivaldi.Vivaldi"
+    case arc = "company.thebrowser.Browser"
+
+    var isSafari: Bool { self == .safari || self == .safariTP }
+    var app: NSRunningApplication? { NSRunningApplication.runningApplications(withBundleIdentifier: rawValue).first }
+    var isRunning: Bool { app != nil }
+    var name: String { app?.localizedName ?? rawValue }
+    var icon: NSImage? {
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: rawValue).map { NSWorkspace.shared.icon(forFile: $0.path) }
+    }
+    static var running: [Browser] { allCases.filter(\.isRunning) }
+}
+
+enum BrowserBridge {
+    private static let queue = DispatchQueue(label: "beira.applescript", qos: .userInitiated)
+    private static let US = "\u{1F}", RS = "\u{1E}"
+
+    /// Último navegador que esteve em primeiro plano: é para ele que mandamos links e de onde vêm Smart Save/Copy.
+    @MainActor static var lastBrowser: Browser?
+
+    @MainActor static func startWatching() {
+        if let id = NSWorkspace.shared.frontmostApplication?.bundleIdentifier { lastBrowser = Browser(rawValue: id) }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { note in
+            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            if let id = app?.bundleIdentifier, let b = Browser(rawValue: id) {
+                MainActor.assumeIsolated { lastBrowser = b }
+            }
+        }
+    }
+
+    @MainActor static var preferred: Browser? {
+        if let b = lastBrowser, b.isRunning { return b }
+        return Browser.running.first
+    }
+
+    // MARK: Scripts
+
+    private static func run(_ source: String) -> String? {
+        var err: NSDictionary?
+        let result = NSAppleScript(source: source)?.executeAndReturnError(&err)
+        if let err { NSLog("Beira AppleScript: \(err[NSAppleScript.errorMessage] ?? err)") }
+        return result?.stringValue
+    }
+
+    private static func tabsScript(_ b: Browser) -> String {
+        let titleKey = b.isSafari ? "name" : "title"
+        let current = b.isSafari ? "index of current tab of w" : "active tab index of w"
+        return """
+        tell application id "\(b.rawValue)"
+          set out to ""
+          set wi to 0
+          repeat with w in windows
+            set wi to wi + 1
+            set ct to 0
+            try
+              set ct to \(current)
+            end try
+            set ti to 0
+            repeat with t in tabs of w
+              set ti to ti + 1
+              set u to ""
+              set n to ""
+              try
+                set u to URL of t
+                set n to \(titleKey) of t
+              end try
+              set out to out & wi & "\(US)" & ti & "\(US)" & (ti = ct) & "\(US)" & n & "\(US)" & u & "\(RS)"
+            end repeat
+          end repeat
+          return out
+        end tell
+        """
+    }
+
+    static func parse(_ raw: String, browser: Browser) -> [LiveTab] {
+        raw.components(separatedBy: RS).compactMap { row in
+            let f = row.components(separatedBy: US)
+            guard f.count == 5, let w = Int(f[0]), let i = Int(f[1]), !f[4].isEmpty, f[4] != "missing value" else { return nil }
+            return LiveTab(browser: browser, window: w, index: i, title: f[3].isEmpty ? f[4] : f[3], url: f[4], active: f[2] == "true")
+        }
+    }
+
+    /// Lê as abas de todos os navegadores em execução.
+    static func liveTabs(_ browsers: [Browser]) async -> [LiveTab] {
+        await withCheckedContinuation { cont in
+            queue.async {
+                var all: [LiveTab] = []
+                for b in browsers { if let raw = run(tabsScript(b)) { all += parse(raw, browser: b) } }
+                cont.resume(returning: all)
+            }
+        }
+    }
+
+    /// Aba em foco do navegador (Smart Save / Smart Copy).
+    static func currentTab(_ b: Browser) async -> (title: String, url: String)? {
+        let script = b.isSafari
+            ? "tell application id \"\(b.rawValue)\" to return (name of current tab of front window) & \"\(US)\" & (URL of current tab of front window)"
+            : "tell application id \"\(b.rawValue)\" to return (title of active tab of front window) & \"\(US)\" & (URL of active tab of front window)"
+        return await withCheckedContinuation { cont in
+            queue.async {
+                guard let raw = run(script) else { return cont.resume(returning: nil) }
+                let f = raw.components(separatedBy: US)
+                cont.resume(returning: f.count == 2 && !f[1].isEmpty ? (f[0], f[1]) : nil)
+            }
+        }
+    }
+
+    static func focus(_ t: LiveTab) {
+        let script = t.browser.isSafari
+            ? "tell application id \"\(t.browser.rawValue)\"\nset current tab of window \(t.window) to tab \(t.index) of window \(t.window)\nset index of window \(t.window) to 1\nactivate\nend tell"
+            : "tell application id \"\(t.browser.rawValue)\"\nset active tab index of window \(t.window) to \(t.index)\nset index of window \(t.window) to 1\nactivate\nend tell"
+        queue.async { _ = run(script) }
+    }
+
+    static func close(_ t: LiveTab) {
+        queue.async { _ = run("tell application id \"\(t.browser.rawValue)\" to close tab \(t.index) of window \(t.window)") }
+    }
+
+    /// Abre no último navegador usado (ou no padrão do sistema).
+    @MainActor static func open(_ urlString: String, newWindow: Bool = false) {
+        guard let url = URL(string: urlString) else { return }
+        let config = NSWorkspace.OpenConfiguration()
+        if let b = preferred, let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: b.rawValue), url.scheme?.hasPrefix("http") == true {
+            NSWorkspace.shared.open([url], withApplicationAt: appURL, configuration: config)
+        } else {
+            NSWorkspace.shared.open(url)
+        }
+    }
+}
