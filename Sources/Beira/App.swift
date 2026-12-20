@@ -204,30 +204,39 @@ struct AparenciaSettings: View {
     @AppStorage("fundo") private var fundo: Fundo = .vidro
     @AppStorage("corFundo") private var corFundo = ""
     @AppStorage("intensidade") private var intensidade = 0.35
+    @AppStorage("destaque") private var destaque = ""
+    @ObservedObject private var store = Store.shared
 
-    private var personalizada: Binding<Bool> {
-        Binding(get: { !corFundo.isEmpty }, set: { corFundo = $0 ? (corFundo.isEmpty ? "#2B2F3A" : corFundo) : "" })
-    }
-    private var cor: Binding<Color> {
-        Binding(get: { Color(nsColor: NSColor(hex: corFundo) ?? .windowBackgroundColor) },
-                set: { corFundo = NSColor($0).hex })
+    private func cor(_ hex: Binding<String>, padrao: NSColor) -> Binding<Color> {
+        Binding(get: { Color(nsColor: NSColor(hex: hex.wrappedValue) ?? padrao) },
+                set: { hex.wrappedValue = NSColor($0).hex })
     }
 
     var body: some View {
-        Section("Aparência") {
+        Section("Cores e aparência") {
             Picker("Fundo", selection: $fundo) {
                 Text("Vidro").tag(Fundo.vidro)
                 Text("Sólido").tag(Fundo.solido)
             }.pickerStyle(.segmented)
-            Picker("Cor", selection: personalizada) {
-                Text("Do sistema").tag(false)
-                Text("Personalizada").tag(true)
+            Picker("Cor do fundo", selection: $corFundo) {
+                ForEach(CoresProntas.fundo, id: \.hex) { Text($0.nome).tag($0.hex) }
+                if !CoresProntas.fundo.contains(where: { $0.hex == corFundo }) { Text("Personalizada").tag(corFundo) }
             }
-            if !corFundo.isEmpty {
-                ColorPicker("Escolher a cor", selection: cor, supportsOpacity: false)
-                if fundo == .vidro {
-                    Slider(value: $intensidade, in: 0.05...0.95) { Text("Intensidade sobre o vidro") }
-                }
+            ColorPicker("Escolher qualquer cor de fundo", selection: cor($corFundo, padrao: .windowBackgroundColor), supportsOpacity: false)
+            if fundo == .vidro && !corFundo.isEmpty {
+                Slider(value: $intensidade, in: 0.05...0.95) { Text("Intensidade sobre o vidro") }
+            }
+            ColorPicker("Cor do espaço “\(store.active.name)”", selection: Binding(
+                get: { Color(hex: store.active.colorHex) },
+                set: { store.setSpace(store.active.id, color: NSColor($0).hex) }), supportsOpacity: false)
+            Picker("Destaque", selection: $destaque) {
+                Text("Cor do espaço").tag("")
+                ForEach(Theme.palette, id: \.hex) { Text($0.name).tag($0.hex) }
+                if !destaque.isEmpty && !Theme.palette.contains(where: { $0.hex == destaque }) { Text("Personalizado").tag(destaque) }
+            }
+            ColorPicker("Escolher qualquer cor de destaque", selection: cor($destaque, padrao: .controlAccentColor), supportsOpacity: false)
+            Button("Voltar às cores padrão") {
+                fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = ""
             }
         }
         .onChange(of: fundo) { Aparencia.aplicarTodos() }

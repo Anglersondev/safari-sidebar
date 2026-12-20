@@ -83,7 +83,7 @@ struct CommandView: View {
                 ScrollView {
                     LazyVStack(spacing: 2) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                            CommandRow(item: item, selected: i == model.selection, tint: Color(hex: store.active.colorHex))
+                            CommandRow(item: item, selected: i == model.selection, tint: Color(hex: Prefs.destaque.isEmpty ? store.active.colorHex : Prefs.destaque))
                                 .id(i)
                                 .onTapGesture { model.run(item) }
                                 .onHover { if $0 { model.selection = i } }

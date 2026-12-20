@@ -48,6 +48,9 @@ enum Snapshot {
                    size: NSSize(width: 248, height: 600), to: "\(dir)/sidebar-\(name).png", appearance: appearance)
         }
         Prefs.fundo = antes.0; Prefs.corFundo = antes.1
+        NSApp.appearance = NSAppearance(named: .darkAqua)
+        render(Form { AparenciaSettings() }.formStyle(.grouped),
+               size: NSSize(width: 480, height: 400), to: "\(dir)/cores.png", appearance: .darkAqua)
         print("snapshots em \(dir)")
     }
 

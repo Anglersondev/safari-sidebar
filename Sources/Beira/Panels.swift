@@ -467,3 +467,34 @@ final class Toast {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.6, execute: w2)
     }
 }
+
+
+/// Cores prontas para o fundo (vazio = cor do sistema).
+enum CoresProntas {
+    static let fundo: [(nome: String, hex: String)] = [
+        ("Do sistema", ""), ("Grafite", "#2B2F3A"), ("Azul-noite", "#1F3A4D"), ("Café", "#3B2F28"),
+        ("Floresta", "#22332B"), ("Areia", "#E8E1D6"), ("Névoa", "#DDE3EA"),
+    ]
+}
+
+/// Abre o seletor de cores do macOS e devolve cada mudança em hex.
+@MainActor
+final class SeletorCor: NSObject {
+    static let shared = SeletorCor()
+    private var aoMudar: ((String) -> Void)?
+
+    func abrir(_ hex: String, _ f: @escaping (String) -> Void) {
+        aoMudar = f
+        let p = NSColorPanel.shared
+        p.showsAlpha = false
+        p.isContinuous = true
+        p.level = .floating
+        p.color = NSColor(hex: hex) ?? .systemBlue
+        p.setTarget(self)
+        p.setAction(#selector(mudou(_:)))
+        NSApp.activate(ignoringOtherApps: true)
+        p.orderFrontRegardless()
+    }
+
+    @objc private func mudou(_ p: NSColorPanel) { aoMudar?(p.color.hex) }
+}

@@ -18,6 +18,7 @@ enum Prefs {
     @AppStorage("fundo") static var fundo: Fundo = .vidro
     @AppStorage("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
     @AppStorage("intensidade") static var intensidade = 0.35  // força da cor sobre o vidro
+    @AppStorage("destaque") static var destaque = ""          // hex; vazio = cor do espaço
 }
 
 enum Fundo: String { case vidro, solido }

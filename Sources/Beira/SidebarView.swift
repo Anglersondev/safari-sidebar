@@ -93,8 +93,24 @@ struct SidebarView: View {
                         Text("Vidro").tag(Fundo.vidro)
                         Text("Sólido").tag(Fundo.solido)
                     }
+                    Picker("Cor do fundo", selection: Binding(
+                        get: { Prefs.corFundo },
+                        set: { Prefs.corFundo = $0; Aparencia.aplicarTodos() })) {
+                        ForEach(CoresProntas.fundo, id: \.hex) { Text($0.nome).tag($0.hex) }
+                    }
+                    Button("Outra cor de fundo…") {
+                        SeletorCor.shared.abrir(Prefs.corFundo) { Prefs.corFundo = $0; Aparencia.aplicarTodos() }
+                    }
                     Divider()
-                    Button("Personalizar cor…") { SettingsWindow.shared.show() }
+                    Picker("Destaque", selection: Binding(
+                        get: { Prefs.destaque },
+                        set: { Prefs.destaque = $0 })) {
+                        Text("Cor do espaço").tag("")
+                        ForEach(Theme.palette, id: \.hex) { Text($0.name).tag($0.hex) }
+                    }
+                    Button("Outra cor de destaque…") { SeletorCor.shared.abrir(Prefs.destaque) { Prefs.destaque = $0 } }
+                    Divider()
+                    Button("Mais opções de cor…") { SettingsWindow.shared.show() }
                 }
                 Menu("Memória Leve") {
                     Picker("Suspender abas após", selection: Binding(
@@ -191,11 +207,12 @@ struct FavoriteTile: View {
     let number: Int
     @Local private var hover = false
     @Local private var pressed = false
+    @AppStorage("destaque") private var destaque = ""
 
     var body: some View {
         let active = state.activeURL?.urlKey == link.url.urlKey
         let open = !state.liveMatches(link).isEmpty
-        let tint = Color(hex: Store.shared.active.colorHex)
+        let tint = Color(hex: destaque.isEmpty ? Store.shared.active.colorHex : destaque)
         Favicon(url: link.url, size: 17)
             .opacity(open || active ? 1 : 0.75)
             .frame(maxWidth: .infinity).frame(height: 44)
@@ -271,6 +288,8 @@ struct SpaceMenu: View {
                     Label(p.name, systemImage: space.colorHex == p.hex ? "checkmark.circle.fill" : "circle.fill")
                 }
             }
+            Divider()
+            Button("Outra cor…") { SeletorCor.shared.abrir(space.colorHex) { store.setSpace(space.id, color: $0) } }
         }
         Menu("Ícone") {
             ForEach(Theme.emojis, id: \.self) { e in
