@@ -304,7 +304,7 @@ enum SSBImporter {
         return file.spaces.map { s in
             var ids: [String: UUID] = [:]
             for f in s.folders ?? [] { ids[f.id] = UUID() }
-            var space = Space(name: s.space_name ?? "Importado", colorHex: s.color_hex ?? "#0A84FF")
+            var space = Space(name: s.space_name ?? T("Importado"), colorHex: s.color_hex ?? "#0A84FF")
             space.folders = (s.folders ?? []).map { f in
                 Folder(id: ids[f.id]!, name: f.name, parentID: f.parent_id.flatMap { ids[$0] }, order: f.order ?? 0)
             }

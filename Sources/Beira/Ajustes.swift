@@ -6,12 +6,12 @@ enum AbaAjustes: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var nome: String {
         switch self {
-        case .geral: "Geral"
-        case .barra: "Barra lateral"
-        case .aparencia: "Aparência"
-        case .memoria: "Memória Leve"
-        case .atalhos: "Atalhos"
-        case .permissoes: "Permissões"
+        case .geral: T("Geral")
+        case .barra: T("Barra lateral")
+        case .aparencia: T("Aparência")
+        case .memoria: T("Memória Leve")
+        case .atalhos: T("Atalhos")
+        case .permissoes: T("Permissões")
         }
     }
     var icone: String {
@@ -45,7 +45,7 @@ final class SettingsWindow {
         if window == nil {
             let w = NSWindow(contentRect: NSRect(origin: .zero, size: Self.tamanho),
                              styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: true)
-            w.title = "Ajustes da Beira"
+            w.title = T("Ajustes da {app}")
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent = true
             w.isReleasedWhenClosed = false
@@ -53,7 +53,7 @@ final class SettingsWindow {
             vidro.material = .hudWindow
             vidro.blendingMode = .behindWindow
             vidro.state = .active
-            let host = NSHostingView(rootView: AjustesView().environmentObject(AppState.shared).ignoresSafeArea())
+            let host = NSHostingView(rootView: AjustesView().environmentObject(AppState.shared).noIdioma().ignoresSafeArea())
             host.sizingOptions = []
             host.frame = vidro.bounds
             host.autoresizingMask = [.width, .height]
@@ -63,6 +63,7 @@ final class SettingsWindow {
             window = w
         }
         NSApp.activate(ignoringOtherApps: true)
+        window?.title = T("Ajustes da {app}")
         window?.makeKeyAndOrderFront(nil)
     }
 
@@ -190,7 +191,7 @@ struct Pilula: View {
     let nome: String
     @Binding var ligado: Bool
     var body: some View {
-        Button { ligado.toggle() } label: { Selo(ok: ligado, texto: ligado ? "Ativado" : "Desativado").contentShape(Rectangle()) }
+        Button { ligado.toggle() } label: { Selo(ok: ligado, texto: ligado ? T("Ativado") : T("Desativado")).contentShape(Rectangle()) }
             .buttonStyle(.plain)
             .accessibilityRepresentation { Toggle(nome, isOn: $ligado) }
     }
@@ -222,6 +223,7 @@ struct BarraValor: View {
                 if n != valor { valor = n }
             })
         }
+        .environment(\.layoutDirection, .leftToRight)   // o arraste é sempre da esquerda para a direita
         .frame(height: 28).padding(.top, 5)
         .accessibilityRepresentation { Slider(value: $valor, in: faixa, step: passo) { Text(rotulo) } }
     }
@@ -234,22 +236,31 @@ struct AbaGeral: View {
     @AppStorage("liveTabs") private var liveTabs = true
 
     var body: some View {
-        Secao("Início") {
-            Linha("power", "Abrir ao ligar o Mac", "A Beira já fica pronta ao lado do navegador.", direita: {
-                Pilula(nome: "Abrir ao ligar o Mac", ligado: Binding(get: { state.launchAtLogin }, set: { state.launchAtLogin = $0 }))
+        Secao(T("Início")) {
+            Linha("power", T("Abrir ao ligar o Mac"), T("A {app} já fica pronta ao lado do navegador."), direita: {
+                Pilula(nome: T("Abrir ao ligar o Mac"), ligado: Binding(get: { state.launchAtLogin }, set: { state.launchAtLogin = $0 }))
             })
             Separador()
-            Linha("square.on.square", "Mostrar as abas abertas do navegador", "Espelha as abas na barra. Fechar na Beira fecha no navegador.", direita: {
-                Pilula(nome: "Mostrar as abas abertas", ligado: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
+            Linha("square.on.square", T("Mostrar as abas abertas do navegador"), T("Espelha as abas na barra. Fechar na {app} fecha no navegador."), direita: {
+                Pilula(nome: T("Mostrar as abas abertas do navegador"), ligado: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             })
         }
-        Secao("Seus dados", rodape: "Sem telemetria. Tudo fica neste Mac.") {
-            Linha("folder", "Abas salvas e ajustes", direita: {
-                Button("Mostrar no Finder") { NSWorkspace.shared.activateFileViewerSelecting([Store.shared.directory]) }
+        Secao(T("Idioma")) {
+            Linha("globe", T("Idioma"), direita: {
+                Picker(T("Idioma"), selection: Binding(get: { Idioma.escolhido }, set: { Idioma.escolher($0) })) {
+                    Text(T("Automático (idioma do Mac)")).tag("")
+                    Divider()
+                    ForEach(Idioma.disponiveis, id: \.codigo) { Text($0.nome).tag($0.codigo) }
+                }.labelsHidden().fixedSize()
+            })
+        }
+        Secao(T("Seus dados"), rodape: T("Sem telemetria. Tudo fica neste Mac.")) {
+            Linha("folder", T("Abas salvas e ajustes"), direita: {
+                Button(T("Mostrar no Finder")) { NSWorkspace.shared.activateFileViewerSelecting([Store.shared.directory]) }
             })
             Separador()
-            Linha("square.and.arrow.down", "Biblioteca", direita: {
-                HStack { Button("Importar…") { state.importBackup() }; Button("Exportar…") { state.exportLibrary() } }
+            Linha("square.and.arrow.down", T("Biblioteca"), direita: {
+                HStack { Button(T("Importar…")) { state.importBackup() }; Button(T("Exportar…")) { state.exportLibrary() } }
             })
         }
     }
@@ -269,60 +280,60 @@ struct AbaBarra: View {
     @Local private var acesso = Acesso.permitido
 
     var body: some View {
-        Secao("Como a barra fica") {
+        Secao(T("Como a barra fica")) {
             if placement == .attached {
-                Linha("sidebar.left", "Modo", "Fixa recolhida não abre com o mouse: só pelo botão de baixo ou por \(HotKeys.toggleSidebar.label).", direita: {
-                    Picker("Modo", selection: Binding(get: { Prefs.modoBarra }, set: {
+                Linha("sidebar.left", T("Modo"), T("Fixa recolhida não abre com o mouse: só pelo botão de baixo ou por %1.", HotKeys.toggleSidebar.label), direita: {
+                    Picker(T("Modo"), selection: Binding(get: { Prefs.modoBarra }, set: {
                         Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder; fixaOculta = Prefs.fixaOculta
                     })) { ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) } }.labelsHidden().fixedSize()
                 })
             } else {
-                Linha("cursorarrow.motionlines", "Quando mostrar", direita: {
-                    Picker("Quando mostrar", selection: $trigger) {
-                        Text("Ao encostar o mouse na borda").tag(TriggerMode.edge)
-                        Text("Só pelo atalho").tag(TriggerMode.shortcut)
-                        Text("Sempre visível").tag(TriggerMode.always)
+                Linha("cursorarrow.motionlines", T("Quando mostrar"), direita: {
+                    Picker(T("Quando mostrar"), selection: $trigger) {
+                        Text(T("Ao encostar o mouse na borda")).tag(TriggerMode.edge)
+                        Text(T("Só pelo atalho")).tag(TriggerMode.shortcut)
+                        Text(T("Sempre visível")).tag(TriggerMode.always)
                     }.labelsHidden().fixedSize()
                 })
             }
             Separador()
-            Linha("macwindow", "Posição", direita: {
-                Picker("Posição", selection: $placement) {
-                    Text("Grudada no navegador").tag(Placement.attached)
-                    Text("Na borda da tela").tag(Placement.screenEdge)
+            Linha("macwindow", T("Posição"), direita: {
+                Picker(T("Posição"), selection: $placement) {
+                    Text(T("Grudada no navegador")).tag(Placement.attached)
+                    Text(T("Na borda da tela")).tag(Placement.screenEdge)
                 }.labelsHidden().fixedSize()
             })
             Separador()
-            Linha("arrow.left.and.right", "Lado", direita: {
-                Picker("Lado", selection: $side) {
-                    Text("Esquerda").tag(SidebarSide.left); Text("Direita").tag(SidebarSide.right)
+            Linha("arrow.left.and.right", T("Lado"), direita: {
+                Picker(T("Lado"), selection: $side) {
+                    Text(T("Esquerda")).tag(SidebarSide.left); Text(T("Direita")).tag(SidebarSide.right)
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
             })
             Separador()
-            Linha("ruler", "Tamanho da barra aberta", baixo: {
-                BarraValor(rotulo: "Largura", valor: $width, faixa: 220...380, passo: 4) { "\(Int($0)) pt" }
+            Linha("ruler", T("Tamanho da barra aberta"), baixo: {
+                BarraValor(rotulo: T("Largura"), valor: $width, faixa: 220...380, passo: 4) { "\(Int($0)) pt" }
             })
         }
-        Secao("Navegador") {
+        Secao(T("Navegador")) {
             if placement == .attached && side == .left {
-                Linha("rectangle.lefthalf.inset.filled", "Tampar as abas verticais do Safari",
-                      acesso ? "Acompanha a largura das abas do Safari pela Acessibilidade." : "Sem a Acessibilidade, acerte a largura à mão.", direita: {
-                    Pilula(nome: "Tampar as abas verticais do Safari", ligado: $cobrirAbas)
+                Linha("rectangle.lefthalf.inset.filled", T("Tampar as abas verticais do Safari"),
+                      acesso ? T("Acompanha a largura das abas do Safari pela Acessibilidade.") : T("Sem a Acessibilidade, acerte a largura à mão."), direita: {
+                    Pilula(nome: T("Tampar as abas verticais do Safari"), ligado: $cobrirAbas)
                 }, baixo: {
                     if cobrirAbas && !acesso {
-                        BarraValor(rotulo: "Largura das abas do Safari", valor: $larguraAbas, faixa: 30...380, passo: 1) { "\(Int($0)) pt" }
+                        BarraValor(rotulo: T("Largura das abas do Safari"), valor: $larguraAbas, faixa: 30...380, passo: 1) { "\(Int($0)) pt" }
                     }
                 })
                 Separador()
             }
             if placement == .attached && !autoEsconder {
-                Linha("arrow.right.to.line", "Abrir espaço empurrando a janela", "A janela do navegador anda para o lado e nada fica por baixo.", direita: {
-                    Pilula(nome: "Abrir espaço empurrando a janela", ligado: $makeRoom)
+                Linha("arrow.right.to.line", T("Abrir espaço empurrando a janela"), T("A janela do navegador anda para o lado e nada fica por baixo."), direita: {
+                    Pilula(nome: T("Abrir espaço empurrando a janela"), ligado: $makeRoom)
                 })
                 Separador()
             }
-            Linha("play.rectangle", "Aparecer em tela cheia", "Desligado, some em qualquer tela cheia. Ligado, some só no vídeo.", direita: {
-                Pilula(nome: "Aparecer em tela cheia", ligado: $mostrarEmTelaCheia)
+            Linha("play.rectangle", T("Aparecer em tela cheia"), T("Desligado, some em qualquer tela cheia. Ligado, some só no vídeo."), direita: {
+                Pilula(nome: T("Aparecer em tela cheia"), ligado: $mostrarEmTelaCheia)
             })
         }
         .onChange(of: side) { SidebarController.shared.relayout() }
@@ -354,48 +365,48 @@ struct AbaAparencia: View {
     }
 
     var body: some View {
-        Secao("Fundo") {
-            Linha("drop", "Material", "Vidro deixa ver o que está atrás. Sólido é uma cor lisa.", direita: {
-                Picker("Material", selection: $fundo) {
-                    Text("Vidro").tag(Fundo.vidro); Text("Sólido").tag(Fundo.solido)
+        Secao(T("Fundo")) {
+            Linha("drop", T("Material"), T("Vidro deixa ver o que está atrás. Sólido é uma cor lisa."), direita: {
+                Picker(T("Material"), selection: $fundo) {
+                    Text(T("Vidro")).tag(Fundo.vidro); Text(T("Sólido")).tag(Fundo.solido)
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
             })
             Separador()
-            Linha("paintpalette", "Cor do fundo", "Escolha uma pronta ou qualquer cor.", direita: {
-                Picker("Cor do fundo", selection: $corFundo) {
-                    ForEach(CoresProntas.fundo, id: \.hex) { Text($0.nome).tag($0.hex) }
-                    if !CoresProntas.fundo.contains(where: { $0.hex == corFundo }) { Text("Personalizada").tag(corFundo) }
+            Linha("paintpalette", T("Cor do fundo"), T("Escolha uma pronta ou qualquer cor."), direita: {
+                Picker(T("Cor do fundo"), selection: $corFundo) {
+                    ForEach(CoresProntas.fundo, id: \.hex) { Text(T($0.nome)).tag($0.hex) }
+                    if !CoresProntas.fundo.contains(where: { $0.hex == corFundo }) { Text(T("Personalizada")).tag(corFundo) }
                 }.labelsHidden().fixedSize()
-                ColorPicker("Cor do fundo", selection: cor($corFundo, padrao: .windowBackgroundColor), supportsOpacity: false).labelsHidden()
+                ColorPicker(T("Cor do fundo"), selection: cor($corFundo, padrao: .windowBackgroundColor), supportsOpacity: false).labelsHidden()
             })
             if fundo == .vidro && !corFundo.isEmpty {
                 Separador()
-                Linha("circle.lefthalf.filled", "Intensidade da cor", baixo: {
-                    BarraValor(rotulo: "Sobre o vidro", valor: $intensidade, faixa: 0.05...0.95, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                Linha("circle.lefthalf.filled", T("Intensidade da cor"), baixo: {
+                    BarraValor(rotulo: T("Intensidade da cor"), valor: $intensidade, faixa: 0.05...0.95, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
                 })
             }
         }
         .onChange(of: fundo) { Aparencia.aplicarTodos() }
         .onChange(of: corFundo) { Aparencia.aplicarTodos() }
         .onChange(of: intensidade) { Aparencia.aplicarTodos() }
-        Secao("Cores") {
-            Linha("circle.hexagongrid", "Cor do espaço “\(store.active.name)”", direita: {
-                ColorPicker("Cor do espaço", selection: Binding(
+        Secao(T("Cores")) {
+            Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
+                ColorPicker(T("Cor do espaço"), selection: Binding(
                     get: { Color(hex: store.active.colorHex) },
                     set: { store.setSpace(store.active.id, color: NSColor($0).hex) }), supportsOpacity: false).labelsHidden()
             })
             Separador()
-            Linha("sparkles", "Destaque", direita: {
-                Picker("Destaque", selection: $destaque) {
-                    Text("Cor do espaço").tag("")
-                    ForEach(Theme.palette, id: \.hex) { Text($0.name).tag($0.hex) }
-                    if !destaque.isEmpty && !Theme.palette.contains(where: { $0.hex == destaque }) { Text("Personalizado").tag(destaque) }
+            Linha("sparkles", T("Destaque"), direita: {
+                Picker(T("Destaque"), selection: $destaque) {
+                    Text(T("Cor do espaço")).tag("")
+                    ForEach(Theme.palette, id: \.hex) { Text(T($0.name)).tag($0.hex) }
+                    if !destaque.isEmpty && !Theme.palette.contains(where: { $0.hex == destaque }) { Text(T("Personalizada")).tag(destaque) }
                 }.labelsHidden().fixedSize()
-                ColorPicker("Destaque", selection: cor($destaque, padrao: .controlAccentColor), supportsOpacity: false).labelsHidden()
+                ColorPicker(T("Destaque"), selection: cor($destaque, padrao: .controlAccentColor), supportsOpacity: false).labelsHidden()
             })
             Separador()
-            Linha("arrow.counterclockwise", "Cores padrão", direita: {
-                Button("Restaurar") { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = "" }
+            Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
+                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = "" }
             })
         }
     }
@@ -405,39 +416,39 @@ struct AbaMemoria: View {
     @ObservedObject var ml = MemoriaLeve.shared
 
     var body: some View {
-        Secao("Economia de memória") {
-            Linha("leaf", "Economizar em todo site, sem suspender", "Limpa o que as abas em segundo plano não estão usando.", direita: {
-                Pilula(nome: "Economizar em todo site", ligado: $ml.config.limpeza)
+        Secao(T("Economia de memória")) {
+            Linha("leaf", T("Economizar em todo site, sem suspender"), T("Limpa o que as abas em segundo plano não estão usando."), direita: {
+                Pilula(nome: T("Economizar em todo site, sem suspender"), ligado: $ml.config.limpeza)
             })
             if ml.config.limpeza {
                 Separador()
-                Linha("speedometer", "Força da economia", MemoriaLeve.ajudaNivel[ml.config.nivelPadrao], direita: {
-                    Picker("Força", selection: $ml.config.nivelPadrao) {
-                        Text("Baixo").tag(0); Text("Médio").tag(1); Text("Alto").tag(2)
+                Linha("speedometer", T("Força da economia"), T(MemoriaLeve.ajudaNivel[ml.config.nivelPadrao]), direita: {
+                    Picker(T("Força da economia"), selection: $ml.config.nivelPadrao) {
+                        Text(T("Baixo")).tag(0); Text(T("Médio")).tag(1); Text(T("Alto")).tag(2)
                     }.pickerStyle(.segmented).labelsHidden().fixedSize()
                 })
             }
         }
-        Secao("Suspender abas", rodape: "Ajustes por site: \(HotKeys.memoriaPainel.label).") {
-            Linha("moon.zzz", "Suspender em segundo plano após", "Fecha a aba no navegador e a deixa na barra para reabrir na mesma posição.", direita: {
-                Picker("Suspender após", selection: $ml.config.padrao) {
-                    Text("Nunca").tag(0)
-                    ForEach(MemoriaLeve.tempos, id: \.self) { n in Text(n < 60 ? "\(n) s" : "\(n / 60) min").tag(n) }
+        Secao(T("Suspender abas"), rodape: T("Ajustes por site: %1.", HotKeys.memoriaPainel.label)) {
+            Linha("moon.zzz", T("Suspender em segundo plano após"), T("Fecha a aba no navegador e a deixa na barra para reabrir na mesma posição."), direita: {
+                Picker(T("Suspender após"), selection: $ml.config.padrao) {
+                    Text(T("Nunca")).tag(0)
+                    ForEach(MemoriaLeve.tempos, id: \.self) { n in Text(MemoriaLeve.fmt(n)).tag(n) }
                 }.labelsHidden().fixedSize()
             })
             Separador()
-            Linha("speaker.wave.2", "Proteger mídia tocando", "Não suspende enquanto toca som ou vídeo.", direita: {
-                Pilula(nome: "Proteger mídia tocando", ligado: $ml.config.protegerMidia)
+            Linha("speaker.wave.2", T("Proteger mídia tocando"), T("Não suspende enquanto toca som ou vídeo."), direita: {
+                Pilula(nome: T("Proteger mídia tocando"), ligado: $ml.config.protegerMidia)
             })
             Separador()
-            Linha("square.and.pencil", "Proteger formulários", "Não suspende com formulário editado ou campo em uso.", direita: {
-                Pilula(nome: "Proteger formulários", ligado: $ml.config.protegerEdicao)
+            Linha("square.and.pencil", T("Proteger formulários"), T("Não suspende com formulário editado ou campo em uso."), direita: {
+                Pilula(nome: T("Proteger formulários"), ligado: $ml.config.protegerEdicao)
             })
         }
-        ListaDeSites(titulo: "Nunca mexer (exceções)",
-                     dica: "Nunca são limpos nem suspensos. Bom para música, vídeo e chamadas.", sites: $ml.config.excecoes)
-        ListaDeSites(titulo: "Economia Alta sempre (sites pesados)",
-                     dica: "Recebem a economia mais forte quando ficam em segundo plano.", sites: $ml.config.intensivos)
+        ListaDeSites(titulo: T("Nunca mexer (exceções)"),
+                     dica: T("Nunca são limpos nem suspensos. Bom para música, vídeo e chamadas."), sites: $ml.config.excecoes)
+        ListaDeSites(titulo: T("Economia Alta sempre (sites pesados)"),
+                     dica: T("Recebem a economia mais forte quando ficam em segundo plano."), sites: $ml.config.intensivos)
     }
 }
 
@@ -465,7 +476,7 @@ struct ListaDeSites: View {
                     Button { sites.removeAll { $0 == s } } label: {
                         Image(systemName: "minus.circle.fill").font(.system(size: 15)).foregroundStyle(.red.opacity(0.85))
                     }
-                    .buttonStyle(.plain).help("Remover \(s)")
+                    .buttonStyle(.plain).help(T("Remover %1", s))
                 }
                 .padding(.horizontal, 14).padding(.vertical, 9)
                 Separador()
@@ -473,12 +484,12 @@ struct ListaDeSites: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 10) {
                     Image(systemName: "plus.circle.fill").font(.system(size: 15)).foregroundStyle(.green).frame(width: 20)
-                    TextField("", text: $novo, prompt: Text("Adicionar site, ex.: netflix.com"))
+                    TextField("", text: $novo, prompt: Text(T("Adicionar site, ex.: netflix.com")))
                         .labelsHidden().textFieldStyle(.plain).onSubmit(adicionar)
-                    Button("Adicionar", action: adicionar).disabled(novo.trimmingCharacters(in: .whitespaces).isEmpty)
+                    Button(T("Adicionar"), action: adicionar).disabled(novo.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
                 if let atual = siteAtual, !sites.contains(atual) {
-                    Button("Adicionar o site aberto agora: \(atual)") { sites.append(atual) }.buttonStyle(.link)
+                    Button(T("Adicionar o site aberto agora: %1", atual)) { sites.append(atual) }.buttonStyle(.link)
                 }
                 if !aviso.isEmpty { Text(aviso).font(.caption).foregroundStyle(.orange) }
             }
@@ -488,9 +499,9 @@ struct ListaDeSites: View {
 
     private func adicionar() {
         let lista = MemoriaLeve.dominios(novo)
-        guard !lista.isEmpty else { aviso = "Não reconheci um site. Escreva assim: netflix.com"; return }
+        guard !lista.isEmpty else { aviso = T("Não reconheci um site. Escreva assim: netflix.com"); return }
         let novos = lista.filter { !sites.contains($0) }
-        aviso = novos.isEmpty ? "Já está na lista." : ""
+        aviso = novos.isEmpty ? T("Já está na lista.") : ""
         sites.append(contentsOf: novos)
         novo = ""
     }
@@ -508,10 +519,10 @@ struct AbaAtalhos: View {
         ("pin", "Abrir item fixado (barra em foco)", "⌘1 … ⌘9"),
     ]
     var body: some View {
-        Secao("Atalhos do teclado") {
+        Secao(T("Atalhos do teclado")) {
             ForEach(itens.indices, id: \.self) { i in
                 if i > 0 { Separador() }
-                Linha(itens[i].0, itens[i].1, direita: {
+                Linha(itens[i].0, T(itens[i].1), direita: {
                     Text(itens[i].2).font(.system(size: 13, weight: .medium)).padding(.horizontal, 10).padding(.vertical, 5)
                         .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.08)))
                 })
@@ -534,40 +545,40 @@ struct AbaPermissoes: View {
     private var liberadas: Int { [automacao == .permitida, acesso, jsOk].filter { $0 }.count }
 
     var body: some View {
-        Secao("Permissões", rodape: "\(liberadas) de 3 liberadas. Tudo fica só neste Mac.") {
-            Linha("safari", "Controlar o \(nome)", "Espelha, troca, fecha e salva as abas.", direita: {
-                if automacao == .permitida { Selo(ok: true, texto: "Liberada") } else {
-                    Button(automacao == .negada ? "Abrir Ajustes" : "Permitir") {
+        Secao(T("Permissões"), rodape: T("Liberadas: %1 de 3. Tudo fica só neste Mac.", liberadas)) {
+            Linha("safari", T("Controlar o %1", nome), T("Espelha, troca, fecha e salva as abas."), direita: {
+                if automacao == .permitida { Selo(ok: true, texto: T("Liberada")) } else {
+                    Button(automacao == .negada ? T("Abrir Ajustes") : T("Permitir")) {
                         if automacao == .negada { Acesso.abrirAjustes("Privacy_Automation") } else { Task { await pedirAutomacao() } }
                     }.disabled(ocupado)
                 }
             }, baixo: {
-                if automacao == .negada { aviso("Em Automação, ligue o \(nome) dentro da Beira.") }
-                if automacao == .navegadorFechado { aviso("Abra o \(nome) para liberar.") }
+                if automacao == .negada { aviso(T("Em {automacao}, ligue o %1 dentro da {app}.", nome)) }
+                if automacao == .navegadorFechado { aviso(T("Abra o %1 para liberar.", nome)) }
             })
             Separador()
-            Linha("accessibility", "Acessibilidade", "Mede as abas do Safari para a barrinha ficar na medida certa.", direita: {
-                if acesso { Selo(ok: true, texto: "Liberada") } else {
-                    Button("Permitir") { Acesso.pedir(); Acesso.abrirAjustes("Privacy_Accessibility") }
+            Linha("accessibility", T("{acessibilidade}"), T("Mede as abas do Safari para a barrinha ficar na medida certa."), direita: {
+                if acesso { Selo(ok: true, texto: T("Liberada")) } else {
+                    Button(T("Permitir")) { Acesso.pedir(); Acesso.abrirAjustes("Privacy_Accessibility") }
                 }
             }, baixo: {
-                if !acesso { aviso("Se a Beira já aparece ligada lá, desligue e ligue de novo.") }
+                if !acesso { aviso(T("Se a {app} já aparece ligada lá, desligue e ligue de novo.")) }
             })
             Separador()
-            Linha("curlybraces", "JavaScript dos Eventos Apple", "Para a Memória Leve economizar dentro das páginas.", direita: {
-                if jsOk { Selo(ok: true, texto: "Liberado") } else {
-                    Button("Testar") { Task { await testarJS() } }.disabled(ocupado)
+            Linha("curlybraces", T("{eventos}"), T("Para a Memória Leve economizar dentro das páginas."), direita: {
+                if jsOk { Selo(ok: true, texto: T("Liberada")) } else {
+                    Button(T("Testar")) { Task { await testarJS() } }.disabled(ocupado)
                 }
             }, baixo: {
                 if !jsOk {
                     Text(navegador.isSafari
-                         ? "1. Safari › Ajustes › Avançado: marque “Mostrar recursos para desenvolvedores web”.\n2. Ajustes › Desenvolvedor: marque “Permitir JavaScript dos Eventos Apple”.\n3. Abra um site e clique em Testar."
-                         : "No menu Visualizar › Desenvolvedor, marque “Permitir JavaScript dos Eventos Apple”. Depois clique em Testar.")
+                         ? ["1. " + T("Nos ajustes do Safari, em {avancado}, marque “{recursos}”."), "2. " + T("Depois, em {desenvolvedor}, marque “{eventos}”."), "3. " + T("Abra um site e clique em Testar.")].joined(separator: "\n")
+                         : T("No menu Visualizar › Desenvolvedor, marque “{eventos}”.") + " " + T("Abra um site e clique em Testar."))
                         .font(.system(size: 12)).foregroundStyle(.secondary).padding(.top, 4)
                     switch js {
-                    case .desligado: aviso("Ainda está desligado no \(nome).")
-                    case .semSite: aviso("Abra um site no \(nome) e teste de novo.")
-                    case .semAutomacao: aviso("Libere primeiro o controle do \(nome).")
+                    case .desligado: aviso(T("Ainda está desligado no %1.", nome))
+                    case .semSite: aviso(T("Abra um site no %1 e teste de novo.", nome))
+                    case .semAutomacao: aviso(T("Libere primeiro o controle do %1.", nome))
                     default: EmptyView()
                     }
                 }
@@ -577,7 +588,7 @@ struct AbaPermissoes: View {
         .onChange(of: modelo.pedirTudo) { iniciarSePedido() }
         .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in atualizar() }
         if liberadas < 3 {
-            Button("Pedir todas as que faltam") { Task { await pedirTudo() } }.controlSize(.large).disabled(ocupado)
+            Button(T("Pedir todas as que faltam")) { Task { await pedirTudo() } }.controlSize(.large).disabled(ocupado)
         }
     }
 

@@ -16,7 +16,7 @@ enum Snapshot {
             store.save(title: "GitHub: Beira", url: "https://github.com")
             let active = store.library.activeSpaceID!
             store.setSpace(active, color: "#9D7BFF", symbol: "😴")
-            store.renameSpace(active, to: "Pessoal")
+            store.renameSpace(active, to: T("Pessoal"))
             let trabalho = store.addSpace(name: "Trabalho")
             store.setSpace(trabalho.id, symbol: "🏢")
             store.selectSpace(active)

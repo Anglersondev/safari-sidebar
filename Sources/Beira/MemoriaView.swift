@@ -34,7 +34,7 @@ struct MemoriaRegras {
 
 extension MemoriaLeve {
     static func fmt(_ s: Int) -> String {
-        s < 60 ? "\(s) s" : s % 60 == 0 ? "\(s / 60) min" : "\(s / 60) min \(s % 60) s"
+        Duration.seconds(s).formatted(.units(allowed: [.minutes, .seconds], width: .abbreviated).locale(Idioma.locale))
     }
 }
 
@@ -60,9 +60,9 @@ struct MemoriaCompacta: View {
         VStack(alignment: .leading, spacing: 0) {
             cabecalho
             if ml.excecao(hostPuro) {
-                Text("Este site está na lista “Nunca suspender”: não é limpo nem suspenso.")
+                Text(T("Este site está nas exceções: não é limpo nem suspenso."))
                     .font(.system(size: 11.5)).foregroundStyle(.secondary).padding(.top, 12)
-                Button("Remover das exceções") { ml.removerExcecao(url) }
+                Button(T("Remover das exceções")) { ml.removerExcecao(url) }
                     .controlSize(.small).padding(.top, 8)
             } else {
                 controles
@@ -80,7 +80,7 @@ struct MemoriaCompacta: View {
         HStack(spacing: 10) {
             Favicon(url: url, size: 16).frame(width: 18)
             VStack(alignment: .leading, spacing: 1) {
-                Text(host.isEmpty ? "Esta página" : host).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+                Text(host.isEmpty ? T("Esta página") : host).font(.system(size: 13, weight: .semibold)).lineLimit(1)
                 Text(resumoLinha).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
             }
             Spacer(minLength: 0)
@@ -94,65 +94,65 @@ struct MemoriaCompacta: View {
     }
 
     private var resumoLinha: String {
-        if ml.excecao(hostPuro) { return "Nunca suspender" }
-        if ml.pausado(url) { return "Automático pausado neste site" }
+        if ml.excecao(hostPuro) { return T("Nunca suspender") }
+        if ml.pausado(url) { return T("Automático pausado neste site") }
         let t = ml.tempo(url)
-        guard t > 0 else { return "Só economia, sem suspender" }
-        return "\(ml.modo(url) == .susp ? "Suspende" : "Recarrega") após \(MemoriaLeve.fmt(t)) em segundo plano"
+        guard t > 0 else { return T("Só economia, sem suspender") }
+        return T(ml.modo(url) == .susp ? "Suspende após %1 em segundo plano" : "Recarrega após %1 em segundo plano", MemoriaLeve.fmt(t))
     }
 
     @ViewBuilder private var controles: some View {
         Divider().padding(.vertical, 12)
         VStack(alignment: .leading, spacing: 12) {
-            linha("Economia sem suspender") {
+            linha(T("Economia sem suspender")) {
                 Picker("", selection: regras.nivel) {
-                    Text("Baixo").tag(0); Text("Médio").tag(1); Text("Alto").tag(2)
+                    Text(T("Baixo")).tag(0); Text(T("Médio")).tag(1); Text(T("Alto")).tag(2)
                 }.pickerStyle(.segmented).labelsHidden().disabled(!ml.config.limpeza)
-                Text(ml.config.limpeza ? MemoriaLeve.ajudaNivel[ml.nivel(url)] : "Desligada na engrenagem › Memória Leve.")
+                Text(ml.config.limpeza ? T(MemoriaLeve.ajudaNivel[ml.nivel(url)]) : T("Desligada nos Ajustes › Memória Leve."))
                     .font(.system(size: 11)).foregroundStyle(.secondary)
             }
-            linha("Suspender ou recarregar após") {
+            linha(T("Suspender ou recarregar após")) {
                 Picker("", selection: Binding(
                     get: { custom ? MemoriaRegras.personalizado : regras.tempo.wrappedValue },
                     set: { n in
                         if n == MemoriaRegras.personalizado { custom = true; preencher() }
                         else { custom = false; regras.tempo.wrappedValue = n }
                     })) {
-                    Text(ml.config.padrao > 0 ? "Padrão (\(MemoriaLeve.fmt(ml.config.padrao)))" : "Padrão (desligado)").tag(MemoriaRegras.padrao)
-                    Text("Desligado").tag(0)
+                    Text(T("Padrão") + " (" + (ml.config.padrao > 0 ? MemoriaLeve.fmt(ml.config.padrao) : T("Desligado")) + ")").tag(MemoriaRegras.padrao)
+                    Text(T("Desligado")).tag(0)
                     Divider()
                     ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
                     if let e = ml.tempoExplicito(url), e > 0, !MemoriaLeve.tempos.contains(e), !custom {
                         Text(MemoriaLeve.fmt(e)).tag(e)
                     }
                     Divider()
-                    Text("Personalizado…").tag(MemoriaRegras.personalizado)
+                    Text(T("Personalizado…")).tag(MemoriaRegras.personalizado)
                 }.pickerStyle(.menu).labelsHidden()
                 if custom {
                     HStack(spacing: 6) {
                         campo($minutos); Text("min").foregroundStyle(.secondary)
                         campo($segundos); Text("s").foregroundStyle(.secondary)
                         Spacer(minLength: 0)
-                        Button("Aplicar") {
+                        Button(T("Aplicar")) {
                             let n = (Int(minutos) ?? 0) * 60 + (Int(segundos) ?? 0)
                             if n >= 10 && n <= MemoriaLeve.maximo { regras.tempo.wrappedValue = n }
-                            else { ml.status = "Escolha entre 10 segundos e 35.791 minutos. Para desativar, use Desligado." }
+                            else { ml.status = T("Escolha entre 10 segundos e 35.791 minutos. Para desativar, use Desligado.") }
                         }.controlSize(.small)
                     }.font(.system(size: 12))
                 }
             }
-            linha("Quando chegar a hora") {
+            linha(T("Quando chegar a hora")) {
                 Picker("", selection: regras.modo) {
-                    Text("Suspender").tag(Modo.susp); Text("Recarregar").tag(Modo.rec)
+                    Text(T("Suspender")).tag(Modo.susp); Text(T("Recarregar")).tag(Modo.rec)
                 }.pickerStyle(.segmented).labelsHidden()
             }
-            linha("Vale para") {
+            linha(T("Vale para")) {
                 Picker("", selection: regras.naAba) {
-                    Text("Este site").tag(false); Text("Só esta aba").tag(true)
+                    Text(T("Este site")).tag(false); Text(T("Só esta aba")).tag(true)
                 }.pickerStyle(.segmented).labelsHidden()
             }
             HStack {
-                Text("Automático neste site").font(.system(size: 12))
+                Text(T("Automático neste site")).font(.system(size: 12))
                 Spacer(minLength: 0)
                 Toggle("", isOn: regras.automatico).toggleStyle(.switch).controlSize(.mini).labelsHidden()
             }
@@ -163,7 +163,7 @@ struct MemoriaCompacta: View {
                 VStack(alignment: .leading, spacing: 3) {
                     ForEach(avisos, id: \.self) { Text($0) }
                     if semJS {
-                        Text("Para limpar mídia e proteger formulários, ligue “Permitir JavaScript dos Eventos Apple” no menu Desenvolvedor.")
+                        Text(T("Para limpar mídia e proteger formulários, ligue “{eventos}” nos ajustes do navegador."))
                             .foregroundStyle(.orange)
                     }
                 }.font(.system(size: 11)).foregroundStyle(.secondary)
@@ -172,21 +172,21 @@ struct MemoriaCompacta: View {
         Divider().padding(.vertical, 12)
         HStack(spacing: 8) {
             if let tab {
-                Button { ml.suspender(tab) } label: { Label("Suspender agora", systemImage: "moon.zzz") }
+                Button { ml.suspender(tab) } label: { Label(T("Suspender agora"), systemImage: "moon.zzz") }
                     .buttonStyle(.borderedProminent).controlSize(.small)
             } else {
-                Text("Fechada · abre com um clique na barra").font(.system(size: 11)).foregroundStyle(.secondary)
+                Text(T("Fechada · abre com um clique na barra")).font(.system(size: 11)).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
             Menu {
                 if let tab {
-                    Button("Recarregar agora") { ml.recarregar(tab) }
-                    Button("Liberar memória agora") { ml.liberarAba(tab) }
-                    Button("Restaurar itens") { ml.restaurarAba(tab) }
+                    Button(T("Recarregar agora")) { ml.recarregar(tab) }
+                    Button(T("Liberar memória agora")) { ml.liberarAba(tab) }
+                    Button(T("Restaurar itens")) { ml.restaurarAba(tab) }
                     Divider()
                 }
-                Button("Nunca suspender este site") { ml.adicionarExcecao(url) }
-                Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show(.memoria) }
+                Button(T("Nunca suspender este site")) { ml.adicionarExcecao(url) }
+                Button(T("Ajustes da Memória Leve…")) { SettingsWindow.shared.show(.memoria) }
             } label: { Image(systemName: "ellipsis.circle") }
                 .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
         }
@@ -220,28 +220,28 @@ struct MemoriaMenu: View {
 
     var body: some View {
         let r = MemoriaRegras(url: url)
-        Menu("Memória Leve") {
+        Menu(T("Memória Leve")) {
             if ml.excecao(MemoriaLeve.host(url)) {
-                Button("Remover de “Nunca suspender”") { ml.removerExcecao(url) }
+                Button(T("Remover das exceções")) { ml.removerExcecao(url) }
             } else {
-                Picker("Economia", selection: r.nivel) {
-                    Text("Baixo").tag(0); Text("Médio").tag(1); Text("Alto").tag(2)
+                Picker(T("Economia de memória"), selection: r.nivel) {
+                    Text(T("Baixo")).tag(0); Text(T("Médio")).tag(1); Text(T("Alto")).tag(2)
                 }
-                Picker("Suspender após", selection: r.tempo) {
-                    Text("Padrão").tag(MemoriaRegras.padrao)
-                    Text("Desligado").tag(0)
+                Picker(T("Suspender após"), selection: r.tempo) {
+                    Text(T("Padrão")).tag(MemoriaRegras.padrao)
+                    Text(T("Desligado")).tag(0)
                     ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
                 }
-                Picker("Quando chegar a hora", selection: r.modo) {
-                    Text("Suspender").tag(Modo.susp); Text("Recarregar").tag(Modo.rec)
+                Picker(T("Quando chegar a hora"), selection: r.modo) {
+                    Text(T("Suspender")).tag(Modo.susp); Text(T("Recarregar")).tag(Modo.rec)
                 }
-                Picker("Vale para", selection: r.naAba) {
-                    Text("Este site").tag(false); Text("Só esta aba").tag(true)
+                Picker(T("Vale para"), selection: r.naAba) {
+                    Text(T("Este site")).tag(false); Text(T("Só esta aba")).tag(true)
                 }
-                Toggle("Automático neste site", isOn: r.automatico)
+                Toggle(T("Automático neste site"), isOn: r.automatico)
                 Divider()
-                if let tab { Button("Suspender agora") { ml.suspender(tab) } }
-                Button("Nunca suspender este site") { ml.adicionarExcecao(url) }
+                if let tab { Button(T("Suspender agora")) { ml.suspender(tab) } }
+                Button(T("Nunca suspender este site")) { ml.adicionarExcecao(url) }
             }
         }
     }
@@ -260,7 +260,7 @@ struct MemoriaBotao: View {
                 .frame(width: 20, height: 20)
                 .background(Theme.fill(.hover, cs).opacity(aberto ? 1 : 0.0001), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
         }
-        .buttonStyle(.plain).foregroundStyle(aberto ? .primary : .secondary).help("Memória Leve desta aba")
+        .buttonStyle(.plain).foregroundStyle(aberto ? .primary : .secondary).help(T("Memória Leve desta aba"))
         .popover(isPresented: $aberto, arrowEdge: Prefs.side == .left ? .trailing : .leading) {
             MemoriaCompacta(url: url).environmentObject(state)
         }
@@ -279,7 +279,7 @@ struct MemoriaView: View {
             if let t = ml.abaAtual {
                 MemoriaCompacta(url: t.url, fechar: { MemoriaPanelController.shared.hide() }).id(t.url)
             } else {
-                Text("Abra uma página no navegador para ajustar a economia dela.")
+                Text(T("Abra uma página no navegador para ajustar a economia dela."))
                     .font(.system(size: 12)).foregroundStyle(.secondary).padding(16).frame(width: 276)
             }
         }

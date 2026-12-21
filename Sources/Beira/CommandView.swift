@@ -37,10 +37,10 @@ final class CommandModel: ObservableObject {
         } else {
             let s = AppState.shared
             out.insert(contentsOf: [
-                .action("Salvar a aba atual", "plus.circle") { s.smartSave() },
-                .action("Copiar link da aba atual", "link") { s.smartCopy() },
-                .action("Salvar todas as abas numa pasta", "tray.and.arrow.down") { s.saveAllTabs() },
-                .action("Mostrar / ocultar barra lateral", "sidebar.left") { SidebarController.shared.toggle() },
+                .action(T("Salvar a aba atual"), "plus.circle") { s.smartSave() },
+                .action(T("Copiar o link atual"), "link") { s.smartCopy() },
+                .action(T("Salvar todas as abas"), "tray.and.arrow.down") { s.saveAllTabs() },
+                .action(T("Mostrar ou recolher a barra"), "sidebar.left") { SidebarController.shared.toggle() },
             ], at: 0)
         }
         return out
@@ -72,7 +72,7 @@ struct CommandView: View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").font(.system(size: 17)).foregroundStyle(.secondary)
-                TextField("Buscar salvos e abas, ou digitar um endereço", text: $model.query)
+                TextField(T("Buscar salvos e abas, ou digitar um endereço"), text: $model.query)
                     .textFieldStyle(.plain).font(.system(size: 19))
                     .focused($focused)
                     .onSubmit { if items.indices.contains(model.selection) { model.run(items[model.selection]) } }
@@ -96,7 +96,7 @@ struct CommandView: View {
             }
             Divider().opacity(0.5)
             HStack(spacing: 14) {
-                Hint("↩", "abrir"); Hint("↑↓", "navegar"); Hint("esc", "fechar")
+                Hint("↩", T("abrir")); Hint("↑↓", T("navegar")); Hint("esc", T("fechar"))
                 Spacer()
                 Text(store.active.name).font(.system(size: 11)).foregroundStyle(.tertiary)
             }
@@ -156,8 +156,8 @@ private struct CommandRow: View {
         switch item {
         case .link(let l): return l.title
         case .tab(let t): return t.title
-        case .openURL(let u): return "Abrir \(u)"
-        case .web(let q): return "Pesquisar “\(q)” na web"
+        case .openURL(let u): return T("Abrir %1", u)
+        case .web(let q): return T("Pesquisar “%1” na web", q)
         case .action(let t, _, _): return t
         }
     }
@@ -170,10 +170,10 @@ private struct CommandRow: View {
     }
     private var kind: String {
         switch item {
-        case .link(let l): return l.pinned ? "Fixado" : "Salvo"
+        case .link(let l): return l.pinned ? T("Fixado") : T("Salvo")
         case .tab(let t): return t.browser.name
         case .openURL, .web: return "Web"
-        case .action: return "Ação"
+        case .action: return T("Ação")
         }
     }
 }

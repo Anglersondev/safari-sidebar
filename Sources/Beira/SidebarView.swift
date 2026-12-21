@@ -48,11 +48,11 @@ struct SidebarView: View {
 
     private var topBar: some View {
         HStack(spacing: 6) {
-            IconButton("sidebar.left", size: 13, help: "Esconder barra (\(HotKeys.toggleSidebar.label))") { SidebarController.shared.toggle() }
+            IconButton("sidebar.left", size: 13, help: T("Esconder barra (%1)", HotKeys.toggleSidebar.label)) { SidebarController.shared.toggle() }
             Spacer(minLength: 0)
-            IconButton("arrow.left", size: 13, help: "Voltar") { state.navigate(.back) }
-            IconButton("arrow.right", size: 13, help: "Avançar") { state.navigate(.forward) }
-            IconButton("arrow.clockwise", size: 13, help: "Recarregar") { state.navigate(.reload) }
+            IconButton("arrow.left", size: 13, help: T("Voltar")) { state.navigate(.back) }
+            IconButton("arrow.right", size: 13, help: T("Avançar")) { state.navigate(.forward) }
+            IconButton("arrow.clockwise", size: 13, help: T("Recarregar")) { state.navigate(.reload) }
         }
         .padding(.horizontal, 6).padding(.top, 8).frame(height: 42)
     }
@@ -80,68 +80,68 @@ struct SidebarView: View {
     private var bottomBar: some View {
         HStack(spacing: 0) {
             Menu {
-                Button("Ajustes…") { SettingsWindow.shared.show() }
-                Button("Permissões…") { SettingsWindow.shared.show(.permissoes) }
-                Button("Novo espaço") { state.newSpace() }
-                Picker("Barra lateral", selection: Binding(
+                Button(T("Ajustes…")) { SettingsWindow.shared.show() }
+                Button(T("Permissões…")) { SettingsWindow.shared.show(.permissoes) }
+                Button(T("Novo espaço")) { state.newSpace() }
+                Picker(T("Barra lateral"), selection: Binding(
                     get: { Prefs.modoBarra },
                     set: { Prefs.modoBarra = $0; SidebarController.shared.hide(); SidebarController.shared.relayout() })) {
                     ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) }
                 }
-                Button(state.showTrash ? "Fechar lixeira" : "Lixeira\(store.trashed.isEmpty ? "" : " (\(store.trashed.count))")") {
+                Button(state.showTrash ? T("Fechar lixeira") : T("Lixeira") + (store.trashed.isEmpty ? "" : " (\(store.trashed.count))")) {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
-                Button("Salvar todas as abas numa pasta") { state.saveAllTabs() }
-                Menu("Aparência") {
-                    Picker("Fundo", selection: Binding(
+                Button(T("Salvar todas as abas")) { state.saveAllTabs() }
+                Menu(T("Aparência")) {
+                    Picker(T("Fundo"), selection: Binding(
                         get: { Prefs.fundo },
                         set: { Prefs.fundo = $0; Aparencia.aplicarTodos() })) {
-                        Text("Vidro").tag(Fundo.vidro)
-                        Text("Sólido").tag(Fundo.solido)
+                        Text(T("Vidro")).tag(Fundo.vidro)
+                        Text(T("Sólido")).tag(Fundo.solido)
                     }
-                    Picker("Cor do fundo", selection: Binding(
+                    Picker(T("Cor do fundo"), selection: Binding(
                         get: { Prefs.corFundo },
                         set: { Prefs.corFundo = $0; Aparencia.aplicarTodos() })) {
-                        ForEach(CoresProntas.fundo, id: \.hex) { Text($0.nome).tag($0.hex) }
+                        ForEach(CoresProntas.fundo, id: \.hex) { Text(T($0.nome)).tag($0.hex) }
                     }
-                    Button("Outra cor de fundo…") {
+                    Button(T("Outra cor…")) {
                         SeletorCor.shared.abrir(Prefs.corFundo) { Prefs.corFundo = $0; Aparencia.aplicarTodos() }
                     }
                     Divider()
-                    Picker("Destaque", selection: Binding(
+                    Picker(T("Destaque"), selection: Binding(
                         get: { Prefs.destaque },
                         set: { Prefs.destaque = $0 })) {
-                        Text("Cor do espaço").tag("")
-                        ForEach(Theme.palette, id: \.hex) { Text($0.name).tag($0.hex) }
+                        Text(T("Cor do espaço")).tag("")
+                        ForEach(Theme.palette, id: \.hex) { Text(T($0.name)).tag($0.hex) }
                     }
-                    Button("Outra cor de destaque…") { SeletorCor.shared.abrir(Prefs.destaque) { Prefs.destaque = $0 } }
+                    Button(T("Outra cor…")) { SeletorCor.shared.abrir(Prefs.destaque) { Prefs.destaque = $0 } }
                     Divider()
-                    Button("Mais opções de cor…") { SettingsWindow.shared.show(.aparencia) }
+                    Button(T("Mais opções de cor…")) { SettingsWindow.shared.show(.aparencia) }
                 }
-                Menu("Memória Leve") {
-                    Picker("Suspender abas após", selection: Binding(
+                Menu(T("Memória Leve")) {
+                    Picker(T("Suspender após"), selection: Binding(
                         get: { MemoriaLeve.shared.config.padrao },
                         set: { MemoriaLeve.shared.config.padrao = $0 })) {
-                        Text("Nunca").tag(0)
+                        Text(T("Nunca")).tag(0)
                         ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
                     }
-                    Toggle("Economia sem suspender", isOn: Binding(
+                    Toggle(T("Economia sem suspender"), isOn: Binding(
                         get: { MemoriaLeve.shared.config.limpeza }, set: { MemoriaLeve.shared.config.limpeza = $0 }))
-                    Toggle("Proteger mídia tocando", isOn: Binding(
+                    Toggle(T("Proteger mídia tocando"), isOn: Binding(
                         get: { MemoriaLeve.shared.config.protegerMidia }, set: { MemoriaLeve.shared.config.protegerMidia = $0 }))
-                    Toggle("Proteger formulários", isOn: Binding(
+                    Toggle(T("Proteger formulários"), isOn: Binding(
                         get: { MemoriaLeve.shared.config.protegerEdicao }, set: { MemoriaLeve.shared.config.protegerEdicao = $0 }))
                     Divider()
-                    Button("Opções da aba atual  \(HotKeys.memoriaPainel.label)") { MemoriaPanelController.shared.show() }
-                    Button("Suspender abas salvas abertas") { state.suspendAllSaved() }
+                    Button(T("Opções da aba atual") + "  " + HotKeys.memoriaPainel.label) { MemoriaPanelController.shared.show() }
+                    Button(T("Suspender abas salvas abertas")) { state.suspendAllSaved() }
                     Divider()
-                    Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show(.memoria) }
+                    Button(T("Ajustes da Memória Leve…")) { SettingsWindow.shared.show(.memoria) }
                 }
                 Divider()
-                Button("Importar backup…") { state.importBackup() }
-                Button("Exportar biblioteca…") { state.exportLibrary() }
+                Button(T("Importar backup…")) { state.importBackup() }
+                Button(T("Exportar biblioteca…")) { state.exportLibrary() }
                 Divider()
-                Button("Sair da Beira") { NSApp.terminate(nil) }
+                Button(T("Sair")) { NSApp.terminate(nil) }
             } label: {
                 Image(systemName: "gearshape").font(.system(size: 14)).frame(width: 28, height: 28)
             }
@@ -151,7 +151,7 @@ struct SidebarView: View {
                 ForEach(store.library.spaces) { SpaceDot(space: $0) }
             }
             Spacer(minLength: 4)
-            IconButton("square.and.arrow.down", size: 14, help: "Abrir Downloads") { state.openDownloads() }
+            IconButton("square.and.arrow.down", size: 14, help: T("Abrir Downloads")) { state.openDownloads() }
         }
         .padding(.horizontal, 6).frame(height: 44)
     }
@@ -159,7 +159,7 @@ struct SidebarView: View {
     private func saveDropped(_ urls: [URL]) -> Bool {
         var ok = false
         for u in urls where store.save(title: u.host ?? u.absoluteString, url: u.absoluteString) != nil { ok = true }
-        if ok { state.show("Salvo em \(store.active.name)") }
+        if ok { state.show(T("Salvo em %1", store.active.name)) }
         return ok
     }
 }
@@ -179,7 +179,7 @@ struct AddressPill: View {
                 Text(host.replacingOccurrences(of: "www.", with: "")).font(.system(size: 14, weight: .medium)).lineLimit(1).truncationMode(.middle)
             } else {
                 Image(systemName: "magnifyingglass").font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)
-                Text("Buscar ou digitar endereço").font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(1)
+                Text(T("Buscar ou digitar endereço")).font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 0)
             if url != nil && hover {
@@ -188,7 +188,7 @@ struct AddressPill: View {
                         .frame(width: 20, height: 20)
                         .background(Theme.fill(.hover, cs), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                 }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help("Copiar link (\(HotKeys.smartCopy.label))")
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Copiar link") + " (\(HotKeys.smartCopy.label))")
             }
         }
         .padding(.leading, 12).padding(.trailing, 6).frame(height: 38)
@@ -196,7 +196,7 @@ struct AddressPill: View {
         .contentShape(Rectangle())
         .onHover { hover = $0 }
         .onTapGesture { CommandPanelController.shared.show() }
-        .help("Buscar salvos e abas, ou abrir um endereço")
+        .help(T("Buscar salvos e abas, ou digitar um endereço"))
     }
 }
 
@@ -276,8 +276,8 @@ struct SpaceTitle: View {
             }
             Spacer(minLength: 0)
             if hover {
-                IconButton("folder.badge.plus", size: 11, help: "Nova pasta") {
-                    let f = store.addFolder(name: "Nova pasta"); state.editingID = f.id
+                IconButton("folder.badge.plus", size: 11, help: T("Nova pasta")) {
+                    let f = store.addFolder(name: T("Nova pasta")); state.editingID = f.id
                 }
             }
         }
@@ -294,17 +294,17 @@ struct SpaceMenu: View {
     @EnvironmentObject var state: AppState
     let space: Space
     var body: some View {
-        Button("Renomear") { state.selectSpace(space.id); state.editingID = space.id }
-        Menu("Cor") {
+        Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
+        Menu(T("Cor")) {
             ForEach(Theme.palette, id: \.hex) { p in
                 Button { store.setSpace(space.id, color: p.hex) } label: {
-                    Label(p.name, systemImage: space.colorHex == p.hex ? "checkmark.circle.fill" : "circle.fill")
+                    Label(T(p.name), systemImage: space.colorHex == p.hex ? "checkmark.circle.fill" : "circle.fill")
                 }
             }
             Divider()
-            Button("Outra cor…") { SeletorCor.shared.abrir(space.colorHex) { store.setSpace(space.id, color: $0) } }
+            Button(T("Outra cor…")) { SeletorCor.shared.abrir(space.colorHex) { store.setSpace(space.id, color: $0) } }
         }
-        Menu("Ícone") {
+        Menu(T("Ícone")) {
             ForEach(Theme.emojis, id: \.self) { e in
                 Button(e) { store.setSpace(space.id, symbol: e) }
             }
@@ -313,10 +313,10 @@ struct SpaceMenu: View {
                 Button { store.setSpace(space.id, symbol: s) } label: { Label(s, systemImage: s) }
             }
         }
-        Button("Nova pasta") { state.selectSpace(space.id); let f = store.addFolder(name: "Nova pasta"); state.editingID = f.id }
+        Button(T("Nova pasta")) { state.selectSpace(space.id); let f = store.addFolder(name: T("Nova pasta")); state.editingID = f.id }
         if store.library.spaces.count > 1 {
             Divider()
-            Button("Apagar espaço", role: .destructive) { withAnimation(Theme.spring) { store.deleteSpace(space.id) } }
+            Button(T("Apagar espaço"), role: .destructive) { withAnimation(Theme.spring) { store.deleteSpace(space.id) } }
         }
     }
 }
@@ -348,7 +348,7 @@ struct SpaceDot: View {
             .dropDestination(for: String.self) { items, _ in
                 let ids = items.compactMap(UUID.init(uuidString:))
                 ids.forEach { store.moveLink($0, toSpace: space.id) }
-                if !ids.isEmpty { state.show("Movido para \(space.name)") }
+                if !ids.isEmpty { state.show(T("Movido para %1", space.name)) }
                 return !ids.isEmpty
             }
     }
@@ -367,7 +367,7 @@ struct NewTabRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "plus").font(.system(size: 13, weight: .regular)).frame(width: 18)
-            Text("Nova aba").font(.system(size: 13.5))
+            Text(T("Nova aba")).font(.system(size: 13.5))
             Spacer(minLength: 0)
         }
         .foregroundStyle(.secondary)
@@ -383,10 +383,10 @@ struct LiveTabsList: View {
     var body: some View {
         if !Prefs.liveTabs {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Veja aqui as abas abertas").font(.system(size: 12, weight: .semibold))
-                Text("Safari, Chrome, Brave, Edge, Vivaldi e Arc. O macOS pede permissão uma vez por navegador.")
+                Text(T("Veja aqui as abas abertas")).font(.system(size: 12, weight: .semibold))
+                Text(T("O macOS pede permissão uma vez por navegador."))
                     .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                Button("Ativar") { state.setLiveTabs(true) }
+                Button(T("Ativar")) { state.setLiveTabs(true) }
                     .buttonStyle(.plain).font(.system(size: 11.5, weight: .semibold))
                     .padding(.horizontal, 12).padding(.vertical, 5)
                     .background(Theme.fill(.selected, cs), in: Capsule())
@@ -427,11 +427,11 @@ struct FolderNode: View {
             .onTapGesture { withAnimation(Theme.spring) { store.toggleFolder(folder.id) } }
             .dropDestination(for: String.self) { items, _ in drop(items) } isTargeted: { targeted = $0 }
             .contextMenu {
-                Button("Renomear") { state.editingID = folder.id }
-                Button("Nova subpasta") { let f = store.addFolder(name: "Nova pasta", parent: folder.id); state.editingID = f.id }
-                Button("Abrir todos os links") { store.links(in: folder.id).forEach(state.open) }
+                Button(T("Renomear")) { state.editingID = folder.id }
+                Button(T("Nova subpasta")) { let f = store.addFolder(name: T("Nova pasta"), parent: folder.id); state.editingID = f.id }
+                Button(T("Abrir todos os links")) { store.links(in: folder.id).forEach(state.open) }
                 Divider()
-                Button("Apagar pasta (links vão para a lixeira)", role: .destructive) { store.deleteFolder(folder.id) }
+                Button(T("Apagar pasta (links vão para a lixeira)"), role: .destructive) { store.deleteFolder(folder.id) }
             }
 
             if !folder.collapsed {
@@ -489,12 +489,12 @@ struct LinkRow: View {
                         .frame(width: 20, height: 20)
                         .background(Theme.fill(.hover, cs), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                 }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help("Suspender: fecha no navegador e mantém salva")
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Suspender"))
             }
         }
         .surfaceRow(selected: front)
         .onHover { hover = $0 }
-        .help(open ? link.url : "Suspensa · \(link.url)")
+        .help(open ? link.url : T("Suspensa") + " · \(link.url)")
         .onTapGesture { state.activate(link) }
         .draggable(link.id.uuidString)
         .contextMenu { LinkMenu(link: link) }
@@ -506,26 +506,26 @@ struct LinkMenu: View {
     @EnvironmentObject var state: AppState
     let link: Link
     var body: some View {
-        Button("Abrir") { state.activate(link) }
+        Button(T("Abrir")) { state.activate(link) }
         if !state.liveMatches(link).isEmpty {
-            Button("Suspender (libera memória)") { state.suspend(link) }
+            Button(T("Suspender")) { state.suspend(link) }
         }
         MemoriaMenu(url: state.liveMatches(link).first?.url ?? link.url, tab: state.liveMatches(link).first)
-        Button("Copiar link") { state.copy(link) }
-        Button(link.pinned ? "Remover dos favoritos" : "Adicionar aos favoritos") {
+        Button(T("Copiar link")) { state.copy(link) }
+        Button(link.pinned ? T("Remover dos favoritos") : T("Adicionar aos favoritos")) {
             withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
         }
-        Menu("Mover para") {
-            Button("Sem pasta") { store.update(link.id) { $0.folderID = nil; $0.pinned = false } }
+        Menu(T("Mover para")) {
+            Button(T("Sem pasta")) { store.update(link.id) { $0.folderID = nil; $0.pinned = false } }
             ForEach(store.active.folders) { f in
                 Button(f.name) { store.update(link.id) { $0.folderID = f.id; $0.pinned = false } }
             }
         }
-        Button("Renomear") { state.editingID = link.id }
-        Button("Subir") { withAnimation(Theme.spring) { store.move(link.id, by: -1) } }
-        Button("Descer") { withAnimation(Theme.spring) { store.move(link.id, by: 1) } }
+        Button(T("Renomear")) { state.editingID = link.id }
+        Button(T("Subir")) { withAnimation(Theme.spring) { store.move(link.id, by: -1) } }
+        Button(T("Descer")) { withAnimation(Theme.spring) { store.move(link.id, by: 1) } }
         Divider()
-        Button("Mover para a lixeira", role: .destructive) { withAnimation(Theme.spring) { store.trash(link.id) } }
+        Button(T("Mover para a lixeira"), role: .destructive) { withAnimation(Theme.spring) { store.trash(link.id) } }
     }
 }
 
@@ -548,9 +548,9 @@ struct TabRow: View {
             }
             if hover || isFront {
                 Button {
-                    if store.save(title: tab.title, url: tab.url) != nil { state.show("Salvo em \(store.active.name)") }
+                    if store.save(title: tab.title, url: tab.url) != nil { state.show(T("Salvo em %1", store.active.name)) }
                 } label: { Image(systemName: "pin").font(.system(size: 10.5, weight: .medium)) }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help("Salvar no espaço").opacity(hover ? 1 : 0)
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Salvar no espaço")).opacity(hover ? 1 : 0)
                 Button {
                     BrowserBridge.close(tab)
                     state.liveTabs.removeAll { $0.id == tab.id }
@@ -559,7 +559,7 @@ struct TabRow: View {
                     Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
                         .frame(width: 18, height: 18).background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                 }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help("Fechar aba")
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba"))
             }
         }
         .surfaceRow(selected: isFront)
@@ -567,17 +567,17 @@ struct TabRow: View {
         .help(tab.url)
         .onTapGesture { BrowserBridge.focus(tab) }
         .contextMenu {
-            Button("Salvar no espaço") { _ = store.save(title: tab.title, url: tab.url) }
-            Button("Salvar e suspender") {
+            Button(T("Salvar no espaço")) { _ = store.save(title: tab.title, url: tab.url) }
+            Button(T("Salvar e suspender")) {
                 if store.save(title: tab.title, url: tab.url) != nil {
                     BrowserBridge.closeTabs(tab.browser, urls: [tab.url])
-                    state.show("Salva e suspensa")
+                    state.show(T("Salva e suspensa"))
                 }
             }
-            Button("Adicionar aos favoritos") { _ = store.save(title: tab.title, url: tab.url, pinned: true) }
+            Button(T("Adicionar aos favoritos")) { _ = store.save(title: tab.title, url: tab.url, pinned: true) }
             if tab.url.hasPrefix("http") { MemoriaMenu(url: tab.url, tab: tab) }
             Divider()
-            Button("Fechar aba") { BrowserBridge.close(tab) }
+            Button(T("Fechar aba")) { BrowserBridge.close(tab) }
         }
         .draggable(URL(string: tab.url) ?? URL(string: "about:blank")!)
     }
@@ -596,20 +596,20 @@ struct ParkedRow: View {
             Text(link.title).font(.system(size: 13)).lineLimit(1).foregroundStyle(.secondary)
             Spacer(minLength: 0)
             if hover {
-                IconButton("xmark", size: 9, help: "Descartar") { withAnimation(Theme.spring) { store.unpark(link.id) } }
+                IconButton("xmark", size: 9, help: T("Descartar")) { withAnimation(Theme.spring) { store.unpark(link.id) } }
             } else {
                 Text("💤").font(.system(size: 10)).opacity(0.7)
             }
         }
         .surfaceRow()
         .onHover { hover = $0 }
-        .help("Suspensa · \(link.url)")
+        .help(T("Suspensa") + " · \(link.url)")
         .onTapGesture { state.reopen(link) }
         .contextMenu {
-            Button("Reabrir") { state.reopen(link) }
-            Button("Salvar no espaço") { store.unpark(link.id); _ = store.save(title: link.title, url: link.url) }
+            Button(T("Reabrir")) { state.reopen(link) }
+            Button(T("Salvar no espaço")) { store.unpark(link.id); _ = store.save(title: link.title, url: link.url) }
             MemoriaMenu(url: link.url)
-            Button("Descartar", role: .destructive) { store.unpark(link.id) }
+            Button(T("Descartar"), role: .destructive) { store.unpark(link.id) }
         }
     }
 }
@@ -620,19 +620,19 @@ struct TrashView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack {
-                Text("Lixeira").font(.system(size: 12, weight: .semibold)).foregroundStyle(.secondary)
+                Text(T("Lixeira")).font(.system(size: 12, weight: .semibold)).foregroundStyle(.secondary)
                 Spacer()
-                Button("Esvaziar") { store.emptyTrash() }.disabled(store.trashed.isEmpty)
+                Button(T("Esvaziar")) { store.emptyTrash() }.disabled(store.trashed.isEmpty)
                     .buttonStyle(.plain).font(.system(size: 11, weight: .medium)).foregroundStyle(.red)
             }
             .padding(.horizontal, 10).frame(height: 30)
-            Text("Itens apagados ficam aqui por 30 dias.").font(.system(size: 11)).foregroundStyle(.tertiary).padding(.horizontal, 10)
+            Text(T("Itens apagados ficam aqui por 30 dias.")).font(.system(size: 11)).foregroundStyle(.tertiary).padding(.horizontal, 10)
             ForEach(store.trashed) { l in
                 HStack(spacing: 10) {
                     Favicon(url: l.url, size: 16)
                     Text(l.title).font(.system(size: 13)).lineLimit(1).foregroundStyle(.secondary)
                     Spacer(minLength: 0)
-                    IconButton("arrow.uturn.backward", size: 10, help: "Restaurar") { store.restore(l.id) }
+                    IconButton("arrow.uturn.backward", size: 10, help: T("Restaurar")) { store.restore(l.id) }
                 }.surfaceRow()
             }
         }
@@ -643,8 +643,8 @@ struct EmptyHint: View {
     @Environment(\.colorScheme) private var cs
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Espaço vazio").font(.system(size: 12, weight: .semibold))
-            Text("Arraste um link para cá ou pressione \(HotKeys.smartSave.label) com uma página aberta.")
+            Text(T("Espaço vazio")).font(.system(size: 12, weight: .semibold))
+            Text(T("Arraste um link para cá ou pressione %1 com uma página aberta.", HotKeys.smartSave.label))
                 .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         .padding(12).frame(maxWidth: .infinity, alignment: .leading)

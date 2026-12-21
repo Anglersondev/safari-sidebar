@@ -48,7 +48,7 @@ func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, material: NSVis
     tinta.autoresizingMask = [.width, .height]
     glass.addSubview(tinta)
 
-    let host = NSHostingView(rootView: content())
+    let host = NSHostingView(rootView: content().noIdioma())
     // Quem manda no tamanho é o painel. Sem isto a largura da barra aberta vira o mínimo da janela
     // e a barrinha recolhida fica com um espaço preto ao lado.
     host.sizingOptions = []

@@ -43,9 +43,9 @@ enum ModoBarra: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var nome: String {
         switch self {
-        case .aberta: "Sempre aberta"
-        case .mouse: "Abre ao passar o mouse"
-        case .recolhida: "Fixa recolhida"
+        case .aberta: T("Sempre aberta")
+        case .mouse: T("Abre ao passar o mouse")
+        case .recolhida: T("Fixa recolhida")
         }
     }
 }
@@ -57,6 +57,7 @@ final class AppState: ObservableObject {
 
     @Published var liveTabs: [LiveTab] = []
     @Published var toast: String?
+    @Published var idioma = Idioma.codigo
     @Published var editingID: UUID?
     @Published var filter = ""
     /// +1 quando o próximo espaço entra pela direita, -1 pela esquerda (direção da transição).
@@ -140,7 +141,7 @@ final class AppState: ObservableObject {
         let urls = Set(liveMatches(link).map(\.url))
         guard !urls.isEmpty else { return }
         suspend(urls: urls, in: Browser.running)
-        show("Aba suspensa · memória liberada")
+        show(T("Aba suspensa · memória liberada"))
     }
 
     /// Reabre uma aba suspensa (não salva) e a tira da lista.
@@ -153,7 +154,7 @@ final class AppState: ObservableObject {
 
     /// Suspende uma aba aberta qualquer (fica guardada na barra).
     func suspend(tab: LiveTab) {
-        Task { await MemoriaLeve.shared.executar(tab, modo: .susp, manual: true); show("Aba suspensa · memória liberada") }
+        Task { await MemoriaLeve.shared.executar(tab, modo: .susp, manual: true); show(T("Aba suspensa · memória liberada")) }
     }
 
     func suspendAllSaved() {
@@ -161,9 +162,9 @@ final class AppState: ObservableObject {
         Task {
             let all = await BrowserBridge.liveTabs(Browser.running)
             let urls = Set(all.filter { saved.contains($0.url.urlKey) && !($0.active && $0.window == 1) }.map(\.url))
-            guard !urls.isEmpty else { return show("Nenhuma aba salva aberta para suspender") }
+            guard !urls.isEmpty else { return show(T("Nenhuma aba salva aberta para suspender")) }
             suspend(urls: urls, in: Browser.running)
-            show("\(urls.count) abas suspensas")
+            show(T("Abas suspensas: %1", urls.count))
         }
     }
 
@@ -195,7 +196,7 @@ final class AppState: ObservableObject {
     }
 
     func newSpace() {
-        let s = store.addSpace(name: "Espaço \(store.library.spaces.count + 1)")
+        let s = store.addSpace(name: T("Espaço %1", store.library.spaces.count + 1))
         selectSpace(s.id)
         editingID = s.id
     }
@@ -214,31 +215,31 @@ final class AppState: ObservableObject {
     }
 
     func smartSave() {
-        guard let b = BrowserBridge.preferred else { return show("Abra um navegador para salvar a página") }
+        guard let b = BrowserBridge.preferred else { return show(T("Abra um navegador para salvar a página")) }
         Task {
-            guard let tab = await BrowserBridge.currentTab(b) else { return show("Não consegui ler a aba do \(b.name)") }
-            if store.save(title: tab.title, url: tab.url) != nil { show("Salvo em \(store.active.name)") }
+            guard let tab = await BrowserBridge.currentTab(b) else { return show(T("Não consegui ler a aba do %1", b.name)) }
+            if store.save(title: tab.title, url: tab.url) != nil { show(T("Salvo em %1", store.active.name)) }
         }
     }
 
     func smartCopy() {
-        guard let b = BrowserBridge.preferred else { return show("Nenhum navegador aberto") }
+        guard let b = BrowserBridge.preferred else { return show(T("Nenhum navegador aberto")) }
         Task {
-            guard let tab = await BrowserBridge.currentTab(b) else { return show("Não consegui ler a aba do \(b.name)") }
+            guard let tab = await BrowserBridge.currentTab(b) else { return show(T("Não consegui ler a aba do %1", b.name)) }
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(tab.url, forType: .string)
-            show("Link copiado")
+            show(T("Link copiado"))
         }
     }
 
     func saveAllTabs() {
-        guard let b = BrowserBridge.preferred else { return show("Nenhum navegador aberto") }
+        guard let b = BrowserBridge.preferred else { return show(T("Nenhum navegador aberto")) }
         Task {
             let tabs = await BrowserBridge.liveTabs([b])
-            guard !tabs.isEmpty else { return show("Nenhuma aba encontrada") }
-            let f = DateFormatter(); f.dateFormat = "d MMM, HH:mm"
-            let n = store.saveAll(tabs, folderName: "Abas de \(f.string(from: Date()))")
-            show("\(n) abas salvas numa pasta nova")
+            guard !tabs.isEmpty else { return show(T("Nenhuma aba encontrada")) }
+            let f = DateFormatter(); f.locale = Idioma.locale; f.setLocalizedDateFormatFromTemplate("dMMMjmm")
+            let n = store.saveAll(tabs, folderName: T("Abas de %1", f.string(from: Date())))
+            show(T("Abas salvas numa pasta nova: %1", n))
         }
     }
 
@@ -247,7 +248,7 @@ final class AppState: ObservableObject {
         Task {
             let ok = await BrowserBridge.navigate(b, nav)
             if !ok && b.isSafari && nav != .reload {
-                show("No Safari: Desenvolvedor > Permitir JavaScript dos Eventos Apple")
+                show(T("Depois, em {desenvolvedor}, marque “{eventos}”."))
             }
             try? await Task.sleep(for: .milliseconds(400))
             await refreshTabs()
@@ -262,7 +263,7 @@ final class AppState: ObservableObject {
         guard let url = activeURL else { return smartCopy() }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(url, forType: .string)
-        show("Link copiado")
+        show(T("Link copiado"))
     }
 
     func open(_ link: Link) {
@@ -279,7 +280,7 @@ final class AppState: ObservableObject {
     func copy(_ link: Link) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(link.url, forType: .string)
-        show("Link copiado")
+        show(T("Link copiado"))
     }
 
     // MARK: Arquivos
@@ -287,26 +288,26 @@ final class AppState: ObservableObject {
     func importBackup() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.json, UTType(filenameExtension: "ssb") ?? .data]
-        panel.message = "Escolha um backup .ssb ou um JSON exportado pela Beira"
+        panel.message = T("Escolha um backup .ssb ou um JSON exportado pela {app}")
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        do { show("\(try store.importFile(url)) links importados") } catch { show("Arquivo não reconhecido") }
+        do { show(T("Links importados: %1", try store.importFile(url))) } catch { show(T("Arquivo não reconhecido")) }
     }
 
     func exportLibrary() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "Beira.json"
+        panel.nameFieldStringValue = Idioma.app + ".json"
         panel.allowedContentTypes = [.json]
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        do { try store.exportJSON(to: url); show("Biblioteca exportada") } catch { show("Falha ao exportar") }
+        do { try store.exportJSON(to: url); show(T("Biblioteca exportada")) } catch { show(T("Falha ao exportar")) }
     }
 
     var launchAtLogin: Bool {
         get { SMAppService.mainApp.status == .enabled }
         set {
             do { newValue ? try SMAppService.mainApp.register() : try SMAppService.mainApp.unregister() }
-            catch { show("Não consegui mudar o início automático") }
+            catch { show(T("Não consegui mudar o início automático")) }
             objectWillChange.send()
         }
     }

@@ -1,0 +1,309 @@
+General
+Sidebar
+Appearance
+Light Memory
+Shortcuts
+Permissions
+{app} Settings
+On
+Off
+Startup
+Open when the Mac starts
+{app} is ready next to your browser.
+Show open browser tabs
+Mirrors tabs in the sidebar. Closing in {app} closes in the browser.
+
+Your data
+No telemetry. Everything stays on this Mac.
+Saved tabs and settings
+Show in Finder
+Library
+Import…
+Export…
+Language
+Automatic (Mac language)
+
+How the sidebar looks
+Mode
+Always open
+Opens on hover
+Pinned collapsed
+Pinned collapsed doesn’t open on hover: only with the bottom button or %1.
+When to show
+When the pointer touches the edge
+Only with the shortcut
+Always visible
+Position
+Attached to the browser
+At the screen edge
+Side
+Left
+Right
+Open sidebar size
+Width
+
+Browser
+Cover Safari’s vertical tabs
+Follows the width of Safari’s tabs through Accessibility.
+Without Accessibility, set the width by hand.
+Width of Safari’s tabs
+Make room by pushing the window
+The browser window moves aside so nothing is hidden underneath.
+Show in full screen
+Off: hides in any full screen. On: hides only for video.
+
+Background
+Material
+Glass shows what’s behind. Solid is a flat color.
+Glass
+Solid
+Background color
+Pick a preset or any color.
+Custom
+Color intensity
+Space color
+Accent
+Colors
+Default colors
+Restore
+
+System
+Graphite
+Midnight blue
+Coffee
+Forest
+Sand
+Mist
+Blue
+Lilac
+Pink
+Coral
+Amber
+Green
+Aqua
+
+Memory saving
+Save on every site, without suspending
+Clears what background tabs aren’t using.
+Saving strength
+Low
+Medium
+High
+Clears media after 45 s.
+After 10 s, includes responsive images and muted videos.
+After 5 s, may interrupt replies, connections and saves.
+Suspend tabs
+Suspend in the background after
+Closes the tab in the browser and keeps it in the sidebar to reopen at the same position.
+Suspend after
+Never
+Protect playing media
+Doesn’t suspend while audio or video is playing.
+Protect forms
+Doesn’t suspend with an edited form or a field in use.
+Settings per site: %1.
+
+Never touch (exceptions)
+Never cleared or suspended. Good for music, video and calls.
+Always High saving (heavy sites)
+Get the strongest saving while in the background.
+Add a site, e.g. netflix.com
+Add
+Add the site open now: %1
+Remove %1
+That doesn’t look like a site. Write it like this: netflix.com
+Already in the list.
+
+Keyboard shortcuts
+Show or collapse the sidebar
+Command Panel
+Save the current tab
+Copy the current link
+Save all tabs
+Light Memory panel
+Suspend the tab now
+Open pinned item (sidebar focused)
+
+Allowed: %1 of 3. Everything stays on this Mac.
+Control %1
+Mirrors, switches, closes and saves tabs.
+Allowed
+Allow
+Open Settings
+In {automacao}, turn on %1 under {app}.
+Open %1 to allow it.
+Measures Safari’s tabs so the slim bar fits exactly.
+If {app} is already on there, turn it off and on again.
+Lets Light Memory save memory inside pages.
+Test
+In Safari’s settings, under {avancado}, check “{recursos}”.
+Then, under {desenvolvedor}, check “{eventos}”.
+Open a site and click Test.
+In the View › Developer menu, check “{eventos}”.
+Still off in %1.
+Open a site in %1 and test again.
+Allow control of %1 first.
+Ask for all that are missing
+
+{app} appears next to your browser. %1 shows and hides it.
+Show sidebar
+Import backup…
+Export library…
+Settings…
+Permissions…
+Quit
+Choose an .ssb backup or a JSON exported by {app}
+Links imported: %1
+File not recognized
+Library exported
+Couldn’t export
+Couldn’t change automatic startup
+
+Saved to %1
+Moved to %1
+Link copied
+Tab suspended · memory freed
+Tabs suspended: %1
+Tabs saved in a new folder: %1
+Tabs from %1
+Space %1
+No saved tabs open to suspend
+No tabs found
+No tab in focus
+No browser open
+Open a browser to save the page
+Couldn’t read the tab in %1
+
+Search saved items and tabs, or type an address
+Search or type an address
+Open %1
+Search the web for “%1”
+open
+navigate
+close
+Pinned
+Saved
+Action
+Open the full sidebar
+Hide sidebar (%1)
+Back
+Forward
+Reload
+Open Downloads
+Copy link
+
+New space
+New folder
+New subfolder
+New tab
+Rename
+Color
+Other color…
+Icon
+Delete space
+Delete folder (links go to the trash)
+Open all links
+No folder
+Move to
+Move up
+Move down
+Open
+Add to favorites
+Remove from favorites
+Save to space
+Save and suspend
+Saved and suspended
+Close tab
+Reopen
+Discard
+Suspended
+
+Trash
+Close trash
+Move to trash
+Empty
+Deleted items stay here for 30 days.
+Empty space
+Drag a link here or press %1 with a page open.
+See your open tabs here
+macOS asks for permission once per browser.
+Turn on
+Personal
+Imported
+More color options…
+Suspend open saved tabs
+Current tab options
+Light Memory settings…
+
+This site is an exception: it’s never cleared or suspended.
+Remove from exceptions
+This page
+Never suspend
+Never suspend this site
+Automatic paused on this site
+Automatic turned on for this site
+Automatic on this site
+Saving only, no suspending
+Saving without suspending
+Turned off in Settings › Light Memory.
+Suspends after %1 in the background
+Reloads after %1 in the background
+Suspend or reload after
+Default
+Off
+Custom…
+Apply
+Choose between 10 seconds and 35,791 minutes. To disable, use Off.
+When it’s time
+Suspend
+Applies to
+This site
+Only this tab
+Suspend now
+Reload now
+Free memory now
+Restore items
+Closed · opens with a click in the sidebar
+Light Memory for this tab
+Open a page in the browser to adjust its saving.
+
+To clear media and protect forms, turn on “{eventos}” in the browser’s settings.
+Applied only to this tab.
+Preference applied to this site.
+Postponed: without “{eventos}” I can’t check media and forms.
+Postponed: %1.
+field or frame in use
+possible unsaved edit
+media playing
+Suspended at %1.
+Reloaded at %1.
+Detected: %1.
+You may lose changes or interrupt playback. Continue?
+Continue
+Cancel
+Items restored.
+Use Restore items to bring them back.
+Images: %1 · videos: %2 · external frames: %3
+Network limiting is partial or unavailable on this site.
+
+{app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
+{app} Installer
+{app} needs macOS 14 or later.
+About to install {app} %1 in %2.
+A local signature, only for this Mac, is also created so it won’t forget the permissions after each update.
+Press Enter to continue, or close this window to cancel.
+Local signature ready
+App signed
+{app} installed in %1
+Old permissions were cleared. The Mac will ask again.
+Permissions kept
+Done. {app} is open and will ask for the permissions, one at a time.
+Done. {app} updated.
+Couldn’t sign the app.
+No permission to write to %1.
+Uninstall {app}
+To also delete saved tabs and settings, type 1 and Enter. To keep them, just press Enter.
+App moved to the Trash
+Saved tabs and settings kept
+Saved tabs and settings moved to the Trash
+Done.

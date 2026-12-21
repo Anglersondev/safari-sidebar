@@ -1,0 +1,309 @@
+Geral
+Barra lateral
+Aparência
+Memória Leve
+Atalhos
+Permissões
+Ajustes da {app}
+Ativado
+Desativado
+Início
+Abrir ao ligar o Mac
+A {app} já fica pronta ao lado do navegador.
+Mostrar as abas abertas do navegador
+Espelha as abas na barra. Fechar na {app} fecha no navegador.
+
+Seus dados
+Sem telemetria. Tudo fica neste Mac.
+Abas salvas e ajustes
+Mostrar no Finder
+Biblioteca
+Importar…
+Exportar…
+Idioma
+Automático (idioma do Mac)
+
+Como a barra fica
+Modo
+Sempre aberta
+Abre ao passar o mouse
+Fixa recolhida
+Fixa recolhida não abre com o mouse: só pelo botão de baixo ou por %1.
+Quando mostrar
+Ao encostar o mouse na borda
+Só pelo atalho
+Sempre visível
+Posição
+Grudada no navegador
+Na borda da tela
+Lado
+Esquerda
+Direita
+Tamanho da barra aberta
+Largura
+
+Navegador
+Tampar as abas verticais do Safari
+Acompanha a largura das abas do Safari pela Acessibilidade.
+Sem a Acessibilidade, acerte a largura à mão.
+Largura das abas do Safari
+Abrir espaço empurrando a janela
+A janela do navegador anda para o lado e nada fica por baixo.
+Aparecer em tela cheia
+Desligado, some em qualquer tela cheia. Ligado, some só no vídeo.
+
+Fundo
+Material
+Vidro deixa ver o que está atrás. Sólido é uma cor lisa.
+Vidro
+Sólido
+Cor do fundo
+Escolha uma pronta ou qualquer cor.
+Personalizada
+Intensidade da cor
+Cor do espaço
+Destaque
+Cores
+Cores padrão
+Restaurar
+
+Do sistema
+Grafite
+Azul-noite
+Café
+Floresta
+Areia
+Névoa
+Azul
+Lilás
+Rosa
+Coral
+Âmbar
+Verde
+Água
+
+Economia de memória
+Economizar em todo site, sem suspender
+Limpa o que as abas em segundo plano não estão usando.
+Força da economia
+Baixo
+Médio
+Alto
+Limpa mídia após 45 s.
+Após 10 s, inclui imagens responsivas e vídeos mudos.
+Após 5 s, pode interromper respostas, conexões e salvamentos.
+Suspender abas
+Suspender em segundo plano após
+Fecha a aba no navegador e a deixa na barra para reabrir na mesma posição.
+Suspender após
+Nunca
+Proteger mídia tocando
+Não suspende enquanto toca som ou vídeo.
+Proteger formulários
+Não suspende com formulário editado ou campo em uso.
+Ajustes por site: %1.
+
+Nunca mexer (exceções)
+Nunca são limpos nem suspensos. Bom para música, vídeo e chamadas.
+Economia Alta sempre (sites pesados)
+Recebem a economia mais forte quando ficam em segundo plano.
+Adicionar site, ex.: netflix.com
+Adicionar
+Adicionar o site aberto agora: %1
+Remover %1
+Não reconheci um site. Escreva assim: netflix.com
+Já está na lista.
+
+Atalhos do teclado
+Mostrar ou recolher a barra
+Command Panel
+Salvar a aba atual
+Copiar o link atual
+Salvar todas as abas
+Painel Memória Leve
+Suspender a aba agora
+Abrir item fixado (barra em foco)
+
+Liberadas: %1 de 3. Tudo fica só neste Mac.
+Controlar o %1
+Espelha, troca, fecha e salva as abas.
+Liberada
+Permitir
+Abrir Ajustes
+Em {automacao}, ligue o %1 dentro da {app}.
+Abra o %1 para liberar.
+Mede as abas do Safari para a barrinha ficar na medida certa.
+Se a {app} já aparece ligada lá, desligue e ligue de novo.
+Para a Memória Leve economizar dentro das páginas.
+Testar
+Nos ajustes do Safari, em {avancado}, marque “{recursos}”.
+Depois, em {desenvolvedor}, marque “{eventos}”.
+Abra um site e clique em Testar.
+No menu Visualizar › Desenvolvedor, marque “{eventos}”.
+Ainda está desligado no %1.
+Abra um site no %1 e teste de novo.
+Libere primeiro o controle do %1.
+Pedir todas as que faltam
+
+A {app} aparece ao lado do seu navegador. %1 mostra e esconde.
+Mostrar barra lateral
+Importar backup…
+Exportar biblioteca…
+Ajustes…
+Permissões…
+Sair
+Escolha um backup .ssb ou um JSON exportado pela {app}
+Links importados: %1
+Arquivo não reconhecido
+Biblioteca exportada
+Falha ao exportar
+Não consegui mudar o início automático
+
+Salvo em %1
+Movido para %1
+Link copiado
+Aba suspensa · memória liberada
+Abas suspensas: %1
+Abas salvas numa pasta nova: %1
+Abas de %1
+Espaço %1
+Nenhuma aba salva aberta para suspender
+Nenhuma aba encontrada
+Nenhuma aba em foco
+Nenhum navegador aberto
+Abra um navegador para salvar a página
+Não consegui ler a aba do %1
+
+Buscar salvos e abas, ou digitar um endereço
+Buscar ou digitar endereço
+Abrir %1
+Pesquisar “%1” na web
+abrir
+navegar
+fechar
+Fixado
+Salvo
+Ação
+Abrir a barra inteira
+Esconder barra (%1)
+Voltar
+Avançar
+Recarregar
+Abrir Downloads
+Copiar link
+
+Novo espaço
+Nova pasta
+Nova subpasta
+Nova aba
+Renomear
+Cor
+Outra cor…
+Ícone
+Apagar espaço
+Apagar pasta (links vão para a lixeira)
+Abrir todos os links
+Sem pasta
+Mover para
+Subir
+Descer
+Abrir
+Adicionar aos favoritos
+Remover dos favoritos
+Salvar no espaço
+Salvar e suspender
+Salva e suspensa
+Fechar aba
+Reabrir
+Descartar
+Suspensa
+
+Lixeira
+Fechar lixeira
+Mover para a lixeira
+Esvaziar
+Itens apagados ficam aqui por 30 dias.
+Espaço vazio
+Arraste um link para cá ou pressione %1 com uma página aberta.
+Veja aqui as abas abertas
+O macOS pede permissão uma vez por navegador.
+Ativar
+Pessoal
+Importado
+Mais opções de cor…
+Suspender abas salvas abertas
+Opções da aba atual
+Ajustes da Memória Leve…
+
+Este site está nas exceções: não é limpo nem suspenso.
+Remover das exceções
+Esta página
+Nunca suspender
+Nunca suspender este site
+Automático pausado neste site
+Automático ativado neste site
+Automático neste site
+Só economia, sem suspender
+Economia sem suspender
+Desligada nos Ajustes › Memória Leve.
+Suspende após %1 em segundo plano
+Recarrega após %1 em segundo plano
+Suspender ou recarregar após
+Padrão
+Desligado
+Personalizado…
+Aplicar
+Escolha entre 10 segundos e 35.791 minutos. Para desativar, use Desligado.
+Quando chegar a hora
+Suspender
+Vale para
+Este site
+Só esta aba
+Suspender agora
+Recarregar agora
+Liberar memória agora
+Restaurar itens
+Fechada · abre com um clique na barra
+Memória Leve desta aba
+Abra uma página no navegador para ajustar a economia dela.
+
+Para limpar mídia e proteger formulários, ligue “{eventos}” nos ajustes do navegador.
+Aplicado só a esta aba.
+Preferência aplicada a este site.
+Adiada: sem “{eventos}” não consigo conferir mídia e formulários.
+Adiada: %1.
+campo ou quadro em uso
+possível edição não salva
+mídia em reprodução
+Suspensa às %1.
+Recarregada às %1.
+Detectado: %1.
+Você pode perder alterações ou interromper a reprodução. Continuar?
+Continuar
+Cancelar
+Itens restaurados.
+Use Restaurar itens para trazer os itens de volta.
+Imagens: %1 · vídeos: %2 · quadros externos: %3
+Limitação de rede parcial ou indisponível neste site.
+
+A {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
+Instalador da {app}
+A {app} precisa do macOS 14 ou mais novo.
+Vou instalar a {app} %1 em %2.
+Também crio uma assinatura local, só deste Mac, para ele não esquecer as permissões a cada atualização.
+Aperte Enter para continuar, ou feche esta janela para cancelar.
+Assinatura local pronta
+App assinado
+{app} instalada em %1
+As permissões antigas foram apagadas. O Mac vai pedir de novo.
+Permissões mantidas
+Pronto. A {app} abriu e vai pedir as permissões, uma de cada vez.
+Pronto. {app} atualizada.
+Não consegui assinar o app.
+Sem permissão para escrever em %1.
+Desinstalar a {app}
+Para apagar também as abas salvas e os ajustes, digite 1 e Enter. Para manter, aperte só Enter.
+App movido para a Lixeira
+Abas salvas e ajustes mantidos
+Abas salvas e ajustes movidos para a Lixeira
+Pronto.

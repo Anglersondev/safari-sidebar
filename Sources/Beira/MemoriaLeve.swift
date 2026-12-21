@@ -63,8 +63,8 @@ final class MemoriaLeve: ObservableObject {
     static let atrasos = [45, 10, 5]                                  // segundos até a limpeza por nível
     static let tempos = [30, 60, 120, 180, 300, 600, 1200, 1800, 3600]
     static let maximo = 2_147_483                                     // mesmo teto do script (35.791 min)
-    static let ajudaNivel = ["Limpa mídia após 45s.", "Após 10s, inclui imagens responsivas e vídeos mudos.",
-                             "Após 5s, pode interromper respostas, conexões e salvamentos."]
+    static let ajudaNivel = ["Limpa mídia após 45 s.", "Após 10 s, inclui imagens responsivas e vídeos mudos.",
+                             "Após 5 s, pode interromper respostas, conexões e salvamentos."]
 
     @Published var config: MemoriaConfig { didSet { save() } }
     /// Navegadores em que o JavaScript dos Eventos Apple está liberado (nil = ainda não testado).
@@ -116,7 +116,7 @@ final class MemoriaLeve: ObservableObject {
         let nivelAntes = nivel(url)
         if naAba(url) {
             var r = config.abas[url] ?? RegraSite(); mudar(&r); config.abas[url] = r
-            status = "Aplicado só a esta aba."
+            status = T("Aplicado só a esta aba.")
         } else {
             let h = Self.host(url)
             let antes = config.sites[h] ?? RegraSite()
@@ -128,7 +128,7 @@ final class MemoriaLeve: ObservableObject {
                 if r.nivel != antes.nivel { a.nivel = nil }
                 config.abas[url] = a
             }
-            status = "Preferência aplicada a este site."
+            status = T("Preferência aplicada a este site.")
         }
         estados[url]?.agiu = false
         estados[url]?.ocultaDesde = nil
@@ -146,7 +146,7 @@ final class MemoriaLeve: ObservableObject {
     func alternarPausa(_ url: String) {
         let h = Self.host(url)
         var r = config.sites[h] ?? RegraSite(); r.pausa.toggle(); config.sites[h] = r
-        status = r.pausa ? "Automação pausada neste site." : "Automação ativada neste site."
+        status = r.pausa ? T("Automático pausado neste site") : T("Automático ativado neste site")
         reaplicar(url, restaurar: r.pausa)
     }
 
@@ -269,7 +269,7 @@ final class MemoriaLeve: ObservableObject {
             let k = t.url.urlKey
             let salva = Store.shared.library.spaces.flatMap(\.links).contains { !$0.isTrashed && $0.url.urlKey == k }
             if !manual && (!salva || modo == .rec) {
-                resumo[t.url] = "Adiada: sem JavaScript dos Eventos Apple não consigo conferir mídia e formulários."
+                resumo[t.url] = T("Adiada: sem “{eventos}” não consigo conferir mídia e formulários.")
                 return false
             }
         case .ok(let r):
@@ -278,19 +278,19 @@ final class MemoriaLeve: ObservableObject {
             let motivo = partes.first ?? ""
             rolagem = partes.count > 1 ? Int(partes[1]) : nil
             if !motivo.isEmpty {
-                if !manual { resumo[t.url] = "Ação adiada por \(motivo)."; return false }
+                if !manual { resumo[t.url] = T("Adiada: %1.", T(motivo)); return false }
                 if !confirmar(motivo) { return false }
             }
         }
-        let hora = Date().formatted(date: .omitted, time: .shortened)
+        let hora = Date().formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: Idioma.locale))
         switch modo {
         case .susp:
             Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: rolagem)
             BrowserBridge.closeChecked(t)
-            resumo[t.url] = "Suspensa às \(hora)."
+            resumo[t.url] = T("Suspensa às %1.", hora)
         case .rec:
             _ = await js(t, "location.reload();'ok'")
-            resumo[t.url] = "Recarregada às \(hora)."
+            resumo[t.url] = T("Recarregada às %1.", hora)
             estados[t.url]?.limpou = false
             estados[t.url]?.preparado = false
         }
@@ -300,21 +300,33 @@ final class MemoriaLeve: ObservableObject {
 
     private func confirmar(_ motivo: String) -> Bool {
         let a = NSAlert()
-        a.messageText = "Detectei \(motivo)."
-        a.informativeText = "Você pode perder alterações ou interromper a reprodução. Continuar?"
-        a.addButton(withTitle: "Continuar")
-        a.addButton(withTitle: "Cancelar")
+        a.messageText = T("Detectado: %1.", T(motivo))
+        a.informativeText = T("Você pode perder alterações ou interromper a reprodução. Continuar?")
+        a.addButton(withTitle: T("Continuar"))
+        a.addButton(withTitle: T("Cancelar"))
         NSApp.activate(ignoringOtherApps: true)
         return a.runModal() == .alertFirstButtonReturn
     }
 
     func liberar(_ t: LiveTab, nivel: Int) async {
         let js = Self.jsLiberar(nivel: nivel, midia: config.protegerMidia, edicao: config.protegerEdicao)
-        if let r = await self.js(t, js), !r.isEmpty { resumo[t.url] = r }
+        if let r = await self.js(t, js), !r.isEmpty { resumo[t.url] = Self.traduzir(r) }
+    }
+
+    /// O script da página devolve só a chave (e números); o texto sai no idioma do app.
+    static func traduzir(_ r: String) -> String {
+        let p = r.components(separatedBy: "|")
+        switch p[0] {
+        case "adiada" where p.count > 1: return T("Adiada: %1.", T(p[1]))
+        case "limpou" where p.count > 4:
+            let s = T("Imagens: %1 · vídeos: %2 · quadros externos: %3", p[1], p[2], p[3])
+            return p[4].isEmpty ? s : s + ". " + T(p[4])
+        default: return T(r)
+        }
     }
 
     func restaurar(_ t: LiveTab) async {
-        if let r = await js(t, Self.jsRestaurar), !r.isEmpty { resumo[t.url] = r }
+        if let r = await js(t, Self.jsRestaurar), !r.isEmpty { resumo[t.url] = Self.traduzir(r) }
     }
 
     /// Aba da frente do navegador ao lado (para o painel e os atalhos).
@@ -325,15 +337,15 @@ final class MemoriaLeve: ObservableObject {
 
     // Ações numa aba qualquer (opções da folha na linha da aba)
     func suspender(_ t: LiveTab) {
-        Task { if await executar(t, modo: .susp, manual: true) { AppState.shared.show("Aba suspensa · memória liberada") } }
+        Task { if await executar(t, modo: .susp, manual: true) { AppState.shared.show(T("Aba suspensa · memória liberada")) } }
     }
     func recarregar(_ t: LiveTab) { Task { await executar(t, modo: .rec, manual: true) } }
     func liberarAba(_ t: LiveTab) { Task { await liberar(t, nivel: nivel(t.url)) } }
     func restaurarAba(_ t: LiveTab) { Task { await restaurar(t) } }
 
     func suspenderAgora() {
-        guard let t = abaAtual else { return AppState.shared.show("Nenhuma aba em foco") }
-        Task { if await executar(t, modo: .susp, manual: true) { AppState.shared.show("Aba suspensa · memória liberada") } }
+        guard let t = abaAtual else { return AppState.shared.show(T("Nenhuma aba em foco")) }
+        Task { if await executar(t, modo: .susp, manual: true) { AppState.shared.show(T("Aba suspensa · memória liberada")) } }
     }
 
     func recarregarAgora() {
@@ -448,10 +460,10 @@ final class MemoriaLeve: ObservableObject {
         var per=function(h,s){return h===s||h.slice(-(s.length+1))==='.'+s;};
         var grau=\(nivel),forte=grau>=1,max=grau===2&&d.hidden,extra='';
         if(max){var c=S.rede();c.dormir();
-        extra=(c.pronto===3&&c.ativo()===3)?' Última limpeza com limitação de rede e intervalos.':' Limitação de rede parcial ou indisponível neste site.';
+        extra=(c.pronto===3&&c.ativo()===3)?'':'Limitação de rede parcial ou indisponível neste site.';
         if(d.readyState==='complete')try{W.stop();}catch(x){}}
-        else{var imp=S.impedimento(\(midia),\(edicao));if(imp)return 'Limpeza adiada por '+imp+'.';}
-        if(S.mapa.size&&!max)return 'Use Restaurar para trazer os itens de volta.';
+        else{var imp=S.impedimento(\(midia),\(edicao));if(imp)return 'adiada|'+imp;}
+        if(S.mapa.size&&!max)return 'Use Restaurar itens para trazer os itens de volta.';
         var total=max?120:forte?80:40,lista=[],imgs=d.images,min=forte?4096:25600;
         for(var i=Math.min(imgs.length,forte?1600:600)-1;i>=0&&lista.length<total;i--){var img=imgs[i];
         if(S.mapa.has(img)||!img.complete||img.naturalWidth*img.naturalHeight<min||!/^https?:/.test(img.currentSrc||img.src)||img.isContentEditable)continue;
@@ -488,7 +500,7 @@ final class MemoriaLeve: ObservableObject {
         if(!/^https?:$/.test(u.protocol)||u.origin===location.origin)continue;
         if(!max&&!ADS.some(function(s){return per(u.hostname,s);})&&!(forte&&SOC.some(function(s){return per(u.hostname,s);})))continue;
         S.mapa.set(f,{src:f.getAttribute('src')});f.src='about:blank';quadros++;}
-        return 'Às '+new Date().toTimeString().slice(0,5)+' · '+lista.length+' imagens, '+videos+' vídeos e '+quadros+' quadros externos.'+extra;})()
+        return 'limpou|'+lista.length+'|'+videos+'|'+quadros+'|'+extra;})()
         """
     }
 

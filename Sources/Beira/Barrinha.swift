@@ -35,7 +35,7 @@ struct Barrinha: View {
                         .foregroundStyle(Self.cor(cs, escuro: 0xA8A8A8, claro: 0x6E6E6E))
                         .frame(width: 32, height: 28).contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).help("Abrir a barra inteira")
+                .buttonStyle(.plain).help(T("Abrir a barra inteira"))
                 .frame(maxWidth: .infinity).padding(.bottom, 10)
             }
             // A linha que separa a faixa da página é a do próprio Safari, deixada à vista.
@@ -70,6 +70,7 @@ struct RaizDaBarra: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             SidebarView()
+                .environment(\.layoutDirection, Idioma.direcao)
                 .frame(width: state.larguraCheia)
                 .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .opacity(state.mini ? 0 : 1)
@@ -77,16 +78,18 @@ struct RaizDaBarra: View {
             if state.mini {
                 Barrinha().frame(width: state.larguraMini).frame(maxHeight: .infinity).transition(.opacity)
                     .contextMenu {
-                        Picker("Barra lateral", selection: Binding(get: { Prefs.modoBarra }, set: {
+                        Picker(T("Barra lateral"), selection: Binding(get: { Prefs.modoBarra }, set: {
                             Prefs.modoBarra = $0
                             SidebarController.shared.hide(); SidebarController.shared.relayout()
                         })) { ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) } }.pickerStyle(.inline)
-                        Button("Ajustes…") { SettingsWindow.shared.show(.barra) }
+                        Button(T("Ajustes…")) { SettingsWindow.shared.show(.barra) }
                     }
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .clipped()
+        // A barra cresce da esquerda; só o conteúdo segue a direção do idioma.
+        .environment(\.layoutDirection, .leftToRight)
         .animation(.easeOut(duration: 0.12), value: state.mini)
     }
 }

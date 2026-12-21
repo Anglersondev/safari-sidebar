@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 @main
@@ -19,6 +20,7 @@ enum BeiraMain {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
+    private var trocaDeIdioma: AnyCancellable?
 
     func applicationDidFinishLaunching(_ note: Notification) {
         BrowserBridge.startWatching()
@@ -41,12 +43,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hk.register(HotKeys.suspenderAgora) { MemoriaLeve.shared.suspenderAgora() }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: "Beira")
+        statusItem.button?.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: Idioma.app)
         statusItem.menu = buildMenu()
+        trocaDeIdioma = AppState.shared.$idioma.dropFirst().receive(on: RunLoop.main).sink { [weak self] _ in
+            MainActor.assumeIsolated { self?.statusItem.menu = self?.buildMenu() }
+        }
 
         if !UserDefaults.standard.bool(forKey: "welcomed") {
             UserDefaults.standard.set(true, forKey: "welcomed")
-            AppState.shared.show("A Beira aparece ao lado do seu navegador. \(HotKeys.toggleSidebar.label) mostra e esconde.")
+            AppState.shared.show(T("A {app} aparece ao lado do seu navegador. %1 mostra e esconde.", HotKeys.toggleSidebar.label))
         }
     }
 
@@ -58,7 +63,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let items = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems ?? []
             if let link = items.first(where: { $0.name == "url" })?.value {
                 Store.shared.save(title: items.first(where: { $0.name == "title" })?.value ?? link, url: link)
-                AppState.shared.show("Salvo em \(Store.shared.active.name)")
+                AppState.shared.show(T("Salvo em %1", Store.shared.active.name))
             }
         }
     }
@@ -70,18 +75,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.keyEquivalentModifierMask = mods
             m.addItem(item)
         }
-        add("Mostrar barra lateral", "b") { SidebarController.shared.show(focus: true) }
-        add("Command Panel", "k") { CommandPanelController.shared.show() }
+        add(T("Mostrar barra lateral"), "b") { SidebarController.shared.show(focus: true) }
+        add(T("Command Panel"), "k") { CommandPanelController.shared.show() }
         m.addItem(.separator())
-        add("Salvar a aba atual", "s") { AppState.shared.smartSave() }
-        add("Copiar link da aba atual", "c", [.command, .option, .shift]) { AppState.shared.smartCopy() }
-        add("Salvar todas as abas", "t") { AppState.shared.saveAllTabs() }
+        add(T("Salvar a aba atual"), "s") { AppState.shared.smartSave() }
+        add(T("Copiar o link atual"), "c", [.command, .option, .shift]) { AppState.shared.smartCopy() }
+        add(T("Salvar todas as abas"), "t") { AppState.shared.saveAllTabs() }
         m.addItem(.separator())
-        add("Importar backup…") { AppState.shared.importBackup() }
-        add("Exportar biblioteca…") { AppState.shared.exportLibrary() }
-        add("Ajustes…", ",", [.command]) { SettingsWindow.shared.show() }
+        add(T("Importar backup…")) { AppState.shared.importBackup() }
+        add(T("Exportar biblioteca…")) { AppState.shared.exportLibrary() }
+        add(T("Ajustes…"), ",", [.command]) { SettingsWindow.shared.show() }
         m.addItem(.separator())
-        add("Sair", "q", [.command]) { NSApp.terminate(nil) }
+        add(T("Sair"), "q", [.command]) { NSApp.terminate(nil) }
         return m
     }
 }
