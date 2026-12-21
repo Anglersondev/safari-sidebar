@@ -207,6 +207,8 @@ Odstrániť z obľúbených
 Obľúbené
 Potiahnite sem stránku alebo kliknite na +.
 Skryť obľúbené
+Ikony
+Zoznam
 Uložiť do priestoru
 Uložiť a uspať
 Uložené a uspané

@@ -207,6 +207,8 @@ Remove from favorites
 Favorites
 Drag a site here or click +.
 Hide favorites
+Icons
+List
 Save to space
 Save and suspend
 Saved and suspended

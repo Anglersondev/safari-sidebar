@@ -207,6 +207,8 @@ Odstrani iz priljubljenih
 Priljubljene
 Povlecite stran sem ali kliknite +.
 Skrij priljubljene
+Ikone
+Seznam
 Shrani v prostor
 Shrani in zaustavi
 Shranjeno in zaustavljeno

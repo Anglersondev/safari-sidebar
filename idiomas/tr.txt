@@ -207,6 +207,8 @@ Favorilerden kaldır
 Favoriler
 Buraya bir site sürükleyin veya + simgesine tıklayın.
 Favorileri gizle
+Simgeler
+Liste
 Alana kaydet
 Kaydet ve askıya al
 Kaydedildi ve askıya alındı

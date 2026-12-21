@@ -207,6 +207,8 @@ Fjern fra favoritter
 Favoritter
 Træk et websted hertil, eller klik på +.
 Skjul favoritter
+Symboler
+Liste
 Arkiver i område
 Arkiver og sæt på pause
 Arkiveret og på pause

@@ -207,6 +207,8 @@ Hapus dari favorit
 Favorit
 Seret situs ke sini atau klik +.
 Sembunyikan favorit
+Ikon
+Daftar
 Simpan ke ruang
 Simpan dan tangguhkan
 Disimpan dan ditangguhkan

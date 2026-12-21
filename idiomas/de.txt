@@ -207,6 +207,8 @@ Aus Favoriten entfernen
 Favoriten
 Ziehe eine Website hierher oder klicke auf +.
 Favoriten ausblenden
+Symbole
+Liste
 Im Bereich sichern
 Sichern und anhalten
 Gesichert und angehalten

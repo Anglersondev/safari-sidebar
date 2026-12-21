@@ -411,6 +411,7 @@ struct LinkRow: View {
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     let link: Link
+    var altura = Theme.rowHeight
     @Local private var hover = false
     @Local private var folha = false
 
@@ -441,7 +442,7 @@ struct LinkRow: View {
                 .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Suspender"))
             }
         }
-        .surfaceRow(selected: front)
+        .surfaceRow(selected: front, height: altura)
         .onHover { hover = $0 }
         .help(open ? link.url : T("Suspensa") + " · \(link.url)")
         .onTapGesture { state.activate(link) }
@@ -454,6 +455,7 @@ struct LinkMenu: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
+    @AppStorage("favoritosEmLista") private var emLista = false
     let link: Link
     var body: some View {
         Button(T("Abrir")) { state.activate(link) }
@@ -473,7 +475,8 @@ struct LinkMenu: View {
                 Button(f.name) { store.update(link.id) { $0.folderID = f.id; $0.pinned = false } }
             }
         }
-        Button(T("Renomear")) { state.editingID = link.id }
+        // Em ícones o nome não aparece, então não há onde digitar.
+        if !link.pinned || emLista { Button(T("Renomear")) { state.editingID = link.id } }
         Button(T("Subir")) { withAnimation(Theme.spring) { store.move(link.id, by: -1) } }
         Button(T("Descer")) { withAnimation(Theme.spring) { store.move(link.id, by: 1) } }
         Divider()

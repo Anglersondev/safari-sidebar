@@ -207,6 +207,8 @@ Poista suosikeista
 Suosikit
 Vedä sivusto tähän tai osoita +.
 Kätke suosikit
+Kuvakkeet
+Luettelo
 Tallenna tilaan
 Tallenna ja keskeytä
 Tallennettu ja keskeytetty

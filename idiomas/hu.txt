@@ -207,6 +207,8 @@ Eltávolítás a kedvencekből
 Kedvencek
 Húzzon ide egy webhelyet, vagy kattintson a + gombra.
 Kedvencek elrejtése
+Ikonok
+Lista
 Mentés a térbe
 Mentés és felfüggesztés
 Mentve és felfüggesztve

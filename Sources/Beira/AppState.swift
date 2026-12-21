@@ -32,6 +32,8 @@ enum Prefs {
     @Ajuste("iconeMenu") static var iconeMenu = true
     /// Pasta de favoritos na barra e na barrinha. Oculta, os favoritos continuam na biblioteca.
     @Ajuste("mostrarFavoritos") static var mostrarFavoritos = true
+    /// Pasta de favoritos com o nome dos sites, um por linha, em vez de só os ícones.
+    @Ajuste("favoritosEmLista") static var favoritosEmLista = false
     @Ajuste("placement") static var placement: Placement = .attached
     @Ajuste("makeRoom") static var makeRoom = true
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.

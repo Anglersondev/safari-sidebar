@@ -207,6 +207,8 @@ Verwijder uit favorieten
 Favorieten
 Sleep een site hierheen of klik op +.
 Verberg favorieten
+Symbolen
+Lijst
 Bewaar in ruimte
 Bewaar en pauzeer
 Bewaard en gepauzeerd

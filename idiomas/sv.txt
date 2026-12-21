@@ -207,6 +207,8 @@ Ta bort från favoriter
 Favoriter
 Dra en webbplats hit eller klicka på +.
 Göm favoriter
+Symboler
+Lista
 Spara i utrymmet
 Spara och pausa
 Sparad och pausad

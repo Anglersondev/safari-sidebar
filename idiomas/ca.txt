@@ -207,6 +207,8 @@ Treure dels favorits
 Favorits
 Arrossega un lloc aquí o fes clic a +.
 Oculta els favorits
+Icones
+Llista
 Desar a l’espai
 Desar i suspendre
 Desada i suspesa

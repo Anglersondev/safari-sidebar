@@ -13,13 +13,14 @@ enum Solto: Transferable, Equatable {
     }
 }
 
-/// Pasta de favoritos no topo da barra. Aberta: os sites em blocos. Fechada: uma linha só, com os ícones.
+/// Pasta de favoritos no topo da barra. Aberta: os sites em ícones ou em lista. Fechada: uma linha só, com os ícones.
 struct PastaFavoritos: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     @AppStorage("destaque") private var destaque = ""
     @AppStorage("mostrarFavoritos") private var mostrar = true
+    @AppStorage("favoritosEmLista") private var emLista = false
     @Local private var hover = false
     @Local private var alvo = false
 
@@ -30,7 +31,9 @@ struct PastaFavoritos: View {
             cabecalho(links, fechada, cor)
             if !fechada {
                 Group {
-                    if links.isEmpty { vazia } else { FavoritesGrid(links: links) }
+                    if links.isEmpty { vazia }
+                    else if emLista { FavoritesList(links: links).transition(.opacity) }
+                    else { FavoritesGrid(links: links).transition(.opacity) }
                 }
                 .padding(.horizontal, 7).padding(.bottom, 7)
                 .transition(.opacity.combined(with: .offset(y: -6)))
@@ -54,6 +57,12 @@ struct PastaFavoritos: View {
                 .background(cor.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
             Text(T("Favoritos")).font(.system(size: 13.5, weight: .semibold)).lineLimit(1)
             Spacer(minLength: 0)
+            if hover && !fechada && !links.isEmpty {
+                IconButton(emLista ? "square.grid.2x2" : "list.bullet", size: 11, help: emLista ? T("Ícones") : T("Lista")) {
+                    withAnimation(Theme.spring) { emLista.toggle() }
+                }
+                .padding(.trailing, -7)
+            }
             if hover || links.isEmpty {
                 IconButton("plus", size: 11, help: T("Adicionar aos favoritos")) { state.favoritarAtual() }
             } else if fechada {
@@ -71,7 +80,11 @@ struct PastaFavoritos: View {
         .contextMenu {
             Button(T("Adicionar aos favoritos")) { state.favoritarAtual() }
             if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
-            Divider()
+            // Em linha, já vem com separadores em volta.
+            Picker(T("Favoritos"), selection: $emLista.animation(Theme.spring)) {
+                Text(T("Ícones")).tag(false); Text(T("Lista")).tag(true)
+            }
+            .pickerStyle(.inline).labelsHidden()
             Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false } }
         }
         .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
@@ -106,6 +119,37 @@ struct FavoritesGrid: View {
         if linhas > Self.maximo {
             ScrollView { grade }.scrollIndicators(.never).frame(height: Self.linha * (CGFloat(Self.maximo) + 0.5))
         } else { grade }
+    }
+}
+
+/// Favoritos com nome, um por linha: a mesma linha das abas salvas, um pouco mais baixa.
+struct FavoritesList: View {
+    let links: [Link]
+    private static let linha: CGFloat = 34, maximo = 8
+
+    var body: some View {
+        let lista = VStack(spacing: 2) { ForEach(links) { FavoriteRow(link: $0) } }
+        if links.count > Self.maximo {
+            ScrollView { lista }.scrollIndicators(.never).frame(height: (Self.linha + 2) * (CGFloat(Self.maximo) + 0.5))
+        } else { lista }
+    }
+
+    private struct FavoriteRow: View {
+        @EnvironmentObject var store: Store
+        @EnvironmentObject var state: AppState
+        @AppStorage("destaque") private var destaque = ""
+        let link: Link
+        @Local private var alvo = false
+
+        var body: some View {
+            LinkRow(link: link, altura: FavoritesList.linha)
+                // Soltar em cima: entra antes deste, onde aparece a linha.
+                .overlay(alignment: .top) {
+                    Capsule().fill(Color(hex: destaque.isEmpty ? store.active.colorHex : destaque))
+                        .frame(height: 2).offset(y: -2).opacity(alvo ? 1 : 0).allowsHitTesting(false)
+                }
+                .dropDestination(for: Solto.self) { itens, _ in state.favoritar(itens, antesDe: link.id) } isTargeted: { alvo = $0 }
+        }
     }
 }
 

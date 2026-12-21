@@ -207,6 +207,8 @@ Elimină din favorite
 Favorite
 Trage un site aici sau fă clic pe +.
 Ascunde favoritele
+Pictograme
+Listă
 Salvează în spațiu
 Salvează și suspendă
 Salvată și suspendată

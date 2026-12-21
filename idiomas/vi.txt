@@ -207,6 +207,8 @@ Xóa khỏi mục ưa thích
 Mục ưa thích
 Kéo trang web vào đây hoặc bấm vào +.
 Ẩn mục ưa thích
+Biểu tượng
+Danh sách
 Lưu vào không gian
 Lưu và tạm ngưng
 Đã lưu và tạm ngưng

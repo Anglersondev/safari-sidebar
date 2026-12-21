@@ -207,6 +207,8 @@ Usuń z ulubionych
 Ulubione
 Przeciągnij tu witrynę lub kliknij +.
 Ukryj ulubione
+Ikony
+Lista
 Zachowaj w przestrzeni
 Zachowaj i uśpij
 Zachowano i uśpiono

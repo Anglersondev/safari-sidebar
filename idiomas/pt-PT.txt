@@ -207,6 +207,8 @@ Remover dos favoritos
 Favoritos
 Arraste um site para aqui ou clique em +.
 Ocultar os favoritos
+Ícones
+Lista
 Guardar no espaço
 Guardar e suspender
 Guardado e suspenso

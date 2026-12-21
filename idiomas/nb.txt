@@ -207,6 +207,8 @@ Fjern fra favoritter
 Favoritter
 Dra et nettsted hit eller klikk på +.
 Skjul favoritter
+Symboler
+Liste
 Arkiver i området
 Arkiver og pause
 Arkivert og pauset
