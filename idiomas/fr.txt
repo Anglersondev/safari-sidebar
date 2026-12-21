@@ -306,6 +306,7 @@ Pour %1, remplacez « {perguntar} » par « {sempre} ».
 Cet accès n’expire pas. Votre Mac peut demander votre mot de passe.
 Ouvrez un site dans %1 pour la vérification.
 Ouvrir les réglages de %1
+Si rien ne s’ouvre, utilisez le menu %1.
 Reste toujours à côté de la fenêtre.
 Une fine bande d’icônes. S’ouvre au survol.
 Seulement la bande fine. S’ouvre avec son bouton ou %1.

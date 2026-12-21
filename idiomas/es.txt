@@ -306,6 +306,7 @@ En %1, cambia “{perguntar}” por “{sempre}”.
 No caduca. El Mac puede pedirte la contraseña.
 Abre un sitio en %1 para comprobarlo.
 Abrir los ajustes de %1
+Si no se abre, usa el menú %1.
 Siempre al lado de la ventana.
 Una tira fina con los iconos. Se abre al pasar el ratón por encima.
 Solo la tira fina. Se abre con el botón o con %1.

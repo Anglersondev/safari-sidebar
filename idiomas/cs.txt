@@ -306,6 +306,7 @@ U %1 změňte „{perguntar}“ na „{sempre}“.
 Přístup nevyprší. Mac může požádat o vaše heslo.
 Otevřete web (%1), aby to šlo ověřit.
 Otevřít nastavení %1
+Pokud se neotevře, použijte nabídku %1.
 Je stále vedle okna.
 Úzký proužek s ikonami. Otevře se po najetí myší.
 Jen úzký proužek. Otevře se tlačítkem nebo %1.

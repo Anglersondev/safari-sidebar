@@ -306,6 +306,7 @@ Skift “{perguntar}” til “{sempre}” ud for %1.
 Adgangen udløber ikke. Din Mac beder måske om din adgangskode.
 Åbn et websted i %1, så det kan kontrolleres.
 Åbn indstillinger for %1
+Åbner det ikke, så brug menuen %1.
 Ligger altid ved siden af vinduet.
 En smal stribe med symboler. Åbner, når du holder musen over den.
 Kun den smalle stribe. Åbner med knappen eller %1.

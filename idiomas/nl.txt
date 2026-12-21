@@ -306,6 +306,7 @@ Wijzig bij %1 ‘{perguntar}’ in ‘{sempre}’.
 Deze toegang verloopt niet. Je Mac kan om je wachtwoord vragen.
 Open een site in %1 zodat dit kan worden gecontroleerd.
 Open instellingen van %1
+Gaat het niet open? Gebruik dan het menu %1.
 Blijft altijd naast het venster.
 Een smalle strook met symbolen. Opent als je er met de muis overheen gaat.
 Alleen de smalle strook. Opent met de knop of %1.

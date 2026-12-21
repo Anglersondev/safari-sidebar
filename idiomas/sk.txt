@@ -306,6 +306,7 @@ Pri %1 zmeňte „{perguntar}“ na „{sempre}“.
 Prístup nevyprší. Mac môže požiadať o vaše heslo.
 Otvorte stránku (%1), aby sa to dalo overiť.
 Otvoriť nastavenia %1
+Ak sa neotvorí, použite menu %1.
 Je stále vedľa okna.
 Úzky prúžok s ikonami. Otvorí sa po prejdení myšou.
 Iba úzky prúžok. Otvorí sa tlačidlom alebo %1.

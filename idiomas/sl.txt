@@ -306,6 +306,7 @@ Pri %1 spremenite »{perguntar}« v »{sempre}«.
 Dostop ne poteče. Mac lahko zahteva vaše geslo.
 Odprite spletno mesto (%1), da se to lahko preveri.
 Odpri nastavitve za %1
+Če se ne odpre, uporabite meni %1.
 Vedno je ob oknu.
 Ozek trak z ikonami. Odpre se, ko greste z miško čezenj.
 Samo ozek trak. Odpre se z gumbom ali %1.

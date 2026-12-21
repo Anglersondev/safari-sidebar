@@ -306,6 +306,7 @@ Za %1 promijenite „{perguntar}” u „{sempre}”.
 Pristup ne istječe. Mac može zatražiti vašu lozinku.
 Otvorite stranicu (%1) kako bi se to provjerilo.
 Otvori postavke za %1
+Ako se ne otvori, upotrijebite izbornik %1.
 Uvijek je pokraj prozora.
 Uska traka s ikonama. Otvara se kad mišem prijeđete preko nje.
 Samo uska traka. Otvara se tipkom ili %1.

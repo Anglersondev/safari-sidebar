@@ -306,6 +306,7 @@ Przy %1 zmień „{perguntar}” na „{sempre}”.
 Ten dostęp nie wygasa. Mac może poprosić o hasło.
 Otwórz witrynę (%1), aby można było to sprawdzić.
 Otwórz ustawienia %1
+Jeśli się nie otworzy, użyj menu %1.
 Zawsze obok okna.
 Wąski pasek z ikonami. Otwiera się po najechaniu myszą.
 Tylko wąski pasek. Otwiera się przyciskiem lub %1.

@@ -306,6 +306,7 @@ For %1, change “{perguntar}” to “{sempre}”.
 This doesn’t expire. Your Mac may ask for your password.
 Open a website in %1 so this can be checked.
 Open %1 Settings
+If it doesn’t open, use the menu %1.
 Stays next to the window all the time.
 A slim strip of icons. Opens when you hover over it.
 Just the slim strip. Opens with its button or %1.

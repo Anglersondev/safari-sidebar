@@ -306,6 +306,7 @@ Klicka på ”{escolherApps}” och välj %1.
 Åtkomsten går inte ut. Datorn kan be om ditt lösenord.
 Öppna en webbplats i %1 så att det kan kontrolleras.
 Öppna inställningar för %1
+Om det inte öppnas, använd menyn %1.
 Ligger alltid bredvid fönstret.
 En smal remsa med symboler. Öppnas när du för musen över den.
 Bara den smala remsan. Öppnas med knappen eller %1.

@@ -306,6 +306,7 @@ Kattintson erre: „{escolherApps}”, és válassza ezt: %1.
 A hozzáférés nem jár le. A Mac kérheti a jelszavát.
 Nyisson meg egy webhelyet (%1) az ellenőrzéshez.
 %1 beállításainak megnyitása
+Ha nem nyílik meg, használja ezt a menüt: %1.
 Mindig az ablak mellett van.
 Keskeny sáv ikonokkal. Kinyílik, ha fölé viszi az egeret.
 Csak a keskeny sáv. A gombbal vagy ezzel nyílik: %1.

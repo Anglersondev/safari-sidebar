@@ -202,9 +202,27 @@ enum BrowserBridge {
 
     /// Testa o JavaScript dos Eventos Apple na aba da frente, dizendo por que falhou.
     static func testarJS(_ b: Browser) async -> EstadoJS {
-        let tab = b.isSafari ? "current tab of front window" : "active tab of front window"
+        let tab = b.isSafari ? "current tab" : "active tab"
         let exec = b.isSafari ? "do JavaScript \"1+1\" in t" : "execute t javascript \"1+1\""
-        let s = "tell application id \"\(b.rawValue)\"\nif (count of windows) is 0 then return \"__sem_janela__\"\nset t to \(tab)\n\(exec)\nreturn \"ok\"\nend tell"
+        // Procura uma janela com site: a da frente pode ser a de ajustes do próprio navegador.
+        let s = """
+        with timeout of 5 seconds
+          tell application id "\(b.rawValue)"
+            set t to missing value
+            repeat with w in windows
+              try
+                if URL of \(tab) of w starts with "http" then
+                  set t to \(tab) of w
+                  exit repeat
+                end if
+              end try
+            end repeat
+            if t is missing value then return "__sem_janela__"
+            \(exec)
+            return "ok"
+          end tell
+        end timeout
+        """
         return await withCheckedContinuation { cont in
             queue.async {
                 var err: NSDictionary?
@@ -216,6 +234,17 @@ enum BrowserBridge {
                     return cont.resume(returning: msg.localizedCaseInsensitiveContains("javascript") ? .desligado : .semSite)
                 }
                 cont.resume(returning: r?.stringValue == "__sem_janela__" ? .semSite : .ok)
+            }
+        }
+    }
+
+    /// Abre a janela de ajustes do Safari por um comando do próprio Safari. Só precisa da permissão de controlá-lo.
+    static func abrirAjustesDoSafari() async -> Bool {
+        await withCheckedContinuation { cont in
+            queue.async {
+                var err: NSDictionary?
+                NSAppleScript(source: "with timeout of 5 seconds\ntell application id \"com.apple.Safari\" to show extensions preferences \"\"\nend timeout")?.executeAndReturnError(&err)
+                cont.resume(returning: err == nil)
             }
         }
     }

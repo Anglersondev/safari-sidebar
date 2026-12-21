@@ -306,6 +306,7 @@ Per %1, cambia “{perguntar}” in “{sempre}”.
 Non scade. Il Mac potrebbe chiederti la password.
 Apri un sito in %1 per la verifica.
 Apri le impostazioni di %1
+Se non si apre, usa il menu %1.
 Resta sempre accanto alla finestra.
 Una striscia sottile di icone. Si apre quando ci passi sopra con il mouse.
 Solo la striscia sottile. Si apre con il pulsante o %1.

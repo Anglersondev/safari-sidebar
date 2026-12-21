@@ -306,6 +306,7 @@ Klicke auf „{escolherApps}“ und wähle %1.
 Das gilt dauerhaft. Dein Mac fragt eventuell nach deinem Passwort.
 Öffne eine Website in %1, damit es geprüft werden kann.
 %1-Einstellungen öffnen
+Falls sich nichts öffnet, nutze das Menü %1.
 Bleibt immer neben dem Fenster.
 Ein schmaler Streifen mit Symbolen. Öffnet sich, wenn du mit der Maus darüberfährst.
 Nur der schmale Streifen. Öffnet sich mit der Taste oder %1.

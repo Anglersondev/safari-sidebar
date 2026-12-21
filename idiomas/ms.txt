@@ -306,6 +306,7 @@ Untuk %1, tukar “{perguntar}” kepada “{sempre}”.
 Akses ini tidak akan tamat. Mac mungkin meminta kata laluan anda.
 Buka laman dalam %1 supaya boleh disemak.
 Buka Seting %1
+Jika tidak terbuka, gunakan menu %1.
 Sentiasa berada di sebelah tetingkap.
 Jalur nipis berisi ikon. Terbuka apabila tetikus melaluinya.
 Jalur nipis sahaja. Terbuka dengan butangnya atau %1.

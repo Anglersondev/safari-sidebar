@@ -124,14 +124,21 @@ final class Assistente: NSObject, NSWindowDelegate {
             Acesso.pedir(p.navegador)
         case .javascript:
             m.pedindo = true
-            deLado()
-            guard let app = p.navegador.app else { return }
-            app.activate()
-            let pid = app.processIdentifier
-            if p.navegador.isSafari && p.acesso { DispatchQueue.global(qos: .userInitiated).async { Acesso.abrirPreferencias(pid: pid) } }
+            Task { await abrirAjustesDoNavegador() }
         case .barra: avancar()
         case .pronto: window?.close(); p.navegador.app?.activate()
         }
+    }
+
+    /// Precisa só da permissão de controlar o navegador. Se ela faltar ou o navegador estiver fechado, resolve isso antes.
+    private func abrirAjustesDoNavegador() async {
+        await p.atualizar()
+        if p.automacao == .negada { deLado(); Acesso.abrirAjustes("Privacy_Automation"); return }
+        if p.automacao != .permitida { await p.pedirAutomacao() }
+        guard p.automacao == .permitida, m.passo == .javascript, let app = p.navegador.app else { return }
+        deLado()
+        if p.navegador.isSafari, !(await BrowserBridge.abrirAjustesDoSafari()), p.acesso { Acesso.abrirPreferencias(pid: app.processIdentifier) }
+        app.activate()
     }
 
     private func instalar() {
@@ -238,14 +245,22 @@ struct AssistenteView: View {
         Explicacao(titulo: T("Memória Leve"), texto: T("Para a Memória Leve economizar dentro das páginas."), opcional: true) {
             if p.navegador.isSafari {
                 HStack(alignment: .top, spacing: 14) {
-                    Cartao(numero: 1, texto: T("Nos ajustes do Safari, em {avancado}, marque “{recursos}”.")) { Marcar(texto: Idioma.doMac("recursos")) }
-                    Cartao(numero: 2, texto: T("Depois, em {desenvolvedor}, marque “{eventos}”.")) { Marcar(texto: Idioma.doMac("eventos")) }
+                    Cartao(numero: 1, texto: T("Nos ajustes do Safari, em {avancado}, marque “{recursos}”."), esticar: true) { Marcar(texto: Idioma.doMac("recursos")) }
+                    Cartao(numero: 2, texto: T("Depois, em {desenvolvedor}, marque “{eventos}”."), esticar: true) { Marcar(texto: Idioma.doMac("eventos")) }
                 }
+                .fixedSize(horizontal: false, vertical: true)
             } else {
                 Cartao(texto: T("No menu Visualizar › Desenvolvedor, marque “{eventos}”.")) { Marcar(texto: Idioma.doMac("eventos")) }
             }
-            Text(p.automacao == .permitida || BrowserBridge.snapshotMode ? T("Abra um site no %1 para eu conferir.", p.nome) : T("Libere primeiro o controle do %1.", p.nome))
+            Text(recado).fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// Só o que ajuda agora: o que falta para conferir ou, depois do clique, o outro caminho.
+    private var recado: String {
+        if p.automacao != .permitida && !BrowserBridge.snapshotMode { return T("Libere primeiro o controle do %1.", p.nome) }
+        if p.js == .semSite { return T("Abra um site no %1 para eu conferir.", p.nome) }
+        return m.pedindo && p.navegador.isSafari ? T("Se não abrir, use o menu %1.", "\(p.nome) › \(T("Ajustes…").trimmingCharacters(in: CharacterSet(charactersIn: "… ")))") : " "
     }
 
     private var pronto: some View {
@@ -304,7 +319,7 @@ struct AssistenteView: View {
         case .instalar: m.instalando ? T("Instalando…") : m.erro != nil ? T("Tentar de novo") : T("Instalar")
         case .navegador: p.automacao == .negada ? T("Abrir Ajustes") : T("Permitir")
         case .acesso: Acesso.porApp ? T("Abrir Ajustes") : T("Permitir")
-        case .javascript: T("Abrir os ajustes do %1", p.nome)
+        case .javascript: p.navegador.isSafari ? T("Abrir os ajustes do %1", p.nome) : T("Abrir %1", p.nome)
         case .barra: T("Continuar")
         case .pronto: T("Começar a usar")
         }

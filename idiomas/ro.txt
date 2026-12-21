@@ -306,6 +306,7 @@ La %1, schimbă „{perguntar}” în „{sempre}”.
 Accesul nu expiră. Mac-ul îți poate cere parola.
 Deschide un site în %1 pentru verificare.
 Deschide configurările %1
+Dacă nu se deschide, folosește meniul %1.
 Rămâne mereu lângă fereastră.
 O bandă subțire cu iconițe. Se deschide când treci cu mausul peste ea.
 Doar banda subțire. Se deschide cu butonul sau cu %1.

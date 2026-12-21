@@ -306,6 +306,7 @@ Yalnızca %1 için geçerlidir, diğer uygulamalarınız için değil.
 Bu erişimin süresi dolmaz. Mac’iniz parolanızı isteyebilir.
 Denetlenebilmesi için bir site açın (%1).
 %1 Ayarlarını Aç
+Açılmazsa %1 menüsünü kullanın.
 Her zaman pencerenin yanında durur.
 Simgelerden oluşan ince bir şerit. Fareyle üzerine gelince açılır.
 Yalnızca ince şerit. Düğmesiyle veya %1 ile açılır.

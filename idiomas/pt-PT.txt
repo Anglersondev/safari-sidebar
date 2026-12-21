@@ -306,6 +306,7 @@ No %1, mude “{perguntar}” para “{sempre}”.
 Este acesso não termina. O Mac pode pedir a sua palavra-passe.
 Abra um site no %1 para confirmar.
 Abrir as definições do %1
+Se não abrir, use o menu %1.
 Fica ao lado da janela o tempo todo.
 Uma faixa fina com os ícones. Abre quando o rato passa por cima.
 Só a faixa fina. Abre pelo botão ou por %1.

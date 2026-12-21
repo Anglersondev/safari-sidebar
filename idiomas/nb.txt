@@ -306,6 +306,7 @@ Endre «{perguntar}» til «{sempre}» for %1.
 Tilgangen utløper ikke. Macen kan be om passordet ditt.
 Åpne et nettsted i %1, så det kan kontrolleres.
 Åpne innstillinger for %1
+Hvis det ikke åpnes, bruk menyen %1.
 Ligger alltid ved siden av vinduet.
 En smal stripe med symboler. Åpnes når du holder musen over den.
 Bare den smale stripen. Åpnes med knappen eller %1.

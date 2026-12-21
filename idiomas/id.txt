@@ -306,6 +306,7 @@ Untuk %1, ubah “{perguntar}” menjadi “{sempre}”.
 Akses ini tidak kedaluwarsa. Mac mungkin meminta kata sandi Anda.
 Buka situs di %1 agar dapat diperiksa.
 Buka Pengaturan %1
+Jika tidak terbuka, gunakan menu %1.
 Selalu berada di samping jendela.
 Strip tipis berisi ikon. Terbuka saat mouse melewatinya.
 Hanya strip tipis. Terbuka dengan tombolnya atau %1.
