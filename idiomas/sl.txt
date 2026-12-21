@@ -202,6 +202,8 @@ Premakni dol
 Odpri
 Dodaj med priljubljene
 Odstrani iz priljubljenih
+Priljubljene
+Povlecite stran sem ali kliknite +.
 Shrani v prostor
 Shrani in zaustavi
 Shranjeno in zaustavljeno

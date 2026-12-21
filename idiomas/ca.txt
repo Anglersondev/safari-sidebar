@@ -202,6 +202,8 @@ Baixar
 Obrir
 Afegir als favorits
 Treure dels favorits
+Favorits
+Arrossega un lloc aquí o fes clic a +.
 Desar a l’espai
 Desar i suspendre
 Desada i suspesa

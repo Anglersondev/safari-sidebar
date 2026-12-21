@@ -202,6 +202,8 @@ Turunkan
 Buka
 Tambah ke favorit
 Hapus dari favorit
+Favorit
+Seret situs ke sini atau klik +.
 Simpan ke ruang
 Simpan dan tangguhkan
 Disimpan dan ditangguhkan

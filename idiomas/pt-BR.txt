@@ -202,6 +202,8 @@ Descer
 Abrir
 Adicionar aos favoritos
 Remover dos favoritos
+Favoritos
+Arraste um site para cá ou clique em +.
 Salvar no espaço
 Salvar e suspender
 Salva e suspensa

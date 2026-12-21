@@ -202,6 +202,8 @@ Siirrä alas
 Avaa
 Lisää suosikkeihin
 Poista suosikeista
+Suosikit
+Vedä sivusto tähän tai osoita +.
 Tallenna tilaan
 Tallenna ja keskeytä
 Tallennettu ja keskeytetty

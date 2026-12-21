@@ -202,6 +202,8 @@ Przesuń w dół
 Otwórz
 Dodaj do ulubionych
 Usuń z ulubionych
+Ulubione
+Przeciągnij tu witrynę lub kliknij +.
 Zachowaj w przestrzeni
 Zachowaj i uśpij
 Zachowano i uśpiono

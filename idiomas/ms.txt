@@ -202,6 +202,8 @@ Alih ke bawah
 Buka
 Tambah ke kegemaran
 Keluarkan daripada kegemaran
+Kegemaran
+Seret laman ke sini atau klik +.
 Simpan ke ruang
 Simpan dan gantung
 Disimpan dan digantung

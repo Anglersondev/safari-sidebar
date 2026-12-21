@@ -202,6 +202,8 @@ Posunout dolů
 Otevřít
 Přidat k oblíbeným
 Odebrat z oblíbených
+Oblíbené
+Přetáhněte sem web nebo klikněte na +.
 Uložit do prostoru
 Uložit a uspat
 Uloženo a uspáno

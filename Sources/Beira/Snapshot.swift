@@ -40,6 +40,23 @@ enum Snapshot {
             render(CommandView(model: model).environmentObject(store),
                    size: NSSize(width: 640, height: 420), to: "\(dir)/command-\(name).png", appearance: appearance)
         }
+        // Pasta de favoritos: fechada, cheia e vazia.
+        let biblioteca = store.library
+        func pasta(_ nome: String) {
+            render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
+                   size: NSSize(width: 248, height: 600), to: "\(dir)/favoritos-\(nome).png", appearance: .darkAqua)
+        }
+        for u in ["youtube.com", "github.com", "apple.com", "wikipedia.org", "figma.com", "openai.com"] { store.favoritar(title: u, url: "https://www." + u) }
+        pasta("varios")
+        store.alternarFavoritos(); pasta("fechada")
+        render(Barrinha().environmentObject(AppState.shared).environmentObject(store),
+               size: NSSize(width: 53, height: 420), to: "\(dir)/favoritos-barrinha.png", appearance: .darkAqua)
+        store.alternarFavoritos()
+        for n in 1...8 { store.favoritar(title: "S\(n)", url: "https://s\(n).example") }
+        pasta("cheia")
+        for l in store.pinned { store.trash(l.id) }
+        pasta("vazia")
+        store.library = biblioteca
         // Variações sem vidro: cor do sistema e cor personalizada.
         let antes = (Prefs.fundo, Prefs.corFundo)
         for (name, appearance, cor) in [("solido-light", NSAppearance.Name.aqua, ""), ("solido-dark", .darkAqua, ""),

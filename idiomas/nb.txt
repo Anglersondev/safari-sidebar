@@ -202,6 +202,8 @@ Flytt ned
 Åpne
 Legg til i favoritter
 Fjern fra favoritter
+Favoritter
+Dra et nettsted hit eller klikk på +.
 Arkiver i området
 Arkiver og pause
 Arkivert og pauset

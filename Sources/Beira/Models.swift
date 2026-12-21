@@ -15,6 +15,8 @@ struct Space: Codable, Identifiable, Equatable {
     var links: [Link] = []
     /// Abas suspensas que não estavam salvas: ficam na barra, esmaecidas, até serem reabertas.
     var parked: [Link]?
+    /// Pasta de favoritos recolhida (nil = aberta).
+    var favoritosFechados: Bool?
 }
 
 struct Folder: Codable, Identifiable, Equatable {

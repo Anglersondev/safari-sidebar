@@ -202,6 +202,8 @@ Sposta giù
 Apri
 Aggiungi ai preferiti
 Rimuovi dai preferiti
+Preferiti
+Trascina qui un sito o fai clic su +.
 Salva nello spazio
 Salva e sospendi
 Salvato e sospeso

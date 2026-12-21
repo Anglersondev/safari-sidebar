@@ -183,6 +183,30 @@ final class Store: ObservableObject {
         update(other.id) { $0.order = link.order }
     }
 
+    // MARK: Favoritos
+
+    var favoritosFechados: Bool { active.favoritosFechados ?? false }
+    func alternarFavoritos() { library.spaces[activeIndex].favoritosFechados = !favoritosFechados }
+
+    /// Põe um site nos favoritos; se ele já estava salvo no espaço, só muda de lugar.
+    @discardableResult
+    func favoritar(title: String, url: String) -> Link? {
+        guard let l = save(title: title, url: url) else { return nil }
+        favoritar(l.id)
+        return pinned.first { $0.id == l.id }
+    }
+
+    /// Entra antes do favorito indicado, ou no fim. Também serve para reordenar.
+    func favoritar(_ id: UUID, antesDe alvo: UUID? = nil) {
+        guard id != alvo, active.links.contains(where: { $0.id == id && !$0.isTrashed }) else { return }
+        var ids = pinned.map(\.id)
+        if alvo == nil, ids.contains(id) { return }
+        ids.removeAll { $0 == id }
+        ids.insert(id, at: alvo.flatMap(ids.firstIndex(of:)) ?? ids.count)
+        // Só os favoritos se comparam entre si: basta numerar na ordem nova.
+        for (n, i) in ids.enumerated() { update(i) { $0.pinned = true; $0.order = n + 1 } }
+    }
+
     // MARK: Pastas
 
     func folders(parent: UUID?) -> [Folder] {

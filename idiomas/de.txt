@@ -202,6 +202,8 @@ Nach unten
 Öffnen
 Zu Favoriten hinzufügen
 Aus Favoriten entfernen
+Favoriten
+Ziehe eine Website hierher oder klicke auf +.
 Im Bereich sichern
 Sichern und anhalten
 Gesichert und angehalten

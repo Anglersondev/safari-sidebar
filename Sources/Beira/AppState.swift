@@ -226,6 +226,44 @@ final class AppState: ObservableObject {
         }
     }
 
+    /// Botão + da pasta de favoritos: guarda a página aberta agora.
+    func favoritarAtual() {
+        guard let b = BrowserBridge.preferred else { return show(T("Abra um navegador para salvar a página")) }
+        Task {
+            guard let tab = await BrowserBridge.currentTab(b) else { return show(T("Não consegui ler a aba do %1", b.name)) }
+            withAnimation(Theme.spring) {
+                guard store.favoritar(title: tab.title, url: tab.url) != nil else { return }
+                if store.favoritosFechados { store.alternarFavoritos() }
+            }
+            show(T("Salvo em %1", T("Favoritos")))
+        }
+    }
+
+    /// Sites e links soltos na pasta, num favorito (entra antes dele) ou na barrinha.
+    func favoritar(_ itens: [Solto], antesDe alvo: UUID? = nil) -> Bool {
+        let antes = store.pinned.count
+        var ok = false
+        withAnimation(Theme.spring) {
+            for i in itens {
+                switch i {
+                case .salvo(let id): store.favoritar(id, antesDe: alvo); ok = true
+                case .site(let url):
+                    guard let l = store.favoritar(title: titulo(de: url), url: url) else { continue }
+                    if let alvo { store.favoritar(l.id, antesDe: alvo) }
+                    ok = true
+                }
+            }
+        }
+        // Só avisa quando entrou um novo; reordenar já se vê na hora.
+        if store.pinned.count > antes { show(T("Salvo em %1", T("Favoritos"))) }
+        return ok
+    }
+
+    /// Nome de um site arrastado: o da aba aberta, se houver; senão o endereço curto.
+    func titulo(de url: String) -> String {
+        liveTabs.first { $0.url.urlKey == url.urlKey }?.title ?? URL(string: url)?.host?.replacingOccurrences(of: "www.", with: "") ?? url
+    }
+
     func smartCopy() {
         guard let b = BrowserBridge.preferred else { return show(T("Nenhum navegador aberto")) }
         Task {

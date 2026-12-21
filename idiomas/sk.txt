@@ -202,6 +202,8 @@ Posunúť nadol
 Otvoriť
 Pridať k obľúbeným
 Odstrániť z obľúbených
+Obľúbené
+Potiahnite sem stránku alebo kliknite na +.
 Uložiť do priestoru
 Uložiť a uspať
 Uložené a uspané

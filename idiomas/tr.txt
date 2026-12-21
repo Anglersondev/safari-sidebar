@@ -202,6 +202,8 @@ Aşağı taşı
 Aç
 Favorilere ekle
 Favorilerden kaldır
+Favoriler
+Buraya bir site sürükleyin veya + simgesine tıklayın.
 Alana kaydet
 Kaydet ve askıya al
 Kaydedildi ve askıya alındı

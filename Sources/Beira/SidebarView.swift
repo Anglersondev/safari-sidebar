@@ -20,12 +20,10 @@ struct SidebarView: View {
             } else { topBar.padding(.top, 8) }
             AddressPill()
                 .padding(.horizontal, 8).padding(.bottom, 8)
-            if !store.pinned.isEmpty {
-                FavoritesGrid(links: store.pinned)
-                    .padding(.horizontal, 8).padding(.bottom, 8)
-                    .id("fav-" + store.active.id.uuidString)
-                    .transition(spaceTransition)
-            }
+            PastaFavoritos()
+                .padding(.horizontal, 8).padding(.bottom, 8)
+                .id("fav-" + store.active.id.uuidString)
+                .transition(spaceTransition)
             ScrollView {
                 Group {
                     if state.showTrash {
@@ -167,7 +165,7 @@ struct SidebarView: View {
 
     private func saveDropped(_ urls: [URL]) -> Bool {
         var ok = false
-        for u in urls where store.save(title: u.host ?? u.absoluteString, url: u.absoluteString) != nil { ok = true }
+        for u in urls where store.save(title: state.titulo(de: u.absoluteString), url: u.absoluteString) != nil { ok = true }
         if ok { state.show(T("Salvo em %1", store.active.name)) }
         return ok
     }
@@ -206,63 +204,6 @@ struct AddressPill: View {
         .onHover { hover = $0 }
         .onTapGesture { CommandPanelController.shared.show() }
         .help(T("Buscar salvos e abas, ou digitar um endereço"))
-    }
-}
-
-// MARK: - Favoritos
-
-struct FavoritesGrid: View {
-    let links: [Link]
-    var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: links.count <= 2 ? max(links.count, 1) : 3), spacing: 8) {
-            ForEach(Array(links.enumerated()), id: \.element.id) { i, link in
-                FavoriteTile(link: link, number: i + 1)
-            }
-        }
-    }
-}
-
-struct FavoriteTile: View {
-    @EnvironmentObject var state: AppState
-    @Environment(\.colorScheme) private var cs
-    let link: Link
-    let number: Int
-    @Local private var hover = false
-    @Local private var pressed = false
-    @AppStorage("destaque") private var destaque = ""
-
-    var body: some View {
-        let active = state.activeURL?.urlKey == link.url.urlKey
-        let open = !state.liveMatches(link).isEmpty
-        let tint = Color(hex: destaque.isEmpty ? Store.shared.active.colorHex : destaque)
-        Favicon(url: link.url, size: 17)
-            .opacity(open || active ? 1 : 0.75)
-            .frame(maxWidth: .infinity).frame(height: 44)
-            .background {
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .fill(active ? AnyShapeStyle(tint.opacity(cs == .dark ? 0.28 : 0.22)) : AnyShapeStyle(Theme.fill(hover ? .tileHover : .tile, cs)))
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .strokeBorder(tint.opacity(0.9), lineWidth: 2).opacity(active ? 1 : 0)
-            }
-            .overlay(alignment: .topTrailing) {
-                if hover && number <= 9 {
-                    Text("⌘\(number)").font(.system(size: 8.5, weight: .semibold)).foregroundStyle(.secondary).padding(4)
-                }
-            }
-            .scaleEffect(pressed ? 0.94 : 1)
-            .animation(.easeOut(duration: 0.12), value: hover)
-            .animation(.spring(response: 0.2, dampingFraction: 0.6), value: pressed)
-            .onHover { hover = $0 }
-            .help("\(link.title)\n\(link.host)")
-            .onTapGesture {
-                pressed = true
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { pressed = false }
-                state.activate(link)
-            }
-            .draggable(link.id.uuidString)
-            .contextMenu { LinkMenu(link: link) }
     }
 }
 
@@ -434,7 +375,7 @@ struct FolderNode: View {
             }
             .surfaceRow(targeted: targeted)
             .onTapGesture { withAnimation(Theme.spring) { store.toggleFolder(folder.id) } }
-            .dropDestination(for: String.self) { items, _ in drop(items) } isTargeted: { targeted = $0 }
+            .dropDestination(for: Solto.self) { items, _ in drop(items) } isTargeted: { targeted = $0 }
             .contextMenu {
                 Button(T("Renomear")) { state.editingID = folder.id }
                 Button(T("Nova subpasta")) { let f = store.addFolder(name: T("Nova pasta"), parent: folder.id); state.editingID = f.id }
@@ -454,12 +395,13 @@ struct FolderNode: View {
         }
     }
 
-    /// Aceita links arrastados de outras linhas (UUID) ou URLs de fora.
-    private func drop(_ items: [String]) -> Bool {
+    private func drop(_ items: [Solto]) -> Bool {
         var ok = false
-        for s in items {
-            if let id = UUID(uuidString: s) { store.update(id) { $0.folderID = folder.id; $0.pinned = false }; ok = true }
-            else if store.save(title: s, url: s, folder: folder.id) != nil { ok = true }
+        for i in items {
+            switch i {
+            case .salvo(let id): store.update(id) { $0.folderID = folder.id; $0.pinned = false }; ok = true
+            case .site(let url): if store.save(title: state.titulo(de: url), url: url, folder: folder.id) != nil { ok = true }
+            }
         }
         return ok
     }
@@ -583,7 +525,7 @@ struct TabRow: View {
                     state.show(T("Salva e suspensa"))
                 }
             }
-            Button(T("Adicionar aos favoritos")) { _ = store.save(title: tab.title, url: tab.url, pinned: true) }
+            Button(T("Adicionar aos favoritos")) { withAnimation(Theme.spring) { _ = store.favoritar(title: tab.title, url: tab.url) } }
             if tab.url.hasPrefix("http") { MemoriaMenu(url: tab.url, tab: tab) }
             Divider()
             Button(T("Fechar aba")) { BrowserBridge.close(tab) }

@@ -202,6 +202,8 @@ Move down
 Open
 Add to favorites
 Remove from favorites
+Favorites
+Drag a site here or click +.
 Save to space
 Save and suspend
 Saved and suspended

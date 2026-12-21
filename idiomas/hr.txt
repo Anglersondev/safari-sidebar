@@ -202,6 +202,8 @@ Pomakni dolje
 Otvori
 Dodaj u favorite
 Ukloni iz favorita
+Favoriti
+Povucite stranicu ovamo ili kliknite +.
 Spremi u prostor
 Spremi i obustavi
 Spremljeno i obustavljeno

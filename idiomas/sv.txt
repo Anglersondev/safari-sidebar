@@ -202,6 +202,8 @@ Flytta ned
 Öppna
 Lägg till i favoriter
 Ta bort från favoriter
+Favoriter
+Dra en webbplats hit eller klicka på +.
 Spara i utrymmet
 Spara och pausa
 Sparad och pausad

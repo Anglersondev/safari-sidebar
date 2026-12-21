@@ -28,6 +28,44 @@ struct StoreTests {
         #expect(reloaded.active.links.first?.title == "Apple")
     }
 
+    @Test func favoritosEntramReordenamEPersistem() {
+        let s = tempStore()
+        s.save(title: "Reddit", url: "https://reddit.com")
+        let b = s.favoritar(title: "B", url: "https://b.com")!
+        let a = s.favoritar(title: "A", url: "https://a.com")!
+        // Já salvo no espaço: vira favorito em vez de duplicar ou ser ignorado.
+        let r = s.favoritar(title: "Reddit", url: "https://reddit.com")!
+        #expect(s.active.links.count == 3)
+        #expect(s.pinned.map(\.title) == ["B", "A", "Reddit"])
+        s.favoritar(r.id, antesDe: b.id)
+        s.favoritar(a.id, antesDe: b.id)
+        #expect(s.pinned.map(\.title) == ["Reddit", "A", "B"])
+        s.favoritar(a.id, antesDe: a.id); s.favoritar(a.id)
+        #expect(s.pinned.map(\.title) == ["Reddit", "A", "B"])
+        #expect(!s.favoritosFechados)
+        s.alternarFavoritos(); s.saveNow()
+        let de = Store(directory: s.directory)
+        #expect(de.favoritosFechados && de.pinned.map(\.title) == ["Reddit", "A", "B"])
+    }
+
+    /// Biblioteca gravada por uma versão anterior, sem os campos novos.
+    @Test func bibliotecaAntigaAbre() throws {
+        let j = #"{"version":1,"spaces":[{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","name":"X","colorHex":"5E8BFF","symbol":"star","folders":[],"links":[]}]}"#
+        let l = try Store.decoder.decode(Library.self, from: Data(j.utf8))
+        #expect(l.spaces[0].favoritosFechados == nil)
+    }
+
+    /// O que chega ao soltar: aba da barra ou página do Safari (URL), link da barra (id em texto).
+    @Test func soltarNaPasta() async throws {
+        func ler(_ p: NSItemProvider) async throws -> Solto {
+            try await withCheckedThrowingContinuation { c in _ = p.loadTransferable(type: Solto.self) { c.resume(with: $0) } }
+        }
+        let id = UUID()
+        #expect(try await ler(NSItemProvider(object: NSURL(string: "https://apple.com/mac")!)) == .site("https://apple.com/mac"))
+        #expect(try await ler(NSItemProvider(object: id.uuidString as NSString)) == .salvo(id))
+        #expect(try await ler(NSItemProvider(object: "https://b.com" as NSString)) == .site("https://b.com"))
+    }
+
     @Test func foldersTrashAndSearch() {
         let s = tempStore()
         let parent = s.addFolder(name: "Trabalho")

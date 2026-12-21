@@ -202,6 +202,8 @@ Xuống dưới
 Mở
 Thêm vào mục ưa thích
 Xóa khỏi mục ưa thích
+Mục ưa thích
+Kéo trang web vào đây hoặc bấm vào +.
 Lưu vào không gian
 Lưu và tạm ngưng
 Đã lưu và tạm ngưng

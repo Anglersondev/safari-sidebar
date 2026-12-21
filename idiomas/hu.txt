@@ -202,6 +202,8 @@ Le
 Megnyitás
 Hozzáadás a kedvencekhez
 Eltávolítás a kedvencekből
+Kedvencek
+Húzzon ide egy webhelyet, vagy kattintson a + gombra.
 Mentés a térbe
 Mentés és felfüggesztés
 Mentve és felfüggesztve

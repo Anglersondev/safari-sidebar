@@ -202,6 +202,8 @@ Omlaag
 Open
 Voeg toe aan favorieten
 Verwijder uit favorieten
+Favorieten
+Sleep een site hierheen of klik op +.
 Bewaar in ruimte
 Bewaar en pauzeer
 Bewaard en gepauzeerd
