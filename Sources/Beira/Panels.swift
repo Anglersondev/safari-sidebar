@@ -560,8 +560,8 @@ final class SidebarController {
         if grudada {
             guard let win = janelaAtual, !collapsed else { return }
             if visible && state.mini {
-                // Passou o mouse nas abas da barrinha: abre depois de um instante.
-                if NSMouseInRect(p, panel.frame, false) && NSEvent.pressedMouseButtons == 0 {
+                // Passou o mouse nas abas da barrinha: abre depois de um instante (menos se for fixa recolhida).
+                if !Prefs.fixaOculta && NSMouseInRect(p, panel.frame, false) && NSEvent.pressedMouseButtons == 0 {
                     if abrirWork == nil {
                         let work = DispatchWorkItem { [weak self] in
                             self?.abrirWork = nil

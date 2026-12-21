@@ -19,6 +19,14 @@ enum Prefs {
     @AppStorage("larguraAbas") static var larguraAbas = 54.0  // largura da faixa de abas do Safari
     /// Grudada: some sozinha e volta quando o mouse encosta na borda da janela (modo compacto do Zen).
     @AppStorage("autoEsconder") static var autoEsconder = true
+    /// Fica só a barrinha (igual à faixa do Safari), sem abrir ao passar o mouse.
+    @AppStorage("fixaOculta") static var fixaOculta = false
+
+    /// Os três jeitos da barra grudada, para os menus.
+    static var modoBarra: ModoBarra {
+        get { !autoEsconder ? .aberta : fixaOculta ? .recolhida : .mouse }
+        set { autoEsconder = newValue != .aberta; fixaOculta = newValue == .recolhida }
+    }
     /// Aparência das janelas: vidro (translúcido) ou sólido, com cor do sistema ou personalizada.
     @AppStorage("fundo") static var fundo: Fundo = .vidro
     @AppStorage("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
@@ -27,6 +35,18 @@ enum Prefs {
 }
 
 enum Fundo: String { case vidro, solido }
+
+enum ModoBarra: String, CaseIterable, Identifiable {
+    case aberta, mouse, recolhida
+    var id: String { rawValue }
+    var nome: String {
+        switch self {
+        case .aberta: "Sempre aberta"
+        case .mouse: "Abre ao passar o mouse"
+        case .recolhida: "Fixa recolhida"
+        }
+    }
+}
 
 /// Estado compartilhado e ações de alto nível (Smart Save, Smart Copy...).
 @MainActor

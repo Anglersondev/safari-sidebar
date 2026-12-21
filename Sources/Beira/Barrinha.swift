@@ -28,6 +28,16 @@ struct Barrinha: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 14).padding(.bottom, 24)
             }
+            .frame(maxHeight: .infinity, alignment: .top)
+            .safeAreaInset(edge: .bottom) {
+                Button { SidebarController.shared.toggle() } label: {
+                    Image(systemName: "sidebar.left").font(.system(size: 14))
+                        .foregroundStyle(Self.cor(cs, escuro: 0xA8A8A8, claro: 0x6E6E6E))
+                        .frame(width: 32, height: 28).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).help("Abrir a barra inteira")
+                .frame(maxWidth: .infinity).padding(.bottom, 10)
+            }
             // A linha que separa a faixa da página é a do próprio Safari, deixada à vista.
         }
     }

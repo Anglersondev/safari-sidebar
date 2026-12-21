@@ -131,6 +131,7 @@ struct SettingsView: View {
     @AppStorage("cobrirAbas") private var cobrirAbas = true
     @AppStorage("larguraAbas") private var larguraAbas = 54.0
     @AppStorage("autoEsconder") private var autoEsconder = true
+    @AppStorage("fixaOculta") private var fixaOculta = false
     @Local private var acesso = Acesso.permitido
 
     var body: some View {
@@ -144,7 +145,13 @@ struct SettingsView: View {
                     Text("Esquerda").tag(SidebarSide.left); Text("Direita").tag(SidebarSide.right)
                 }.pickerStyle(.segmented)
                 if placement == .attached {
-                    Toggle("Sumir e voltar ao passar o mouse na borda", isOn: $autoEsconder)
+                    Picker("Barra lateral", selection: Binding(
+                        get: { Prefs.modoBarra },
+                        set: { Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder; fixaOculta = Prefs.fixaOculta })) {
+                        ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) }
+                    }
+                    Text("Recolhida, ela fica igual à faixa de abas do Safari. Fixa recolhida só abre pelo botão de baixo ou por \(HotKeys.toggleSidebar.label).")
+                        .font(.caption).foregroundStyle(.secondary)
                     if !autoEsconder {
                         Toggle("Abrir espaço empurrando a janela do navegador", isOn: $makeRoom)
                     }
@@ -208,6 +215,7 @@ struct SettingsView: View {
         .onChange(of: width) { SidebarController.shared.relayout() }
         .onChange(of: cobrirAbas) { SidebarController.shared.relayout() }
         .onChange(of: autoEsconder) { SidebarController.shared.hide(); SidebarController.shared.relayout() }
+        .onChange(of: fixaOculta) { SidebarController.shared.relayout() }
         .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
             if acesso != Acesso.permitido { acesso = Acesso.permitido; SidebarController.shared.relayout() }
         }
