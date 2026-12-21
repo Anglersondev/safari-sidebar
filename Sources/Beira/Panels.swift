@@ -149,8 +149,14 @@ final class SidebarController {
     private var collapsed = false
     private var followTimer: Timer?
     private var attachedWindow: Int?
+    /// Medida real da janela do navegador (Acessibilidade): faixa de abas e barra de ferramentas.
+    private var medida: Acesso.Medida?
+    private var medidaPid: pid_t = 0
+    private var medindo = false
+    private var medidaEm = Date.distantPast
+    private var ultimaCobertura: CGFloat = -1
     private let gap: CGFloat = 6
-    private let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
+    let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
 
     func setUp() {
         // Material de barra lateral do macOS: deixa a cor do papel de parede atravessar, como no Zen.
@@ -203,29 +209,65 @@ final class SidebarController {
         return nil
     }
 
-    /// Quanto da borda esquerda da janela a barra tampa: a faixa de abas verticais do Safari. 0 = nada.
-    private var cobertura: CGFloat {
+    struct Cobertura: Equatable { var largura: CGFloat; var barra: CGFloat }
+
+    /// Quanto da borda esquerda da janela a barra tampa (a faixa de abas verticais do Safari)
+    /// e a altura da barra de ferramentas acima dela. Com Acessibilidade vem da medida real:
+    /// acompanha quando a faixa muda de largura e some sozinha se as abas voltarem para cima.
+    private var cobertura: Cobertura {
+        let nada = Cobertura(largura: 0, barra: 0)
         guard Prefs.cobrirAbas, Prefs.side == .left,
-              let b = BrowserBridge.preferred, b == .safari || b == .safariTP else { return 0 }
-        return min(CGFloat(Prefs.larguraAbas), CGFloat(Prefs.width))
+              let b = BrowserBridge.preferred, b == .safari || b == .safariTP else { return nada }
+        if let m = medida, medidaPid == b.app?.processIdentifier {
+            return m.faixa >= 20 ? Cobertura(largura: m.faixa, barra: m.barra) : nada
+        }
+        return Cobertura(largura: CGFloat(Prefs.larguraAbas), barra: Self.barraFerramentas)
     }
+
+    /// Largura da barra: se a faixa do Safari for mais larga, a barra cresce para tampar tudo.
+    private func largura(_ c: Cobertura) -> CGFloat { max(CGFloat(Prefs.width), c.largura) }
 
     private func attachedFrame(to win: NSRect) -> NSRect {
         let screen = NSScreen.screens.first { $0.frame.intersects(win) }?.visibleFrame ?? win
-        return Self.encaixe(janela: win, tela: screen, largura: CGFloat(Prefs.width), lado: Prefs.side, cobertura: cobertura, folga: gap)
+        let c = cobertura
+        return Self.encaixe(janela: win, tela: screen, largura: largura(c), lado: Prefs.side,
+                            cobertura: c.largura, barra: c.barra, folga: gap)
+    }
+
+    /// Mede a janela do navegador em segundo plano, no máximo uma vez por segundo.
+    private func pedirMedida() {
+        guard !medindo, Date().timeIntervalSince(medidaEm) > 0.9, Acesso.permitido,
+              let pid = BrowserBridge.preferred?.app?.processIdentifier else { return }
+        medindo = true
+        DispatchQueue.global(qos: .utility).async {
+            let m = Acesso.medir(pid: pid)
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    let s = SidebarController.shared
+                    s.medindo = false
+                    s.medidaEm = Date()
+                    guard let m else { return }
+                    let mudou = s.medidaPid != pid || s.medida.map { abs($0.faixa - m.faixa) > 1 || abs($0.barra - m.barra) > 1 } ?? true
+                    if s.debug && mudou { NSLog("Beira medida faixa=\(m.faixa) barra=\(m.barra) janela=\(m.janela)") }
+                    s.medida = m
+                    s.medidaPid = pid
+                    if mudou { s.follow() }
+                }
+            }
+        }
     }
 
     /// Altura da barra de ferramentas do Safari com abas verticais: a barra começa logo abaixo dela,
     /// deixando os botões da janela e o endereço à vista.
-    static let barraFerramentas: CGFloat = 52
+    nonisolated static let barraFerramentas: CGFloat = 52
 
     /// Posição grudada. Com cobertura, a borda direita da barra fica exatamente sobre a borda
     /// das abas do navegador e o resto dela fica fora da janela, sem tampar a página.
     static func encaixe(janela win: NSRect, tela screen: NSRect, largura w: CGFloat, lado: SidebarSide,
-                        cobertura c: CGFloat, folga gap: CGFloat) -> NSRect {
+                        cobertura c: CGFloat, barra: CGFloat = barraFerramentas, folga gap: CGFloat) -> NSRect {
         if c > 0 && lado == .left {
             let x = max(screen.minX, win.minX + c - w)
-            let topo = win.maxY - barraFerramentas
+            let topo = win.maxY - barra
             return NSRect(x: x, y: win.minY, width: w, height: max(240, topo - win.minY))
         }
         var x = lado == .left ? win.minX - w - gap : win.maxX + gap
@@ -247,11 +289,12 @@ final class SidebarController {
         // Tela cheia: não mexe na janela.
         if win.height >= display.frame.height - 1 { return }
         let screen = display.visibleFrame
-        let need = CGFloat(Prefs.width) + gap + 4
-        let c = cobertura
+        let cob = cobertura
+        let need = largura(cob) + gap + 4
+        let c = cob.largura
         var target = win
         if Prefs.side == .left {
-            let alvo = Self.bordaIdeal(tela: screen, largura: CGFloat(Prefs.width), cobertura: c, folga: gap)
+            let alvo = Self.bordaIdeal(tela: screen, largura: largura(cob), cobertura: c, folga: gap)
             // Cobrindo as abas, também encosta de volta uma janela que estava longe da borda por causa da barra.
             let mover = c > 0 ? abs(win.minX - alvo) > 1 && win.minX < screen.minX + need + 8 : win.minX < alvo
             guard mover else { return }
@@ -363,8 +406,12 @@ final class SidebarController {
             if visible { hide() }
             return
         }
-        if win.number != attachedWindow {
+        pedirMedida()
+        // Janela nova, ou a faixa de abas do Safari mudou de largura: reencaixa a janela.
+        let c = cobertura.largura
+        if win.number != attachedWindow || abs(c - ultimaCobertura) > 2 {
             attachedWindow = win.number
+            ultimaCobertura = c
             makeRoom(for: win.frame)
         }
         present(at: attachedFrame(to: win.frame))

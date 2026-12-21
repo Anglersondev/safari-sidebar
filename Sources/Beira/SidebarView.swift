@@ -81,6 +81,9 @@ struct SidebarView: View {
         HStack(spacing: 0) {
             Menu {
                 Button("Ajustes…") { SettingsWindow.shared.show() }
+                if !Acesso.permitido {
+                    Button("Permitir Acessibilidade…") { Acesso.pedir(); Acesso.abrirAjustes("Privacy_Accessibility") }
+                }
                 Button("Novo espaço") { state.newSpace() }
                 Button(state.showTrash ? "Fechar lixeira" : "Lixeira\(store.trashed.isEmpty ? "" : " (\(store.trashed.count))")") {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }

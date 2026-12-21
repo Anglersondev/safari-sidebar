@@ -25,6 +25,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Store.shared.dailyBackup()
         SidebarController.shared.setUp()
         MemoriaLeve.shared.start()
+        // Igual ao app original: pede a Acessibilidade uma vez, para medir a janela do navegador.
+        if !Acesso.permitido && !UserDefaults.standard.bool(forKey: "pediuAcesso") {
+            UserDefaults.standard.set(true, forKey: "pediuAcesso")
+            Acesso.pedir()
+        }
 
         let hk = HotKeys.shared
         hk.register(HotKeys.toggleSidebar) { SidebarController.shared.toggle() }
@@ -125,6 +130,7 @@ struct SettingsView: View {
     @AppStorage("makeRoom") private var makeRoom = true
     @AppStorage("cobrirAbas") private var cobrirAbas = true
     @AppStorage("larguraAbas") private var larguraAbas = 54.0
+    @Local private var acesso = Acesso.permitido
 
     var body: some View {
         Form {
@@ -140,8 +146,11 @@ struct SettingsView: View {
                     Toggle("Abrir espaço empurrando a janela do navegador", isOn: $makeRoom)
                     if side == .left {
                         Toggle("Tampar as abas verticais do Safari", isOn: $cobrirAbas)
-                        if cobrirAbas {
+                        if cobrirAbas && !acesso {
                             Slider(value: $larguraAbas, in: 30...380, step: 2) { Text("Largura das abas do Safari") }
+                        } else if cobrirAbas {
+                            Text("Medida automática pela Acessibilidade: acompanha a largura e o layout das abas do Safari.")
+                                .font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 } else {
@@ -166,6 +175,20 @@ struct SettingsView: View {
                 LabeledContent("Suspender a aba agora", value: HotKeys.suspenderAgora.label)
                 LabeledContent("Abrir item fixado (barra em foco)", value: "⌘1 … ⌘9")
             }
+            Section("Permissões") {
+                LabeledContent("Acessibilidade") {
+                    if acesso {
+                        Label("Permitida", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                    } else {
+                        Button("Permitir…") { Acesso.pedir(); Acesso.abrirAjustes("Privacy_Accessibility") }
+                    }
+                }
+                LabeledContent("Controle do navegador") {
+                    Button("Abrir Automação…") { Acesso.abrirAjustes("Privacy_Automation") }
+                }
+                Text("A Acessibilidade deixa a Beira ler a janela do Safari por dentro: tampa as abas verticais na medida certa, acompanha quando você muda a largura ou o layout delas e nunca tampa a página. Se a Beira já aparece ligada lá e continua pedindo, desligue e ligue de novo.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("Sistema") {
                 Toggle("Abrir ao iniciar sessão", isOn: Binding(get: { state.launchAtLogin }, set: { state.launchAtLogin = $0 }))
                 HStack {
@@ -180,6 +203,9 @@ struct SettingsView: View {
         .onChange(of: side) { SidebarController.shared.relayout() }
         .onChange(of: width) { SidebarController.shared.relayout() }
         .onChange(of: cobrirAbas) { SidebarController.shared.relayout() }
+        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
+            if acesso != Acesso.permitido { acesso = Acesso.permitido; SidebarController.shared.relayout() }
+        }
         .onChange(of: larguraAbas) { SidebarController.shared.relayout() }
         .onChange(of: trigger) { _, v in
             if v == .always { SidebarController.shared.show() } else { SidebarController.shared.hide() }
