@@ -1,0 +1,25 @@
+Beira: barra lateral para o Safari e o Chrome
+
+Para instalar
+  Dois cliques em "Instalar Beira.command".
+  Ele coloca a Beira em Aplicativos e abre a tela de configuração.
+  Na tela de configuração você libera, uma vez só:
+    1. Controlar o Safari       (espelha, troca, fecha e salva as abas)
+    2. Acessibilidade           (mede as abas do Safari para a barrinha ficar na medida certa)
+    3. JavaScript dos Eventos Apple, dentro do Safari (para a Memória Leve economizar memória)
+
+  Em outro Mac, se aparecer que o instalador é de um desenvolvedor não identificado,
+  clique nele com o botão direito e escolha Abrir.
+
+Para atualizar
+  Dois cliques no instalador de novo. As permissões e as abas salvas continuam.
+
+Para desinstalar
+  Dois cliques em "Desinstalar Beira.command". Ele pergunta se apaga também as abas salvas.
+
+Onde ficam as coisas
+  App:           /Applications/Beira.app
+  Abas e ajustes: ~/Library/Application Support/Beira
+  Assinatura local "Beira local": ~/Library/Application Support/Beira/assinatura
+    É um certificado só deste Mac. Serve para o sistema reconhecer a Beira como o mesmo app
+    a cada atualização e não esquecer as permissões. Nada é enviado para fora do Mac.

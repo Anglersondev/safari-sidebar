@@ -81,9 +81,7 @@ struct SidebarView: View {
         HStack(spacing: 0) {
             Menu {
                 Button("Ajustes…") { SettingsWindow.shared.show() }
-                if !Acesso.permitido {
-                    Button("Permitir Acessibilidade…") { Acesso.pedir(); Acesso.abrirAjustes("Privacy_Accessibility") }
-                }
+                Button("Configuração inicial e permissões…") { ConfiguracaoWindow.shared.show() }
                 Button("Novo espaço") { state.newSpace() }
                 Picker("Barra lateral", selection: Binding(
                     get: { Prefs.modoBarra },

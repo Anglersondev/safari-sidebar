@@ -25,10 +25,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Store.shared.dailyBackup()
         SidebarController.shared.setUp()
         MemoriaLeve.shared.start()
-        // Igual ao app original: pede a Acessibilidade uma vez, para medir a janela do navegador.
-        if !Acesso.permitido && !UserDefaults.standard.bool(forKey: "pediuAcesso") {
-            UserDefaults.standard.set(true, forKey: "pediuAcesso")
-            Acesso.pedir()
+        // Primeira vez (ou vindo do instalador): a configuração inicial com todas as permissões.
+        if CommandLine.arguments.contains("--configurar") || !UserDefaults.standard.bool(forKey: "configurado") {
+            ConfiguracaoWindow.shared.show()
         }
 
         let hk = HotKeys.shared
@@ -199,6 +198,7 @@ struct SettingsView: View {
                 LabeledContent("Controle do navegador") {
                     Button("Abrir Automação…") { Acesso.abrirAjustes("Privacy_Automation") }
                 }
+                Button("Abrir a configuração inicial…") { ConfiguracaoWindow.shared.show() }
                 Text("A Acessibilidade deixa a Beira ler a janela do Safari por dentro: tampa as abas verticais na medida certa, acompanha quando você muda a largura ou o layout delas e nunca tampa a página. Se a Beira já aparece ligada lá e continua pedindo, desligue e ligue de novo.")
                     .font(.caption).foregroundStyle(.secondary)
             }

@@ -51,6 +51,8 @@ enum Snapshot {
         }
         Prefs.fundo = antes.0; Prefs.corFundo = antes.1
         NSApp.appearance = NSAppearance(named: .darkAqua)
+        render(ConfiguracaoView().environmentObject(AppState.shared),
+               size: NSSize(width: 520, height: 640), to: "\(dir)/configuracao.png", appearance: .darkAqua)
         render(Form { MemoriaSettings() }.formStyle(.grouped),
                size: NSSize(width: 480, height: 1000), to: "\(dir)/memoria-ajustes.png", appearance: .darkAqua)
         render(Form { AparenciaSettings() }.formStyle(.grouped),
