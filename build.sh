@@ -12,5 +12,5 @@ strip -x "$APP/Contents/MacOS/Beira"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [[ -f Resources/AppIcon.icns ]] || swift scripts/make-icon.swift Resources
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"
-codesign --force --sign - --options runtime "$APP"
+codesign --force --sign - --options runtime --entitlements Resources/Beira.entitlements "$APP"
 echo "Pronto: $PWD/$APP ($(du -sh "$APP" | cut -f1))"
