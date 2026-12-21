@@ -9,13 +9,11 @@ def gravar(p, d):
     with open(p, "wb") as f: plistlib.dump(d, f, fmt=plistlib.FMT_BINARY)
 for arq in sorted(glob.glob(A + "/*.txt")):
     c = os.path.basename(arq)[:-4]; g = grupos(arq); nomes = apple[c]
-    def tr(s):
-        for k, v in nomes.items(): s = s.replace("{%s}" % k, v)
-        return s
     L = f"{destino}/{c}.lproj"; os.makedirs(L, exist_ok=True)
-    t = {k: tr(v) for a, b in zip(base[:-1], g[:-1]) for k, v in zip(a, b)}
-    t.update({"{%s}" % k: v for k, v in nomes.items()})
+    t = {k: v for a, b in zip(base[:-1], g[:-1]) for k, v in zip(a, b)}
     gravar(L + "/Localizable.strings", t)
+    # Nomes do Safari e dos Ajustes: o app usa os do idioma do Mac, que é o que aparece na tela da pessoa.
+    gravar(L + "/Apple.strings", nomes)
     ult = [s.replace("{app}", app) for s in g[-1]]
     gravar(L + "/InfoPlist.strings", {"NSAppleEventsUsageDescription": ult[0]})
     gravar(L + "/Instalador.strings", {f"i{n:02}": s for n, s in enumerate(ult[1:], 1)})

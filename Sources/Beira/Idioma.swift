@@ -4,7 +4,13 @@ import SwiftUI
 /// As traduções ficam em idiomas/*.txt e viram <idioma>.lproj no build.
 func T(_ chave: String, _ valores: Any...) -> String {
     var s = Idioma.pacote.localizedString(forKey: chave, value: chave, table: nil)
-    if s.contains("{app}") { s = s.replacingOccurrences(of: "{app}", with: Idioma.app) }
+    if s.contains("{") {
+        s = s.replacingOccurrences(of: "{app}", with: Idioma.app)
+        // Itens do Safari e dos Ajustes do Mac: com o nome que aparece neste Mac, seja qual for o idioma da Beira.
+        for n in ["eventos", "recursos", "avancado", "desenvolvedor", "automacao", "acessibilidade"] where s.contains("{\(n)}") {
+            s = s.replacingOccurrences(of: "{\(n)}", with: Idioma.pacoteDoMac.localizedString(forKey: n, value: n, table: "Apple"))
+        }
+    }
     // Em árabe e hebraico, isola cada valor para atalhos e endereços não saírem invertidos.
     let (abre, fecha) = Idioma.direcao == .rightToLeft ? ("\u{2068}", "\u{2069}") : ("", "")
     for (i, v) in valores.enumerated() { s = s.replacingOccurrences(of: "%\(i + 1)", with: "\(abre)\(v)\(fecha)") }
@@ -29,6 +35,7 @@ enum Idioma {
 
     private(set) nonisolated(unsafe) static var codigo = resolver()
     private(set) nonisolated(unsafe) static var pacote = abrir(codigo)
+    static let pacoteDoMac = abrir(idiomaDoMac())
 
     static var locale: Locale { Locale(identifier: codigo) }
     static var direcao: LayoutDirection {
@@ -50,9 +57,12 @@ enum Idioma {
     }
 
     private static func resolver() -> String {
+        Bundle.main.localizations.contains(escolhido) ? escolhido : idiomaDoMac()
+    }
+
+    private static func idiomaDoMac() -> String {
         // Inglês primeiro: é o que vale quando o idioma do Mac não está na lista.
         let tem = Bundle.main.localizations.filter { $0 != "Base" }.sorted { a, b in a == "en" && b != "en" }
-        if tem.contains(escolhido) { return escolhido }
         // Lê a preferência global: a do app pode ter ficado de uma escolha anterior.
         let doMac = UserDefaults.standard.persistentDomain(forName: UserDefaults.globalDomain)?["AppleLanguages"] as? [String]
         return Bundle.preferredLocalizations(from: tem, forPreferences: doMac ?? Locale.preferredLanguages).first ?? "pt-BR"
