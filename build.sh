@@ -17,7 +17,7 @@ python3 idiomas/conferir.py
 python3 idiomas/gerar.py "$APP/Contents/Resources"
 # Com a assinatura local do instalador (se já existir), o Mac mantém as permissões entre versões.
 if [[ -z "${BEIRA_SEM_ASSINAR:-}" && -f "$HOME/Library/Application Support/Beira/assinatura/beira-assinatura.keychain-db" ]]; then
-  "instalador/Instalar Beira.command" --so-assinar "$APP"
+  "instalador/Install Beira.command" --so-assinar "$APP"
 else
   codesign --force --sign - --options runtime --entitlements Resources/Beira.entitlements "$APP"
 fi

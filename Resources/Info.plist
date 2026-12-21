@@ -16,7 +16,7 @@
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSAppleEventsUsageDescription</key>
-  <string>A Beira lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.</string>
+  <string>Beira reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.</string>
   <key>CFBundleURLTypes</key>
   <array><dict>
     <key>CFBundleURLName</key><string>app.beira.sidebar</string>

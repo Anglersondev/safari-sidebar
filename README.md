@@ -30,10 +30,10 @@ Dados: `~/Library/Application Support/Beira/library.json`.
 
 ## Instalar
 
-- Dois cliques em `instalador/Instalar Beira.command` (compila a partir do código) ou no mesmo arquivo dentro de `build/Beira-Instalador.dmg` (gerado por `./empacotar.sh`, já com o app pronto).
+- Dois cliques em `instalador/Install Beira.command` (compila a partir do código) ou no mesmo arquivo dentro de `build/Beira-Installer.dmg` (gerado por `./empacotar.sh`, já com o app pronto).
 - O instalador cria uma vez a assinatura local "Beira local" (num chaveiro próprio em `~/Library/Application Support/Beira/assinatura`), assina o app, instala em `/Applications` e abre os Ajustes na aba **Permissões**, que pede uma por uma as que faltam: controlar o navegador, Acessibilidade e JavaScript dos Eventos Apple.
 - Com a assinatura local, o Mac reconhece cada versão nova como o mesmo app e mantém as permissões. `./build.sh` também usa essa assinatura quando ela existe.
-- `instalador/Desinstalar Beira.command` manda o app para a Lixeira, apaga as permissões e pergunta se apaga as abas salvas.
+- `instalador/Uninstall Beira.command` manda o app para a Lixeira, apaga as permissões e pergunta se apaga as abas salvas.
 
 ## Compilar
 

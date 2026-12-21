@@ -1,7 +1,7 @@
 Beira: barra lateral para o Safari e o Chrome
 
 Para instalar
-  Dois cliques em "Instalar Beira.command".
+  Dois cliques em "Install Beira.command".
   Ele coloca a Beira em Aplicativos e abre a tela de configuração.
   Na tela de configuração você libera, uma vez só:
     1. Controlar o Safari       (espelha, troca, fecha e salva as abas)
@@ -15,10 +15,11 @@ Para atualizar
   Dois cliques no instalador de novo. As permissões e as abas salvas continuam.
 
 Para desinstalar
-  Dois cliques em "Desinstalar Beira.command". Ele pergunta se apaga também as abas salvas.
+  Dois cliques em "Uninstall Beira.command". Ele pergunta se apaga também as abas salvas.
 
 Idioma
-  A Beira segue o idioma do Mac. Para escolher outro, abra Ajustes, Geral, Idioma.
+  A Beira abre em inglês. Para usar em português, ou seguir o idioma do Mac,
+  abra Settings, General, Language.
 
 Onde ficam as coisas
   App:           /Applications/Beira.app

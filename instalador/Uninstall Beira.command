@@ -13,13 +13,12 @@ TESTE="${BEIRA_TESTE:-}"
 
 diz() { print -r -- "$@"; }
 ok()  { print -r -- "  ✓ $@"; }
-# Textos no idioma do Mac (ou no escolhido na Beira). Vêm do próprio app; sem ele, em inglês.
+# Textos em inglês, ou no idioma escolhido nos Ajustes da Beira ("auto" = o do Mac). Vêm do próprio app.
 TEXTOS=""
 achar_textos() {
   local r="$1/Contents/Resources" l b
-  local -a pref; pref=("$(defaults read "$ID" idioma 2>/dev/null || true)")
-  [[ -n "${BEIRA_IDIOMA:-}" ]] && pref=("$BEIRA_IDIOMA")
-  pref+=(${(f)"$(defaults read -g AppleLanguages 2>/dev/null | sed -n 's/^ *"\{0,1\}\([A-Za-z0-9-]*\)"\{0,1\},\{0,1\}$/\1/p')"})
+  local -a pref; pref=("${BEIRA_IDIOMA:-$(defaults read "$ID" idioma 2>/dev/null || echo en)}")
+  [[ "$pref[1]" == auto ]] && pref=(${(f)"$(defaults read -g AppleLanguages 2>/dev/null | sed -n 's/^ *"\{0,1\}\([A-Za-z0-9-]*\)"\{0,1\},\{0,1\}$/\1/p')"})
   for l in $pref en; do
     [[ -n "$l" ]] || continue
     case "$l" in

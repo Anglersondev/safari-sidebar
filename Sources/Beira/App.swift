@@ -5,6 +5,7 @@ import SwiftUI
 @main
 enum BeiraMain {
     static func main() {
+        if !CommandLine.arguments.contains("--snapshot") { Idioma.alinharSistema() }
         let app = NSApplication.shared
         if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > i + 1 {
             MainActor.assumeIsolated { Snapshot.run(to: CommandLine.arguments[i + 1]) }

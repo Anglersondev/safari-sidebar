@@ -248,9 +248,10 @@ struct AbaGeral: View {
         Secao(T("Idioma")) {
             Linha("globe", T("Idioma"), direita: {
                 Picker(T("Idioma"), selection: Binding(get: { Idioma.escolhido }, set: { Idioma.escolher($0) })) {
-                    Text(T("Automático (idioma do Mac)")).tag("")
+                    Text("English").tag(Idioma.principal)
+                    Text(T("Automático (idioma do Mac)")).tag(Idioma.automatico)
                     Divider()
-                    ForEach(Idioma.disponiveis, id: \.codigo) { Text($0.nome).tag($0.codigo) }
+                    ForEach(Idioma.disponiveis.filter { $0.codigo != Idioma.principal }, id: \.codigo) { Text($0.nome).tag($0.codigo) }
                 }.labelsHidden().fixedSize()
             })
         }

@@ -21,8 +21,11 @@ enum Idioma {
         .map { c in (c, (Locale(identifier: c).localizedString(forIdentifier: c) ?? c).capitalizedPrimeira) }
         .sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }
 
-    /// "" = o idioma do Mac.
-    static var escolhido: String { UserDefaults.standard.string(forKey: "idioma") ?? "" }
+    /// Idioma principal: é nele que o app abre enquanto a pessoa não escolher outro.
+    static let principal = "en"
+    /// Escolha que segue o idioma do Mac.
+    static let automatico = "auto"
+    static var escolhido: String { UserDefaults.standard.string(forKey: "idioma") ?? principal }
 
     private(set) nonisolated(unsafe) static var codigo = resolver()
     private(set) nonisolated(unsafe) static var pacote = abrir(codigo)
@@ -35,10 +38,15 @@ enum Idioma {
     @MainActor static func escolher(_ c: String) {
         let d = UserDefaults.standard
         d.set(c, forKey: "idioma")
-        // Para as janelas do próprio macOS (abrir, salvar, cores) seguirem junto na próxima abertura.
-        if c.isEmpty { d.removeObject(forKey: "AppleLanguages") } else { d.set([c], forKey: "AppleLanguages") }
+        alinharSistema()
         codigo = resolver(); pacote = abrir(codigo)
         AppState.shared.idioma = codigo
+    }
+
+    /// Faz as janelas do próprio macOS (abrir, salvar, cores) usarem o mesmo idioma. Vale a partir da abertura.
+    static func alinharSistema() {
+        let d = UserDefaults.standard
+        if escolhido == automatico { d.removeObject(forKey: "AppleLanguages") } else { d.set([escolhido], forKey: "AppleLanguages") }
     }
 
     private static func resolver() -> String {
