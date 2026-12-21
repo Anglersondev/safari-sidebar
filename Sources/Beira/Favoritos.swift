@@ -19,6 +19,7 @@ struct PastaFavoritos: View {
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     @AppStorage("destaque") private var destaque = ""
+    @AppStorage("mostrarFavoritos") private var mostrar = true
     @Local private var hover = false
     @Local private var alvo = false
 
@@ -70,6 +71,8 @@ struct PastaFavoritos: View {
         .contextMenu {
             Button(T("Adicionar aos favoritos")) { state.favoritarAtual() }
             if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
+            Divider()
+            Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false } }
         }
         .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
     }

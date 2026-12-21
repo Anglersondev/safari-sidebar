@@ -8,7 +8,9 @@ struct Barrinha: View {
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
 
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     @Local private var alvo = false
+    private var favoritos: [Link] { mostrarFavoritos ? store.pinned : [] }
 
     private var abas: [LiveTab] { state.liveTabs.filter { $0.window == 1 } }
 
@@ -17,16 +19,16 @@ struct Barrinha: View {
             Self.cor(cs, escuro: 0x262626, claro: 0xECECEC)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 17) {
-                    if store.favoritosFechados && !store.pinned.isEmpty {
-                        MiniPasta(links: store.pinned, lado: 26).help(T("Favoritos"))
+                    if store.favoritosFechados && !favoritos.isEmpty {
+                        MiniPasta(links: favoritos, lado: 26).help(T("Favoritos"))
                             .frame(width: 38, height: 26).contentShape(Rectangle())
                             .onTapGesture { withAnimation(Theme.spring) { store.alternarFavoritos() } }
                     } else {
-                        ForEach(store.pinned) { l in
+                        ForEach(favoritos) { l in
                             icone(l.url, ativo: false).help(l.title).onTapGesture { state.activate(l) }
                         }
                     }
-                    if !store.pinned.isEmpty && !abas.isEmpty {
+                    if !favoritos.isEmpty && !abas.isEmpty {
                         Rectangle().fill(Self.cor(cs, escuro: 0x484848, claro: 0xD6D6D6)).frame(width: 20, height: 1)
                     }
                     ForEach(abas) { t in
@@ -48,12 +50,12 @@ struct Barrinha: View {
             }
             // A linha que separa a faixa da página é a do próprio Safari, deixada à vista.
         }
-        // Arrastando, a barra não abre: um site solto aqui já vai para os favoritos.
+        // Arrastando, a barra não abre: um site solto aqui já vai para os favoritos (ou, ocultos, para o espaço).
         .overlay {
             RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Color(hex: store.active.colorHex), lineWidth: 2)
                 .padding(2).opacity(alvo ? 1 : 0).animation(.easeOut(duration: 0.12), value: alvo).allowsHitTesting(false)
         }
-        .dropDestination(for: Solto.self) { itens, _ in state.favoritar(itens) } isTargeted: { alvo = $0 }
+        .dropDestination(for: Solto.self) { itens, _ in mostrarFavoritos ? state.favoritar(itens) : state.salvar(itens) } isTargeted: { alvo = $0 }
     }
 
     private func icone(_ url: String, ativo: Bool) -> some View {

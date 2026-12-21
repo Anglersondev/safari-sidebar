@@ -12,6 +12,8 @@ Buka saat Mac dinyalakan
 {app} langsung siap di samping browser.
 Tampilkan tab browser yang terbuka
 Mencerminkan tab di bar. Menutup di {app} juga menutup di browser.
+Tampilkan favorit
+Meski disembunyikan, semuanya tetap tersimpan.
 Tampilkan di bar menu
 Tanpa ikon, buka {app} lagi untuk melihat pengaturan.
 
@@ -204,6 +206,7 @@ Tambah ke favorit
 Hapus dari favorit
 Favorit
 Seret situs ke sini atau klik +.
+Sembunyikan favorit
 Simpan ke ruang
 Simpan dan tangguhkan
 Disimpan dan ditangguhkan

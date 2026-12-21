@@ -12,6 +12,8 @@ Mở khi bật máy Mac
 {app} sẵn sàng bên cạnh trình duyệt.
 Hiển thị các tab đang mở của trình duyệt
 Phản chiếu các tab trên thanh. Đóng trong {app} cũng đóng trong trình duyệt.
+Hiển thị mục ưa thích
+Khi ẩn, chúng vẫn được lưu.
 Hiển thị trong thanh menu
 Khi không có biểu tượng, hãy mở lại {app} để xem cài đặt.
 
@@ -204,6 +206,7 @@ Thêm vào mục ưa thích
 Xóa khỏi mục ưa thích
 Mục ưa thích
 Kéo trang web vào đây hoặc bấm vào +.
+Ẩn mục ưa thích
 Lưu vào không gian
 Lưu và tạm ngưng
 Đã lưu và tạm ngưng

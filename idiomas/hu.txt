@@ -12,6 +12,8 @@ Megnyitás a Mac indításakor
 A(z) {app} készen áll a böngésző mellett.
 A böngésző megnyitott lapjainak megjelenítése
 Tükrözi a lapokat a sávban. Az itt bezárt lap a böngészőben is bezárul ({app}).
+Kedvencek megjelenítése
+Elrejtve is mentve maradnak.
 Megjelenítés a menüsorban
 Az ikon nélkül a beállításokhoz nyissa meg újra a(z) {app} appot.
 
@@ -204,6 +206,7 @@ Hozzáadás a kedvencekhez
 Eltávolítás a kedvencekből
 Kedvencek
 Húzzon ide egy webhelyet, vagy kattintson a + gombra.
+Kedvencek elrejtése
 Mentés a térbe
 Mentés és felfüggesztés
 Mentve és felfüggesztve

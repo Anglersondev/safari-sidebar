@@ -12,6 +12,8 @@ Avaa, kun Mac käynnistyy
 {app} on valmiina selaimen vieressä.
 Näytä selaimen avoimet välilehdet
 Peilaa välilehdet palkkiin. Kun suljet täällä ({app}), välilehti sulkeutuu selaimessa.
+Näytä suosikit
+Kätkettyinäkin ne pysyvät tallessa.
 Näytä valikkorivillä
 Ilman kuvaketta pääset asetuksiin avaamalla sovelluksen {app} uudelleen.
 
@@ -204,6 +206,7 @@ Lisää suosikkeihin
 Poista suosikeista
 Suosikit
 Vedä sivusto tähän tai osoita +.
+Kätke suosikit
 Tallenna tilaan
 Tallenna ja keskeytä
 Tallennettu ja keskeytetty

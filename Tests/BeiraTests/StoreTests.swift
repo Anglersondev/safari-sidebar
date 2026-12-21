@@ -48,6 +48,38 @@ struct StoreTests {
         #expect(de.favoritosFechados && de.pinned.map(\.title) == ["Reddit", "A", "B"])
     }
 
+    /// Ocultar os favoritos não apaga nada nem some com a aba aberta de um favorito.
+    @Test func favoritosOcultos() {
+        let e = AppState.shared, s = e.store
+        let antes = (s.library, e.liveTabs)
+        defer { Prefs.mostrarFavoritos = true; s.library = antes.0; e.liveTabs = antes.1 }
+        s.library = Library()
+        s.favoritar(title: "A", url: "https://a.com")
+        s.save(title: "B", url: "https://b.com")
+        e.liveTabs = ["https://a.com/", "https://b.com", "https://c.com"].enumerated().map {
+            LiveTab(browser: .safari, window: 1, index: $0 + 1, title: $1, url: $1, active: false)
+        }
+        #expect(e.unsavedTabs.map(\.url) == ["https://c.com"])
+        Prefs.mostrarFavoritos = false
+        #expect(e.unsavedTabs.map(\.url) == ["https://a.com/", "https://c.com"])
+        #expect(s.pinned.map(\.title) == ["A"])
+        // Solto na barrinha com os favoritos ocultos: vai para o espaço.
+        #expect(e.salvar([.site("https://d.com")]))
+        #expect(s.links(in: nil).map(\.url).contains("https://d.com") && s.pinned.count == 1)
+    }
+
+    /// Ajuste mudado pelo menu e depois pela janela de Ajustes: vale sempre o último.
+    @Test func ajustesNaoFicamVelhos() {
+        let d = UserDefaults.standard, antes = (Prefs.fundo, Prefs.width, Prefs.cobrirAbas)
+        defer { Prefs.fundo = antes.0; Prefs.width = antes.1; Prefs.cobrirAbas = antes.2 }
+        Prefs.fundo = .solido; Prefs.width = 300; Prefs.cobrirAbas = true
+        #expect(d.string(forKey: "fundo") == "solido" && d.double(forKey: "width") == 300)
+        d.set("vidro", forKey: "fundo"); d.set(260, forKey: "width"); d.set(false, forKey: "cobrirAbas")
+        #expect(Prefs.fundo == .vidro && Prefs.width == 260 && !Prefs.cobrirAbas)
+        d.set("inexistente", forKey: "fundo"); d.removeObject(forKey: "width")
+        #expect(Prefs.fundo == .vidro && Prefs.width == 248)
+    }
+
     /// Biblioteca gravada por uma versão anterior, sem os campos novos.
     @Test func bibliotecaAntigaAbre() throws {
         let j = #"{"version":1,"spaces":[{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","name":"X","colorHex":"5E8BFF","symbol":"star","folders":[],"links":[]}]}"#

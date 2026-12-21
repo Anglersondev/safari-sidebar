@@ -57,6 +57,13 @@ enum Snapshot {
         for l in store.pinned { store.trash(l.id) }
         pasta("vazia")
         store.library = biblioteca
+        // Só nesta execução, sem gravar: várias cópias podem estar gerando telas ao mesmo tempo.
+        let args = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        UserDefaults.standard.setVolatileDomain(args.merging(["mostrarFavoritos": false]) { $1 }, forName: UserDefaults.argumentDomain)
+        pasta("ocultos")
+        render(Barrinha().environmentObject(AppState.shared).environmentObject(store),
+               size: NSSize(width: 53, height: 420), to: "\(dir)/favoritos-ocultos-barrinha.png", appearance: .darkAqua)
+        UserDefaults.standard.setVolatileDomain(args, forName: UserDefaults.argumentDomain)
         // Variações sem vidro: cor do sistema e cor personalizada.
         let antes = (Prefs.fundo, Prefs.corFundo)
         for (name, appearance, cor) in [("solido-light", NSAppearance.Name.aqua, ""), ("solido-dark", .darkAqua, ""),

@@ -12,6 +12,8 @@ Ouvrir au démarrage du Mac
 {app} est prêt à côté du navigateur.
 Afficher les onglets ouverts du navigateur
 Reflète les onglets dans la barre. Fermer dans {app} ferme dans le navigateur.
+Afficher les favoris
+Masqués, ils restent enregistrés.
 Afficher dans la barre des menus
 Sans l’icône, rouvrez {app} pour accéder aux réglages.
 
@@ -204,6 +206,7 @@ Ajouter aux favoris
 Retirer des favoris
 Favoris
 Glissez un site ici ou cliquez sur +.
+Masquer les favoris
 Enregistrer dans l’espace
 Enregistrer et suspendre
 Enregistré et suspendu

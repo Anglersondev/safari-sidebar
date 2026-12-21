@@ -12,6 +12,8 @@ Obrir en engegar el Mac
 {app} queda a punt al costat del navegador.
 Mostrar les pestanyes obertes del navegador
 Reflecteix les pestanyes a la barra. Tancar a {app} tanca al navegador.
+Mostra els favorits
+Si els ocultes, es mantenen desats.
 Mostrar a la barra de menús
 Sense la icona, torna a obrir {app} per veure els ajustos.
 
@@ -204,6 +206,7 @@ Afegir als favorits
 Treure dels favorits
 Favorits
 Arrossega un lloc aquí o fes clic a +.
+Oculta els favorits
 Desar a l’espai
 Desar i suspendre
 Desada i suspesa

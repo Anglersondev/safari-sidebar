@@ -12,6 +12,8 @@ Otvoriť po spustení Macu
 {app} je pripravený vedľa prehliadača.
 Zobraziť otvorené taby prehliadača
 Zrkadlí taby v lište. Zatvorením v {app} sa zatvoria aj v prehliadači.
+Zobraziť obľúbené
+Aj skryté zostanú uložené.
 Zobraziť v lište
 Bez ikony sa k nastaveniam dostanete opätovným otvorením aplikácie {app}.
 
@@ -204,6 +206,7 @@ Pridať k obľúbeným
 Odstrániť z obľúbených
 Obľúbené
 Potiahnite sem stránku alebo kliknite na +.
+Skryť obľúbené
 Uložiť do priestoru
 Uložiť a uspať
 Uložené a uspané

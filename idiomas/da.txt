@@ -12,6 +12,8 @@ Start
 {app} er klar ved siden af browseren.
 Vis browserens åbne faner
 Spejler fanerne i bjælken. Når du lukker i {app}, lukkes der i browseren.
+Vis favoritter
+De bliver gemt, selvom de er skjult.
 Vis på menulinjen
 Uden symbolet kan du åbne {app} igen for at se indstillingerne.
 
@@ -204,6 +206,7 @@ Føj til favoritter
 Fjern fra favoritter
 Favoritter
 Træk et websted hertil, eller klik på +.
+Skjul favoritter
 Arkiver i område
 Arkiver og sæt på pause
 Arkiveret og på pause

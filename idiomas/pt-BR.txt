@@ -12,6 +12,8 @@ Abrir ao ligar o Mac
 O {app} já fica pronto ao lado do navegador.
 Mostrar as abas abertas do navegador
 Espelha as abas na barra. Fechar no {app} fecha no navegador.
+Mostrar os favoritos
+Ocultos, eles continuam guardados.
 Mostrar na barra de menus
 Sem o ícone, abra o {app} de novo para ver os ajustes.
 
@@ -204,6 +206,7 @@ Adicionar aos favoritos
 Remover dos favoritos
 Favoritos
 Arraste um site para cá ou clique em +.
+Ocultar os favoritos
 Salvar no espaço
 Salvar e suspender
 Salva e suspensa

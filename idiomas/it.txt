@@ -12,6 +12,8 @@ Apri all’avvio del Mac
 {app} è pronto accanto al browser.
 Mostra i pannelli aperti del browser
 Rispecchia i pannelli nella barra. Chiudere in {app} chiude nel browser.
+Mostra i preferiti
+Anche se nascosti, restano salvati.
 Mostra nella barra dei menu
 Senza l’icona, riapri {app} per vedere le impostazioni.
 
@@ -204,6 +206,7 @@ Aggiungi ai preferiti
 Rimuovi dai preferiti
 Preferiti
 Trascina qui un sito o fai clic su +.
+Nascondi i preferiti
 Salva nello spazio
 Salva e sospendi
 Salvato e sospeso

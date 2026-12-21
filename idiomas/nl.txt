@@ -12,6 +12,8 @@ Openen bij opstarten van de Mac
 {app} staat klaar naast je browser.
 Toon geopende browsertabbladen
 Spiegelt tabbladen in de balk. Sluiten in {app} sluit in de browser.
+Toon favorieten
+Ook als ze verborgen zijn, blijven ze bewaard.
 Toon in menubalk
 Open {app} zonder het symbool opnieuw om de instellingen te zien.
 
@@ -204,6 +206,7 @@ Voeg toe aan favorieten
 Verwijder uit favorieten
 Favorieten
 Sleep een site hierheen of klik op +.
+Verberg favorieten
 Bewaar in ruimte
 Bewaar en pauzeer
 Bewaard en gepauzeerd

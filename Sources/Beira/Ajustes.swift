@@ -286,6 +286,7 @@ struct AbaGeral: View {
     @EnvironmentObject var state: AppState
     @AppStorage("liveTabs") private var liveTabs = true
     @AppStorage("iconeMenu") private var iconeMenu = true
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
 
     var body: some View {
         Secao(T("Início")) {
@@ -295,6 +296,10 @@ struct AbaGeral: View {
             Separador()
             Linha("square.on.square", T("Mostrar as abas abertas do navegador"), T("Espelha as abas na barra. Fechar no {app} fecha no navegador."), direita: {
                 Pilula(nome: T("Mostrar as abas abertas do navegador"), ligado: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
+            })
+            Separador()
+            Linha("star", T("Mostrar os favoritos"), T("Ocultos, eles continuam guardados."), direita: {
+                Pilula(nome: T("Mostrar os favoritos"), ligado: $mostrarFavoritos)
             })
             Separador()
             Linha("menubar.rectangle", T("Mostrar na barra de menus"), T("Sem o ícone, abra o {app} de novo para ver os ajustes."), direita: {

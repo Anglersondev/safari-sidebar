@@ -12,6 +12,8 @@ Otwórz przy starcie Maca
 {app} jest gotowy obok przeglądarki.
 Pokazuj otwarte karty przeglądarki
 Odzwierciedla karty na pasku. Zamknięcie w {app} zamyka je w przeglądarce.
+Pokazuj ulubione
+Ukryte pozostają zapisane.
 Pokazuj na pasku menu
 Bez ikony otwórz ponownie {app}, aby przejść do ustawień.
 
@@ -204,6 +206,7 @@ Dodaj do ulubionych
 Usuń z ulubionych
 Ulubione
 Przeciągnij tu witrynę lub kliknij +.
+Ukryj ulubione
 Zachowaj w przestrzeni
 Zachowaj i uśpij
 Zachowano i uśpiono

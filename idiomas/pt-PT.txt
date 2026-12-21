@@ -12,6 +12,8 @@ Abrir ao ligar o Mac
 O {app} fica pronto ao lado do navegador.
 Mostrar os separadores abertos do navegador
 Espelha os separadores na barra. Fechar no {app} fecha no navegador.
+Mostrar os favoritos
+Ocultos, continuam guardados.
 Mostrar na barra de menus
 Sem o ícone, volte a abrir o {app} para ver as definições.
 
@@ -204,6 +206,7 @@ Adicionar aos favoritos
 Remover dos favoritos
 Favoritos
 Arraste um site para aqui ou clique em +.
+Ocultar os favoritos
 Guardar no espaço
 Guardar e suspender
 Guardado e suspenso

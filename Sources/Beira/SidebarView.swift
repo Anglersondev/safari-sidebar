@@ -5,6 +5,7 @@ struct SidebarView: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
 
     var body: some View {
         VStack(spacing: 0) {
@@ -20,10 +21,12 @@ struct SidebarView: View {
             } else { topBar.padding(.top, 8) }
             AddressPill()
                 .padding(.horizontal, 8).padding(.bottom, 8)
-            PastaFavoritos()
-                .padding(.horizontal, 8).padding(.bottom, 8)
-                .id("fav-" + store.active.id.uuidString)
-                .transition(spaceTransition)
+            if mostrarFavoritos {
+                PastaFavoritos()
+                    .padding(.horizontal, 8).padding(.bottom, 8)
+                    .id("fav-" + store.active.id.uuidString)
+                    .transition(spaceTransition)
+            }
             ScrollView {
                 Group {
                     if state.showTrash {
@@ -35,7 +38,7 @@ struct SidebarView: View {
                 .padding(.horizontal, 8).padding(.bottom, 12)
             }
             .scrollIndicators(.never)
-            .dropDestination(for: URL.self) { urls, _ in saveDropped(urls) }
+            .dropDestination(for: URL.self) { urls, _ in state.salvar(urls.map { .site($0.absoluteString) }) }
             bottomBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -95,6 +98,7 @@ struct SidebarView: View {
                     set: { Prefs.modoBarra = $0; SidebarController.shared.hide(); SidebarController.shared.relayout() })) {
                     ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) }
                 }
+                Toggle(T("Mostrar os favoritos"), isOn: $mostrarFavoritos.animation(Theme.spring))
                 Button(state.showTrash ? T("Fechar lixeira") : T("Lixeira") + (store.trashed.isEmpty ? "" : " (\(store.trashed.count))")) {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
@@ -161,13 +165,6 @@ struct SidebarView: View {
             IconButton("square.and.arrow.down", size: 14, help: T("Abrir Downloads")) { state.openDownloads() }
         }
         .padding(.horizontal, 6).frame(height: 44)
-    }
-
-    private func saveDropped(_ urls: [URL]) -> Bool {
-        var ok = false
-        for u in urls where store.save(title: state.titulo(de: u.absoluteString), url: u.absoluteString) != nil { ok = true }
-        if ok { state.show(T("Salvo em %1", store.active.name)) }
-        return ok
     }
 }
 
@@ -328,6 +325,7 @@ struct NewTabRow: View {
 
 struct LiveTabsList: View {
     @EnvironmentObject var state: AppState
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true  // muda quais abas aparecem aqui
     @Environment(\.colorScheme) private var cs
 
     var body: some View {
@@ -455,6 +453,7 @@ struct LinkRow: View {
 struct LinkMenu: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     let link: Link
     var body: some View {
         Button(T("Abrir")) { state.activate(link) }
@@ -463,8 +462,10 @@ struct LinkMenu: View {
         }
         MemoriaMenu(url: state.liveMatches(link).first?.url ?? link.url, tab: state.liveMatches(link).first)
         Button(T("Copiar link")) { state.copy(link) }
-        Button(link.pinned ? T("Remover dos favoritos") : T("Adicionar aos favoritos")) {
-            withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
+        if mostrarFavoritos {
+            Button(link.pinned ? T("Remover dos favoritos") : T("Adicionar aos favoritos")) {
+                withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
+            }
         }
         Menu(T("Mover para")) {
             Button(T("Sem pasta")) { store.update(link.id) { $0.folderID = nil; $0.pinned = false } }
@@ -487,6 +488,7 @@ struct TabRow: View {
     let tab: LiveTab
     @Local private var hover = false
     @Local private var folha = false
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     private var isFront: Bool { tab.active && tab.window == 1 && tab.browser == BrowserBridge.preferred }
 
     var body: some View {
@@ -499,7 +501,7 @@ struct TabRow: View {
             }
             if hover || isFront {
                 Button {
-                    if store.save(title: tab.title, url: tab.url) != nil { state.show(T("Salvo em %1", store.active.name)) }
+                    if salvar() { state.show(T("Salvo em %1", store.active.name)) }
                 } label: { Image(systemName: "pin").font(.system(size: 10.5, weight: .medium)) }
                 .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Salvar no espaço")).opacity(hover ? 1 : 0)
                 Button {
@@ -518,19 +520,28 @@ struct TabRow: View {
         .help(tab.url)
         .onTapGesture { BrowserBridge.focus(tab) }
         .contextMenu {
-            Button(T("Salvar no espaço")) { _ = store.save(title: tab.title, url: tab.url) }
+            Button(T("Salvar no espaço")) { _ = salvar() }
             Button(T("Salvar e suspender")) {
-                if store.save(title: tab.title, url: tab.url) != nil {
+                if salvar() {
                     BrowserBridge.closeTabs(tab.browser, urls: [tab.url])
                     state.show(T("Salva e suspensa"))
                 }
             }
-            Button(T("Adicionar aos favoritos")) { withAnimation(Theme.spring) { _ = store.favoritar(title: tab.title, url: tab.url) } }
+            if mostrarFavoritos {
+                Button(T("Adicionar aos favoritos")) { withAnimation(Theme.spring) { _ = store.favoritar(title: tab.title, url: tab.url) } }
+            }
             if tab.url.hasPrefix("http") { MemoriaMenu(url: tab.url, tab: tab) }
             Divider()
             Button(T("Fechar aba")) { BrowserBridge.close(tab) }
         }
         .draggable(URL(string: tab.url) ?? URL(string: "about:blank")!)
+    }
+
+    /// Uma aba só aparece aqui sendo favorita quando os favoritos estão ocultos: salvar a traz para a lista.
+    private func salvar() -> Bool {
+        guard let l = store.save(title: tab.title, url: tab.url) else { return false }
+        if l.pinned { store.update(l.id) { $0.pinned = false } }
+        return true
     }
 }
 

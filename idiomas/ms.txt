@@ -12,6 +12,8 @@ Buka apabila Mac dihidupkan
 {app} sedia di sebelah pelayar.
 Tunjukkan tab pelayar yang terbuka
 Mencerminkan tab dalam bar. Menutup dalam {app} juga menutup dalam pelayar.
+Tunjuk kegemaran
+Walaupun disembunyikan, semuanya kekal disimpan.
 Tunjukkan dalam bar menu
 Tanpa ikon, buka {app} semula untuk melihat seting.
 
@@ -204,6 +206,7 @@ Tambah ke kegemaran
 Keluarkan daripada kegemaran
 Kegemaran
 Seret laman ke sini atau klik +.
+Sembunyikan kegemaran
 Simpan ke ruang
 Simpan dan gantung
 Disimpan dan digantung

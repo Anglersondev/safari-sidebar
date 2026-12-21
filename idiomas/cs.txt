@@ -12,6 +12,8 @@ Otevřít po spuštění Macu
 {app} je připraven vedle prohlížeče.
 Zobrazit otevřené panely prohlížeče
 Zrcadlí panely v liště. Zavřením v {app} se zavřou i v prohlížeči.
+Zobrazit oblíbené
+I skryté zůstanou uložené.
 Zobrazit v řádku nabídek
 Bez ikony se k nastavení dostanete opětovným otevřením aplikace {app}.
 
@@ -204,6 +206,7 @@ Přidat k oblíbeným
 Odebrat z oblíbených
 Oblíbené
 Přetáhněte sem web nebo klikněte na +.
+Skrýt oblíbené
 Uložit do prostoru
 Uložit a uspat
 Uloženo a uspáno

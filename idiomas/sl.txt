@@ -12,6 +12,8 @@ Odpri ob zagonu Maca
 {app} je pripravljen ob brskalniku.
 Prikaži odprte zavihke brskalnika
 Zrcali zavihke v vrstici. Zapiranje v {app} jih zapre tudi v brskalniku.
+Prikaži priljubljene
+Tudi skrite ostanejo shranjene.
 Prikaži v menijski vrstici
 Brez ikone znova odprite {app}, da vidite nastavitve.
 
@@ -204,6 +206,7 @@ Dodaj med priljubljene
 Odstrani iz priljubljenih
 Priljubljene
 Povlecite stran sem ali kliknite +.
+Skrij priljubljene
 Shrani v prostor
 Shrani in zaustavi
 Shranjeno in zaustavljeno

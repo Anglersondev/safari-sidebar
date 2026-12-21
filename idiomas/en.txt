@@ -12,6 +12,8 @@ Open when the Mac starts
 {app} is ready next to your browser.
 Show open browser tabs
 Mirrors tabs in the sidebar. Closing in {app} closes in the browser.
+Show favorites
+When hidden, they stay saved.
 Show in the menu bar
 Without the icon, open {app} again to get to the settings.
 
@@ -204,6 +206,7 @@ Add to favorites
 Remove from favorites
 Favorites
 Drag a site here or click +.
+Hide favorites
 Save to space
 Save and suspend
 Saved and suspended

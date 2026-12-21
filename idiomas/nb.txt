@@ -12,6 +12,8 @@ Oppstart
 {app} er klar ved siden av nettleseren.
 Vis åpne faner i nettleseren
 Speiler fanene i panelet. Når du lukker i {app}, lukkes de i nettleseren.
+Vis favoritter
+De forblir lagret selv om de er skjult.
 Vis i menylinjen
 Uten symbolet åpner du {app} på nytt for å se innstillingene.
 
@@ -204,6 +206,7 @@ Legg til i favoritter
 Fjern fra favoritter
 Favoritter
 Dra et nettsted hit eller klikk på +.
+Skjul favoritter
 Arkiver i området
 Arkiver og pause
 Arkivert og pauset

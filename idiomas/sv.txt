@@ -12,6 +12,8 @@ Start
 {app} är redo bredvid webbläsaren.
 Visa öppna flikar i webbläsaren
 Speglar flikarna i fältet. Att stänga i {app} stänger i webbläsaren.
+Visa favoriter
+De förblir sparade även när de är gömda.
 Visa i menyraden
 Utan symbolen öppnar du {app} igen för att se inställningarna.
 
@@ -204,6 +206,7 @@ Lägg till i favoriter
 Ta bort från favoriter
 Favoriter
 Dra en webbplats hit eller klicka på +.
+Göm favoriter
 Spara i utrymmet
 Spara och pausa
 Sparad och pausad

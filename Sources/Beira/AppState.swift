@@ -7,24 +7,42 @@ enum SidebarSide: String, CaseIterable { case left, right }
 enum TriggerMode: String, CaseIterable { case edge, shortcut, always }
 enum Placement: String, CaseIterable { case attached, screenEdge }
 
+/// Ajuste gravado no Mac, lido na hora. `@AppStorage` só se atualiza dentro de uma tela: fora dela,
+/// depois de gravar uma vez, continua devolvendo o próprio valor mesmo que os Ajustes o tenham mudado.
+@propertyWrapper struct Ajuste<V> {
+    private let ler: () -> V, gravar: (V) -> Void
+    var wrappedValue: V { get { ler() } nonmutating set { gravar(newValue) } }
+
+    init(wrappedValue padrao: V, _ chave: String) {
+        ler = { UserDefaults.standard.object(forKey: chave) as? V ?? padrao }
+        gravar = { UserDefaults.standard.set($0, forKey: chave) }
+    }
+    init(wrappedValue padrao: V, _ chave: String) where V: RawRepresentable, V.RawValue == String {
+        ler = { UserDefaults.standard.string(forKey: chave).flatMap(V.init(rawValue:)) ?? padrao }
+        gravar = { UserDefaults.standard.set($0.rawValue, forKey: chave) }
+    }
+}
+
 enum Prefs {
-    @AppStorage("side") static var side: SidebarSide = .left
-    @AppStorage("trigger") static var trigger: TriggerMode = .edge
-    @AppStorage("width") static var width: Double = 248
-    @AppStorage("liveTabs") static var liveTabs = true
+    @Ajuste("side") static var side: SidebarSide = .left
+    @Ajuste("trigger") static var trigger: TriggerMode = .edge
+    @Ajuste("width") static var width: Double = 248
+    @Ajuste("liveTabs") static var liveTabs = true
     /// Ícone lá em cima, na barra de menus do Mac.
-    @AppStorage("iconeMenu") static var iconeMenu = true
-    @AppStorage("placement") static var placement: Placement = .attached
-    @AppStorage("makeRoom") static var makeRoom = true
+    @Ajuste("iconeMenu") static var iconeMenu = true
+    /// Pasta de favoritos na barra e na barrinha. Oculta, os favoritos continuam na biblioteca.
+    @Ajuste("mostrarFavoritos") static var mostrarFavoritos = true
+    @Ajuste("placement") static var placement: Placement = .attached
+    @Ajuste("makeRoom") static var makeRoom = true
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.
-    @AppStorage("cobrirAbas") static var cobrirAbas = true
-    @AppStorage("larguraAbas") static var larguraAbas = 54.0  // largura da faixa de abas do Safari
+    @Ajuste("cobrirAbas") static var cobrirAbas = true
+    @Ajuste("larguraAbas") static var larguraAbas = 54.0  // largura da faixa de abas do Safari
     /// Grudada: some sozinha e volta quando o mouse encosta na borda da janela (modo compacto do Zen).
-    @AppStorage("autoEsconder") static var autoEsconder = true
+    @Ajuste("autoEsconder") static var autoEsconder = true
     /// Fica só a barrinha (igual à faixa do Safari), sem abrir ao passar o mouse.
-    @AppStorage("fixaOculta") static var fixaOculta = false
+    @Ajuste("fixaOculta") static var fixaOculta = false
     /// Navegador em tela cheia: some (padrão). Ligado, só some no vídeo em tela cheia.
-    @AppStorage("mostrarEmTelaCheia") static var mostrarEmTelaCheia = false
+    @Ajuste("mostrarEmTelaCheia") static var mostrarEmTelaCheia = false
 
     /// Os três jeitos da barra grudada, para os menus.
     static var modoBarra: ModoBarra {
@@ -32,10 +50,10 @@ enum Prefs {
         set { autoEsconder = newValue != .aberta; fixaOculta = newValue == .recolhida }
     }
     /// Aparência das janelas: vidro (translúcido) ou sólido, com cor do sistema ou personalizada.
-    @AppStorage("fundo") static var fundo: Fundo = .vidro
-    @AppStorage("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
-    @AppStorage("intensidade") static var intensidade = 0.35  // força da cor sobre o vidro
-    @AppStorage("destaque") static var destaque = ""          // hex; vazio = cor do espaço
+    @Ajuste("fundo") static var fundo: Fundo = .vidro
+    @Ajuste("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
+    @Ajuste("intensidade") static var intensidade = 0.35  // força da cor sobre o vidro
+    @Ajuste("destaque") static var destaque = ""          // hex; vazio = cor do espaço
 }
 
 enum Fundo: String { case vidro, solido }
@@ -123,7 +141,8 @@ final class AppState: ObservableObject {
 
     /// Abas abertas que não estão salvas no espaço atual (aparecem abaixo da divisória).
     var unsavedTabs: [LiveTab] {
-        let saved = Set(store.active.links.filter { !$0.isTrashed }.map { $0.url.urlKey })
+        // Favoritos ocultos não escondem a aba aberta: ela volta para a lista.
+        let saved = Set(store.active.links.filter { !$0.isTrashed && (Prefs.mostrarFavoritos || !$0.pinned) }.map { $0.url.urlKey })
         return liveTabs.filter { !saved.contains($0.url.urlKey) }
     }
 
@@ -256,6 +275,14 @@ final class AppState: ObservableObject {
         }
         // Só avisa quando entrou um novo; reordenar já se vê na hora.
         if store.pinned.count > antes { show(T("Salvo em %1", T("Favoritos"))) }
+        return ok
+    }
+
+    /// Sites soltos no espaço, fora de qualquer pasta.
+    func salvar(_ itens: [Solto]) -> Bool {
+        var ok = false
+        for case .site(let url) in itens where store.save(title: titulo(de: url), url: url) != nil { ok = true }
+        if ok { show(T("Salvo em %1", store.active.name)) }
         return ok
     }
 

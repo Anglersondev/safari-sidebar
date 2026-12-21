@@ -12,6 +12,8 @@ Beim Start des Mac öffnen
 {app} ist direkt neben dem Browser bereit.
 Offene Browser-Tabs anzeigen
 Spiegelt die Tabs in der Leiste. Schließen in {app} schließt im Browser.
+Favoriten anzeigen
+Ausgeblendet bleiben sie gespeichert.
 In der Menüleiste anzeigen
 Ohne das Symbol öffnest du {app} erneut, um die Einstellungen zu sehen.
 
@@ -204,6 +206,7 @@ Zu Favoriten hinzufügen
 Aus Favoriten entfernen
 Favoriten
 Ziehe eine Website hierher oder klicke auf +.
+Favoriten ausblenden
 Im Bereich sichern
 Sichern und anhalten
 Gesichert und angehalten

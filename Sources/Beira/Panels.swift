@@ -874,7 +874,7 @@ final class SidebarController {
 
     private func handleKey(_ e: NSEvent) -> Bool {
         let mods = e.modifierFlags.intersection(.deviceIndependentFlagsMask)
-        if mods == .command, let ch = e.charactersIgnoringModifiers, let n = Int(ch), (1...9).contains(n) {
+        if Prefs.mostrarFavoritos, mods == .command, let ch = e.charactersIgnoringModifiers, let n = Int(ch), (1...9).contains(n) {
             state.openPinned(number: n); return true
         }
         if mods == .command, e.charactersIgnoringModifiers == "k" { CommandPanelController.shared.show(); return true }
