@@ -320,10 +320,11 @@ final class SidebarController {
             if Prefs.side == .left {
                 guard win.minX > screen.minX + 1, win.minX < screen.minX + need + 8 else { return }
                 target.origin.x = screen.minX
-                target.size.width = win.maxX - screen.minX
+                target.size.width = min(win.maxX, screen.maxX) - screen.minX
             } else {
                 guard win.maxX < screen.maxX - 1, win.maxX > screen.maxX - need - 8 else { return }
-                target.size.width = screen.maxX - win.minX
+                target.origin.x = max(win.minX, screen.minX)
+                target.size.width = screen.maxX - target.minX
             }
             if debug { NSLog("Beira makeRoom (devolve) \(win) -> \(target)") }
             BrowserBridge.setBounds(b, target)
