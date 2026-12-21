@@ -271,11 +271,33 @@ final class SidebarController {
                             cobertura: c.largura, barra: c.barra, folga: gap)
     }
 
+    /// Vídeo em tela cheia: a janela do navegador ocupa a tela inteira e a página ocupa a janela
+    /// inteira (sem faixa de abas nem barra de ferramentas). Sem medida atual, na dúvida, some.
+    static func telaCheiaDeVideo(janela win: NSRect, tela: NSRect, medida m: Acesso.Medida?) -> Bool {
+        guard abs(win.width - tela.width) < 2, abs(win.height - tela.height) < 2 else { return false }
+        guard let m, abs(m.janela.width - win.width) < 2, abs(m.janela.height - win.height) < 2 else { return true }
+        return m.faixa < 20 && m.barra < 10
+    }
+
+    private func emVideo(_ win: NSRect) -> Bool {
+        guard let tela = NSScreen.screens.first(where: { $0.frame.intersects(win) })?.frame else { return false }
+        let atual = medidaPid == BrowserBridge.preferred?.app?.processIdentifier ? medida : nil
+        return Self.telaCheiaDeVideo(janela: win, tela: tela, medida: atual)
+    }
+
+    /// A pergunta ao sistema sobre a Acessibilidade fica guardada por 2 s (o acompanhamento roda 20 vezes por segundo).
+    private var confiavel = false
+    private var confiavelEm = Date.distantPast
+    private var acessoLiberado: Bool {
+        if Date().timeIntervalSince(confiavelEm) > 2 { confiavel = Acesso.permitido; confiavelEm = Date() }
+        return confiavel
+    }
+
     /// Mede a janela do navegador em segundo plano, no máximo uma vez por segundo.
-    private func pedirMedida() {
-        // Enquanto o botão do mouse está apertado (arrastando a borda das abas), mede bem mais vezes.
-        let intervalo = NSEvent.pressedMouseButtons != 0 ? 0.12 : 0.9
-        guard !medindo, Date().timeIntervalSince(medidaEm) > intervalo, Acesso.permitido,
+    private func pedirMedida(urgente: Bool = false) {
+        // Arrastando a borda das abas, ou a janela mudou de tamanho (ex.: vídeo em tela cheia): mede logo.
+        let intervalo = urgente ? 0.05 : NSEvent.pressedMouseButtons != 0 ? 0.12 : 0.9
+        guard !medindo, Date().timeIntervalSince(medidaEm) > intervalo, acessoLiberado,
               let pid = BrowserBridge.preferred?.app?.processIdentifier else { return }
         medindo = true
         DispatchQueue.global(qos: .utility).async {
@@ -531,8 +553,15 @@ final class SidebarController {
             if visible { hide() }
             return
         }
+        let mudouTamanho = medida.map { abs($0.janela.width - win.frame.width) > 2 || abs($0.janela.height - win.frame.height) > 2 } ?? true
+        pedirMedida(urgente: mudouTamanho)
+        // Assistindo vídeo em tela cheia: a barra some e o mouse não abre ela.
+        if emVideo(win.frame) {
+            janelaAtual = nil
+            if visible { hide() }
+            return
+        }
         janelaAtual = win.frame
-        pedirMedida()
         // Janela nova, ou a faixa de abas do Safari mudou de largura: reencaixa a janela.
         let c = cobertura.largura
         if win.number != attachedWindow || abs(c - ultimaCobertura) > 2 {

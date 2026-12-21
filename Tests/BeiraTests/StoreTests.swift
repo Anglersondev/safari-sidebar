@@ -162,4 +162,15 @@ struct MemoriaTests {
         let d = try JSONDecoder().decode(MemoriaConfig.self, from: Data(escolhida.utf8))
         #expect(d.padrao == 600 && d.nivelPadrao == 1)
     }
+
+    @Test @MainActor func someNoVideoEmTelaCheia() {
+        let tela = NSRect(x: 0, y: 0, width: 2560, height: 1440)
+        let video = Acesso.Medida(janela: CGRect(x: 0, y: 0, width: 2560, height: 1440), faixa: 0, barra: 0)
+        let comAbas = Acesso.Medida(janela: CGRect(x: 0, y: 0, width: 2560, height: 1440), faixa: 53, barra: 0)
+        #expect(SidebarController.telaCheiaDeVideo(janela: tela, tela: tela, medida: video))
+        #expect(!SidebarController.telaCheiaDeVideo(janela: tela, tela: tela, medida: comAbas))
+        #expect(SidebarController.telaCheiaDeVideo(janela: tela, tela: tela, medida: nil))
+        let normal = NSRect(x: 0, y: 0, width: 2560, height: 1409)
+        #expect(!SidebarController.telaCheiaDeVideo(janela: normal, tela: tela, medida: nil))
+    }
 }
