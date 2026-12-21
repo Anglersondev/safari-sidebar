@@ -251,6 +251,31 @@ struct MemoriaTests {
         #expect(f.maxY == 1409 - 52 && f.minY > 0)
     }
 
+    @Test @MainActor func bordasEnquantoAJanelaMuda() {
+        let antes = NSRect(x: 300, y: 200, width: 1000, height: 700)
+        // Encolhendo pela esquerda, a barrinha sobraria para fora desse lado: esconde mais ali, com limite.
+        let encolhe = Margens().seguindo(de: antes, para: NSRect(x: 305, y: 200, width: 995, height: 700))
+        #expect(encolhe.esquerda == 10 && encolhe.direita == 0)
+        #expect(Margens().seguindo(de: antes, para: antes.offsetBy(dx: 80, dy: 0)).esquerda == Margens.limite)
+        // Crescendo, sobraria do outro lado, por cima da página.
+        let cresce = encolhe.seguindo(de: antes, para: NSRect(x: 295, y: 200, width: 1005, height: 700))
+        #expect(cresce.direita == 10 && cresce.esquerda == 0)
+        // Parou: volta à folga aos poucos.
+        var m = encolhe; for _ in 0..<20 { m = m.seguindo(de: antes, para: antes) }
+        #expect(m == Margens(esquerda: Margens.folga, direita: Margens.folga, cima: Margens.folga, baixo: Margens.folga))
+
+        // Onde se puxa a janela: bordas e barra de ferramentas, nunca o meio da página.
+        func mexe(_ x: CGFloat, _ y: CGFloat) -> Bool { SidebarController.mexeNaJanela(NSPoint(x: x, y: y), janela: antes, barra: 52) }
+        #expect(mexe(298, 500) && mexe(1302, 500) && mexe(800, 198) && mexe(800, 880))
+        #expect(!mexe(800, 500) && !mexe(280, 500))
+
+        // Rente à borda não abre a barra, a não ser que a janela esteja encostada na tela.
+        let f = NSRect(x: 300, y: 212, width: 51, height: 636), tela = NSRect(x: 0, y: 0, width: 2560, height: 1440)
+        #expect(!SidebarController.abreCom(NSPoint(x: 303, y: 500), barrinha: f, janela: antes, tela: tela))
+        #expect(SidebarController.abreCom(NSPoint(x: 320, y: 500), barrinha: f, janela: antes, tela: tela))
+        #expect(SidebarController.abreCom(NSPoint(x: 1, y: 500), barrinha: f.offsetBy(dx: -300, dy: 0), janela: antes.offsetBy(dx: -300, dy: 0), tela: tela))
+    }
+
     @Test func sitesFaceisDeAdicionar() {
         #expect(MemoriaLeve.dominios("https://www.Netflix.com/browse?x=1") == ["netflix.com"])
         #expect(MemoriaLeve.dominios("web.whatsapp.com, figma.com\nfigma.com notion.so/x") == ["web.whatsapp.com", "figma.com", "notion.so"])

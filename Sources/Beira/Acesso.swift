@@ -93,6 +93,8 @@ enum Acesso {
             if let lista = filhos(e) { fila.append(contentsOf: lista.prefix(400)) }
         }
         guard let pagina = melhor, !pagina.isNull else { return nil }
+        // A janela mexeu no meio da medida: os números não combinam entre si, fica valendo a medida anterior.
+        guard quadro(janela) == jf else { return nil }
         return Medida(janela: jf, faixa: max(0, pagina.minX - jf.minX), barra: max(0, pagina.minY - jf.minY))
     }
 

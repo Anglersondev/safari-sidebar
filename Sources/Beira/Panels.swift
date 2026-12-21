@@ -88,6 +88,18 @@ final class Vidro: NSVisualEffectView {
         }
     }
 
+    /// Beiradas escondidas enquanto a janela do navegador mexe, vidro e conteúdo juntos. Nada sai do lugar.
+    var margens = Margens() { didSet { if margens != oldValue { esconderMargens() } } }
+    private let miolo: CALayer = { let c = CALayer(); c.backgroundColor = .black; return c }()
+
+    private func esconderMargens() {
+        CATransaction.begin(); CATransaction.setDisableActions(true)
+        miolo.frame = CGRect(x: margens.esquerda, y: margens.baixo, width: max(0, bounds.width - margens.esquerda - margens.direita),
+                             height: max(0, bounds.height - margens.cima - margens.baixo))
+        layer?.mask = margens == Margens() ? nil : miolo
+        CATransaction.commit()
+    }
+
     init(raio: CGFloat) {
         self.raio = raio
         super.init(frame: .zero)
@@ -108,6 +120,7 @@ final class Vidro: NSVisualEffectView {
             m.path = Self.contorno(bounds.size, r)
             conteudo.layer?.mask = m
         } else { conteudo.layer?.mask = nil }
+        if margens != Margens() { esconderMargens() }
         window?.invalidateShadow()
     }
 
@@ -137,6 +150,28 @@ final class Vidro: NSVisualEffectView {
         img.capInsets = NSEdgeInsets(top: r.height + 1, left: 1, bottom: 1, right: r.width)
         img.resizingMode = .stretch
         return img
+    }
+}
+
+/// Quanto esconder de cada beirada da barrinha enquanto a janela do navegador anda ou muda de tamanho.
+/// O sistema só conta a posição nova um instante depois, e a barrinha passaria da borda da janela. Escondida
+/// a beirada, aparece ali a faixa do próprio Safari, que tem a mesma cor.
+struct Margens: Equatable {
+    var esquerda: CGFloat = 0, direita: CGFloat = 0, cima: CGFloat = 0, baixo: CGFloat = 0
+    /// Folga parada: não encosta nos ícones nem na seleção redonda (38 de 51 pontos).
+    static let folga: CGFloat = 6
+    static let limite: CGFloat = 14
+
+    /// Esconde mais do lado que ficaria para fora, conforme a velocidade, e nada do lado para onde a
+    /// janela cresce. Parada, volta à folga aos poucos.
+    func seguindo(de a: NSRect, para b: NSRect) -> Margens {
+        func lado(_ antes: CGFloat, _ andou: CGFloat) -> CGFloat {
+            if andou < 0 { return 0 }
+            if andou == 0 && antes < Self.folga { return min(Self.folga, antes + 0.5) }
+            return max(Self.folga, min(Self.limite, max(antes * 0.85, andou * 2)))
+        }
+        return Margens(esquerda: lado(esquerda, b.minX - a.minX), direita: lado(direita, a.minX - b.minX),
+                       cima: lado(cima, a.maxY - b.maxY), baixo: lado(baixo, b.minY - a.minY))
     }
 }
 
@@ -255,10 +290,10 @@ final class SidebarController {
         panel.onEscape = { [weak self] in if Prefs.placement == .screenEdge { self?.hide() } }
         panel.onKey = { [weak self] e in self?.handleKey(e) ?? false }
         let handler: (NSEvent) -> Void = { [weak self] e in
-            if e.type == .leftMouseDragged { self?.arrastou() }
+            if e.type == .leftMouseDown || e.type == .leftMouseDragged { self?.segurou() }
             self?.mouseMoved()
         }
-        if let g = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged], handler: handler) { monitors.append(g) }
+        if let g = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDown, .leftMouseDragged], handler: handler) { monitors.append(g) }
         monitors.append(NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved]) { handler($0); return $0 } as Any)
         // Deslize horizontal com dois dedos troca de espaço.
         monitors.append(NSEvent.addLocalMonitorForEvents(matching: [.scrollWheel]) { [weak self] e in
@@ -617,6 +652,7 @@ final class SidebarController {
         let c = cobertura
         state.larguraCheia = largura(c)
         state.mini = false
+        margens = Margens()
         panel.hasShadow = true
         var f = frameBarrinha(win)
         f.size.width = largura(c)
@@ -745,11 +781,20 @@ final class SidebarController {
 
     // MARK: Acompanhar a janela enquanto ela anda
 
-    /// Arrasto que começou na barra de ferramentas do navegador: já liga, sem esperar a próxima conferida.
-    private func arrastou() {
-        guard visible, Prefs.placement == .attached, elo == nil, let win = janelaAtual else { return }
-        let p = NSEvent.mouseLocation
-        if p.x >= win.minX, p.x <= win.maxX, p.y <= win.maxY + 12, p.y >= win.maxY - barraAtual - 12 { acompanhar() }
+    /// Mouse apertado na barra de ferramentas ou numa borda do navegador: já liga, sem esperar a próxima conferida.
+    private func segurou() {
+        guard visible, Prefs.placement == .attached, elo == nil, let win = janelaAtual,
+              Self.mexeNaJanela(NSEvent.mouseLocation, janela: win, barra: barraAtual) else { return }
+        // Aberta pelo mouse a caminho da borda: recolhe, para não passear por cima da página.
+        if usaBarrinha && !state.mini { recolher() }
+        acompanhar()
+    }
+
+    /// Lugares por onde se arrasta a janela ou se muda o tamanho dela.
+    static func mexeNaJanela(_ p: NSPoint, janela win: NSRect, barra: CGFloat) -> Bool {
+        let b: CGFloat = 12
+        guard win.insetBy(dx: -b, dy: -b).contains(p) else { return false }
+        return p.y >= win.maxY - barra - b || !win.insetBy(dx: b, dy: b).contains(p)
     }
 
     private func acompanhar() {
@@ -765,17 +810,23 @@ final class SidebarController {
         elo?.add(to: .main, forMode: .common)
     }
 
-    private func pararElo() { elo?.invalidate(); elo = nil; guardada = nil }
+    private func pararElo() {
+        elo?.invalidate(); elo = nil; guardada = nil
+        margens = Margens()
+    }
+
+    private var margens = Margens() { didSet { (panel.contentView as? Vidro)?.margens = state.mini ? margens : Margens() } }
 
     @objc private func quadro(_ l: CADisplayLink) {
         guard visible, Prefs.placement == .attached, let n = attachedWindow, let win = Self.quadroDaJanela(n) else { return pararElo() }
+        margens = margens.seguindo(de: janelaAtual ?? win, para: win)
         if win != janelaAtual {
             andouEm = CACurrentMediaTime()
             if guardada == nil { guardada = (lerCobertura(), lerBarra()) }
             posicionar(win)
             // Passou para outro monitor: segue no ritmo dele.
             if let t = panel.screen, t !== telaDoElo { ligarElo() }
-        } else if CACurrentMediaTime() - andouEm > 0.4 { pararElo() }
+        } else if CACurrentMediaTime() - andouEm > 0.4, NSEvent.pressedMouseButtons == 0 { pararElo() }
     }
 
     /// Posição de uma janela só, bem mais barata do que listar todas.
@@ -803,11 +854,12 @@ final class SidebarController {
             guard let win = janelaAtual, !collapsed else { return }
             if visible && state.mini {
                 // Passou o mouse nas abas da barrinha: abre depois de um instante (menos se for fixa recolhida).
-                if !Prefs.fixaOculta && NSMouseInRect(p, panel.frame, false) && NSEvent.pressedMouseButtons == 0 {
+                if !Prefs.fixaOculta && naBarrinha(p, win) && NSEvent.pressedMouseButtons == 0 {
                     if abrirWork == nil {
                         let work = DispatchWorkItem { [weak self] in
                             self?.abrirWork = nil
-                            if let self, NSMouseInRect(NSEvent.mouseLocation, self.panel.frame, false) { self.expandir() }
+                            if let self, let win = self.janelaAtual, NSEvent.pressedMouseButtons == 0,
+                               self.naBarrinha(NSEvent.mouseLocation, win) { self.expandir() }
                         }
                         abrirWork = work
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
@@ -841,6 +893,17 @@ final class SidebarController {
             hideWork = work
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: work)
         }
+    }
+
+    private func naBarrinha(_ p: NSPoint, _ win: NSRect) -> Bool {
+        Self.abreCom(p, barrinha: panel.frame, janela: win, tela: panel.screen?.frame ?? win)
+    }
+
+    /// Rente à borda da janela a pessoa quer mudar o tamanho dela, não abrir a barra.
+    /// Encostada no canto da tela não há o que puxar, e ali o mouse abre normalmente.
+    static func abreCom(_ p: NSPoint, barrinha f: NSRect, janela win: NSRect, tela: NSRect) -> Bool {
+        guard NSMouseInRect(p, f, false) else { return false }
+        return win.minX <= tela.minX + 1 || p.x > win.minX + 5
     }
 
     private var swipeX: CGFloat = 0
