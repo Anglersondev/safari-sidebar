@@ -195,8 +195,29 @@ enum BrowserBridge {
         queue.async { _ = run(s) }
     }
 
+    /// Fecha a aba no navegador de verdade. Confere o endereço: se as abas mudaram de lugar desde
+    /// a última leitura, procura a mesma aba na janela em vez de fechar outra.
     static func close(_ t: LiveTab) {
-        queue.async { _ = run("tell application id \"\(t.browser.rawValue)\" to close tab \(t.index) of window \(t.window)") }
+        let u = asString(t.url)
+        let s = """
+        tell application id "\(t.browser.rawValue)"
+          set w to window \(t.window)
+          set tb to missing value
+          try
+            if (URL of tab \(t.index) of w) is \(u) then set tb to tab \(t.index) of w
+          end try
+          if tb is missing value then
+            repeat with x in tabs of w
+              if (URL of x) is \(u) then
+                set tb to x
+                exit repeat
+              end if
+            end repeat
+          end if
+          if tb is not missing value then close tb
+        end tell
+        """
+        queue.async { _ = run(s) }
     }
 
     /// Move/redimensiona a janela da frente (coordenadas Cocoa convertidas para as do AppleScript, origem no topo).

@@ -553,6 +553,7 @@ struct TabRow: View {
                 .buttonStyle(.plain).foregroundStyle(.secondary).help("Salvar no espaço").opacity(hover ? 1 : 0)
                 Button {
                     BrowserBridge.close(tab)
+                    state.liveTabs.removeAll { $0.id == tab.id }
                     Task { try? await Task.sleep(for: .milliseconds(300)); await state.refreshTabs() }
                 } label: {
                     Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
