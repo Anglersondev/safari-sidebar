@@ -169,6 +169,28 @@ enum BrowserBridge {
         }
     }
 
+    enum EstadoJS: Equatable { case ok, desligado, semSite, semAutomacao }
+
+    /// Testa o JavaScript dos Eventos Apple na aba da frente, dizendo por que falhou.
+    static func testarJS(_ b: Browser) async -> EstadoJS {
+        let tab = b.isSafari ? "current tab of front window" : "active tab of front window"
+        let exec = b.isSafari ? "do JavaScript \"1+1\" in t" : "execute t javascript \"1+1\""
+        let s = "tell application id \"\(b.rawValue)\"\nif (count of windows) is 0 then return \"__sem_janela__\"\nset t to \(tab)\n\(exec)\nreturn \"ok\"\nend tell"
+        return await withCheckedContinuation { cont in
+            queue.async {
+                var err: NSDictionary?
+                let r = NSAppleScript(source: s)?.executeAndReturnError(&err)
+                if let err {
+                    let n = err[NSAppleScript.errorNumber] as? Int ?? 0
+                    let msg = err[NSAppleScript.errorMessage] as? String ?? ""
+                    if n == -1743 { return cont.resume(returning: .semAutomacao) }
+                    return cont.resume(returning: msg.localizedCaseInsensitiveContains("javascript") ? .desligado : .semSite)
+                }
+                cont.resume(returning: r?.stringValue == "__sem_janela__" ? .semSite : .ok)
+            }
+        }
+    }
+
     /// Fecha (em todas as janelas) as abas cujas URLs estão no conjunto.
     static func closeTabs(_ b: Browser, urls: Set<String>) {
         guard !urls.isEmpty else { return }

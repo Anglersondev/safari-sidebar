@@ -186,7 +186,7 @@ struct MemoriaCompacta: View {
                     Divider()
                 }
                 Button("Nunca suspender este site") { ml.adicionarExcecao(url) }
-                Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show() }
+                Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show(.memoria) }
             } label: { Image(systemName: "ellipsis.circle") }
                 .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
         }

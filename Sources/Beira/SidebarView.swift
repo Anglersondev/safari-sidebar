@@ -81,7 +81,7 @@ struct SidebarView: View {
         HStack(spacing: 0) {
             Menu {
                 Button("Ajustes…") { SettingsWindow.shared.show() }
-                Button("Configuração inicial e permissões…") { ConfiguracaoWindow.shared.show() }
+                Button("Permissões…") { SettingsWindow.shared.show(.permissoes) }
                 Button("Novo espaço") { state.newSpace() }
                 Picker("Barra lateral", selection: Binding(
                     get: { Prefs.modoBarra },
@@ -116,7 +116,7 @@ struct SidebarView: View {
                     }
                     Button("Outra cor de destaque…") { SeletorCor.shared.abrir(Prefs.destaque) { Prefs.destaque = $0 } }
                     Divider()
-                    Button("Mais opções de cor…") { SettingsWindow.shared.show() }
+                    Button("Mais opções de cor…") { SettingsWindow.shared.show(.aparencia) }
                 }
                 Menu("Memória Leve") {
                     Picker("Suspender abas após", selection: Binding(
@@ -135,7 +135,7 @@ struct SidebarView: View {
                     Button("Opções da aba atual  \(HotKeys.memoriaPainel.label)") { MemoriaPanelController.shared.show() }
                     Button("Suspender abas salvas abertas") { state.suspendAllSaved() }
                     Divider()
-                    Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show() }
+                    Button("Ajustes da Memória Leve…") { SettingsWindow.shared.show(.memoria) }
                 }
                 Divider()
                 Button("Importar backup…") { state.importBackup() }

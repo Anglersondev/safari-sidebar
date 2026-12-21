@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import Testing
 @testable import Beira
 
@@ -172,5 +172,21 @@ struct MemoriaTests {
         #expect(SidebarController.telaCheiaDeVideo(janela: tela, tela: tela, medida: nil))
         let normal = NSRect(x: 0, y: 0, width: 2560, height: 1409)
         #expect(!SidebarController.telaCheiaDeVideo(janela: normal, tela: tela, medida: nil))
+    }
+
+    /// O painel recolhido tem que encolher até a faixa do Safari, sem sobrar fundo preto ao lado.
+    @Test @MainActor func painelRecolhidoEncolhe() {
+        _ = NSApplication.shared
+        let state = AppState.shared
+        state.larguraCheia = 248; state.larguraMini = 50; state.mini = true
+        defer { state.mini = false }
+        let p = makeGlassPanel(size: NSSize(width: 248, height: 600)) {
+            RaizDaBarra().environmentObject(state).environmentObject(Store.shared)
+        }
+        p.setFrame(NSRect(x: -9000, y: -9000, width: 50, height: 600), display: true)
+        p.contentView?.layoutSubtreeIfNeeded()
+        RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        #expect(p.frame.width == 50)
+        #expect(p.contentView?.frame.width == 50)
     }
 }

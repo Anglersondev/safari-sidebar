@@ -71,13 +71,21 @@ struct RaizDaBarra: View {
         ZStack(alignment: .topLeading) {
             SidebarView()
                 .frame(width: state.larguraCheia)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .opacity(state.mini ? 0 : 1)
                 .allowsHitTesting(!state.mini)
             if state.mini {
                 Barrinha().frame(width: state.larguraMini).frame(maxHeight: .infinity).transition(.opacity)
+                    .contextMenu {
+                        Picker("Barra lateral", selection: Binding(get: { Prefs.modoBarra }, set: {
+                            Prefs.modoBarra = $0
+                            SidebarController.shared.hide(); SidebarController.shared.relayout()
+                        })) { ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) } }.pickerStyle(.inline)
+                        Button("Ajustes…") { SettingsWindow.shared.show(.barra) }
+                    }
             }
         }
+        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .clipped()
         .animation(.easeOut(duration: 0.12), value: state.mini)
     }

@@ -160,7 +160,7 @@ if [[ -z "$TESTE" ]]; then
   if [[ "$ANTES" != "$AGORA" ]]; then
     open "$DESTINO/Beira.app" --args --configurar
     diz ""
-    diz "Pronto. A Beira abriu na tela de configuração: libere as permissões por lá."
+    diz "Pronto. A Beira abriu e vai pedir as permissões, uma de cada vez."
   else
     open "$DESTINO/Beira.app"
     diz ""
