@@ -53,10 +53,7 @@ final class CommandModel: ObservableObject {
         case .link(let l): s.open(l)
         case .tab(let t): BrowserBridge.focus(t)
         case .openURL(let u): BrowserBridge.open(u)
-        case .web(let q):
-            var c = URLComponents(string: "https://duckduckgo.com/")!
-            c.queryItems = [URLQueryItem(name: "q", value: q)]
-            BrowserBridge.open(c.url!.absoluteString)
+        case .web(let q): BrowserBridge.open(Prefs.buscador.pesquisa(q))
         case .action(_, _, let f): f()
         }
     }
@@ -172,7 +169,8 @@ private struct CommandRow: View {
         switch item {
         case .link(let l): return l.pinned ? T("Fixado") : T("Salvo")
         case .tab(let t): return t.browser.name
-        case .openURL, .web: return "Web"
+        case .openURL: return "Web"
+        case .web: return (Prefs.buscador == .outro ? .google : Prefs.buscador).nome
         case .action: return T("Ação")
         }
     }

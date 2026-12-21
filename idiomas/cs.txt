@@ -12,6 +12,9 @@ Otevřít po spuštění Macu
 {app} je připraven vedle prohlížeče.
 Zobrazit otevřené panely prohlížeče
 Zrcadlí panely v liště. Zavřením v {app} se zavřou i v prohlížeči.
+Vyhledávač
+Otevírá se v novém panelu a provádí vyhledávání.
+Jiný web…
 Zobrazit oblíbené
 I skryté zůstanou uložené.
 Zobrazit v řádku nabídek

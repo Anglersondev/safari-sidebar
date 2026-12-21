@@ -12,6 +12,9 @@ Obrir en engegar el Mac
 {app} queda a punt al costat del navegador.
 Mostrar les pestanyes obertes del navegador
 Reflecteix les pestanyes a la barra. Tancar a {app} tanca al navegador.
+Cercador
+S’obre a Pestanya nova i fa les cerques.
+Un altre lloc…
 Mostra els favorits
 Si els ocultes, es mantenen desats.
 Mostrar a la barra de menús

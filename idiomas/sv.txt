@@ -12,6 +12,9 @@ Start
 {app} är redo bredvid webbläsaren.
 Visa öppna flikar i webbläsaren
 Speglar flikarna i fältet. Att stänga i {app} stänger i webbläsaren.
+Sökmotor
+Öppnas i nya flikar och gör sökningarna.
+En annan webbplats…
 Visa favoriter
 De förblir sparade även när de är gömda.
 Visa i menyraden

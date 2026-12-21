@@ -12,6 +12,9 @@ Abrir ao ligar o Mac
 O {app} fica pronto ao lado do navegador.
 Mostrar os separadores abertos do navegador
 Espelha os separadores na barra. Fechar no {app} fecha no navegador.
+Motor de pesquisa
+Abre em novos separadores e faz as pesquisas.
+Outro site…
 Mostrar os favoritos
 Ocultos, continuam guardados.
 Mostrar na barra de menus

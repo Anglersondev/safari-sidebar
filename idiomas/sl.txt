@@ -12,6 +12,9 @@ Odpri ob zagonu Maca
 {app} je pripravljen ob brskalniku.
 Prikaži odprte zavihke brskalnika
 Zrcali zavihke v vrstici. Zapiranje v {app} jih zapre tudi v brskalniku.
+Iskalnik
+Odpre se v novem zavihku in izvaja iskanja.
+Drugo spletno mesto…
 Prikaži priljubljene
 Tudi skrite ostanejo shranjene.
 Prikaži v menijski vrstici

@@ -284,7 +284,7 @@ final class Store: ObservableObject {
         return hits == q.count ? 20 : 0
     }
 
-    static func normalize(_ raw: String) -> String? {
+    nonisolated static func normalize(_ raw: String) -> String? {
         let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !s.isEmpty else { return nil }
         if let u = URL(string: s), let scheme = u.scheme, ["http", "https", "file"].contains(scheme.lowercased()) { return s }

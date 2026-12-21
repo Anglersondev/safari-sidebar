@@ -12,6 +12,9 @@ Mở khi bật máy Mac
 {app} sẵn sàng bên cạnh trình duyệt.
 Hiển thị các tab đang mở của trình duyệt
 Phản chiếu các tab trên thanh. Đóng trong {app} cũng đóng trong trình duyệt.
+Công cụ tìm kiếm
+Mở trong tab mới và thực hiện tìm kiếm.
+Trang web khác…
 Hiển thị mục ưa thích
 Khi ẩn, chúng vẫn được lưu.
 Hiển thị trong thanh menu

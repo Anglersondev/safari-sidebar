@@ -12,6 +12,9 @@ Buka saat Mac dinyalakan
 {app} langsung siap di samping browser.
 Tampilkan tab browser yang terbuka
 Mencerminkan tab di bar. Menutup di {app} juga menutup di browser.
+Mesin pencari
+Terbuka di tab baru dan menjalankan pencarian.
+Situs lain…
 Tampilkan favorit
 Meski disembunyikan, semuanya tetap tersimpan.
 Tampilkan di bar menu

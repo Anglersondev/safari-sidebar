@@ -12,6 +12,9 @@ Buka apabila Mac dihidupkan
 {app} sedia di sebelah pelayar.
 Tunjukkan tab pelayar yang terbuka
 Mencerminkan tab dalam bar. Menutup dalam {app} juga menutup dalam pelayar.
+Enjin carian
+Dibuka dalam tab baharu dan menjalankan carian.
+Laman lain…
 Tunjuk kegemaran
 Walaupun disembunyikan, semuanya kekal disimpan.
 Tunjukkan dalam bar menu

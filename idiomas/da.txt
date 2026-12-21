@@ -12,6 +12,9 @@ Start
 {app} er klar ved siden af browseren.
 Vis browserens åbne faner
 Spejler fanerne i bjælken. Når du lukker i {app}, lukkes der i browseren.
+Søgemaskine
+Åbnes i en ny fane og bruges til søgninger.
+Et andet websted…
 Vis favoritter
 De bliver gemt, selvom de er skjult.
 Vis på menulinjen

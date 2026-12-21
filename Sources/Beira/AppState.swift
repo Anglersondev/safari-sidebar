@@ -33,6 +33,9 @@ enum Prefs {
     /// Pasta de favoritos na barra e na barrinha. Oculta, os favoritos continuam na biblioteca.
     @Ajuste("mostrarFavoritos") static var mostrarFavoritos = true
     @Ajuste("favoritosComo") static var favoritosComo: FavoritosComo = .icones
+    /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
+    @Ajuste("buscador") static var buscador: Buscador = .google
+    @Ajuste("novaAbaSite") static var novaAbaSite = ""
     @Ajuste("placement") static var placement: Placement = .attached
     @Ajuste("makeRoom") static var makeRoom = true
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.

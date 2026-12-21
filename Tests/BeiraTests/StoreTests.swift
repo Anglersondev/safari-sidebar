@@ -356,4 +356,16 @@ struct MemoriaTests {
         // Um app que não está aberto não é aberto pelo pedido: só não responde.
         #expect(Eventos.abasDoSafari("app.beira.nao-existe") == nil)
     }
+
+    @Test func buscadorDaNovaAba() {
+        #expect(Buscador.google.inicio() == "https://www.google.com/")
+        #expect(Buscador.google.pesquisa("c++ é bom & rápido?") == "https://www.google.com/search?q=c%2B%2B%20%C3%A9%20bom%20%26%20r%C3%A1pido?")
+        #expect(Buscador.yahoo.pesquisa("zen") == "https://search.yahoo.com/search?p=zen")
+        #expect(Buscador.outro.inicio(site: "uol.com.br") == "https://uol.com.br")
+        // Sem site, ou com algo que não é site, vale o Google; e é ele quem pesquisa.
+        #expect(Buscador.outro.inicio(site: "") == "https://www.google.com/")
+        #expect(Buscador.outro.inicio(site: "https://") == "https://www.google.com/")
+        #expect(Buscador.outro.inicio(site: "duas palavras") == "https://www.google.com/")
+        #expect(Buscador.outro.pesquisa("zen") == "https://www.google.com/search?q=zen")
+    }
 }

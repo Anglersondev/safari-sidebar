@@ -12,6 +12,9 @@ Avaa, kun Mac käynnistyy
 {app} on valmiina selaimen vieressä.
 Näytä selaimen avoimet välilehdet
 Peilaa välilehdet palkkiin. Kun suljet täällä ({app}), välilehti sulkeutuu selaimessa.
+Hakukone
+Avautuu uuteen välilehteen ja tekee haut.
+Muu sivusto…
 Näytä suosikit
 Kätkettyinäkin ne pysyvät tallessa.
 Näytä valikkorivillä

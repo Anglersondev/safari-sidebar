@@ -12,6 +12,9 @@ Abrir al encender el Mac
 {app} queda listo junto al navegador.
 Mostrar las pestañas abiertas del navegador
 Refleja las pestañas en la barra. Cerrar en {app} cierra en el navegador.
+Buscador
+Se abre en las pestañas nuevas y hace las búsquedas.
+Otro sitio…
 Mostrar los favoritos
 Aunque los ocultes, siguen guardados.
 Mostrar en la barra de menús

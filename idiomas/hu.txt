@@ -12,6 +12,9 @@ Megnyitás a Mac indításakor
 A(z) {app} készen áll a böngésző mellett.
 A böngésző megnyitott lapjainak megjelenítése
 Tükrözi a lapokat a sávban. Az itt bezárt lap a böngészőben is bezárul ({app}).
+Keresőmotor
+Új lapon nyílik meg, és ez végzi a kereséseket.
+Másik webhely…
 Kedvencek megjelenítése
 Elrejtve is mentve maradnak.
 Megjelenítés a menüsorban

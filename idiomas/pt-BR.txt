@@ -12,6 +12,9 @@ Abrir ao ligar o Mac
 O {app} já fica pronto ao lado do navegador.
 Mostrar as abas abertas do navegador
 Espelha as abas na barra. Fechar no {app} fecha no navegador.
+Buscador
+Abre em Nova aba e faz as pesquisas.
+Outro site…
 Mostrar os favoritos
 Ocultos, eles continuam guardados.
 Mostrar na barra de menus

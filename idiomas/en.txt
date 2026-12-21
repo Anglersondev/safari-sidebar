@@ -12,6 +12,9 @@ Open when the Mac starts
 {app} is ready next to your browser.
 Show open browser tabs
 Mirrors tabs in the sidebar. Closing in {app} closes in the browser.
+Search engine
+Opens in new tabs and runs your searches.
+Another website…
 Show favorites
 When hidden, they stay saved.
 Show in the menu bar

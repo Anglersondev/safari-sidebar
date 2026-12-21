@@ -12,6 +12,9 @@ Mac başlarken aç
 {app} tarayıcının yanında hazır olur.
 Tarayıcının açık sekmelerini göster
 Sekmeleri çubukta yansıtır. {app} içinde kapatmak tarayıcıda da kapatır.
+Arama motoru
+Yeni sekmede açılır ve aramaları yapar.
+Başka bir site…
 Favorileri göster
 Gizlendiğinde de kayıtlı kalırlar.
 Menü çubuğunda göster

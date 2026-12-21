@@ -12,6 +12,9 @@ Otvoriť po spustení Macu
 {app} je pripravený vedľa prehliadača.
 Zobraziť otvorené taby prehliadača
 Zrkadlí taby v lište. Zatvorením v {app} sa zatvoria aj v prehliadači.
+Vyhľadávač
+Otvára sa v novom tabe a vykonáva vyhľadávanie.
+Iná stránka…
 Zobraziť obľúbené
 Aj skryté zostanú uložené.
 Zobraziť v lište

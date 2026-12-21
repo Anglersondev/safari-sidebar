@@ -319,7 +319,11 @@ struct NewTabRow: View {
         }
         .foregroundStyle(.secondary)
         .surfaceRow()
-        .onTapGesture { CommandPanelController.shared.show() }
+        .onTapGesture { Buscador.abrirNovaAba() }
+        .contextMenu {
+            EscolhaDoBuscador().pickerStyle(.inline)
+            Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
+        }
     }
 }
 

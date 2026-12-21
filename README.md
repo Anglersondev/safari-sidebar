@@ -24,6 +24,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - **Cores e aparência**: vidro ou sólido, cor de fundo pronta ou qualquer cor, intensidade sobre o vidro, cor de cada espaço e cor de destaque. Na engrenagem e em Ajustes; tudo fica salvo.
 - Lixeira de 30 dias, backup diário automático (10 últimos), importação do backup `.ssb` e exportação JSON.
 - Light/Dark automático, animações só de opacidade e deslocamento.
+- **Nova aba** abre o Google numa aba de verdade, ou o buscador ou site escolhido em Ajustes › Geral (também com o botão direito em Nova aba).
 - Esquema `safari-sidebar://save?url=…&title=…` para salvar de atalhos ou scripts.
 
 Dados: `~/Library/Application Support/Safari Sidebar/library.json`.

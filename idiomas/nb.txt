@@ -12,6 +12,9 @@ Oppstart
 {app} er klar ved siden av nettleseren.
 Vis åpne faner i nettleseren
 Speiler fanene i panelet. Når du lukker i {app}, lukkes de i nettleseren.
+Søkemotor
+Åpnes i nye faner og utfører søkene.
+Et annet nettsted…
 Vis favoritter
 De forblir lagret selv om de er skjult.
 Vis i menylinjen

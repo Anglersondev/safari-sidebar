@@ -12,6 +12,9 @@ Otwórz przy starcie Maca
 {app} jest gotowy obok przeglądarki.
 Pokazuj otwarte karty przeglądarki
 Odzwierciedla karty na pasku. Zamknięcie w {app} zamyka je w przeglądarce.
+Wyszukiwarka
+Otwiera się w nowej karcie i obsługuje wyszukiwanie.
+Inna witryna…
 Pokazuj ulubione
 Ukryte pozostają zapisane.
 Pokazuj na pasku menu

@@ -12,6 +12,9 @@ Apri all’avvio del Mac
 {app} è pronto accanto al browser.
 Mostra i pannelli aperti del browser
 Rispecchia i pannelli nella barra. Chiudere in {app} chiude nel browser.
+Motore di ricerca
+Si apre nei nuovi pannelli ed esegue le ricerche.
+Altro sito…
 Mostra i preferiti
 Anche se nascosti, restano salvati.
 Mostra nella barra dei menu

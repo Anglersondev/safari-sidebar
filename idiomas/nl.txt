@@ -12,6 +12,9 @@ Openen bij opstarten van de Mac
 {app} staat klaar naast je browser.
 Toon geopende browsertabbladen
 Spiegelt tabbladen in de balk. Sluiten in {app} sluit in de browser.
+Zoekmachine
+Opent in nieuwe tabbladen en voert zoekopdrachten uit.
+Andere website…
 Toon favorieten
 Ook als ze verborgen zijn, blijven ze bewaard.
 Toon in menubalk

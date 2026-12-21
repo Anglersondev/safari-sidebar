@@ -12,6 +12,9 @@ Beim Start des Mac öffnen
 {app} ist direkt neben dem Browser bereit.
 Offene Browser-Tabs anzeigen
 Spiegelt die Tabs in der Leiste. Schließen in {app} schließt im Browser.
+Suchmaschine
+Öffnet sich in neuen Tabs und führt Suchen aus.
+Andere Website…
 Favoriten anzeigen
 Ausgeblendet bleiben sie gespeichert.
 In der Menüleiste anzeigen
