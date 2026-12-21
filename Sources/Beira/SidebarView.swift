@@ -457,13 +457,15 @@ struct LinkRow: View {
             if hover || folha {
                 MemoriaBotao(url: matches.first?.url ?? link.url, aberto: $folha)
             }
-            if hover && open {
+            // O mesmo X das abas: fecha a aba no navegador, e o site continua salvo aqui, suspenso.
+            if open && (hover || front) {
                 Button { state.suspend(link) } label: {
-                    Image(systemName: "moon.zzz").font(.system(size: 10.5, weight: .medium))
-                        .frame(width: 20, height: 20)
-                        .background(Theme.fill(.hover, cs), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                    Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
+                        .frame(width: 18, height: 18)
+                        .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Suspender"))
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba"))
             }
         }
         .surfaceRow(selected: front, targeted: alvo, height: altura, margem: 0)
