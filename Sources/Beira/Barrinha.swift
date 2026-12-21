@@ -18,7 +18,9 @@ struct Barrinha: View {
 
     var body: some View {
         ZStack(alignment: .trailing) {
-            Self.cor(cs, escuro: 0x262626, claro: 0xECECEC)
+            // Tem de ser a cor exata da faixa do Safari, medida na tela: ao lado e embaixo a barrinha deixa uma
+            // folga (para arrastar a borda das abas e o canto da janela), que só some com a cor igual.
+            Self.cor(cs, escuro: 0x262626, claro: 0xDEDEDE)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 17) {
                     if (store.favoritosFechados || favoritosComo == .lado) && !favoritos.isEmpty {
