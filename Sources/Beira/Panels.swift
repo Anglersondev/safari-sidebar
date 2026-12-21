@@ -997,7 +997,7 @@ final class CommandPanelController {
 
     func show(novaAba: Bool = false) {
         if panel == nil {
-            panel = makeGlassPanel(size: NSSize(width: 640, height: 420), radius: 16) {
+            panel = makeGlassPanel(size: NSSize(width: 640, height: 420), radius: 22) {
                 CommandView(model: CommandPanelController.shared.model).environmentObject(Store.shared)
             }
             panel?.onEscape = { [weak self] in self?.hide() }
@@ -1020,11 +1020,16 @@ final class CommandPanelController {
 
     func hide() { panel?.orderOut(nil) }
 
-    /// Cresce para baixo, com o alto parado no mesmo lugar.
+    /// Cresce para baixo, com o alto parado no mesmo lugar. Fora da atualização da tela que pediu, para não
+    /// atrapalhar o que está sendo digitado; e a sombra é refeita, senão fica a do tamanho antigo.
     func altura(_ h: CGFloat) {
-        guard let panel, abs(panel.frame.height - h) > 0.5 else { return }
-        let f = panel.frame
-        panel.setFrame(NSRect(x: f.minX, y: (topo == 0 ? f.maxY : topo) - h, width: f.width, height: h), display: true)
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let panel = self.panel, abs(panel.frame.height - h) > 0.5 else { return }
+            let f = panel.frame
+            panel.setFrame(NSRect(x: f.minX, y: (self.topo == 0 ? f.maxY : self.topo) - h, width: f.width, height: h), display: true)
+            panel.contentView?.layoutSubtreeIfNeeded()
+            panel.invalidateShadow()
+        }
     }
 }
 

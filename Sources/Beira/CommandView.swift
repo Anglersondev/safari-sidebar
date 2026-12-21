@@ -76,22 +76,22 @@ struct CommandView: View {
     var body: some View {
         let items = model.items
         VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass").font(.system(size: 17)).foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                Image(systemName: "magnifyingglass").font(.system(size: 20, weight: .regular)).foregroundStyle(.secondary)
                 TextField(model.novaAba ? T("Pesquisar ou digitar um endereço") : T("Buscar salvos e abas, ou digitar um endereço"), text: $model.query)
-                    .textFieldStyle(.plain).font(.system(size: 19))
+                    .textFieldStyle(.plain).font(.system(size: 21, weight: .regular))
                     .focused($focused)
                     .onSubmit { if items.indices.contains(model.selection) { model.run(items[model.selection]) } }
             }
-            .padding(.horizontal, 18).frame(height: 56)
+            .padding(.horizontal, 20).frame(height: 56)
             if !items.isEmpty {
             Divider().opacity(0.5)
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 2) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                            CommandRow(item: item, selected: i == model.selection, tint: Color(hex: Prefs.destaque.isEmpty ? store.active.colorHex : Prefs.destaque))
-                                .id(i)
+                            CommandRow(item: item, selected: i == model.selection)
+                                .id(item.id)
                                 .onTapGesture { model.run(item) }
                                 .onHover { if $0 { model.selection = i } }
                         }
@@ -99,8 +99,9 @@ struct CommandView: View {
                     .padding(8)
                 }
                 .scrollIndicators(.never)
-                .onChange(of: model.selection) { _, v in proxy.scrollTo(v) }
+                .onChange(of: model.selection) { _, v in if items.indices.contains(v) { proxy.scrollTo(items[v].id) } }
             }
+            if !model.novaAba {
             Divider().opacity(0.5)
             HStack(spacing: 14) {
                 Hint("↩", T("abrir")); Hint("↑↓", T("navegar")); Hint("esc", T("fechar"))
@@ -109,10 +110,10 @@ struct CommandView: View {
             }
             .padding(.horizontal, 16).frame(height: 30)
             }
+            }
         }
         // Como o Spotlight: só a barra, e a lista cresce com o que aparece.
-        .onChange(of: items.isEmpty ? 56 : min(CGFloat(items.count) * 48 + 16, 330) + 88, initial: true) { CommandPanelController.shared.altura($1) }
-        .background(SpaceBackground(hex: store.active.colorHex).opacity(0.55))
+        .onChange(of: items.isEmpty ? 56 : min(CGFloat(items.count) * 44 + 12, 330) + 57 + (model.novaAba ? 0 : 31), initial: true) { CommandPanelController.shared.altura($1) }
         .onAppear { focused = true }
         .onKeyPress(.downArrow) { model.selection = min(model.selection + 1, max(items.count - 1, 0)); return .handled }
         .onKeyPress(.upArrow) { model.selection = max(model.selection - 1, 0); return .handled }
@@ -134,22 +135,21 @@ private struct Hint: View {
 private struct CommandRow: View {
     let item: CommandModel.Item
     let selected: Bool
-    let tint: Color
 
     var body: some View {
         HStack(spacing: 10) {
-            icon.frame(width: 18, height: 18)
-                .frame(width: 30, height: 30)
-                .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            icon.frame(width: 18, height: 18).frame(width: 26, height: 26)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(.system(size: 13.5)).lineLimit(1)
-                if let subtitle { Text(subtitle).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1) }
+                if let subtitle { Text(subtitle).font(.system(size: 11)).foregroundStyle(apagado).lineLimit(1) }
             }
             Spacer()
-            Text(kind).font(.system(size: 10.5)).foregroundStyle(.tertiary)
+            Text(kind).font(.system(size: 11)).foregroundStyle(apagado)
         }
-        .padding(.horizontal, 10).frame(height: 46)
-        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? tint.opacity(0.32) : .clear))
+        // Como no Spotlight: a escolhida na cor de destaque do Mac, com o texto em branco.
+        .foregroundStyle(selected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+        .padding(.horizontal, 10).frame(height: 42)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(selected ? Color.accentColor : .clear))
         .contentShape(Rectangle())
     }
 
@@ -157,11 +157,12 @@ private struct CommandRow: View {
         switch item {
         case .link(let l): Favicon(url: l.url, size: 18)
         case .tab(let t): Favicon(url: t.url, size: 18)
-        case .openURL: Image(systemName: "globe").foregroundStyle(.secondary)
-        case .web: Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-        case .action(_, let s, _): Image(systemName: s).foregroundStyle(.secondary)
+        case .openURL: Image(systemName: "globe").font(.system(size: 14)).foregroundStyle(apagado)
+        case .web: Image(systemName: "magnifyingglass").font(.system(size: 14)).foregroundStyle(apagado)
+        case .action(_, let s, _): Image(systemName: s).font(.system(size: 14)).foregroundStyle(apagado)
         }
     }
+    private var apagado: AnyShapeStyle { selected ? AnyShapeStyle(.white.opacity(0.78)) : AnyShapeStyle(.secondary) }
     private var title: String {
         switch item {
         case .link(let l): return l.title
