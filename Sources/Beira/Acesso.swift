@@ -21,8 +21,24 @@ enum Acesso {
         return AXIsProcessTrustedWithOptions(o as CFDictionary)
     }
 
-    /// Mostra o aviso do Mac (é ele que leva aos Ajustes do Sistema).
-    @MainActor static func pedir(_ b: Browser) { _ = consultar(b, perguntar: true) }
+    /// Leva a pessoa até onde se libera. Do 27.3 em diante o Mac não mostra aviso nenhum para apps sem uma
+    /// autorização especial da Apple (registro: `phase=notEntitled`): a permissão só se dá nos Ajustes do Mac.
+    @MainActor static func pedir(_ b: Browser) {
+        guard porApp else { _ = consultar(b, perguntar: true); return }
+        aparecerNosRecentes()
+        abrirAjustes("Privacy_Accessibility")
+    }
+
+    static let registrar = "--registrar-acesso"
+    /// O botão + dos Ajustes lista quem consultou a permissão nos últimos minutos, mas o Mac só anota a
+    /// primeira consulta de cada processo. Uma cópia rápida do app, sem janela, anota de novo.
+    private static func aparecerNosRecentes() {
+        guard let u = Bundle.main.executableURL else { return }
+        let p = Process()
+        p.executableURL = u; p.arguments = [registrar]
+        try? p.run()
+    }
+    static func consultarUmaVez() { _ = permitido(.safari) }
 
     /// Abre a janela de ajustes do navegador pelo item de menu ⌘, (usa a mesma permissão).
     @discardableResult static func abrirPreferencias(pid: pid_t) -> Bool {
@@ -37,7 +53,7 @@ enum Acesso {
     }
 
     @MainActor static func abrirAjustes(_ painel: String) {
-        if let u = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(painel)") {
+        if let u = URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?\(painel)") {
             NSWorkspace.shared.open(u)
         }
     }

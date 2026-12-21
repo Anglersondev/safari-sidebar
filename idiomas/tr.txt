@@ -300,7 +300,10 @@ Adım %1/%2
 Mac’iniz bir uyarı gösterecek. “%1” düğmesini tıklayın.
 Sonra {acessibilidade} bölümünde {app} uygulamasını açın.
 Yalnızca %1 için geçerlidir, diğer uygulamalarınız için değil.
-Bu erişim yarın sona erer. Korumak için {acessibilidade} bölümünü açın, {app} yanındaki ⓘ simgesini tıklayın ve %1 için “{sempre}” seçin.
++ düğmesini tıklayın ve {app} uygulamasını seçin.
+“{escolherApps}” düğmesini tıklayın ve %1 uygulamasını seçin.
+%1 için “{perguntar}” seçeneğini “{sempre}” olarak değiştirin.
+Bu erişimin süresi dolmaz. Mac’iniz parolanızı isteyebilir.
 Denetlenebilmesi için bir site açın (%1).
 %1 Ayarlarını Aç
 Her zaman pencerenin yanında durur.

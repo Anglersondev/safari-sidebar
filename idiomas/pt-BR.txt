@@ -300,7 +300,10 @@ Esperando você permitir…
 O Mac vai mostrar um aviso. Clique em “%1”.
 Depois, ligue o {app} em {acessibilidade}.
 Vale só para o %1, não para os outros apps.
-Essa liberação vence amanhã. Para valer sempre, abra {acessibilidade}, clique no ⓘ do {app} e escolha “{sempre}” no %1.
+Clique em + e escolha o {app}.
+Clique em “{escolherApps}” e escolha o %1.
+No %1, troque “{perguntar}” por “{sempre}”.
+Vale sempre. O Mac pode pedir sua senha.
 Abra um site no %1 para eu conferir.
 Abrir os ajustes do %1
 Fica ao lado da janela o tempo todo.

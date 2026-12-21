@@ -300,7 +300,10 @@ Warten auf deine Erlaubnis …
 Dein Mac zeigt gleich einen Hinweis. Klicke auf „%1“.
 Aktiviere danach {app} unter {acessibilidade}.
 Das gilt nur für %1, nicht für deine anderen Apps.
-Dieser Zugriff läuft morgen ab. Um ihn zu behalten, öffne {acessibilidade}, klicke bei {app} auf ⓘ und wähle für %1 „{sempre}“.
+Klicke auf + und wähle {app}.
+Klicke auf „{escolherApps}“ und wähle %1.
+Ändere bei %1 „{perguntar}“ in „{sempre}“.
+Das gilt dauerhaft. Dein Mac fragt eventuell nach deinem Passwort.
 Öffne eine Website in %1, damit es geprüft werden kann.
 %1-Einstellungen öffnen
 Bleibt immer neben dem Fenster.

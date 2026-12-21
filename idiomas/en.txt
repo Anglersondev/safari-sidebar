@@ -300,7 +300,10 @@ Waiting for you to allow it…
 Your Mac will show an alert. Click “%1”.
 Then turn on {app} in {acessibilidade}.
 This covers only %1, not your other apps.
-This access expires tomorrow. To keep it, open {acessibilidade}, click ⓘ next to {app} and choose “{sempre}” for %1.
+Click + and choose {app}.
+Click “{escolherApps}” and choose %1.
+For %1, change “{perguntar}” to “{sempre}”.
+This doesn’t expire. Your Mac may ask for your password.
 Open a website in %1 so this can be checked.
 Open %1 Settings
 Stays next to the window all the time.

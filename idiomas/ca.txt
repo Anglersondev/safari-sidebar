@@ -300,7 +300,10 @@ S’està esperant el teu permís…
 El Mac mostrarà un avís. Fes clic a “%1”.
 Després, activa {app} a {acessibilidade}.
 Només val per a %1, no per a les altres apps.
-Aquest accés caduca demà. Per mantenir-lo, obre {acessibilidade}, fes clic a ⓘ al costat de {app} i tria “{sempre}” per a %1.
+Fes clic a + i tria {app}.
+Fes clic a “{escolherApps}” i tria %1.
+A %1, canvia “{perguntar}” per “{sempre}”.
+No caduca. El Mac pot demanar-te la contrasenya.
 Obre un lloc a %1 per comprovar-ho.
 Obre la configuració de %1
 Sempre al costat de la finestra.

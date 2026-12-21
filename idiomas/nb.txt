@@ -300,7 +300,10 @@ Venter på at du skal tillate det …
 Macen viser et varsel. Klikk på «%1».
 Slå deretter på {app} i {acessibilidade}.
 Dette gjelder bare %1, ikke de andre appene dine.
-Tilgangen utløper i morgen. Behold den ved å åpne {acessibilidade}, klikke på ⓘ ved siden av {app} og velge «{sempre}» for %1.
+Klikk på + og velg {app}.
+Klikk på «{escolherApps}» og velg %1.
+Endre «{perguntar}» til «{sempre}» for %1.
+Tilgangen utløper ikke. Macen kan be om passordet ditt.
 Åpne et nettsted i %1, så det kan kontrolleres.
 Åpne innstillinger for %1
 Ligger alltid ved siden av vinduet.

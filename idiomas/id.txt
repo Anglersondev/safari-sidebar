@@ -300,7 +300,10 @@ Menunggu izin Anda…
 Mac akan menampilkan peringatan. Klik “%1”.
 Lalu aktifkan {app} di {acessibilidade}.
 Ini hanya berlaku untuk %1, bukan app lainnya.
-Akses ini berakhir besok. Untuk mempertahankannya, buka {acessibilidade}, klik ⓘ di samping {app}, lalu pilih “{sempre}” untuk %1.
+Klik + lalu pilih {app}.
+Klik “{escolherApps}” lalu pilih %1.
+Untuk %1, ubah “{perguntar}” menjadi “{sempre}”.
+Akses ini tidak kedaluwarsa. Mac mungkin meminta kata sandi Anda.
 Buka situs di %1 agar dapat diperiksa.
 Buka Pengaturan %1
 Selalu berada di samping jendela.

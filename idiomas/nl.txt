@@ -300,7 +300,10 @@ Wachten op je toestemming…
 Je Mac toont een melding. Klik op ‘%1’.
 Zet daarna {app} aan bij {acessibilidade}.
 Dit geldt alleen voor %1, niet voor je andere apps.
-Deze toegang verloopt morgen. Om die te houden, open je {acessibilidade}, klik je op ⓘ naast {app} en kies je ‘{sempre}’ voor %1.
+Klik op + en kies {app}.
+Klik op ‘{escolherApps}’ en kies %1.
+Wijzig bij %1 ‘{perguntar}’ in ‘{sempre}’.
+Deze toegang verloopt niet. Je Mac kan om je wachtwoord vragen.
 Open een site in %1 zodat dit kan worden gecontroleerd.
 Open instellingen van %1
 Blijft altijd naast het venster.

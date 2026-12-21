@@ -300,7 +300,10 @@ Se așteaptă permisiunea ta…
 Mac-ul va afișa o alertă. Apasă pe „%1”.
 Apoi activează {app} în {acessibilidade}.
 Este valabil doar pentru %1, nu și pentru celelalte aplicații.
-Acest acces expiră mâine. Pentru a-l păstra, deschide {acessibilidade}, apasă pe ⓘ lângă {app} și alege „{sempre}” pentru %1.
+Apasă pe + și alege {app}.
+Apasă pe „{escolherApps}” și alege %1.
+La %1, schimbă „{perguntar}” în „{sempre}”.
+Accesul nu expiră. Mac-ul îți poate cere parola.
 Deschide un site în %1 pentru verificare.
 Deschide configurările %1
 Rămâne mereu lângă fereastră.

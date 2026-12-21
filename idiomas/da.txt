@@ -300,7 +300,10 @@ Venter på din tilladelse…
 Din Mac viser en advarsel. Klik på “%1”.
 Slå derefter {app} til i {acessibilidade}.
 Det gælder kun %1, ikke dine andre apps.
-Adgangen udløber i morgen. Behold den ved at åbne {acessibilidade}, klikke på ⓘ ud for {app} og vælge “{sempre}” for %1.
+Klik på + og vælg {app}.
+Klik på “{escolherApps}”, og vælg %1.
+Skift “{perguntar}” til “{sempre}” ud for %1.
+Adgangen udløber ikke. Din Mac beder måske om din adgangskode.
 Åbn et websted i %1, så det kan kontrolleres.
 Åbn indstillinger for %1
 Ligger altid ved siden af vinduet.

@@ -300,7 +300,10 @@ In attesa del tuo permesso…
 Il Mac mostrerà un avviso. Fai clic su “%1”.
 Poi attiva {app} in {acessibilidade}.
 Vale solo per %1, non per le altre app.
-Questo accesso scade domani. Per mantenerlo, apri {acessibilidade}, fai clic su ⓘ accanto a {app} e scegli “{sempre}” per %1.
+Fai clic su + e scegli {app}.
+Fai clic su “{escolherApps}” e scegli %1.
+Per %1, cambia “{perguntar}” in “{sempre}”.
+Non scade. Il Mac potrebbe chiederti la password.
 Apri un sito in %1 per la verifica.
 Apri le impostazioni di %1
 Resta sempre accanto alla finestra.

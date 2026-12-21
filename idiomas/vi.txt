@@ -300,7 +300,10 @@ Tùy chọn
 Máy Mac sẽ hiện một cảnh báo. Bấm “%1”.
 Sau đó, bật {app} trong {acessibilidade}.
 Chỉ áp dụng cho %1, không áp dụng cho các ứng dụng khác.
-Quyền này hết hạn vào ngày mai. Để giữ lại, mở {acessibilidade}, bấm ⓘ bên cạnh {app} rồi chọn “{sempre}” cho %1.
+Bấm + rồi chọn {app}.
+Bấm “{escolherApps}” rồi chọn %1.
+Với %1, đổi “{perguntar}” thành “{sempre}”.
+Quyền này không hết hạn. Máy Mac có thể hỏi mật khẩu của bạn.
 Mở một trang web trong %1 để kiểm tra.
 Mở cài đặt của %1
 Luôn nằm cạnh cửa sổ.

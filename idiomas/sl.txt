@@ -300,7 +300,10 @@ Ne zdaj
 Mac bo prikazal opozorilo. Kliknite »%1«.
 Nato vklopite {app} v razdelku {acessibilidade}.
 Velja samo za %1, ne za druge aplikacije.
-Ta dostop poteče jutri. Če ga želite obdržati, odprite {acessibilidade}, kliknite ⓘ ob {app} in za %1 izberite »{sempre}«.
+Kliknite + in izberite {app}.
+Kliknite »{escolherApps}« in izberite %1.
+Pri %1 spremenite »{perguntar}« v »{sempre}«.
+Dostop ne poteče. Mac lahko zahteva vaše geslo.
 Odprite spletno mesto (%1), da se to lahko preveri.
 Odpri nastavitve za %1
 Vedno je ob oknu.

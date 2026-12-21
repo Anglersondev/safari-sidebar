@@ -300,7 +300,10 @@ Oczekiwanie na Twoją zgodę…
 Mac wyświetli komunikat. Kliknij „%1”.
 Następnie włącz {app} w sekcji {acessibilidade}.
 Dotyczy to tylko %1, a nie innych aplikacji.
-Ten dostęp wygaśnie jutro. Aby go zachować, otwórz {acessibilidade}, kliknij ⓘ obok {app} i wybierz „{sempre}” dla %1.
+Kliknij + i wybierz {app}.
+Kliknij „{escolherApps}” i wybierz %1.
+Przy %1 zmień „{perguntar}” na „{sempre}”.
+Ten dostęp nie wygasa. Mac może poprosić o hasło.
 Otwórz witrynę (%1), aby można było to sprawdzić.
 Otwórz ustawienia %1
 Zawsze obok okna.

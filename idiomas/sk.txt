@@ -300,7 +300,10 @@ Teraz nie
 Mac zobrazí upozornenie. Kliknite na „%1“.
 Potom zapnite {app} v časti {acessibilidade}.
 Platí to iba pre %1, nie pre ostatné aplikácie.
-Tento prístup zajtra vyprší. Ak ho chcete zachovať, otvorte {acessibilidade}, kliknite na ⓘ pri {app} a pre %1 vyberte „{sempre}“.
+Kliknite na + a vyberte {app}.
+Kliknite na „{escolherApps}“ a vyberte %1.
+Pri %1 zmeňte „{perguntar}“ na „{sempre}“.
+Prístup nevyprší. Mac môže požiadať o vaše heslo.
 Otvorte stránku (%1), aby sa to dalo overiť.
 Otvoriť nastavenia %1
 Je stále vedľa okna.

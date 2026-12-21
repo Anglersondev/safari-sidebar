@@ -300,7 +300,10 @@ Esperando tu permiso…
 El Mac mostrará un aviso. Haz clic en “%1”.
 Después, activa {app} en {acessibilidade}.
 Solo vale para %1, no para tus otras apps.
-Este permiso caduca mañana. Para mantenerlo, abre {acessibilidade}, haz clic en ⓘ junto a {app} y elige “{sempre}” para %1.
+Haz clic en + y elige {app}.
+Haz clic en “{escolherApps}” y elige %1.
+En %1, cambia “{perguntar}” por “{sempre}”.
+No caduca. El Mac puede pedirte la contraseña.
 Abre un sitio en %1 para comprobarlo.
 Abrir los ajustes de %1
 Siempre al lado de la ventana.

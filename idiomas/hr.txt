@@ -300,7 +300,10 @@ Ne sada
 Mac će prikazati upozorenje. Kliknite „%1”.
 Zatim uključite {app} u odjeljku {acessibilidade}.
 Vrijedi samo za %1, ne za ostale aplikacije.
-Ovaj pristup istječe sutra. Da ga zadržite, otvorite {acessibilidade}, kliknite ⓘ pokraj {app} i za %1 odaberite „{sempre}”.
+Kliknite + i odaberite {app}.
+Kliknite „{escolherApps}” i odaberite %1.
+Za %1 promijenite „{perguntar}” u „{sempre}”.
+Pristup ne istječe. Mac može zatražiti vašu lozinku.
 Otvorite stranicu (%1) kako bi se to provjerilo.
 Otvori postavke za %1
 Uvijek je pokraj prozora.

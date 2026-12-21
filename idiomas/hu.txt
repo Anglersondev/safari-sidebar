@@ -300,7 +300,10 @@ Várakozás az engedélyére…
 A Mac egy figyelmeztetést jelenít meg. Kattintson erre: „%1”.
 Ezután kapcsolja be a(z) {app} elemet itt: {acessibilidade}.
 Csak erre vonatkozik: %1, a többi appra nem.
-Ez a hozzáférés holnap lejár. A megtartásához nyissa meg: {acessibilidade}, kattintson az ⓘ gombra a(z) {app} mellett, és válassza ezt: „{sempre}” (%1).
+Kattintson a + gombra, és válassza ezt: {app}.
+Kattintson erre: „{escolherApps}”, és válassza ezt: %1.
+%1: módosítsa a(z) „{perguntar}” beállítást erre: „{sempre}”.
+A hozzáférés nem jár le. A Mac kérheti a jelszavát.
 Nyisson meg egy webhelyet (%1) az ellenőrzéshez.
 %1 beállításainak megnyitása
 Mindig az ablak mellett van.

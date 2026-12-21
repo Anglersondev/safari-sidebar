@@ -673,6 +673,8 @@ final class SidebarController {
 
     /// Reaplica as preferências (lado, largura, posição).
     func relayout() {
+        // Na configuração guiada a permissão pode aparecer liberada antes de a barra existir.
+        guard panel != nil else { return }
         followTimer?.invalidate(); followTimer = nil
         pararElo()
         attachedWindow = nil

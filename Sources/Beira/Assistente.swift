@@ -10,7 +10,7 @@ final class AssistenteModelo: ObservableObject {
     @Published var passo: Passo = .instalar
     /// Já clicou em Permitir neste passo.
     @Published var pedindo = false
-    /// Acabou de liberar. No macOS 27.3 é quando se mostra como deixar a liberação para sempre.
+    /// Acabou de liberar: mostra o selo por um instante e avança.
     @Published var liberou = false
     @Published var instalando = false
     @Published var etapas: [Instalador.Etapa] = []
@@ -102,12 +102,9 @@ final class Assistente: NSObject, NSWindowDelegate {
             if ok && !m.liberou {
                 m.liberou = true
                 if m.pedindo { voltar() }
-                // Liberada agora no 27.3: a tela ainda ensina a deixar para sempre.
-                if !(m.passo == .acesso && Acesso.porApp && m.pedindo) {
-                    try? await Task.sleep(for: .milliseconds(900))
-                    if !Task.isCancelled { avancar() }
-                    return
-                }
+                try? await Task.sleep(for: .milliseconds(900))
+                if !Task.isCancelled { avancar() }
+                return
             }
             try? await Task.sleep(for: .seconds(1))
         }
@@ -122,7 +119,6 @@ final class Assistente: NSObject, NSWindowDelegate {
             m.pedindo = true
             if p.automacao == .negada { deLado(); Acesso.abrirAjustes("Privacy_Automation") } else { Task { await p.pedirAutomacao() } }
         case .acesso:
-            if m.liberou { avancar(); return }
             m.pedindo = true
             deLado()
             Acesso.pedir(p.navegador)
@@ -137,8 +133,6 @@ final class Assistente: NSObject, NSWindowDelegate {
         case .pronto: window?.close(); p.navegador.app?.activate()
         }
     }
-
-    func abrirProtecao() { deLado(); Acesso.abrirAjustes("Privacy_Accessibility") }
 
     private func instalar() {
         m.instalando = true; m.erro = nil; m.etapas = []
@@ -210,15 +204,26 @@ struct AssistenteView: View {
 
     private var acesso: some View {
         Explicacao(titulo: T("Largura das abas do Safari"), texto: T("Mede as abas do Safari para a barrinha ficar na medida certa."), opcional: true) {
-            if Acesso.porApp && m.liberou {
-                HStack(spacing: 14) {
-                    Cartao(numero: 1) { ItemDeLista(nome: Idioma.app) { Image(systemName: "info.circle").font(.system(size: 16)).toque() } }
-                    Cartao(numero: 2) { ItemDeLista(nome: p.nome) { BotaoDoMac(texto: Idioma.doMac("sempre")).toque() } }
+            if Acesso.porApp {
+                HStack(alignment: .top, spacing: 10) {
+                    Cartao(numero: 1, texto: T("Clique em + e escolha o {app}."), esticar: true) {
+                        Image(systemName: "plus").font(.system(size: 14, weight: .semibold)).frame(width: 30, height: 26)
+                            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(nsColor: .windowBackgroundColor))).toque()
+                    }
+                    Cartao(numero: 2, texto: T("Clique em “{escolherApps}” e escolha o %1.", p.nome), esticar: true) {
+                        BotaoDoMac(texto: Idioma.doMac("escolherApps")).toque()
+                    }
+                    Cartao(numero: 3, texto: T("No %1, troque “{perguntar}” por “{sempre}”.", p.nome), esticar: true) {
+                        HStack(spacing: 5) {
+                            Text(Idioma.doMac("sempre")).font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.6)
+                            Image(systemName: "chevron.up.chevron.down").font(.system(size: 9, weight: .semibold))
+                        }
+                        .padding(.horizontal, 10).frame(height: 26)
+                        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(nsColor: .windowBackgroundColor))).toque()
+                    }
                 }
-                Text(T("Essa liberação vence amanhã. Para valer sempre, abra {acessibilidade}, clique no ⓘ do {app} e escolha “{sempre}” no %1.", p.nome))
-            } else if Acesso.porApp {
-                AvisoDoMac(botao: Idioma.doMac("ateAmanha"))
-                Text(T("O Mac vai mostrar um aviso. Clique em “%1”.", Idioma.doMac("ateAmanha")) + "\n" + T("Vale só para o %1, não para os outros apps.", p.nome))
+                .fixedSize(horizontal: false, vertical: true)
+                Text(T("Vale sempre. O Mac pode pedir sua senha.") + "\n" + T("Vale só para o %1, não para os outros apps.", p.nome))
             } else {
                 HStack(spacing: 14) {
                     Cartao(numero: 1) { AvisoDoMac(botao: Idioma.doMac("abrirAjustes")) }
@@ -273,7 +278,7 @@ struct AssistenteView: View {
 
     private var rodape: some View {
         VStack(spacing: 10) {
-            if m.liberou && !(m.passo == .acesso && Acesso.porApp && m.pedindo) {
+            if m.liberou {
                 Selo(ok: true, texto: T("Liberada")).frame(height: 40)
             } else {
                 Button { Assistente.shared.agir() } label: {
@@ -283,16 +288,14 @@ struct AssistenteView: View {
                 .disabled(m.instalando || p.ocupado && m.passo == .navegador)
             }
             ZStack {
-                if m.passo == .acesso && m.liberou {
-                    Button(T("Abrir Ajustes")) { Assistente.shared.abrirProtecao() }.buttonStyle(.link)
-                } else if [.navegador, .acesso, .javascript].contains(m.passo) && !m.liberou {
+                if [.navegador, .acesso, .javascript].contains(m.passo) && !m.liberou {
                     HStack(spacing: 14) {
                         if m.pedindo { ProgressView().controlSize(.small); Text(T("Esperando você permitir…")).foregroundStyle(.secondary) }
-                        Button(T("Agora não")) { Assistente.shared.avancar() }.buttonStyle(.link)
+                        Button(T("Agora não")) { Assistente.shared.avancar() }.buttonStyle(.bordered)
                     }
                 }
             }
-            .font(.system(size: 13)).frame(height: 20)
+            .font(.system(size: 13)).frame(height: 24)
         }
     }
 
@@ -300,7 +303,7 @@ struct AssistenteView: View {
         switch m.passo {
         case .instalar: m.instalando ? T("Instalando…") : m.erro != nil ? T("Tentar de novo") : T("Instalar")
         case .navegador: p.automacao == .negada ? T("Abrir Ajustes") : T("Permitir")
-        case .acesso: m.liberou ? T("Continuar") : T("Permitir")
+        case .acesso: Acesso.porApp ? T("Abrir Ajustes") : T("Permitir")
         case .javascript: T("Abrir os ajustes do %1", p.nome)
         case .barra: T("Continuar")
         case .pronto: T("Começar a usar")
@@ -444,9 +447,11 @@ struct Explicacao<C: View>: View {
 
 struct Cartao<C: View>: View {
     let numero: Int?, texto: String?
+    /// Cartões lado a lado com a mesma altura.
+    let esticar: Bool
     let conteudo: C
-    init(numero: Int? = nil, texto: String? = nil, @ViewBuilder conteudo: () -> C) {
-        self.numero = numero; self.texto = texto; self.conteudo = conteudo()
+    init(numero: Int? = nil, texto: String? = nil, esticar: Bool = false, @ViewBuilder conteudo: () -> C) {
+        self.numero = numero; self.texto = texto; self.esticar = esticar; self.conteudo = conteudo()
     }
     var body: some View {
         VStack(spacing: 12) {
@@ -457,7 +462,7 @@ struct Cartao<C: View>: View {
             conteudo
             if let texto { Text(texto).font(.system(size: 13)).fixedSize(horizontal: false, vertical: true) }
         }
-        .padding(14).frame(maxWidth: .infinity)
+        .padding(14).frame(maxWidth: .infinity, maxHeight: esticar ? .infinity : nil, alignment: .top)
         .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Color.primary.opacity(0.045)))
         .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(Color.primary.opacity(0.1)))
     }

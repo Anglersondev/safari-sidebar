@@ -300,7 +300,10 @@ Odotetaan lupaasi…
 Mac näyttää ilmoituksen. Klikkaa ”%1”.
 Laita sitten {app} päälle kohdassa {acessibilidade}.
 Tämä koskee vain yhtä appia (%1), ei muita.
-Lupa päättyy huomenna. Säilytä se avaamalla {acessibilidade}, klikkaamalla ⓘ kohdassa {app} ja valitsemalla ”{sempre}” (%1).
+Klikkaa + ja valitse {app}.
+Klikkaa ”{escolherApps}” ja valitse %1.
+Vaihda kohdassa %1 ”{perguntar}” valintaan ”{sempre}”.
+Lupa ei vanhene. Mac voi pyytää salasanaasi.
 Avaa sivusto (%1), jotta tämä voidaan tarkistaa.
 Avaa asetukset (%1)
 Aina ikkunan vieressä.

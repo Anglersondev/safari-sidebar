@@ -300,7 +300,10 @@ En attente de votre autorisation…
 Votre Mac va afficher une alerte. Cliquez sur « %1 ».
 Ensuite, activez {app} dans {acessibilidade}.
 Cela concerne seulement %1, pas vos autres apps.
-Cet accès expire demain. Pour le garder, ouvrez {acessibilidade}, cliquez sur ⓘ à côté de {app} et choisissez « {sempre} » pour %1.
+Cliquez sur + et choisissez {app}.
+Cliquez sur « {escolherApps} » et choisissez %1.
+Pour %1, remplacez « {perguntar} » par « {sempre} ».
+Cet accès n’expire pas. Votre Mac peut demander votre mot de passe.
 Ouvrez un site dans %1 pour la vérification.
 Ouvrir les réglages de %1
 Reste toujours à côté de la fenêtre.

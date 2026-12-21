@@ -300,7 +300,10 @@ Väntar på att du ska tillåta…
 Datorn visar en varning. Klicka på ”%1”.
 Slå sedan på {app} i {acessibilidade}.
 Det gäller bara %1, inte dina andra appar.
-Åtkomsten går ut i morgon. Behåll den genom att öppna {acessibilidade}, klicka på ⓘ bredvid {app} och välja ”{sempre}” för %1.
+Klicka på + och välj {app}.
+Klicka på ”{escolherApps}” och välj %1.
+Ändra ”{perguntar}” till ”{sempre}” för %1.
+Åtkomsten går inte ut. Datorn kan be om ditt lösenord.
 Öppna en webbplats i %1 så att det kan kontrolleras.
 Öppna inställningar för %1
 Ligger alltid bredvid fönstret.

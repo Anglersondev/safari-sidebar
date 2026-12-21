@@ -300,7 +300,10 @@ Menunggu keizinan anda…
 Mac akan memaparkan makluman. Klik “%1”.
 Kemudian aktifkan {app} dalam {acessibilidade}.
 Ini hanya untuk %1, bukan app anda yang lain.
-Akses ini tamat esok. Untuk mengekalkannya, buka {acessibilidade}, klik ⓘ di sebelah {app} dan pilih “{sempre}” untuk %1.
+Klik + dan pilih {app}.
+Klik “{escolherApps}” dan pilih %1.
+Untuk %1, tukar “{perguntar}” kepada “{sempre}”.
+Akses ini tidak akan tamat. Mac mungkin meminta kata laluan anda.
 Buka laman dalam %1 supaya boleh disemak.
 Buka Seting %1
 Sentiasa berada di sebelah tetingkap.

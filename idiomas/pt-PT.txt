@@ -300,7 +300,10 @@ Agora não
 O Mac vai mostrar um aviso. Clique em “%1”.
 Depois, ligue o {app} em {acessibilidade}.
 Vale só para o %1, não para as outras aplicações.
-Este acesso termina amanhã. Para o manter, abra {acessibilidade}, clique no ⓘ do {app} e escolha “{sempre}” no %1.
+Clique em + e escolha o {app}.
+Clique em “{escolherApps}” e escolha o %1.
+No %1, mude “{perguntar}” para “{sempre}”.
+Este acesso não termina. O Mac pode pedir a sua palavra-passe.
 Abra um site no %1 para confirmar.
 Abrir as definições do %1
 Fica ao lado da janela o tempo todo.
