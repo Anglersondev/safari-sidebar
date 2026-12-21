@@ -33,10 +33,15 @@ final class AjustesModelo: ObservableObject {
 }
 
 @MainActor
-final class SettingsWindow {
+final class SettingsWindow: NSObject, NSWindowDelegate {
     static let shared = SettingsWindow()
     static let tamanho = NSSize(width: 820, height: 640)
     private var window: NSWindow?
+    var aberta: Bool { window?.isVisible == true || window?.isMiniaturized == true }
+
+    func windowWillClose(_ note: Notification) {
+        if !Assistente.shared.aberto { NSApp.setActivationPolicy(.accessory) }
+    }
 
     func show(_ aba: AbaAjustes? = nil) {
         if let aba { AjustesModelo.shared.aba = aba }
@@ -47,6 +52,7 @@ final class SettingsWindow {
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent = true
             w.isReleasedWhenClosed = false
+            w.delegate = self
             let vidro = NSVisualEffectView(frame: NSRect(origin: .zero, size: Self.tamanho))
             vidro.material = .hudWindow
             vidro.blendingMode = .behindWindow
@@ -60,8 +66,11 @@ final class SettingsWindow {
             w.center()
             window = w
         }
+        // Com ícone no Dock enquanto a janela está aberta.
+        NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         window?.title = T("Ajustes do {app}")
+        if window?.isMiniaturized == true { window?.deminiaturize(nil) }
         window?.makeKeyAndOrderFront(nil)
     }
 }

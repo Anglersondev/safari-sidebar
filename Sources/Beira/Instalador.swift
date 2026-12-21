@@ -53,7 +53,7 @@ enum Instalador {
         guard !teste else { return }
         let c = NSWorkspace.OpenConfiguration()
         c.createsNewApplicationInstance = true
-        c.arguments = configurar ? ["--configurar"] : []
+        c.arguments = [configurar ? "--configurar" : "--atualizado"]
         let novo = URL(fileURLWithPath: destino + "/Safari Sidebar.app")
         do { _ = try await NSWorkspace.shared.openApplication(at: novo, configuration: c) }
         catch { NSWorkspace.shared.activateFileViewerSelecting([novo]); throw Falha.abrir }

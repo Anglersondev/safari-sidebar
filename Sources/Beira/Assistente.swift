@@ -54,8 +54,12 @@ final class Assistente: NSObject, NSWindowDelegate {
         window?.title = passo == .instalar ? T("Instalar") : T("Configuração guiada")
         // Com ícone no Dock enquanto a janela está aberta, para ninguém perder ela de vista.
         NSApp.setActivationPolicy(.regular)
+        if passo == .pronto { Task { await p.atualizar() } }
         voltar()
     }
+
+    var aberto: Bool { window?.isVisible == true }
+    func trazer() { NSApp.activate(ignoringOtherApps: true); window?.makeKeyAndOrderFront(nil) }
 
     /// Volta para o centro e para a frente.
     private func voltar() {
@@ -76,7 +80,7 @@ final class Assistente: NSObject, NSWindowDelegate {
         if m.passo == .instalar { NSApp.terminate(nil); return }
         UserDefaults.standard.set(true, forKey: "configurado")
         ligarBarra()
-        NSApp.setActivationPolicy(.accessory)
+        if !SettingsWindow.shared.aberta { NSApp.setActivationPolicy(.accessory) }
     }
 
     private func ligarBarra() { aoLiberarNavegador?(); aoLiberarNavegador = nil }

@@ -34,7 +34,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if CommandLine.arguments.contains("--configurar") || !UserDefaults.standard.bool(forKey: "configurado") {
             Assistente.shared.aoLiberarNavegador = { [weak self] in self?.ligar() }
             Assistente.shared.mostrar(.navegador)
-        } else { ligar() }
+        } else {
+            ligar()
+            // Aberto pela pessoa: sempre aparece uma janela. A barrinha imita a do Safari e, sozinha,
+            // parece que nada abriu. Ao ligar o Mac, abre quieto.
+            if CommandLine.arguments.contains("--atualizado") { Assistente.shared.mostrar(.pronto) }
+            else if !abertoNoLogin { SettingsWindow.shared.show() }
+        }
+    }
+
+    /// Dois cliques no app já aberto (Finder, Launchpad, Spotlight).
+    func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        if Assistente.shared.aberto { Assistente.shared.trazer() } else { SettingsWindow.shared.show() }
+        return false
+    }
+
+    private var abertoNoLogin: Bool {
+        if let e = NSAppleEventManager.shared().currentAppleEvent, e.eventID == AEEventID(kAEOpenApplication),
+           e.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue == OSType(keyAELaunchedAsLogInItem) { return true }
+        // Reaberto pelo macOS junto com a sessão: o Dock acabou de nascer.
+        let dock = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.dock").first?.launchDate
+        return dock.map { Date().timeIntervalSince($0) < 60 } ?? false
     }
 
     private func ligar() {
