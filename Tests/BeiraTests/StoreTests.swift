@@ -417,4 +417,24 @@ struct MemoriaTests {
         #expect(BuscaDeIcone.icones("<link rel=\"shortcut icon\" href=\"//cdn.x.com/i.png?a=1&amp;b=2\">", base: base).first?.absoluteString == "https://cdn.x.com/i.png?a=1&b=2")
         #expect(BuscaDeIcone.icones("nada", base: base).isEmpty)
     }
+
+    @Test func setasPeloHistoricoDoApp() {
+        var h = Historico(); var t = Date(timeIntervalSince1970: 0)
+        func ler(_ u: String...) { t += 5; h.acompanhar(u, em: t) }
+        ler("a1", "b1"); ler("a1", "b2"); ler("a1", "b3")
+        #expect(h.mover(aba: 1, -1) == "b2")
+        ler("a1", "b3"); ler("a1", "b2")                      // o Safari ainda carregando, depois pronto
+        #expect(h.mover(aba: 1, -1) == "b1"); ler("a1", "b1")
+        #expect(h.mover(aba: 1, -1) == nil)
+        #expect(h.mover(aba: 1, 1) == "b2"); ler("a1", "b2")
+        ler("b2", "a1")                                       // abas trocadas de lugar
+        #expect(h.mover(aba: 0, 1) == "b3"); ler("b3", "a1")
+        ler("n", "b3", "a1"); #expect(h.mover(aba: 0, -1) == nil)   // aba nova não herda nada
+        ler("x", "y"); #expect(h.mover(aba: 1, -1) == nil)    // outra janela na frente
+        ler("n", "b3", "a1")                                  // e de volta
+        #expect(h.mover(aba: 1, -1) == "b2"); ler("n", "b2", "a1")
+        ler("n", "c", "a1"); #expect(h.mover(aba: 1, 1) == nil)     // página nova apaga o avançar
+        t += 0.5; h.acompanhar(["n", "d", "a1"], em: t)       // redirecionamento rápido: c não conta
+        #expect(h.mover(aba: 1, -1) == "b2")
+    }
 }

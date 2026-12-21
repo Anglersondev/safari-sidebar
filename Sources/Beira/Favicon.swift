@@ -106,7 +106,8 @@ enum BuscaDeIcone {
     private static func declarados(_ raiz: URL) async -> [URL] {
         guard let (d, r) = try? await sessao.data(from: raiz), let h = r as? HTTPURLResponse, h.statusCode == 200, let final = h.url,
               // Mandou para outro endereço (uma tela de entrada, por exemplo): o ícone de lá é de outro site.
-              semWWW(final.host) == semWWW(raiz.host) else { return [] }
+              // Só o final diferente (notion.so e notion.com) ainda é o mesmo site.
+              semWWW(final.host).split(separator: ".").first == semWWW(raiz.host).split(separator: ".").first else { return [] }
         return icones(String(decoding: d.prefix(600_000), as: UTF8.self), base: final)
     }
     private static func semWWW(_ h: String?) -> String { (h ?? "").replacingOccurrences(of: "www.", with: "") }

@@ -381,8 +381,8 @@ enum BrowserBridge {
 
     enum Nav { case back, forward, reload }
 
-    /// Voltar / avançar / recarregar a aba da frente. No Safari, voltar e avançar usam JavaScript,
-    /// que exige "Permitir JavaScript dos Eventos Apple" no menu Desenvolvedor.
+    /// Voltar / avançar / recarregar a aba da frente. No Safari, voltar e avançar usam JavaScript, que exige
+    /// "Permitir JavaScript dos Eventos Apple", ou o menu Histórico, com a permissão de medir as abas.
     static func navigate(_ b: Browser, _ nav: Nav) async -> Bool {
         let id = b.rawValue
         if b.isSafari {
@@ -394,7 +394,9 @@ enum BrowserBridge {
                         if !u.isEmpty { Eventos.mudar(id, Eventos.propriedade("pURL", de: t), para: .init(string: u)) }
                         return cont.resume(returning: !u.isEmpty)
                     }
-                    cont.resume(returning: (try? Eventos.javaScript(id, nav == .back ? "history.back()" : "history.forward()", em: t)) != nil)
+                    if (try? Eventos.javaScript(id, nav == .back ? "history.back()" : "history.forward()", em: t)) != nil { return cont.resume(returning: true) }
+                    guard Acesso.permitido(b), let pid = b.app?.processIdentifier else { return cont.resume(returning: false) }
+                    cont.resume(returning: Acesso.escolherNoMenu(pid: pid, atalho: nav == .back ? "[" : "]"))
                 }
             }
         }

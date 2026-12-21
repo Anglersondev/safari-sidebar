@@ -26,6 +26,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - Light/Dark automático, animações só de opacidade e deslocamento.
 - **Favoritos do Safari**: mostra os favoritos do próprio Safari com as pastas dele, só para ler (`FavoritosDoSafari.swift`). O macOS protege esse arquivo: a pessoa libera uma vez em Conectar › Usar. Uma cópia da última leitura fica na pasta de dados, porque a liberação pode acabar ao reiniciar o Mac.
 - **Pastas** com cor e ícone (botão direito); passar o mouse abre ao lado, clicar abre embaixo. Um favorito pode ir para a aba já aberta, abrir sempre outra ou usar a aba atual (Ajustes › Geral).
+- **Voltar e avançar** funcionam sem ligar opção nenhuma no Safari, para as páginas vistas com o app aberto (`Historico.swift`); com a opção de JavaScript ou a permissão de medir as abas, vale o histórico do próprio Safari.
 - **Ícones dos sites**: lidos da página do site, como um navegador, num processo separado que termina em seguida (`--icone`), para não ocupar memória.
 - **Nova aba** abre o Google numa aba de verdade, ou o buscador ou site escolhido em Ajustes › Geral (também com o botão direito em Nova aba).
 - Esquema `safari-sidebar://save?url=…&title=…` para salvar de atalhos ou scripts.

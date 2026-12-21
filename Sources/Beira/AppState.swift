@@ -157,6 +157,8 @@ final class AppState: ObservableObject {
     func stopPolling() { pollTask?.cancel(); pollTask = nil }
 
     /// Grudada: só as abas da janela da frente do navegador ao lado. Borda da tela: todos os navegadores.
+    private var historico = Historico()
+
     func refreshTabs() async {
         var tabs: [LiveTab]
         if Prefs.placement == .attached, let b = BrowserBridge.preferred {
@@ -165,6 +167,7 @@ final class AppState: ObservableObject {
             tabs = await BrowserBridge.liveTabs(Browser.running)
         }
         track(tabs)
+        historico.acompanhar(tabs.map(\.url))
         FavoritosDoSafari.shared.conferir()
         if tabs != liveTabs { liveTabs = tabs }
     }
@@ -371,7 +374,14 @@ final class AppState: ObservableObject {
     func navigate(_ nav: BrowserBridge.Nav) {
         guard let b = BrowserBridge.preferred else { return }
         Task {
-            let ok = await BrowserBridge.navigate(b, nav)
+            var ok = await BrowserBridge.navigate(b, nav)
+            if !ok && b.isSafari && nav != .reload {
+                // Sem a opção de desenvolvedor nem a permissão de medir as abas: volta pelo que o app viu.
+                await refreshTabs()
+                if let i = liveTabs.firstIndex(where: { $0.window == 1 && $0.active }), let u = historico.mover(aba: i, nav == .back ? -1 : 1) {
+                    BrowserBridge.abrirNaAtual(u); ok = true
+                }
+            }
             if !ok && b.isSafari && nav != .reload {
                 show(T("Depois, em {desenvolvedor}, marque “{eventos}”."))
             }
