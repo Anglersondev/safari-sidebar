@@ -24,11 +24,9 @@ Language
 Automatic (Mac language)
 
 How the sidebar looks
-Mode
 Always open
 Opens on hover
 Pinned collapsed
-Pinned collapsed doesn’t open on hover: only with the bottom button or %1.
 When to show
 When the pointer touches the edge
 Only with the shortcut
@@ -59,7 +57,6 @@ Glass
 Solid
 Background color
 Pick a preset or any color.
-Custom
 Color intensity
 Space color
 Accent

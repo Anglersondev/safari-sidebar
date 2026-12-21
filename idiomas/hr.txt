@@ -24,11 +24,9 @@ Jezik
 Automatski (jezik Maca)
 
 Izgled trake
-Način rada
 Uvijek otvorena
 Otvara se prelaskom miša
 Trajno sažeta
-Trajno sažeta ne otvara se mišem: samo donjom tipkom ili %1.
 Kada prikazati
 Kad pokazivač dodirne rub
 Samo prečacem
@@ -59,7 +57,6 @@ Staklo
 Jednobojno
 Boja pozadine
 Odaberite gotovu ili bilo koju boju.
-Prilagođena
 Intenzitet boje
 Boja prostora
 Isticanje

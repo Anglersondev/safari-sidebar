@@ -24,11 +24,9 @@ Lingua
 Automatica (lingua del Mac)
 
 Come appare la barra
-Modalità
 Sempre aperta
 Si apre al passaggio del mouse
 Fissa ridotta
-Fissa ridotta non si apre con il mouse: solo con il pulsante in basso o %1.
 Quando mostrarla
 Quando il mouse tocca il bordo
 Solo con la scorciatoia
@@ -59,7 +57,6 @@ Vetro
 Tinta unita
 Colore di sfondo
 Scegli un colore pronto o uno qualsiasi.
-Personalizzato
 Intensità del colore
 Colore dello spazio
 Accento

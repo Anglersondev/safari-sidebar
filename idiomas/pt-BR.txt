@@ -24,11 +24,9 @@ Idioma
 Automático (idioma do Mac)
 
 Como a barra fica
-Modo
 Sempre aberta
 Abre ao passar o mouse
 Fixa recolhida
-Fixa recolhida não abre com o mouse: só pelo botão de baixo ou por %1.
 Quando mostrar
 Ao encostar o mouse na borda
 Só pelo atalho
@@ -59,7 +57,6 @@ Vidro
 Sólido
 Cor do fundo
 Escolha uma pronta ou qualquer cor.
-Personalizada
 Intensidade da cor
 Cor do espaço
 Destaque

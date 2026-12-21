@@ -24,11 +24,9 @@ Bahasa
 Otomatis (bahasa Mac)
 
 Tampilan bar
-Mode
 Selalu terbuka
 Terbuka saat disorot
 Tetap diciutkan
-Tetap diciutkan tidak terbuka dengan mouse: hanya dengan tombol bawah atau %1.
 Kapan ditampilkan
 Saat penunjuk menyentuh tepi
 Hanya dengan pintasan
@@ -59,7 +57,6 @@ Kaca
 Solid
 Warna latar belakang
 Pilih warna siap pakai atau warna apa pun.
-Khusus
 Intensitas warna
 Warna ruang
 Aksen

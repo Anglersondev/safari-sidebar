@@ -24,11 +24,9 @@ Idioma
 Automàtic (idioma del Mac)
 
 Com es veu la barra
-Mode
 Sempre oberta
 S’obre en passar-hi el ratolí
 Fixa i replegada
-Fixa i replegada no s’obre amb el ratolí: només amb el botó de baix o %1.
 Quan s’ha de mostrar
 Quan el ratolí toca la vora
 Només amb la drecera
@@ -59,7 +57,6 @@ Vidre
 Sòlid
 Color de fons
 Tria’n un de predefinit o qualsevol color.
-Personalitzat
 Intensitat del color
 Color de l’espai
 Accent

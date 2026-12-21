@@ -358,7 +358,7 @@ struct TelaBarra: View {
     var body: some View {
         VStack(spacing: 18) {
             Text(T("Como a barra fica")).font(.system(size: 26, weight: .bold))
-            HStack(spacing: 12) { ForEach(ModoBarra.allCases) { cartao($0) } }.fixedSize(horizontal: false, vertical: true)
+            CartoesDeModo(modo: $modo)
             Linha("power", T("Abrir ao ligar o Mac"), direita: {
                 Pilula(nome: T("Abrir ao ligar o Mac"), ligado: Binding(get: { inicio }, set: {
                     AppState.shared.launchAtLogin = $0; inicio = AppState.shared.launchAtLogin
@@ -369,6 +369,16 @@ struct TelaBarra: View {
             .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(Color.primary.opacity(0.1)))
             Text(T("Dá para mudar tudo depois nos Ajustes.")).font(.system(size: 12)).foregroundStyle(.secondary)
         }
+    }
+}
+
+/// Os três modos da barra em cartões com desenho. Usado na instalação e nos Ajustes.
+struct CartoesDeModo: View {
+    @Binding var modo: ModoBarra
+
+    var body: some View {
+        HStack(spacing: 12) { ForEach(ModoBarra.allCases) { cartao($0) } }
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
     }
 
     private func texto(_ x: ModoBarra) -> String {

@@ -24,11 +24,9 @@ Språk
 Automatisk (språket på Macen)
 
 Slik ser panelet ut
-Modus
 Alltid åpent
 Åpnes når pekeren er over
 Fast sammenslått
-Fast sammenslått åpnes ikke med musen: bare med knappen nederst eller %1.
 Når det skal vises
 Når pekeren berører kanten
 Bare med snarveien
@@ -59,7 +57,6 @@ Glass
 Ensfarget
 Bakgrunnsfarge
 Velg en ferdig eller hvilken som helst farge.
-Tilpasset
 Fargeintensitet
 Farge på området
 Aksent

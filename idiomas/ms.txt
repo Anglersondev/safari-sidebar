@@ -24,11 +24,9 @@ Bahasa
 Automatik (bahasa Mac)
 
 Rupa bar
-Mod
 Sentiasa terbuka
 Terbuka apabila dituding
 Kekal dikuncupkan
-Kekal dikuncupkan tidak terbuka dengan tetikus: hanya dengan butang bawah atau %1.
 Bila ditunjukkan
 Apabila penuding menyentuh tepi
 Hanya dengan pintasan
@@ -59,7 +57,6 @@ Kaca
 Pejal
 Warna latar belakang
 Pilih warna sedia ada atau sebarang warna.
-Tersuai
 Keamatan warna
 Warna ruang
 Aksen

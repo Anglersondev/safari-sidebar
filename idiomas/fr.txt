@@ -24,11 +24,9 @@ Langue
 Automatique (langue du Mac)
 
 Apparence de la barre
-Mode
 Toujours ouverte
 S’ouvre au survol
 Réduite et fixe
-Réduite et fixe ne s’ouvre pas au survol : seulement avec le bouton du bas ou %1.
 Quand l’afficher
 Quand le pointeur touche le bord
 Seulement avec le raccourci
@@ -59,7 +57,6 @@ Verre
 Uni
 Couleur de fond
 Choisissez une couleur prête ou n’importe laquelle.
-Personnalisée
 Intensité de la couleur
 Couleur de l’espace
 Accent

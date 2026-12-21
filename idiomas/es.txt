@@ -24,11 +24,9 @@ Idioma
 Automático (idioma del Mac)
 
 Cómo se ve la barra
-Modo
 Siempre abierta
 Se abre al pasar el ratón
 Fija y contraída
-Fija y contraída no se abre con el ratón: solo con el botón inferior o %1.
 Cuándo mostrar
 Al llevar el ratón al borde
 Solo con el atajo
@@ -59,7 +57,6 @@ Cristal
 Sólido
 Color de fondo
 Elige uno predefinido o cualquier color.
-Personalizado
 Intensidad del color
 Color del espacio
 Acento

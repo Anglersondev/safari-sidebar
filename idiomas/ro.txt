@@ -24,11 +24,9 @@ Limbă
 Automat (limba Mac-ului)
 
 Cum arată bara
-Mod
 Mereu deschisă
 Se deschide la trecerea cursorului
 Fixă și restrânsă
-Fixă și restrânsă nu se deschide cu mausul: doar cu butonul de jos sau %1.
 Când se afișează
 Când cursorul atinge marginea
 Doar cu scurtătura
@@ -59,7 +57,6 @@ Sticlă
 Solid
 Culoare de fundal
 Alege una predefinită sau orice culoare.
-Personalizată
 Intensitatea culorii
 Culoarea spațiului
 Accent

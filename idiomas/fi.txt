@@ -24,11 +24,9 @@ Kieli
 Automaattinen (Macin kieli)
 
 Palkin ulkoasu
-Tila
 Aina auki
 Avautuu osoittimen ollessa päällä
 Kiinteästi pienennetty
-Kiinteästi pienennetty ei avaudu hiirellä: vain alapainikkeella tai komennolla %1.
 Milloin näytetään
 Kun osoitin koskettaa reunaa
 Vain pikakomennolla
@@ -59,7 +57,6 @@ Lasi
 Yksivärinen
 Taustaväri
 Valitse valmis tai mikä tahansa väri.
-Muokattu
 Värin voimakkuus
 Tilan väri
 Korostus

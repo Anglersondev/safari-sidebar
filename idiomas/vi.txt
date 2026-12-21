@@ -24,11 +24,9 @@ Ngôn ngữ
 Tự động (ngôn ngữ của máy Mac)
 
 Kiểu hiển thị của thanh
-Chế độ
 Luôn mở
 Mở khi di chuột qua
 Luôn thu gọn
-Luôn thu gọn không mở bằng chuột: chỉ mở bằng nút bên dưới hoặc %1.
 Khi nào hiển thị
 Khi con trỏ chạm vào cạnh
 Chỉ bằng phím tắt
@@ -59,7 +57,6 @@ Kính
 Đặc
 Màu nền
 Chọn màu có sẵn hoặc bất kỳ màu nào.
-Tùy chỉnh
 Cường độ màu
 Màu của không gian
 Màu nhấn

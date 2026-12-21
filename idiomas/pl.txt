@@ -24,11 +24,9 @@ Język
 Automatycznie (język Maca)
 
 Wygląd paska
-Tryb
 Zawsze otwarty
 Otwiera się po najechaniu
 Stale zwinięty
-Stale zwinięty nie otwiera się myszą: tylko dolnym przyciskiem lub %1.
 Kiedy pokazywać
 Gdy wskaźnik dotknie krawędzi
 Tylko skrótem
@@ -59,7 +57,6 @@ Szkło
 Jednolity
 Kolor tła
 Wybierz gotowy lub dowolny kolor.
-Własny
 Intensywność koloru
 Kolor przestrzeni
 Akcent

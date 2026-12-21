@@ -24,11 +24,9 @@ Jazyk
 Automaticky (jazyk Macu)
 
 Ako lišta vyzerá
-Režim
 Vždy otvorená
 Otvorí sa po prejdení myšou
 Trvalo zbalená
-Trvalo zbalená sa myšou neotvorí: iba dolným tlačidlom alebo %1.
 Kedy zobraziť
 Keď sa kurzor dotkne okraja
 Iba skratkou
@@ -59,7 +57,6 @@ Sklo
 Jednofarebné
 Farba pozadia
 Vyberte hotovú alebo ľubovoľnú farbu.
-Vlastná
 Intenzita farby
 Farba priestoru
 Zvýraznenie

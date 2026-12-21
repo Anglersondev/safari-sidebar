@@ -24,11 +24,9 @@ Jezik
 Samodejno (jezik Maca)
 
 Videz vrstice
-Način
 Vedno odprta
 Odpre se ob prehodu miške
 Trajno strnjena
-Trajno strnjena se z miško ne odpre: samo s spodnjim gumbom ali %1.
 Kdaj prikazati
 Ko se kazalec dotakne roba
 Samo z bližnjico
@@ -59,7 +57,6 @@ Steklo
 Enobarvno
 Barva ozadja
 Izberite pripravljeno ali poljubno barvo.
-Po meri
 Intenzivnost barve
 Barva prostora
 Poudarek

@@ -24,11 +24,9 @@ Sprog
 Automatisk (sprog på Mac)
 
 Sådan ser bjælken ud
-Tilstand
 Altid åben
 Åbner, når markøren er over
 Fast skjult ned
-Fast skjult ned åbner ikke med musen: kun med knappen nederst eller %1.
 Hvornår den vises
 Når markøren rører kanten
 Kun med genvejen
@@ -59,7 +57,6 @@ Glas
 Ensfarvet
 Baggrundsfarve
 Vælg en færdig eller en vilkårlig farve.
-Speciel
 Farveintensitet
 Områdets farve
 Accent

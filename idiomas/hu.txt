@@ -24,11 +24,9 @@ Nyelv
 Automatikus (a Mac nyelve)
 
 A sáv megjelenése
-Mód
 Mindig nyitva
 Rámutatásra nyílik
 Rögzítve összecsukva
-Rögzítve összecsukva egérrel nem nyílik: csak az alsó gombbal vagy ezzel: %1.
 Mikor jelenjen meg
 Amikor a mutató eléri a szélt
 Csak billentyűparanccsal
@@ -59,7 +57,6 @@ Az üveg átengedi a hátteret. Az egyszínű egyenletes szín.
 Egyszínű
 Háttérszín
 Válasszon kész vagy tetszőleges színt.
-Egyéni
 Szín erőssége
 A tér színe
 Kiemelés

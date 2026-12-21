@@ -108,6 +108,7 @@ struct AjustesView: View {
             }
             .id(modelo.aba)
         }
+        .buttonStyle(BotaoAjuste()).controlSize(.large)
         .frame(width: SettingsWindow.tamanho.width, height: SettingsWindow.tamanho.height)
     }
 }
@@ -221,6 +222,55 @@ struct BarraValor: View {
     }
 }
 
+/// Botão do painel, na mesma altura e forma das pílulas.
+struct BotaoAjuste: ButtonStyle {
+    @Environment(\.isEnabled) private var ligado
+    func makeBody(configuration c: Configuration) -> some View {
+        c.label.font(.system(size: 12.5, weight: .medium)).lineLimit(1)
+            .foregroundStyle(c.role == .destructive ? AnyShapeStyle(.red) : AnyShapeStyle(.primary))
+            .padding(.horizontal, 14).frame(minWidth: 84).frame(height: 30)
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.primary.opacity(c.isPressed ? 0.16 : 0.09)))
+            .contentShape(Rectangle())
+            .opacity(ligado ? 1 : 0.4)
+    }
+}
+
+/// Cores prontas em bolinhas; a última abre o seletor do Mac para qualquer cor.
+struct Amostras: View {
+    let nome: String
+    let cores: [(nome: String, hex: String)]
+    @Binding var hex: String
+    var vazio = Color(nsColor: .windowBackgroundColor)
+
+    private func igual(_ h: String) -> Bool { h.caseInsensitiveCompare(hex) == .orderedSame }
+
+    var body: some View {
+        let propria = !cores.contains { igual($0.hex) }
+        HStack(spacing: 9) {
+            ForEach(cores, id: \.hex) { c in
+                bola(c.nome, AnyShapeStyle(c.hex.isEmpty ? vazio : Color(hex: c.hex)), igual(c.hex), auto: c.hex.isEmpty) { hex = c.hex }
+            }
+            bola(T("Outra cor…"), propria ? AnyShapeStyle(Color(hex: hex)) : AnyShapeStyle(
+                AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)), propria, auto: false) {
+                SeletorCor.shared.abrir(hex) { hex = $0 }
+            }
+        }
+        .padding(.vertical, 3)
+        .accessibilityElement(children: .contain).accessibilityLabel(nome)
+    }
+
+    private func bola(_ n: String, _ cor: AnyShapeStyle, _ sim: Bool, auto: Bool, _ acao: @escaping () -> Void) -> some View {
+        Button(action: acao) {
+            Circle().fill(cor).frame(width: 22, height: 22)
+                .overlay(Circle().strokeBorder(Color.primary.opacity(0.22)))
+                .overlay { if auto { Text("A").font(.system(size: 11, weight: .bold)).foregroundStyle(.white).shadow(radius: 1) } }
+                .padding(3).overlay(Circle().strokeBorder(Color.accentColor, lineWidth: 2).opacity(sim ? 1 : 0))
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain).help(n).accessibilityLabel(n).accessibilityAddTraits(sim ? .isSelected : [])
+    }
+}
+
 // MARK: - Abas
 
 struct AbaGeral: View {
@@ -253,7 +303,9 @@ struct AbaGeral: View {
                 HStack { Button(T("Importar…")) { state.importBackup() }; Button(T("Exportar…")) { state.exportLibrary() } }
             })
             Separador()
-            Linha("trash", T("Desinstalar o {app}"), direita: { Button(T("Desinstalar")) { Instalador.desinstalar() } })
+            Linha("trash", T("Desinstalar o {app}"), direita: {
+                Button(T("Desinstalar"), role: .destructive) { Instalador.desinstalar() }
+            })
         }
     }
 }
@@ -273,14 +325,16 @@ struct AbaBarra: View {
     private var acesso: Bool { permissoes.acesso }
 
     var body: some View {
-        Secao(T("Como a barra fica")) {
-            if placement == .attached {
-                Linha("sidebar.left", T("Modo"), T("Fixa recolhida não abre com o mouse: só pelo botão de baixo ou por %1.", HotKeys.toggleSidebar.label), direita: {
-                    Picker(T("Modo"), selection: Binding(get: { Prefs.modoBarra }, set: {
-                        Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder; fixaOculta = Prefs.fixaOculta
-                    })) { ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) } }.labelsHidden().fixedSize()
-                })
-            } else {
+        if placement == .attached {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(T("Como a barra fica")).font(.system(size: 19, weight: .semibold))
+                CartoesDeModo(modo: Binding(get: { Prefs.modoBarra }, set: {
+                    Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder; fixaOculta = Prefs.fixaOculta
+                }))
+            }
+        }
+        Secao(T("Posição")) {
+            if placement == .screenEdge {
                 Linha("cursorarrow.motionlines", T("Quando mostrar"), direita: {
                     Picker(T("Quando mostrar"), selection: $trigger) {
                         Text(T("Ao encostar o mouse na borda")).tag(TriggerMode.edge)
@@ -288,8 +342,8 @@ struct AbaBarra: View {
                         Text(T("Sempre visível")).tag(TriggerMode.always)
                     }.labelsHidden().fixedSize()
                 })
+                Separador()
             }
-            Separador()
             Linha("macwindow", T("Posição"), direita: {
                 Picker(T("Posição"), selection: $placement) {
                     Text(T("Grudada no navegador")).tag(Placement.attached)
@@ -350,11 +404,6 @@ struct AbaAparencia: View {
     @AppStorage("destaque") private var destaque = ""
     @ObservedObject private var store = Store.shared
 
-    private func cor(_ hex: Binding<String>, padrao: NSColor) -> Binding<Color> {
-        Binding(get: { Color(nsColor: NSColor(hex: hex.wrappedValue) ?? padrao) },
-                set: { hex.wrappedValue = NSColor($0).hex })
-    }
-
     var body: some View {
         Secao(T("Fundo")) {
             Linha("drop", T("Material"), T("Vidro deixa ver o que está atrás. Sólido é uma cor lisa."), direita: {
@@ -364,11 +413,7 @@ struct AbaAparencia: View {
             })
             Separador()
             Linha("paintpalette", T("Cor do fundo"), T("Escolha uma pronta ou qualquer cor."), direita: {
-                Picker(T("Cor do fundo"), selection: $corFundo) {
-                    ForEach(CoresProntas.fundo, id: \.hex) { Text(T($0.nome)).tag($0.hex) }
-                    if !CoresProntas.fundo.contains(where: { $0.hex == corFundo }) { Text(T("Personalizada")).tag(corFundo) }
-                }.labelsHidden().fixedSize()
-                ColorPicker(T("Cor do fundo"), selection: cor($corFundo, padrao: .windowBackgroundColor), supportsOpacity: false).labelsHidden()
+                Amostras(nome: T("Cor do fundo"), cores: CoresProntas.fundo.map { (T($0.nome), $0.hex) }, hex: $corFundo)
             })
             if fundo == .vidro && !corFundo.isEmpty {
                 Separador()
@@ -382,18 +427,12 @@ struct AbaAparencia: View {
         .onChange(of: intensidade) { Aparencia.aplicarTodos() }
         Secao(T("Cores")) {
             Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
-                ColorPicker(T("Cor do espaço"), selection: Binding(
-                    get: { Color(hex: store.active.colorHex) },
-                    set: { store.setSpace(store.active.id, color: NSColor($0).hex) }), supportsOpacity: false).labelsHidden()
+                Amostras(nome: T("Cor do espaço"), cores: Theme.palette.map { (T($0.name), $0.hex) }, hex: Binding(
+                    get: { store.active.colorHex }, set: { store.setSpace(store.active.id, color: $0) }))
             })
             Separador()
             Linha("sparkles", T("Destaque"), direita: {
-                Picker(T("Destaque"), selection: $destaque) {
-                    Text(T("Cor do espaço")).tag("")
-                    ForEach(Theme.palette, id: \.hex) { Text(T($0.name)).tag($0.hex) }
-                    if !destaque.isEmpty && !Theme.palette.contains(where: { $0.hex == destaque }) { Text(T("Personalizada")).tag(destaque) }
-                }.labelsHidden().fixedSize()
-                ColorPicker(T("Destaque"), selection: cor($destaque, padrao: .controlAccentColor), supportsOpacity: false).labelsHidden()
+                Amostras(nome: T("Destaque"), cores: [(T("Cor do espaço"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: $destaque, vazio: Color(hex: store.active.colorHex))
             })
             Separador()
             Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
@@ -534,7 +573,7 @@ struct AbaPermissoes: View {
             linha("curlybraces", T("Memória Leve"), T("Para a Memória Leve economizar dentro das páginas."), p.jsOk, .javascript)
         }
         .task { while !Task.isCancelled { await p.atualizar(); try? await Task.sleep(for: .seconds(1)) } }
-        Button(T("Configuração guiada")) { Assistente.shared.mostrar(.navegador) }.controlSize(.large)
+        Button(T("Configuração guiada")) { Assistente.shared.mostrar(.navegador) }
     }
 
     /// O botão abre a configuração guiada direto no passo daquela permissão.

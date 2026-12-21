@@ -24,11 +24,9 @@ Språk
 Automatiskt (datorns språk)
 
 Så ser fältet ut
-Läge
 Alltid öppet
 Öppnas när pekaren är över
 Fast ihopfällt
-Fast ihopfällt öppnas inte med musen: bara med knappen längst ned eller %1.
 När det ska visas
 När pekaren når kanten
 Bara med kortkommando
@@ -59,7 +57,6 @@ Glas
 Enfärgad
 Bakgrundsfärg
 Välj en färdig eller valfri färg.
-Anpassad
 Färgintensitet
 Utrymmets färg
 Accent

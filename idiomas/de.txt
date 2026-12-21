@@ -24,11 +24,9 @@ Sprache
 Automatisch (Sprache des Mac)
 
 Aussehen der Leiste
-Modus
 Immer geöffnet
 Öffnet sich beim Darüberfahren
 Fest eingeklappt
-Fest eingeklappt öffnet sich nicht per Maus: nur mit der unteren Taste oder %1.
 Wann anzeigen
 Wenn der Zeiger den Rand berührt
 Nur per Kurzbefehl
@@ -59,7 +57,6 @@ Glas
 Einfarbig
 Hintergrundfarbe
 Wähle eine Vorgabe oder eine beliebige Farbe.
-Eigene
 Farbintensität
 Farbe des Bereichs
 Akzent
