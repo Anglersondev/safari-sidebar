@@ -27,6 +27,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ note: Notification) {
         BrowserBridge.startWatching()
+        montarMenus()
+        trocaDeIdioma = AppState.shared.$idioma.dropFirst().receive(on: RunLoop.main).sink { [weak self] _ in
+            MainActor.assumeIsolated { self?.montarMenus() }
+        }
         // Aberto do instalador: só mostra a janela de instalar, sem ligar a barra.
         if Instalador.precisa { return Assistente.shared.mostrar(.instalar) }
         // Primeira vez (ou vindo do instalador): a barra só liga depois do primeiro passo,
@@ -76,12 +80,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: Idioma.app)
-        statusItem.menu = buildMenu()
         mostrarIcone()
-        trocaDeIdioma = AppState.shared.$idioma.dropFirst().receive(on: RunLoop.main).sink { [weak self] _ in
-            MainActor.assumeIsolated { self?.statusItem.menu = self?.buildMenu() }
-        }
+        montarMenus()
+    }
 
+    /// O do topo da tela e o do ícone da barra de menus.
+    private func montarMenus() {
+        NSApp.mainMenu = MenuPrincipal.montar(arquivo: ligado ? { [weak self] in self?.acoes(em: $0) } : nil)
+        statusItem?.menu = buildMenu()
     }
 
     /// Escondido, os ajustes abrem pela engrenagem da barra ou abrindo o app de novo.
@@ -100,8 +106,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func buildMenu() -> NSMenu {
-        let m = NSMenu()
+    private func acoes(em m: NSMenu) {
         func add(_ title: String, _ key: String = "", _ mods: NSEvent.ModifierFlags = [.command, .option], _ action: @escaping () -> Void) {
             let item = ClosureMenuItem(title: title, keyEquivalent: key, action: action)
             item.keyEquivalentModifierMask = mods
@@ -116,20 +121,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         m.addItem(.separator())
         add(T("Importar backup…")) { AppState.shared.importBackup() }
         add(T("Exportar biblioteca…")) { AppState.shared.exportLibrary() }
-        add(T("Ajustes…"), ",", [.command]) { SettingsWindow.shared.show() }
-        m.addItem(.separator())
-        add(T("Sair"), "q", [.command]) { NSApp.terminate(nil) }
+    }
+
+    private func buildMenu() -> NSMenu {
+        let m = NSMenu()
+        acoes(em: m)
+        let ajustes = ClosureMenuItem(title: T("Ajustes…"), keyEquivalent: ",") { SettingsWindow.shared.show() }
+        let sair = ClosureMenuItem(title: T("Sair"), keyEquivalent: "q") { NSApp.terminate(nil) }
+        [ajustes, .separator(), sair].forEach(m.addItem)
         return m
     }
-}
-
-final class ClosureMenuItem: NSMenuItem {
-    private let handler: () -> Void
-    init(title: String, keyEquivalent: String, action: @escaping () -> Void) {
-        handler = action
-        super.init(title: title, action: #selector(fire), keyEquivalent: keyEquivalent)
-        target = self
-    }
-    required init(coder: NSCoder) { fatalError() }
-    @objc private func fire() { handler() }
 }

@@ -312,4 +312,22 @@ App tidak dapat ditandatangani.
 Tiada keizinan menulis ke %1.
 Nyahpasang {app}
 
+Perihal {app}
+Sembunyikan {app}
+Sembunyikan Lain
+Tunjukkan Semua
+Keluar daripada {app}
+Fail
+Tutup
+Edit
+Buat Asal
+Buat Semula
+Potong
+Salin
+Tampal
+Pilih Semua
+Tetingkap
+Minimumkan
+Hantar Semua ke Depan Sekali
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.

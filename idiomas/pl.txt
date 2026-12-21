@@ -312,4 +312,22 @@ Nie udało się podpisać aplikacji.
 Brak uprawnień do zapisu w %1.
 Odinstaluj {app}
 
+{app}…
+Ukryj {app}
+Ukryj pozostałe
+Pokaż wszystkie
+Zakończ {app}
+Plik
+Zamknij
+Edycja
+Cofnij
+Przywróć
+Wytnij
+Kopiuj
+Wklej
+Zaznacz wszystko
+Okno
+Minimalizuj okno
+Umieść wszystko na wierzchu
+
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.

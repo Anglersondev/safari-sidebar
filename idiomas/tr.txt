@@ -312,4 +312,22 @@ Uygulama imzalanamadı.
 Yazma izni yok: %1.
 {app} Kaldır
 
+{app} Hakkında
+Gizle: {app}
+Diğerlerini Gizle
+Tümünü Göster
+Çık: {app}
+Dosya
+Kapat
+Düzen
+Geri Al
+Yinele
+Kes
+Kopyala
+Yapıştır
+Tümünü Seç
+Pencere
+Simge Durumuna Küçült
+Tümünü Öne Getir
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.

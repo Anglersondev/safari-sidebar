@@ -312,4 +312,22 @@ Kunne ikke signere appen.
 Ingen skrivetilgang til %1.
 Avinstaller {app}
 
+Om {app}
+Skjul {app}
+Skjul andre
+Vis alle
+Avslutt {app}
+Fil
+Lukk
+Rediger
+Angre
+Utfør likevel
+Klipp ut
+Kopier
+Lim inn
+Marker alle
+Vindu
+Minimer
+Legg alle øverst
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.

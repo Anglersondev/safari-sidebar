@@ -312,4 +312,22 @@ Aplikacije ni bilo mogoče podpisati.
 Ni dovoljenja za pisanje v %1.
 Odstrani {app}
 
+O aplikaciji {app}
+Skrij aplikacijo {app}
+Skrij druge
+Prikaži vse
+Zapri aplikacijo {app}
+Datoteka
+Zapri
+Urejanje
+Razveljavi
+Uveljavi
+Izreži
+Kopiraj
+Prilepi
+Izberi vse
+Okno
+Minimiraj
+Postavi vse v ospredje
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.

@@ -312,4 +312,22 @@ App tidak dapat ditandatangani.
 Tidak ada izin menulis ke %1.
 Hapus Instalan {app}
 
+Mengenai {app}
+Sembunyikan {app}
+Sembunyikan Lainnya
+Tampilkan Semua
+Tutup {app}
+File
+Tutup
+Edit
+Urung
+Ulangi
+Potong
+Salin
+Tempel
+Pilih Semua
+Jendela
+Minikan
+Pindahkan Semua ke Depan
+
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.

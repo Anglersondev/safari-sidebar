@@ -312,4 +312,22 @@ Aplicația nu a putut fi semnată.
 Fără permisiune de scriere în %1.
 Dezinstalează {app}
 
+Despre {app}
+Ascundeți {app}
+Ascundeți restul
+Afișați tot
+Închideți aplicația {app}
+Fișier
+Închideți
+Editare
+Infirmați
+Refaceți
+Tăiați
+Copiați
+Lipiți
+Selectați tot
+Fereastră
+Minimizați
+Aduceți tot în față
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.

@@ -312,4 +312,22 @@ Det gick inte att signera appen.
 Ingen skrivbehörighet till %1.
 Avinstallera {app}
 
+Om {app}
+Göm {app}
+Göm övriga
+Visa alla
+Avsluta {app}
+Arkiv
+Stäng
+Redigera
+Ångra
+Gör om
+Klipp ut
+Kopiera
+Klistra in
+Markera alla
+Fönster
+Minimera
+Lägg alla överst
+
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.

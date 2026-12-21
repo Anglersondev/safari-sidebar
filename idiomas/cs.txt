@@ -312,4 +312,22 @@ Aplikaci se nepodařilo podepsat.
 Chybí oprávnění k zápisu do %1.
 Odinstalovat {app}
 
+O aplikaci {app}
+Skrýt aplikaci {app}
+Skrýt ostatní
+Zobrazit vše
+Ukončit aplikaci {app}
+Soubor
+Zavřít
+Úpravy
+Odvolat akci
+Opakovat akci
+Vyjmout
+Zkopírovat
+Vložit
+Vybrat vše
+Okno
+Minimalizovat
+Převést vše do popředí
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.

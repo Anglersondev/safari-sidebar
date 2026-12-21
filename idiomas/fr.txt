@@ -312,4 +312,22 @@ Impossible de signer l’app.
 Pas d’autorisation d’écriture dans %1.
 Désinstaller {app}
 
+À propos de {app}
+Masquer {app}
+Masquer les autres
+Tout afficher
+Quitter {app}
+Fichier
+Fermer
+Édition
+Annuler
+Rétablir
+Couper
+Copier
+Coller
+Tout sélectionner
+Fenêtre
+Minimiser
+Tout ramener au premier plan
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.

@@ -312,4 +312,22 @@ Không thể ký ứng dụng.
 Không có quyền ghi vào %1.
 Gỡ cài đặt {app}
 
+Giới thiệu về {app}
+Ẩn {app}
+Ẩn các mục khác
+Hiển thị tất cả
+Thoát {app}
+Tệp
+Đóng
+Sửa
+Hoàn tác
+Làm lại
+Cắt
+Sao chép
+Dán
+Chọn tất cả
+Cửa sổ
+Thu nhỏ
+Đưa tất cả lên Phía trước
+
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.

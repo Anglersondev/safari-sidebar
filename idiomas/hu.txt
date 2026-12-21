@@ -312,4 +312,22 @@ Az alkalmazás aláírása nem sikerült.
 Nincs írási engedély ehhez: %1.
 {app} eltávolítása
 
+A(z) {app} névjegye
+A(z) {app} elrejtése
+Többi elrejtése
+Összes megjelenítése
+Kilépés a(z) {app} appból
+Fájl
+Bezárás
+Szerkesztés
+Visszavonás
+Ismétlés
+Kivágás
+Másolás
+Beillesztés
+Összes kijelölése
+Ablak
+Kis méret
+Összes előtérbe hozása
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.

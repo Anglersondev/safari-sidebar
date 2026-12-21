@@ -312,4 +312,22 @@ De app kon niet worden ondertekend.
 Geen schrijfrechten voor %1.
 Verwijder {app}
 
+Over {app}
+Verberg {app}
+Verberg andere
+Toon alles
+Stop {app}
+Archief
+Sluit
+Wijzig
+Herstel
+Opnieuw
+Knip
+Kopieer
+Plak
+Selecteer alle
+Venster
+Minimaliseer
+Alles op voorgrond
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.

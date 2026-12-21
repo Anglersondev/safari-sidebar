@@ -312,4 +312,22 @@ No s’ha pogut signar l’app.
 Sense permís per escriure a %1.
 Desinstal·lar {app}
 
+Sobre l’app {app}
+Oculta l’app {app}
+Oculta la resta
+Mostra‑ho tot
+Surt de l’app {app}
+Arxiu
+Tanca
+Edita
+Desfés
+Refés
+Retalla
+Copia
+Enganxa
+Selecciona‑ho tot
+Finestra
+Minimitza
+Porta‑ho tot a primer pla
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.

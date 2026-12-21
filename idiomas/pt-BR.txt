@@ -312,4 +312,22 @@ Não consegui assinar o app.
 Sem permissão para escrever em %1.
 Desinstalar o {app}
 
+Sobre o App {app}
+Ocultar {app}
+Ocultar Outros
+Mostrar Tudo
+Encerrar {app}
+Arquivo
+Fechar
+Editar
+Desfazer
+Refazer
+Cortar
+Copiar
+Colar
+Selecionar Tudo
+Janela
+Minimizar
+Trazer Todas para a Frente
+
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.

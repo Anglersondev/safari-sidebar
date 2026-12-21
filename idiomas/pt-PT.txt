@@ -312,4 +312,22 @@ Não foi possível assinar a app.
 Sem permissão para escrever em %1.
 Desinstalar o {app}
 
+Acerca de {app}
+Ocultar {app}
+Ocultar outras aplicações
+Mostrar tudo
+Sair de {app}
+Ficheiro
+Fechar
+Edição
+Desfazer
+Refazer
+Cortar
+Copiar
+Colar
+Selecionar tudo
+Janela
+Minimizar
+Passar tudo para a frente
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.

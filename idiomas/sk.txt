@@ -312,4 +312,22 @@ Aplikáciu sa nepodarilo podpísať.
 Chýba povolenie na zápis do %1.
 Odinštalovať {app}
 
+O aplikácii {app}
+Skryť {app}
+Skryť ostatné
+Zobraziť všetky
+Ukončiť {app}
+Súbor
+Zatvoriť
+Upraviť
+Odvolať
+Obnoviť
+Vystrihnúť
+Kopírovať
+Vložiť
+Vybrať všetko
+Okno
+Minimalizovať
+Presunúť všetky do popredia
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.

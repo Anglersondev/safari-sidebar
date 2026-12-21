@@ -312,4 +312,22 @@ Couldn’t sign the app.
 No permission to write to %1.
 Uninstall {app}
 
+About {app}
+Hide {app}
+Hide Others
+Show All
+Quit {app}
+File
+Close
+Edit
+Undo
+Redo
+Cut
+Copy
+Paste
+Select All
+Window
+Minimize
+Bring All to Front
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.

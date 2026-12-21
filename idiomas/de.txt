@@ -312,4 +312,22 @@ Die App konnte nicht signiert werden.
 Keine Schreibberechtigung für %1.
 {app} deinstallieren
 
+Über „{app}“
+„{app}“ ausblenden
+Andere ausblenden
+Alle einblenden
+„{app}“ beenden
+Ablage
+Schließen
+Bearbeiten
+Widerrufen
+Wiederholen
+Ausschneiden
+Kopieren
+Einsetzen
+Alles auswählen
+Fenster
+Im Dock ablegen
+Alle nach vorne bringen
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.

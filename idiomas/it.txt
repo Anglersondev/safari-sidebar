@@ -312,4 +312,22 @@ Impossibile firmare l’app.
 Nessun permesso di scrittura in %1.
 Disinstalla {app}
 
+Informazioni su {app}
+Nascondi {app}
+Nascondi altre
+Mostra tutte
+Esci da {app}
+File
+Chiudi
+Modifica
+Annulla
+Ripristina
+Taglia
+Copia
+Incolla
+Seleziona tutto
+Finestra
+Contrai
+Porta tutto in primo piano
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.

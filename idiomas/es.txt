@@ -312,4 +312,22 @@ No se pudo firmar la app.
 Sin permiso para escribir en %1.
 Desinstalar {app}
 
+Acerca de {app}
+Ocultar {app}
+Ocultar otras apps
+Mostrar todo
+Salir de {app}
+Archivo
+Cerrar
+Edición
+Deshacer
+Rehacer
+Cortar
+Copiar
+Pegar
+Seleccionar todo
+Ventana
+Minimizar
+Traer todo al frente
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.

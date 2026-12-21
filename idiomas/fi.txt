@@ -312,4 +312,22 @@ Appia ei voitu allekirjoittaa.
 Ei kirjoitusoikeutta: %1.
 Poista {app}
 
+Tietoja: {app}
+Kätke {app}
+Kätke muut
+Näytä kaikki
+Lopeta {app}
+Arkisto
+Sulje
+Muokkaa
+Peru
+Tee sittenkin
+Leikkaa
+Kopioi
+Sijoita
+Valitse kaikki
+Ikkuna
+Pienennä
+Tuo kaikki eteen
+
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.

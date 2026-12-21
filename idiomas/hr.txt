@@ -312,4 +312,22 @@ Aplikacija se nije mogla potpisati.
 Nema dozvole za pisanje u %1.
 Deinstaliraj {app}
 
+Više o aplikaciji {app}
+Sakrij {app}
+Sakrij ostalo
+Prikaži sve
+Zatvori {app}
+Datoteka
+Zatvori
+Uredi
+Vrati
+Ponovi
+Izreži
+Kopiraj
+Zalijepi
+Odaberi sve
+Prozor
+Smanji
+Postavi sve naprijed
+
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
