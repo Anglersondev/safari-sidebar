@@ -21,6 +21,8 @@ enum Prefs {
     @AppStorage("autoEsconder") static var autoEsconder = true
     /// Fica só a barrinha (igual à faixa do Safari), sem abrir ao passar o mouse.
     @AppStorage("fixaOculta") static var fixaOculta = false
+    /// Navegador em tela cheia: some (padrão). Ligado, só some no vídeo em tela cheia.
+    @AppStorage("mostrarEmTelaCheia") static var mostrarEmTelaCheia = false
 
     /// Os três jeitos da barra grudada, para os menus.
     static var modoBarra: ModoBarra {

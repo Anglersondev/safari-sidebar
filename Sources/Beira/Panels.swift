@@ -279,8 +279,11 @@ final class SidebarController {
         return m.faixa < 20 && m.barra < 10
     }
 
-    private func emVideo(_ win: NSRect) -> Bool {
-        guard let tela = NSScreen.screens.first(where: { $0.frame.intersects(win) })?.frame else { return false }
+    /// Tela cheia (vídeo, apresentação, navegação): a barra some. Se a pessoa preferir, só no vídeo.
+    private func emTelaCheia(_ win: NSRect) -> Bool {
+        guard let tela = NSScreen.screens.first(where: { $0.frame.intersects(win) })?.frame,
+              abs(win.width - tela.width) < 2, abs(win.height - tela.height) < 2 else { return false }
+        guard Prefs.mostrarEmTelaCheia else { return true }
         let atual = medidaPid == BrowserBridge.preferred?.app?.processIdentifier ? medida : nil
         return Self.telaCheiaDeVideo(janela: win, tela: tela, medida: atual)
     }
@@ -555,8 +558,8 @@ final class SidebarController {
         }
         let mudouTamanho = medida.map { abs($0.janela.width - win.frame.width) > 2 || abs($0.janela.height - win.frame.height) > 2 } ?? true
         pedirMedida(urgente: mudouTamanho)
-        // Assistindo vídeo em tela cheia: a barra some e o mouse não abre ela.
-        if emVideo(win.frame) {
+        // Tela cheia (vídeo etc.): a barra some e o mouse não abre ela.
+        if emTelaCheia(win.frame) {
             janelaAtual = nil
             if visible { hide() }
             return

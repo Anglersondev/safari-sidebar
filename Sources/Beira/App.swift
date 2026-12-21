@@ -132,6 +132,7 @@ struct SettingsView: View {
     @AppStorage("larguraAbas") private var larguraAbas = 54.0
     @AppStorage("autoEsconder") private var autoEsconder = true
     @AppStorage("fixaOculta") private var fixaOculta = false
+    @AppStorage("mostrarEmTelaCheia") private var mostrarEmTelaCheia = false
     @Local private var acesso = Acesso.permitido
 
     var body: some View {
@@ -171,6 +172,7 @@ struct SettingsView: View {
                         Text("Sempre visível").tag(TriggerMode.always)
                     }
                 }
+                Toggle("Aparecer com o navegador em tela cheia (some só no vídeo)", isOn: $mostrarEmTelaCheia)
                 Slider(value: $width, in: 220...380, step: 4) { Text("Largura") }
                 Toggle("Mostrar abas abertas dos navegadores", isOn: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             }
