@@ -8,7 +8,16 @@ struct SidebarView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            topBar
+            // Colada no Safari, os botões do topo ficam na altura da barra de ferramentas dele.
+            if let r = state.recorte, r != .zero {
+                if state.larguraCheia - r.width >= 130 {
+                    topBar.padding(.trailing, r.width).environment(\.layoutDirection, .leftToRight)
+                        .frame(height: r.height).padding(.bottom, 8)
+                } else {
+                    Color.clear.frame(height: r.height)
+                    topBar.padding(.top, 8)
+                }
+            } else { topBar.padding(.top, 8) }
             AddressPill()
                 .padding(.horizontal, 8).padding(.bottom, 8)
             if !store.pinned.isEmpty {
@@ -32,7 +41,7 @@ struct SidebarView: View {
             bottomBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(SpaceBackground(hex: store.active.colorHex))
+        .background(SpaceBackground(hex: store.active.colorHex, borda: state.recorte == nil))
         .clipped()
     }
 
@@ -54,7 +63,7 @@ struct SidebarView: View {
             IconButton("arrow.forward", size: 13, help: T("Avançar")) { state.navigate(.forward) }
             IconButton("arrow.clockwise", size: 13, help: T("Recarregar")) { state.navigate(.reload) }
         }
-        .padding(.horizontal, 6).padding(.top, 8).frame(height: 42)
+        .padding(.horizontal, 6).frame(height: 34)
     }
 
     // MARK: Conteúdo do espaço

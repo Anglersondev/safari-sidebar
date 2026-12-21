@@ -34,35 +34,110 @@ func makeGlassPanel<V: View>(size: NSSize, radius: CGFloat = 14, material: NSVis
     panel.isMovableByWindowBackground = false
     panel.animationBehavior = .none
 
-    let glass = NSVisualEffectView()
+    let glass = Vidro(raio: radius)
     glass.material = material
     glass.blendingMode = .behindWindow
     glass.state = .active
     glass.wantsLayer = true
-    glass.layer?.cornerRadius = radius
     glass.layer?.cornerCurve = .continuous
     glass.layer?.masksToBounds = true
 
     // Camada de cor entre o vidro e o conteúdo: transparente no vidro puro, tingida ou sólida conforme os Ajustes.
     let tinta = Tinta(frame: NSRect(origin: .zero, size: size))
     tinta.autoresizingMask = [.width, .height]
-    glass.addSubview(tinta)
+    glass.conteudo.addSubview(tinta)
 
     let host = NSHostingView(rootView: content().noIdioma())
     // Quem manda no tamanho é o painel. Sem isto a largura da barra aberta vira o mínimo da janela
     // e a barrinha recolhida fica com um espaço preto ao lado.
     host.sizingOptions = []
     host.translatesAutoresizingMaskIntoConstraints = false
-    glass.addSubview(host)
+    glass.conteudo.addSubview(host)
     NSLayoutConstraint.activate([
         host.leadingAnchor.constraint(equalTo: glass.leadingAnchor),
         host.trailingAnchor.constraint(equalTo: glass.trailingAnchor),
         host.topAnchor.constraint(equalTo: glass.topAnchor),
         host.bottomAnchor.constraint(equalTo: glass.bottomAnchor),
     ])
+    glass.recorte = nil
     panel.contentView = glass
     Aparencia.registrar(panel, tinta)
     return panel
+}
+
+/// Vidro da barra e o formato dela. Solta: retângulo de cantos redondos. Colada no Safari: um "L" que
+/// contorna a barra de ferramentas e preenche o cantinho redondo da janela, para as duas parecerem uma só.
+/// O recorte fica transparente de verdade: os cliques ali vão para o Safari.
+final class Vidro: NSVisualEffectView {
+    let conteudo = NSView()
+    private let raio: CGFloat
+    private var tamanho = NSSize.zero
+    /// Raio dos cantos das janelas do sistema, com uma pequena sobra para não aparecer um fio do fundo.
+    static let raioDaJanela: CGFloat = { if #available(macOS 26, *) { 22 } else { 12 } }()
+
+    var recorte: CGSize? {
+        didSet {
+            layer?.cornerRadius = recorte == nil ? raio : Self.raioDaJanela - 4
+            layer?.maskedCorners = recorte == nil ? [.layerMinXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMinYCorner, .layerMaxXMaxYCorner]
+                : recorte == .zero ? [.layerMinXMinYCorner] : [.layerMinXMinYCorner, .layerMinXMaxYCorner]
+            if let r = recorte, r != .zero {
+                maskImage = Self.molde(r)
+            } else { maskImage = nil }
+            tamanho = .zero
+            needsLayout = true
+        }
+    }
+
+    init(raio: CGFloat) {
+        self.raio = raio
+        super.init(frame: .zero)
+        wantsLayer = true
+        conteudo.wantsLayer = true
+        conteudo.autoresizingMask = [.width, .height]
+        addSubview(conteudo)
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func layout() {
+        super.layout()
+        guard tamanho != bounds.size else { return }
+        tamanho = bounds.size
+        conteudo.frame = bounds
+        if let r = recorte, r != .zero {
+            let m = CAShapeLayer()
+            m.path = Self.contorno(bounds.size, r)
+            conteudo.layer?.mask = m
+        } else { conteudo.layer?.mask = nil }
+        window?.invalidateShadow()
+    }
+
+    /// Origem embaixo, à esquerda. Avança 1 pt sobre a borda do Safari, para não sobrar um fio do fundo na emenda.
+    static func contorno(_ t: CGSize, _ r: CGSize) -> CGPath {
+        let x = t.width - r.width + 1, y = t.height - r.height, q = min(raioDaJanela, r.width, r.height)
+        let p = CGMutablePath()
+        p.move(to: .zero)
+        p.addLine(to: CGPoint(x: t.width, y: 0))
+        p.addLine(to: CGPoint(x: t.width, y: y))
+        p.addLine(to: CGPoint(x: x, y: y))
+        p.addLine(to: CGPoint(x: x, y: t.height - q))
+        p.addArc(tangent1End: CGPoint(x: x, y: t.height), tangent2End: CGPoint(x: x + q, y: t.height), radius: q)
+        p.addLine(to: CGPoint(x: 0, y: t.height))
+        p.closeSubpath()
+        return p
+    }
+
+    /// O mesmo contorno como molde esticável, que é o que o vidro do sistema aceita.
+    private static func molde(_ r: CGSize) -> NSImage {
+        let t = CGSize(width: r.width + 3, height: r.height + 3)
+        let img = NSImage(size: t, flipped: false) { _ in
+            guard let c = NSGraphicsContext.current?.cgContext else { return false }
+            c.addPath(contorno(t, r)); c.setFillColor(.black); c.fillPath()
+            return true
+        }
+        img.capInsets = NSEdgeInsets(top: r.height + 1, left: 1, bottom: 1, right: r.width)
+        img.resizingMode = .stretch
+        return img
+    }
 }
 
 /// Fundo pintado com cor dinâmica (acompanha claro/escuro sem reabrir a janela).
@@ -204,6 +279,7 @@ final class SidebarController {
               let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]]
         else { return nil }
         let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        var candidatas: [Janela] = []
         for w in list {
             guard (w[kCGWindowOwnerPID as String] as? pid_t) == pid,
                   (w[kCGWindowLayer as String] as? Int) == 0,
@@ -212,9 +288,35 @@ final class SidebarController {
                   let r = CGRect(dictionaryRepresentation: dict as CFDictionary),
                   r.width >= 480, r.height >= 320 else { continue }
             let number = w[kCGWindowNumber as String] as? Int ?? 0
-            return (NSRect(x: r.minX, y: primaryHeight - r.maxY, width: r.width, height: r.height), number)
+            candidatas.append((NSRect(x: r.minX, y: primaryHeight - r.maxY, width: r.width, height: r.height), number))
         }
-        return nil
+        // Janela nova na frente (⌘N, ou os ajustes do Safari): pergunta ao Safari se é de navegação.
+        if b.isSafari, let f = candidatas.first, !BrowserBridge.janelas.contains(f.number), !Self.flutuaSobreOutra(0, candidatas),
+           f.number != janelaPerguntada.numero || Date().timeIntervalSince(janelaPerguntada.quando) > 2 {
+            janelaPerguntada = (f.number, Date())
+            BrowserBridge.lerJanelas(b)
+        }
+        return Self.janelaDeNavegacao(candidatas, conhecidas: BrowserBridge.janelas)
+    }
+
+    typealias Janela = (frame: NSRect, number: Int)
+    private var janelaPerguntada: (numero: Int, quando: Date) = (0, .distantPast)
+
+    /// A janela de navegação da frente. A lista de sugestões do endereço também é uma janela do navegador,
+    /// na frente e grande o bastante para enganar: a barra pulava para dentro dela quando a pessoa digitava.
+    static func janelaDeNavegacao(_ janelas: [Janela], conhecidas: Set<Int>) -> Janela? {
+        if let j = janelas.first(where: { conhecidas.contains($0.number) }) { return j }
+        return janelas.indices.first { !flutuaSobreOutra($0, janelas) }.map { janelas[$0] }
+    }
+
+    /// Menor que uma janela do mesmo navegador logo atrás e quase toda em cima dela: é lista, folha ou ajustes.
+    private static func flutuaSobreOutra(_ i: Int, _ janelas: [Janela]) -> Bool {
+        let f = janelas[i].frame
+        return janelas[(i + 1)...].contains { atras in
+            guard f.width < atras.frame.width, f.height < atras.frame.height else { return false }
+            let c = f.intersection(atras.frame)
+            return !c.isNull && c.width * c.height > f.width * f.height * 0.8
+        }
     }
 
     struct Cobertura: Equatable { var largura: CGFloat; var barra: CGFloat }
@@ -334,7 +436,8 @@ final class SidebarController {
                         cobertura c: CGFloat, barra: CGFloat = barraFerramentas, folga gap: CGFloat) -> NSRect {
         if c > 0 && lado == .left {
             let x = max(screen.minX, win.minX + c - w)
-            let topo = win.maxY - barra
+            // Com parte da barra para fora, ela sobe até o topo da janela, para as duas parecerem uma só.
+            let topo = win.minX - x >= 1 ? win.maxY : win.maxY - barra
             return NSRect(x: x, y: win.minY, width: w, height: max(240, topo - win.minY))
         }
         var x = lado == .left ? win.minX - w - gap : win.maxX + gap
@@ -342,6 +445,12 @@ final class SidebarController {
         if x < screen.minX { x = win.minX + gap }
         if x + w > screen.maxX { x = win.maxX - w - gap }
         return NSRect(x: x, y: win.minY, width: w, height: win.height)
+    }
+
+    /// Canto de cima, à direita, que a barra deixa livre para a barra de ferramentas do Safari.
+    /// Zero quando ela cabe inteira dentro da janela (as abas do Safari são tão largas quanto ela).
+    static func recorte(barra f: NSRect, janela win: NSRect, ferramentas: CGFloat) -> CGSize {
+        win.minX - f.minX >= 1 ? CGSize(width: max(0, f.maxX - win.minX), height: ferramentas) : .zero
     }
 
     /// Modo que some sozinha: a barra flutua por cima da borda da janela, abaixo da barra de
@@ -439,7 +548,7 @@ final class SidebarController {
     private func present(at frame: NSRect) {
         if !state.mini && abs(state.larguraCheia - frame.width) > 0.5 { state.larguraCheia = frame.width }
         if state.mini && abs(state.larguraMini - frame.width) > 0.5 { state.larguraMini = frame.width }
-        panel.hasShadow = !state.mini
+        panel.hasShadow = !state.mini && state.recorte == nil   // colada, a sombra marcaria a emenda
         if !visible && state.mini {
             // A barrinha aparece no lugar da faixa do Safari, sem deslizar.
             visible = true
@@ -533,6 +642,7 @@ final class SidebarController {
     func relayout() {
         followTimer?.invalidate(); followTimer = nil
         attachedWindow = nil
+        vestir(nil)   // o acompanhamento põe de volta se for o caso
         if Prefs.placement == .attached {
             followTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 20, repeats: true) { [weak self] _ in
                 MainActor.assumeIsolated { self?.follow() }
@@ -584,7 +694,16 @@ final class SidebarController {
         if state.mini { state.mini = false }
         // Modo que some: só acompanha a janela enquanto aparece; quem chama é o mouse.
         if Prefs.autoEsconder && !visible { return }
-        present(at: attachedFrame(to: win.frame))
+        let f = attachedFrame(to: win.frame), m = cobertura
+        vestir(!Prefs.autoEsconder && m.largura > 0 ? Self.recorte(barra: f, janela: win.frame, ferramentas: m.barra) : nil)
+        present(at: f)
+    }
+
+    /// Colada na janela do Safari (com o recorte) ou solta, com os quatro cantos redondos (nil).
+    private func vestir(_ r: CGSize?) {
+        guard state.recorte != r else { return }
+        state.recorte = r
+        (panel.contentView as? Vidro)?.recorte = r
     }
 
     /// Gatilho de borda (modo "borda da tela"): encosta o mouse na borda para abrir; afasta para fechar.

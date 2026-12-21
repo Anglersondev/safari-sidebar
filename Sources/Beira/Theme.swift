@@ -33,6 +33,7 @@ enum Theme {
 /// Fundo da barra: degradê na cor do espaço, com um brilho suave no topo e borda luminosa.
 struct SpaceBackground: View {
     let hex: String
+    var borda = true
     @Environment(\.colorScheme) private var cs
 
     var body: some View {
@@ -42,7 +43,7 @@ struct SpaceBackground: View {
         LinearGradient(colors: [c.opacity(dark ? 0.07 : 0.08), .clear], startPoint: .top, endPoint: .center)
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(.white.opacity(dark ? 0.07 : 0.25), lineWidth: 1)
+                    .strokeBorder(.white.opacity(!borda ? 0 : dark ? 0.07 : 0.25), lineWidth: 1)
             )
             .animation(.easeInOut(duration: 0.3), value: hex)
     }

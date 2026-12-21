@@ -68,6 +68,8 @@ final class AppState: ObservableObject {
     @Published var mini = false
     @Published var larguraMini: CGFloat = 53
     @Published var larguraCheia: CGFloat = CGFloat(Prefs.width)
+    /// Colada na janela do Safari: canto que a barra deixa livre para a barra de ferramentas dele. Solta: nil.
+    @Published var recorte: CGSize?
 
     /// Última vez que cada URL (chave tolerante) esteve em foco, para a suspensão automática.
     private var lastActive: [String: Date] = [:]

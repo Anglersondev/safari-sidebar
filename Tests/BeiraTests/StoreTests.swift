@@ -122,13 +122,38 @@ struct MemoriaTests {
         #expect(borda == 194)
         let janela = NSRect(x: borda, y: 0, width: 2560 - borda, height: 1410)
         let f = SidebarController.encaixe(janela: janela, tela: tela, largura: 248, lado: .left, cobertura: 54, folga: 6)
-        // Borda direita da barra exatamente sobre a borda das abas; começa abaixo da barra de ferramentas.
-        #expect(f.minX == 0 && f.maxX == borda + 54)
-        #expect(f.maxY == 1410 - SidebarController.barraFerramentas)
+        // Borda direita da barra exatamente sobre a borda das abas. A parte de fora sobe até o topo da janela
+        // e o canto da barra de ferramentas fica livre: sem vão em cima.
+        #expect(f.minX == 0 && f.maxX == borda + 54 && f.maxY == janela.maxY)
+        #expect(SidebarController.recorte(barra: f, janela: janela, ferramentas: 52) == CGSize(width: 54, height: 52))
+        // Abas do Safari tão largas quanto a barra: ela cabe inteira dentro da janela, abaixo da barra de ferramentas.
+        let dentro = SidebarController.encaixe(janela: janela, tela: tela, largura: 248, lado: .left, cobertura: 248, folga: 6)
+        #expect(dentro.minX == janela.minX && dentro.maxY == 1410 - SidebarController.barraFerramentas)
+        #expect(SidebarController.recorte(barra: dentro, janela: janela, ferramentas: 52) == .zero)
         // Sem cobertura: continua do lado de fora da janela.
         let longe = NSRect(x: 300, y: 0, width: 2000, height: 1410)
         let fora = SidebarController.encaixe(janela: longe, tela: tela, largura: 248, lado: .left, cobertura: 0, folga: 6)
         #expect(fora.maxX <= longe.minX)
+    }
+
+    /// Medidas reais do Safari 27.3 com a lista de sugestões do endereço aberta.
+    @Test @MainActor func listaDeSugestoesNaoEJanela() {
+        let safari: SidebarController.Janela = (NSRect(x: 0, y: 0, width: 2560, height: 1409), 138)
+        let lista: SidebarController.Janela = (NSRect(x: 704, y: 949, width: 1210, height: 408), 140)
+        #expect(SidebarController.janelaDeNavegacao([lista, safari], conhecidas: [138])?.number == 138)
+        #expect(SidebarController.janelaDeNavegacao([lista, safari], conhecidas: [])?.number == 138)
+        // Uma janela pequena de navegação por cima de outra maior continua valendo.
+        let pequena: SidebarController.Janela = (NSRect(x: 300, y: 300, width: 900, height: 700), 150)
+        #expect(SidebarController.janelaDeNavegacao([pequena, safari], conhecidas: [138, 150])?.number == 150)
+        // Lado a lado, sem saber os números: vale a da frente.
+        let outra: SidebarController.Janela = (NSRect(x: -1080, y: -272, width: 1080, height: 1890), 151)
+        #expect(SidebarController.janelaDeNavegacao([outra, safari], conhecidas: [])?.number == 151)
+    }
+
+    @Test func numerosDasJanelasVemComAsAbas() {
+        let raw = "J\u{1F}138\u{1E}1\u{1F}1\u{1F}true\u{1F}Google\u{1F}https://www.google.com\u{1E}J\u{1F}150\u{1E}"
+        #expect(BrowserBridge.janelas(raw) == [138, 150])
+        #expect(BrowserBridge.parse(raw, browser: .safari).count == 1)
     }
 
     @Test @MainActor func someEVoltaComOMouse() {

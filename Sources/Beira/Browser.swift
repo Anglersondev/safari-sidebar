@@ -62,6 +62,7 @@ enum BrowserBridge {
           set wi to 0
           repeat with w in windows
             set wi to wi + 1
+            \(b.isSafari ? "set out to out & \"J\(US)\" & (id of w) & \"\(RS)\"" : "")
             set ct to 0
             try
               set ct to \(current)
@@ -91,12 +92,40 @@ enum BrowserBridge {
         }
     }
 
+    /// Janelas de navegação do Safari, pelo número que o sistema dá a cada uma. Serve para não confundir
+    /// com elas a lista de sugestões do endereço ou a janela de ajustes, que também são janelas dele.
+    @MainActor private(set) static var janelas: Set<Int> = []
+
+    static func janelas(_ raw: String) -> Set<Int> {
+        Set(raw.components(separatedBy: RS).compactMap { row in
+            let f = row.components(separatedBy: US)
+            return f.count == 2 && f[0].hasSuffix("J") ? Int(f[1]) : nil
+        })
+    }
+
+    /// Só os números das janelas (leve), para quando aparece na frente uma que ainda não conhecemos.
+    @MainActor static func lerJanelas(_ b: Browser) {
+        guard b.isSafari, !snapshotMode else { return }
+        queue.async {
+            guard let raw = run("tell application id \"\(b.rawValue)\"\nset out to \"\"\nrepeat with w in windows\nset out to out & \"J\(US)\" & (id of w) & \"\(RS)\"\nend repeat\nreturn out\nend tell") else { return }
+            let n = janelas(raw)
+            DispatchQueue.main.async { MainActor.assumeIsolated { janelas = n } }
+        }
+    }
+
     /// Lê as abas de todos os navegadores em execução.
     static func liveTabs(_ browsers: [Browser]) async -> [LiveTab] {
         await withCheckedContinuation { cont in
             queue.async {
                 var all: [LiveTab] = []
-                for b in browsers { if let raw = run(tabsScript(b)) { all += parse(raw, browser: b) } }
+                for b in browsers {
+                    guard let raw = run(tabsScript(b)) else { continue }
+                    all += parse(raw, browser: b)
+                    if b.isSafari {
+                        let n = janelas(raw)
+                        DispatchQueue.main.async { MainActor.assumeIsolated { janelas = n } }
+                    }
+                }
                 cont.resume(returning: all)
             }
         }
