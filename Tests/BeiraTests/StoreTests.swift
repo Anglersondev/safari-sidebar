@@ -124,4 +124,14 @@ struct MemoriaTests {
         let fora = SidebarController.encaixe(janela: longe, tela: tela, largura: 248, lado: .left, cobertura: 0, folga: 6)
         #expect(fora.maxX <= longe.minX)
     }
+
+    @Test @MainActor func someEVoltaComOMouse() {
+        let janela = NSRect(x: 0, y: 0, width: 2560, height: 1410)
+        let f = SidebarController.flutuante(janela: janela, largura: 248, lado: .left, barra: 52)
+        // Flutua dentro da janela, abaixo da barra de ferramentas.
+        #expect(f.minX == 6 && f.maxY <= 1410 - 52)
+        let zona = SidebarController.zonaDoMouse(janela: janela, faixa: 54, lado: .left, barra: 52)
+        #expect(zona.contains(NSPoint(x: 0, y: 700)) && zona.contains(NSPoint(x: 50, y: 700)))
+        #expect(!zona.contains(NSPoint(x: 120, y: 700)) && !zona.contains(NSPoint(x: 20, y: 1400)))
+    }
 }

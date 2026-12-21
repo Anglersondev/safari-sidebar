@@ -130,6 +130,7 @@ struct SettingsView: View {
     @AppStorage("makeRoom") private var makeRoom = true
     @AppStorage("cobrirAbas") private var cobrirAbas = true
     @AppStorage("larguraAbas") private var larguraAbas = 54.0
+    @AppStorage("autoEsconder") private var autoEsconder = true
     @Local private var acesso = Acesso.permitido
 
     var body: some View {
@@ -143,7 +144,10 @@ struct SettingsView: View {
                     Text("Esquerda").tag(SidebarSide.left); Text("Direita").tag(SidebarSide.right)
                 }.pickerStyle(.segmented)
                 if placement == .attached {
-                    Toggle("Abrir espaço empurrando a janela do navegador", isOn: $makeRoom)
+                    Toggle("Sumir e voltar ao passar o mouse na borda", isOn: $autoEsconder)
+                    if !autoEsconder {
+                        Toggle("Abrir espaço empurrando a janela do navegador", isOn: $makeRoom)
+                    }
                     if side == .left {
                         Toggle("Tampar as abas verticais do Safari", isOn: $cobrirAbas)
                         if cobrirAbas && !acesso {
@@ -203,6 +207,7 @@ struct SettingsView: View {
         .onChange(of: side) { SidebarController.shared.relayout() }
         .onChange(of: width) { SidebarController.shared.relayout() }
         .onChange(of: cobrirAbas) { SidebarController.shared.relayout() }
+        .onChange(of: autoEsconder) { SidebarController.shared.hide(); SidebarController.shared.relayout() }
         .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
             if acesso != Acesso.permitido { acesso = Acesso.permitido; SidebarController.shared.relayout() }
         }

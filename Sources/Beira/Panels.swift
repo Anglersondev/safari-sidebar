@@ -155,6 +155,10 @@ final class SidebarController {
     private var medindo = false
     private var medidaEm = Date.distantPast
     private var ultimaCobertura: CGFloat = -1
+    /// Janela do navegador na frente (para o gatilho do mouse); nil quando ele não está na frente.
+    private var janelaAtual: NSRect?
+    /// Mostrada pelo atalho: não some ao afastar o mouse até ele passar por ela.
+    private var peloAtalho = false
     private let gap: CGFloat = 6
     let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
 
@@ -224,12 +228,22 @@ final class SidebarController {
         return Cobertura(largura: CGFloat(Prefs.larguraAbas), barra: Self.barraFerramentas)
     }
 
+    /// Altura da barra de ferramentas do navegador da frente (medida real quando houver).
+    private var barraAtual: CGFloat {
+        let b = BrowserBridge.preferred
+        if let m = medida, medidaPid == b?.app?.processIdentifier { return m.barra }
+        return b == .safari || b == .safariTP ? Self.barraFerramentas : 80
+    }
+
     /// Largura da barra: se a faixa do Safari for mais larga, a barra cresce para tampar tudo.
     private func largura(_ c: Cobertura) -> CGFloat { max(CGFloat(Prefs.width), c.largura) }
 
     private func attachedFrame(to win: NSRect) -> NSRect {
         let screen = NSScreen.screens.first { $0.frame.intersects(win) }?.visibleFrame ?? win
         let c = cobertura
+        if Prefs.autoEsconder {
+            return Self.flutuante(janela: win, largura: largura(c), lado: Prefs.side, barra: barraAtual)
+        }
         return Self.encaixe(janela: win, tela: screen, largura: largura(c), lado: Prefs.side,
                             cobertura: c.largura, barra: c.barra, folga: gap)
     }
@@ -277,6 +291,14 @@ final class SidebarController {
         return NSRect(x: x, y: win.minY, width: w, height: win.height)
     }
 
+    /// Modo que some sozinha: a barra flutua por cima da borda da janela, abaixo da barra de
+    /// ferramentas, com uma pequena margem, como a barra compacta do Zen.
+    static func flutuante(janela win: NSRect, largura w: CGFloat, lado: SidebarSide, barra: CGFloat) -> NSRect {
+        let m: CGFloat = 6
+        let x = lado == .left ? win.minX + m : win.maxX - w - m
+        return NSRect(x: x, y: win.minY + m, width: w, height: max(240, win.height - barra - m - 4))
+    }
+
     /// Onde a borda esquerda da janela do navegador deve ficar para a barra caber (lado esquerdo).
     static func bordaIdeal(tela screen: NSRect, largura w: CGFloat, cobertura c: CGFloat, folga gap: CGFloat) -> CGFloat {
         screen.minX + (c > 0 ? w - c : w + gap + 4)
@@ -293,6 +315,20 @@ final class SidebarController {
         let need = largura(cob) + gap + 4
         let c = cob.largura
         var target = win
+        if Prefs.autoEsconder {
+            // A barra flutua por cima: devolve a largura que tinha sido aberta para ela.
+            if Prefs.side == .left {
+                guard win.minX > screen.minX + 1, win.minX < screen.minX + need + 8 else { return }
+                target.origin.x = screen.minX
+                target.size.width = win.maxX - screen.minX
+            } else {
+                guard win.maxX < screen.maxX - 1, win.maxX > screen.maxX - need - 8 else { return }
+                target.size.width = screen.maxX - win.minX
+            }
+            if debug { NSLog("Beira makeRoom (devolve) \(win) -> \(target)") }
+            BrowserBridge.setBounds(b, target)
+            return
+        }
         if Prefs.side == .left {
             let alvo = Self.bordaIdeal(tela: screen, largura: largura(cob), cobertura: c, folga: gap)
             // Cobrindo as abas, também encosta de volta uma janela que estava longe da borda por causa da barra.
@@ -321,7 +357,14 @@ final class SidebarController {
     // MARK: Mostrar e esconder
 
     func toggle() {
-        if Prefs.placement == .attached {
+        if Prefs.placement == .attached && Prefs.autoEsconder {
+            if visible { hide() } else if let win = browserWindow() {
+                hideWork?.cancel(); hideWork = nil
+                peloAtalho = true
+                present(at: attachedFrame(to: win.frame))
+                panel.makeKey()
+            }
+        } else if Prefs.placement == .attached {
             collapsed = visible
             if collapsed { hide() } else { follow(); panel.makeKey() }
         } else {
@@ -360,6 +403,7 @@ final class SidebarController {
 
     func hide() {
         guard visible else { return }
+        peloAtalho = false
         MemoriaPanelController.shared.hide()
         if Prefs.placement == .screenEdge && Prefs.trigger == .always { return }
         visible = false
@@ -403,9 +447,11 @@ final class SidebarController {
         if ours || front?.activationPolicy != .regular { return }
         if debug { NSLog("Beira follow front=\(front?.bundleIdentifier ?? "-") browserFront=\(browserFront) collapsed=\(collapsed) win=\(String(describing: browserWindow()))") }
         guard browserFront, !collapsed, let win = browserWindow() else {
+            janelaAtual = nil
             if visible { hide() }
             return
         }
+        janelaAtual = win.frame
         pedirMedida()
         // Janela nova, ou a faixa de abas do Safari mudou de largura: reencaixa a janela.
         let c = cobertura.largura
@@ -414,22 +460,35 @@ final class SidebarController {
             ultimaCobertura = c
             makeRoom(for: win.frame)
         }
+        // Modo que some: só acompanha a janela enquanto aparece; quem chama é o mouse.
+        if Prefs.autoEsconder && !visible { return }
         present(at: attachedFrame(to: win.frame))
     }
 
     /// Gatilho de borda (modo "borda da tela"): encosta o mouse na borda para abrir; afasta para fechar.
     private func mouseMoved() {
-        guard Prefs.placement == .screenEdge, Prefs.trigger == .edge else { return }
+        let grudada = Prefs.placement == .attached && Prefs.autoEsconder
+        guard grudada || (Prefs.placement == .screenEdge && Prefs.trigger == .edge) else { return }
         let p = NSEvent.mouseLocation
-        let screen = screenWithMouse().frame
-        if !visible {
+        if grudada {
+            guard let win = janelaAtual, !collapsed else { return }
+            if !visible {
+                guard NSEvent.pressedMouseButtons == 0 else { return }
+                let zona = Self.zonaDoMouse(janela: win, faixa: cobertura.largura, lado: Prefs.side, barra: barraAtual)
+                if NSMouseInRect(p, zona, false) { hideWork?.cancel(); hideWork = nil; present(at: attachedFrame(to: win)) }
+                return
+            }
+        } else if !visible {
+            let screen = screenWithMouse().frame
             guard NSEvent.pressedMouseButtons == 0 else { return }
             let atEdge = Prefs.side == .left ? p.x <= screen.minX + 1 : p.x >= screen.maxX - 2
             if atEdge && p.y > screen.minY + 40 && p.y < screen.maxY - 40 { show() }
             return
         }
-        let zone = panel.frame.insetBy(dx: -36, dy: -36)
-        if NSMouseInRect(p, zone, false) || state.editingID != nil || NSApp.modalWindow != nil || hasOpenMenu {
+        let zone = panel.frame.insetBy(dx: grudada ? -14 : -36, dy: grudada ? -14 : -36)
+        let dentro = NSMouseInRect(p, zone, false)
+        if dentro { peloAtalho = false }
+        if dentro || peloAtalho || sobreJanelaNossa(p) || state.editingID != nil || NSApp.modalWindow != nil || hasOpenMenu {
             hideWork?.cancel(); hideWork = nil
         } else if hideWork == nil {
             let work = DispatchWorkItem { [weak self] in self?.hideWork = nil; self?.hide() }
@@ -454,6 +513,19 @@ final class SidebarController {
 
     /// Edição inline precisa do painel como janela-chave.
     func focusForTyping() { panel.makeKey() }
+
+    /// Onde encostar o mouse para a barra voltar: a borda da janela e, com as abas verticais
+    /// do Safari, a faixa delas inteira (abaixo da barra de ferramentas).
+    static func zonaDoMouse(janela win: NSRect, faixa: CGFloat, lado: SidebarSide, barra: CGFloat) -> NSRect {
+        let largura = max(6, faixa)
+        let x = lado == .left ? win.minX - 2 : win.maxX - largura
+        return NSRect(x: x, y: win.minY, width: largura + 2, height: max(0, win.height - barra))
+    }
+
+    /// Popover da Memória Leve, painel de opções etc.: mexer neles não esconde a barra.
+    private func sobreJanelaNossa(_ p: NSPoint) -> Bool {
+        NSApp.windows.contains { $0.isVisible && $0 !== panel && $0.level.rawValue >= panel.level.rawValue && $0.frame.insetBy(dx: -10, dy: -10).contains(p) }
+    }
 
     private var hasOpenMenu: Bool {
         NSApp.windows.contains { $0.isVisible && $0.className.contains("Menu") && $0 !== panel }

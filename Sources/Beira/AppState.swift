@@ -17,6 +17,8 @@ enum Prefs {
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.
     @AppStorage("cobrirAbas") static var cobrirAbas = true
     @AppStorage("larguraAbas") static var larguraAbas = 54.0  // largura da faixa de abas do Safari
+    /// Grudada: some sozinha e volta quando o mouse encosta na borda da janela (modo compacto do Zen).
+    @AppStorage("autoEsconder") static var autoEsconder = true
     /// Aparência das janelas: vidro (translúcido) ou sólido, com cor do sistema ou personalizada.
     @AppStorage("fundo") static var fundo: Fundo = .vidro
     @AppStorage("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema

@@ -85,6 +85,9 @@ struct SidebarView: View {
                     Button("Permitir Acessibilidade…") { Acesso.pedir(); Acesso.abrirAjustes("Privacy_Accessibility") }
                 }
                 Button("Novo espaço") { state.newSpace() }
+                Toggle("Sumir e voltar com o mouse", isOn: Binding(
+                    get: { Prefs.autoEsconder },
+                    set: { Prefs.autoEsconder = $0; SidebarController.shared.relayout() }))
                 Button(state.showTrash ? "Fechar lixeira" : "Lixeira\(store.trashed.isEmpty ? "" : " (\(store.trashed.count))")") {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
