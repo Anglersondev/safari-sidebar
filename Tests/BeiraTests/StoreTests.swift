@@ -109,4 +109,19 @@ struct MemoriaTests {
         #expect(c.padrao == 600 && c.sites["g1.globo.com"]?.tempo == 60)
         #expect(c.protegerMidia && c.protegerEdicao && c.limpeza)
     }
+
+    @Test @MainActor func barraTampaAbasDoSafari() {
+        let tela = NSRect(x: 0, y: 0, width: 2560, height: 1410)
+        let borda = SidebarController.bordaIdeal(tela: tela, largura: 248, cobertura: 54, folga: 6)
+        #expect(borda == 194)
+        let janela = NSRect(x: borda, y: 0, width: 2560 - borda, height: 1410)
+        let f = SidebarController.encaixe(janela: janela, tela: tela, largura: 248, lado: .left, cobertura: 54, folga: 6)
+        // Borda direita da barra exatamente sobre a borda das abas; começa abaixo da barra de ferramentas.
+        #expect(f.minX == 0 && f.maxX == borda + 54)
+        #expect(f.maxY == 1410 - SidebarController.barraFerramentas)
+        // Sem cobertura: continua do lado de fora da janela.
+        let longe = NSRect(x: 300, y: 0, width: 2000, height: 1410)
+        let fora = SidebarController.encaixe(janela: longe, tela: tela, largura: 248, lado: .left, cobertura: 0, folga: 6)
+        #expect(fora.maxX <= longe.minX)
+    }
 }

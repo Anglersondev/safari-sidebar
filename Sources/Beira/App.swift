@@ -123,6 +123,8 @@ struct SettingsView: View {
     @AppStorage("liveTabs") private var liveTabs = true
     @AppStorage("placement") private var placement: Placement = .attached
     @AppStorage("makeRoom") private var makeRoom = true
+    @AppStorage("cobrirAbas") private var cobrirAbas = true
+    @AppStorage("larguraAbas") private var larguraAbas = 54.0
 
     var body: some View {
         Form {
@@ -136,6 +138,12 @@ struct SettingsView: View {
                 }.pickerStyle(.segmented)
                 if placement == .attached {
                     Toggle("Abrir espaço empurrando a janela do navegador", isOn: $makeRoom)
+                    if side == .left {
+                        Toggle("Tampar as abas verticais do Safari", isOn: $cobrirAbas)
+                        if cobrirAbas {
+                            Slider(value: $larguraAbas, in: 30...380, step: 2) { Text("Largura das abas do Safari") }
+                        }
+                    }
                 } else {
                     Picker("Quando mostrar", selection: $trigger) {
                         Text("Ao encostar o mouse na borda").tag(TriggerMode.edge)
@@ -171,6 +179,8 @@ struct SettingsView: View {
         .frame(width: 480, height: 620)
         .onChange(of: side) { SidebarController.shared.relayout() }
         .onChange(of: width) { SidebarController.shared.relayout() }
+        .onChange(of: cobrirAbas) { SidebarController.shared.relayout() }
+        .onChange(of: larguraAbas) { SidebarController.shared.relayout() }
         .onChange(of: trigger) { _, v in
             if v == .always { SidebarController.shared.show() } else { SidebarController.shared.hide() }
         }

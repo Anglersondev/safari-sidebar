@@ -14,6 +14,9 @@ enum Prefs {
     @AppStorage("liveTabs") static var liveTabs = true
     @AppStorage("placement") static var placement: Placement = .attached
     @AppStorage("makeRoom") static var makeRoom = true
+    /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.
+    @AppStorage("cobrirAbas") static var cobrirAbas = true
+    @AppStorage("larguraAbas") static var larguraAbas = 54.0  // largura da faixa de abas do Safari
     /// Aparência das janelas: vidro (translúcido) ou sólido, com cor do sistema ou personalizada.
     @AppStorage("fundo") static var fundo: Fundo = .vidro
     @AppStorage("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema

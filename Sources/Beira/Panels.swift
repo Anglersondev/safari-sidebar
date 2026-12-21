@@ -203,14 +203,41 @@ final class SidebarController {
         return nil
     }
 
+    /// Quanto da borda esquerda da janela a barra tampa: a faixa de abas verticais do Safari. 0 = nada.
+    private var cobertura: CGFloat {
+        guard Prefs.cobrirAbas, Prefs.side == .left,
+              let b = BrowserBridge.preferred, b == .safari || b == .safariTP else { return 0 }
+        return min(CGFloat(Prefs.larguraAbas), CGFloat(Prefs.width))
+    }
+
     private func attachedFrame(to win: NSRect) -> NSRect {
-        let w = CGFloat(Prefs.width)
         let screen = NSScreen.screens.first { $0.frame.intersects(win) }?.visibleFrame ?? win
-        var x = Prefs.side == .left ? win.minX - w - gap : win.maxX + gap
+        return Self.encaixe(janela: win, tela: screen, largura: CGFloat(Prefs.width), lado: Prefs.side, cobertura: cobertura, folga: gap)
+    }
+
+    /// Altura da barra de ferramentas do Safari com abas verticais: a barra começa logo abaixo dela,
+    /// deixando os botões da janela e o endereço à vista.
+    static let barraFerramentas: CGFloat = 52
+
+    /// Posição grudada. Com cobertura, a borda direita da barra fica exatamente sobre a borda
+    /// das abas do navegador e o resto dela fica fora da janela, sem tampar a página.
+    static func encaixe(janela win: NSRect, tela screen: NSRect, largura w: CGFloat, lado: SidebarSide,
+                        cobertura c: CGFloat, folga gap: CGFloat) -> NSRect {
+        if c > 0 && lado == .left {
+            let x = max(screen.minX, win.minX + c - w)
+            let topo = win.maxY - barraFerramentas
+            return NSRect(x: x, y: win.minY, width: w, height: max(240, topo - win.minY))
+        }
+        var x = lado == .left ? win.minX - w - gap : win.maxX + gap
         // Sem espaço (ex.: navegador em tela cheia): a barra fica por cima da borda da janela.
         if x < screen.minX { x = win.minX + gap }
         if x + w > screen.maxX { x = win.maxX - w - gap }
         return NSRect(x: x, y: win.minY, width: w, height: win.height)
+    }
+
+    /// Onde a borda esquerda da janela do navegador deve ficar para a barra caber (lado esquerdo).
+    static func bordaIdeal(tela screen: NSRect, largura w: CGFloat, cobertura c: CGFloat, folga gap: CGFloat) -> CGFloat {
+        screen.minX + (c > 0 ? w - c : w + gap + 4)
     }
 
     /// Empurra a janela do navegador para abrir espaço para a barra, uma vez por janela.
@@ -221,11 +248,15 @@ final class SidebarController {
         if win.height >= display.frame.height - 1 { return }
         let screen = display.visibleFrame
         let need = CGFloat(Prefs.width) + gap + 4
+        let c = cobertura
         var target = win
         if Prefs.side == .left {
-            guard win.minX - need < screen.minX else { return }
-            target.origin.x = screen.minX + need
-            target.size.width = min(win.maxX, screen.maxX) - target.minX
+            let alvo = Self.bordaIdeal(tela: screen, largura: CGFloat(Prefs.width), cobertura: c, folga: gap)
+            // Cobrindo as abas, também encosta de volta uma janela que estava longe da borda por causa da barra.
+            let mover = c > 0 ? abs(win.minX - alvo) > 1 && win.minX < screen.minX + need + 8 : win.minX < alvo
+            guard mover else { return }
+            target.origin.x = alvo
+            target.size.width = min(win.maxX, screen.maxX) - alvo
         } else {
             guard win.maxX + need > screen.maxX else { return }
             target.size.width = screen.maxX - need - max(win.minX, screen.minX)
