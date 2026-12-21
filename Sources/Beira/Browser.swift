@@ -364,6 +364,21 @@ enum BrowserBridge {
         queue.async { _ = run("tell application id \"\(b.rawValue)\" to set bounds of front window to {\(l), \(t), \(rr), \(bb)}") }
     }
 
+    /// Troca o site da aba da frente. Sem janela aberta, abre uma.
+    @MainActor static func abrirNaAtual(_ u: String) {
+        guard let b = preferred, Browser.running.contains(b), Self.normal(u) else { return open(u) }
+        if b.isSafari {
+            queue.async {
+                if Eventos.janelasDoSafari(b.rawValue)?.isEmpty ?? true { Task { @MainActor in open(u) } }
+                else { Eventos.mudar(b.rawValue, Eventos.propriedade("pURL", de: Eventos.abaAtual(1)), para: Eventos.D(string: u)) }
+            }
+        } else {
+            let s = asString(u)
+            queue.async { _ = run("tell application id \"\(b.rawValue)\" to set URL of active tab of front window to \(s)") }
+        }
+    }
+    private static func normal(_ u: String) -> Bool { u.hasPrefix("http://") || u.hasPrefix("https://") }
+
     enum Nav { case back, forward, reload }
 
     /// Voltar / avançar / recarregar a aba da frente. No Safari, voltar e avançar usam JavaScript,

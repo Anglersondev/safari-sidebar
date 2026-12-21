@@ -20,6 +20,27 @@ Si els ocultes, es mantenen desats.
 Mostrar a la barra de menús
 Sense la icona, torna a obrir {app} per veure els ajustos.
 
+Favorits del Safari
+Amb les mateixes carpetes. El que canviï al Safari canvia aquí.
+Utilitza els favorits del Safari
+Connecta
+Desconnecta
+Actualitza
+Aquí és on el Safari desa els favorits. Fes clic a “%1” i {app} llegirà només la llista de favorits.
+Utilitza
+No s’han pogut llegir els favorits del Safari
+Els favorits del Safari han canviat
+Obre les carpetes en passar-hi el ratolí
+La carpeta s’obre al costat. Amb un clic, s’obre a sota.
+En fer clic en un favorit
+Ves a la pestanya ja oberta
+Obre sempre una pestanya nova
+Obre a la pestanya actual
+No ho tornis a preguntar
+A {acessoDisco}, fes clic a + i tria {app}.
+Fes clic a “{escolherPastas}” i tria la carpeta Safari. Si no apareix, prem ⇧⌘G i enganxa el camí, ja copiat.
+Carpeta buida
+
 Les teves dades
 Sense telemetria. Tot es queda en aquest Mac.
 Pestanyes desades i configuració

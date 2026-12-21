@@ -20,6 +20,27 @@ Anche se nascosti, restano salvati.
 Mostra nella barra dei menu
 Senza l’icona, riapri {app} per vedere le impostazioni.
 
+Preferiti di Safari
+Con le stesse cartelle. Ciò che cambia in Safari cambia anche qui.
+Usa i preferiti di Safari
+Collega
+Scollega
+Aggiorna
+Qui Safari conserva i preferiti. Fai clic su “%1” e {app} leggerà solo l’elenco dei preferiti.
+Usa
+Impossibile leggere i preferiti di Safari
+I preferiti di Safari sono cambiati
+Apri le cartelle al passaggio del mouse
+La cartella si apre a lato. Con un clic si apre sotto.
+Facendo clic su un preferito
+Vai al pannello già aperto
+Apri sempre un nuovo pannello
+Apri nel pannello attuale
+Non chiedere più
+In {acessoDisco}, fai clic su + e scegli {app}.
+Fai clic su “{escolherPastas}” e scegli la cartella Safari. Se non compare, premi ⇧⌘G e incolla il percorso, già copiato.
+Cartella vuota
+
 I tuoi dati
 Nessuna telemetria. Tutto resta su questo Mac.
 Pannelli salvati e impostazioni

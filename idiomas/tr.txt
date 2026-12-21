@@ -20,6 +20,27 @@ Gizlendiğinde de kayıtlı kalırlar.
 Menü çubuğunda göster
 Simge yokken ayarları görmek için {app} uygulamasını yeniden açın.
 
+Safari favorileri
+Aynı klasörlerle. Safari’de değişen burada da değişir.
+Safari favorilerini kullan
+Bağlan
+Bağlantıyı kes
+Güncelle
+Safari favorileri burada tutar. “%1” düğmesini tıklayın, {app} yalnızca favori listesini okur.
+Kullan
+Safari favorileri okunamadı
+Safari favorileri değişti
+Fareyle üzerine gelince klasörleri aç
+Klasör yanda açılır. Tıklayınca altta açılır.
+Bir favori tıklandığında
+Zaten açık olan sekmeye git
+Her zaman yeni sekme aç
+Geçerli sekmede aç
+Yeniden sorma
+{acessoDisco} bölümünde + düğmesini tıklayın ve {app} uygulamasını seçin.
+“{escolherPastas}” düğmesini tıklayın ve Safari klasörünü seçin. Görünmüyorsa ⇧⌘G tuşlarına basın ve kopyalanmış olan yolu yapıştırın.
+Boş klasör
+
 Verileriniz
 Telemetri yok. Her şey bu Mac’te kalır.
 Kaydedilen sekmeler ve ayarlar

@@ -9,7 +9,7 @@ func T(_ chave: String, _ valores: Any...) -> String {
     if s.contains("{") {
         s = s.replacingOccurrences(of: "{app}", with: abre + Idioma.app + fecha)
         // Itens do Safari e dos Ajustes do Mac: com o nome que aparece neste Mac, seja qual for o idioma do app.
-        for n in ["eventos", "recursos", "avancado", "desenvolvedor", "automacao", "acessibilidade", "sempre", "perguntar", "escolherApps"] where s.contains("{\(n)}") {
+        for n in ["eventos", "recursos", "avancado", "desenvolvedor", "automacao", "acessibilidade", "sempre", "perguntar", "escolherApps", "acessoDisco", "escolherPastas"] where s.contains("{\(n)}") {
             s = s.replacingOccurrences(of: "{\(n)}", with: abre + Idioma.doMac(n) + fecha)
         }
     }

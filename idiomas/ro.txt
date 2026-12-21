@@ -20,6 +20,27 @@ Chiar și ascunse, rămân salvate.
 Afișează în bara de meniu
 Fără pictogramă, deschide din nou {app} pentru a vedea configurările.
 
+Favoritele din Safari
+Cu aceleași dosare. Ce se schimbă în Safari se schimbă și aici.
+Folosește favoritele din Safari
+Conectează
+Deconectează
+Actualizează
+Aici păstrează Safari favoritele. Apasă pe „%1” și {app} va citi doar lista de favorite.
+Folosește
+Favoritele din Safari nu au putut fi citite
+Favoritele din Safari s-au schimbat
+Deschide dosarele la trecerea cu mausul
+Dosarul se deschide alături. Cu un clic, se deschide dedesubt.
+La clic pe un favorit
+Mergi la fila deja deschisă
+Deschide mereu o filă nouă
+Deschide în fila curentă
+Nu mai întreba
+În {acessoDisco}, apasă pe + și alege {app}.
+Apasă pe „{escolherPastas}” și alege dosarul Safari. Dacă nu apare, apasă ⇧⌘G și lipește calea, deja copiată.
+Dosar gol
+
 Datele tale
 Fără telemetrie. Totul rămâne pe acest Mac.
 File salvate și configurări

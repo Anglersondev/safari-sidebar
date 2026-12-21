@@ -20,6 +20,27 @@ Tudi skrite ostanejo shranjene.
 Prikaži v menijski vrstici
 Brez ikone znova odprite {app}, da vidite nastavitve.
 
+Priljubljene iz Safarija
+Z istimi mapami. Kar se spremeni v Safariju, se spremeni tudi tukaj.
+Uporabi priljubljene iz Safarija
+Poveži
+Prekini povezavo
+Posodobi
+Tukaj Safari hrani priljubljene. Kliknite »%1« in {app} bo prebral samo seznam priljubljenih.
+Uporabi
+Priljubljenih iz Safarija ni bilo mogoče prebrati
+Priljubljene v Safariju so se spremenile
+Odpri mape ob prehodu z miško
+Mapa se odpre ob strani. S klikom se odpre spodaj.
+Ob kliku na priljubljeno
+Pojdi na že odprt zavihek
+Vedno odpri nov zavihek
+Odpri v trenutnem zavihku
+Ne sprašuj več
+V razdelku {acessoDisco} kliknite + in izberite {app}.
+Kliknite »{escolherPastas}« in izberite mapo Safari. Če je ne vidite, pritisnite ⇧⌘G in prilepite že kopirano pot.
+Prazna mapa
+
 Vaši podatki
 Brez telemetrije. Vse ostane na tem Macu.
 Shranjeni zavihki in nastavitve

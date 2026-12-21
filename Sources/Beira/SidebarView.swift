@@ -72,7 +72,7 @@ struct SidebarView: View {
     private var spaceContent: some View {
         VStack(alignment: .leading, spacing: 2) {
             SpaceTitle()
-            ForEach(store.folders(parent: nil)) { FolderNode(folder: $0) }
+            ForEach(store.folders(parent: nil)) { NoDePasta(ref: .minha($0.id)) }
             ForEach(store.links(in: nil)) { LinkRow(link: $0) }
             if store.active.links.filter({ !$0.isTrashed && !$0.pinned }).isEmpty && store.active.folders.isEmpty {
                 EmptyHint()
@@ -242,24 +242,7 @@ struct SpaceMenu: View {
     let space: Space
     var body: some View {
         Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
-        Menu(T("Cor")) {
-            ForEach(Theme.palette, id: \.hex) { p in
-                Button { store.setSpace(space.id, color: p.hex) } label: {
-                    Label(T(p.name), systemImage: space.colorHex == p.hex ? "checkmark.circle.fill" : "circle.fill")
-                }
-            }
-            Divider()
-            Button(T("Outra cor…")) { SeletorCor.shared.abrir(space.colorHex) { store.setSpace(space.id, color: $0) } }
-        }
-        Menu(T("Ícone")) {
-            ForEach(Theme.emojis, id: \.self) { e in
-                Button(e) { store.setSpace(space.id, symbol: e) }
-            }
-            Divider()
-            ForEach(Theme.symbols, id: \.self) { s in
-                Button { store.setSpace(space.id, symbol: s) } label: { Label(s, systemImage: s) }
-            }
-        }
+        MenuCorEIcone(cor: space.colorHex, mudarCor: { c in store.setSpace(space.id, color: c) }, mudarIcone: { store.setSpace(space.id, symbol: $0) })
         Button(T("Nova pasta")) { state.selectSpace(space.id); let f = store.addFolder(name: T("Nova pasta")); state.editingID = f.id }
         if store.library.spaces.count > 1 {
             Divider()
@@ -355,60 +338,6 @@ struct LiveTabsList: View {
 
 // MARK: - Pastas e links
 
-struct FolderNode: View {
-    @EnvironmentObject var store: Store
-    @EnvironmentObject var state: AppState
-    let folder: Folder
-    @Local private var targeted = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 10) {
-                Image(systemName: folder.collapsed ? "folder" : "folder.fill")
-                    .font(.system(size: 13)).frame(width: 18).foregroundStyle(.secondary)
-                if state.editingID == folder.id {
-                    InlineRename(initial: folder.name) { store.renameFolder(folder.id, to: $0) }
-                } else {
-                    Text(folder.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
-                    .rotationEffect(.degrees(folder.collapsed ? 0 : (Idioma.direcao == .rightToLeft ? -90 : 90)))
-            }
-            .surfaceRow(targeted: targeted)
-            .onTapGesture { withAnimation(Theme.spring) { store.toggleFolder(folder.id) } }
-            .dropDestination(for: Solto.self) { items, _ in drop(items) } isTargeted: { targeted = $0 }
-            .contextMenu {
-                Button(T("Renomear")) { state.editingID = folder.id }
-                Button(T("Nova subpasta")) { let f = store.addFolder(name: T("Nova pasta"), parent: folder.id); state.editingID = f.id }
-                Button(T("Abrir todos os links")) { store.links(in: folder.id).forEach(state.open) }
-                Divider()
-                Button(T("Apagar pasta (links vão para a lixeira)"), role: .destructive) { store.deleteFolder(folder.id) }
-            }
-
-            if !folder.collapsed {
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(store.folders(parent: folder.id)) { FolderNode(folder: $0) }
-                    ForEach(store.links(in: folder.id)) { LinkRow(link: $0) }
-                }
-                .padding(.leading, 14)
-                .transition(.opacity.combined(with: .offset(y: -6)))
-            }
-        }
-    }
-
-    private func drop(_ items: [Solto]) -> Bool {
-        var ok = false
-        for i in items {
-            switch i {
-            case .salvo(let id): store.update(id) { $0.folderID = folder.id; $0.pinned = false }; ok = true
-            case .site(let url): if store.save(title: state.titulo(de: url), url: url, folder: folder.id) != nil { ok = true }
-            }
-        }
-        return ok
-    }
-}
-
 /// Aba salva no espaço. Aberta no navegador = normal; suspensa (fechada, sem gastar RAM) = esmaecida.
 struct LinkRow: View {
     @EnvironmentObject var store: Store
@@ -451,7 +380,7 @@ struct LinkRow: View {
         .onHover { hover = $0 }
         .help(open ? link.url : T("Suspensa") + " · \(link.url)")
         .onTapGesture { state.activate(link); aoAbrir() }
-        .draggable(link.id.uuidString)
+        .draggable(store.arrasto(link))
         .contextMenu { LinkMenu(link: link) }
     }
 }
@@ -464,28 +393,33 @@ struct LinkMenu: View {
     let link: Link
     var body: some View {
         Button(T("Abrir")) { state.activate(link) }
+        Button(T("Nova aba")) { state.open(link) }
         if !state.liveMatches(link).isEmpty {
             Button(T("Suspender")) { state.suspend(link) }
         }
         MemoriaMenu(url: state.liveMatches(link).first?.url ?? link.url, tab: state.liveMatches(link).first)
         Button(T("Copiar link")) { state.copy(link) }
-        if mostrarFavoritos {
-            Button(link.pinned ? T("Remover dos favoritos") : T("Adicionar aos favoritos")) {
-                withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
+        if store.tem(link.id) {
+            if mostrarFavoritos {
+                Button(link.pinned ? T("Remover dos favoritos") : T("Adicionar aos favoritos")) {
+                    withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
+                }
             }
-        }
-        Menu(T("Mover para")) {
-            Button(T("Sem pasta")) { store.update(link.id) { $0.folderID = nil; $0.pinned = false } }
-            ForEach(store.active.folders) { f in
-                Button(f.name) { store.update(link.id) { $0.folderID = f.id; $0.pinned = false } }
+            Menu(T("Mover para")) {
+                Button(T("Sem pasta")) { store.update(link.id) { $0.folderID = nil; $0.pinned = false } }
+                ForEach(store.active.folders) { f in
+                    Button(f.name) { store.update(link.id) { $0.folderID = f.id; $0.pinned = false } }
+                }
             }
+            // Em ícones o nome não aparece, então não há onde digitar.
+            if !link.pinned || favoritosComo != .icones { Button(T("Renomear")) { state.editingID = link.id } }
+            Button(T("Subir")) { withAnimation(Theme.spring) { store.move(link.id, by: -1) } }
+            Button(T("Descer")) { withAnimation(Theme.spring) { store.move(link.id, by: 1) } }
+            Divider()
+            Button(T("Mover para a lixeira"), role: .destructive) { withAnimation(Theme.spring) { store.trash(link.id) } }
+        } else {
+            Button(T("Salvar no espaço")) { if store.save(title: link.title, url: link.url) != nil { state.show(T("Salvo em %1", store.active.name)) } }
         }
-        // Em ícones o nome não aparece, então não há onde digitar.
-        if !link.pinned || favoritosComo != .icones { Button(T("Renomear")) { state.editingID = link.id } }
-        Button(T("Subir")) { withAnimation(Theme.spring) { store.move(link.id, by: -1) } }
-        Button(T("Descer")) { withAnimation(Theme.spring) { store.move(link.id, by: 1) } }
-        Divider()
-        Button(T("Mover para a lixeira"), role: .destructive) { withAnimation(Theme.spring) { store.trash(link.id) } }
     }
 }
 

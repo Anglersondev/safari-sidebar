@@ -20,6 +20,27 @@ Ausgeblendet bleiben sie gespeichert.
 In der Menüleiste anzeigen
 Ohne das Symbol öffnest du {app} erneut, um die Einstellungen zu sehen.
 
+Favoriten aus Safari
+Mit denselben Ordnern. Was sich in Safari ändert, ändert sich auch hier.
+Favoriten aus Safari verwenden
+Verbinden
+Trennen
+Aktualisieren
+Hier speichert Safari die Favoriten. Klicke auf „%1“, und {app} liest nur die Favoritenliste.
+Verwenden
+Favoriten aus Safari konnten nicht gelesen werden
+Die Favoriten in Safari wurden geändert
+Ordner beim Darüberfahren öffnen
+Der Ordner öffnet sich daneben. Mit einem Klick öffnet er sich darunter.
+Beim Klicken auf einen Favoriten
+Zum bereits offenen Tab wechseln
+Immer neuen Tab öffnen
+Im aktuellen Tab öffnen
+Nicht mehr fragen
+Klicke unter „{acessoDisco}“ auf + und wähle {app}.
+Klicke auf „{escolherPastas}“ und wähle den Ordner „Safari“. Falls er fehlt, drücke ⇧⌘G und setze den bereits kopierten Pfad ein.
+Leerer Ordner
+
 Deine Daten
 Keine Telemetrie. Alles bleibt auf diesem Mac.
 Gesicherte Tabs und Einstellungen

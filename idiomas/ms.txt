@@ -20,6 +20,27 @@ Walaupun disembunyikan, semuanya kekal disimpan.
 Tunjukkan dalam bar menu
 Tanpa ikon, buka {app} semula untuk melihat seting.
 
+Kegemaran Safari
+Dengan folder yang sama. Apa yang berubah dalam Safari turut berubah di sini.
+Guna kegemaran Safari
+Sambung
+Putuskan
+Kemas kini
+Di sinilah Safari menyimpan kegemaran. Klik “%1” dan {app} hanya membaca senarai kegemaran.
+Guna
+Tidak dapat membaca kegemaran Safari
+Kegemaran Safari telah berubah
+Buka folder apabila tetikus di atasnya
+Folder dibuka di sisi. Dengan satu klik, folder dibuka di bawah.
+Apabila mengklik kegemaran
+Pergi ke tab yang sudah terbuka
+Sentiasa buka tab baharu
+Buka dalam tab semasa
+Jangan tanya lagi
+Dalam {acessoDisco}, klik + dan pilih {app}.
+Klik “{escolherPastas}” dan pilih folder Safari. Jika tidak kelihatan, tekan ⇧⌘G dan tampal laluan yang sudah disalin.
+Folder kosong
+
 Data anda
 Tiada telemetri. Semuanya kekal pada Mac ini.
 Tab disimpan dan seting

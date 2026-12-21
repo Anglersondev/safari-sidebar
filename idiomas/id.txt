@@ -20,6 +20,27 @@ Meski disembunyikan, semuanya tetap tersimpan.
 Tampilkan di bar menu
 Tanpa ikon, buka {app} lagi untuk melihat pengaturan.
 
+Favorit Safari
+Dengan folder yang sama. Perubahan di Safari juga berubah di sini.
+Gunakan favorit Safari
+Hubungkan
+Putuskan
+Perbarui
+Di sinilah Safari menyimpan favorit. Klik “%1” dan {app} hanya akan membaca daftar favorit.
+Gunakan
+Tidak dapat membaca favorit Safari
+Favorit Safari berubah
+Buka folder saat mouse di atasnya
+Folder terbuka di samping. Dengan sekali klik, folder terbuka di bawahnya.
+Saat mengeklik favorit
+Buka tab yang sudah terbuka
+Selalu buka tab baru
+Buka di tab saat ini
+Jangan tanya lagi
+Di {acessoDisco}, klik + lalu pilih {app}.
+Klik “{escolherPastas}” lalu pilih folder Safari. Jika tidak terlihat, tekan ⇧⌘G lalu tempel jalur yang sudah disalin.
+Folder kosong
+
 Data Anda
 Tanpa telemetri. Semua tetap di Mac ini.
 Tab tersimpan dan pengaturan

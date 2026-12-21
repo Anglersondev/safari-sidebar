@@ -20,6 +20,27 @@ Ocultos, eles continuam guardados.
 Mostrar na barra de menus
 Sem o ícone, abra o {app} de novo para ver os ajustes.
 
+Favoritos do Safari
+Com as mesmas pastas. O que mudar no Safari muda aqui.
+Usar os favoritos do Safari
+Conectar
+Desconectar
+Atualizar
+É aqui que o Safari guarda os favoritos. Clique em “%1” e o {app} lê só a lista de favoritos.
+Usar
+Não consegui ler os favoritos do Safari
+Os favoritos do Safari mudaram
+Abrir pastas ao passar o mouse
+A pasta abre ao lado. Com um clique, ela abre embaixo.
+Ao clicar num favorito
+Ir para a aba já aberta
+Sempre abrir nova aba
+Abrir na aba atual
+Nunca perguntar de novo
+Em {acessoDisco}, clique em + e escolha o {app}.
+Clique em “{escolherPastas}” e escolha a pasta Safari. Se ela não aparecer, aperte ⇧⌘G e cole o caminho, já copiado.
+Pasta vazia
+
 Seus dados
 Sem telemetria. Tudo fica neste Mac.
 Abas salvas e ajustes

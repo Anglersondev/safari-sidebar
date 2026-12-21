@@ -20,6 +20,27 @@ I skryté zůstanou uložené.
 Zobrazit v řádku nabídek
 Bez ikony se k nastavení dostanete opětovným otevřením aplikace {app}.
 
+Oblíbené ze Safari
+Se stejnými složkami. Co se změní v Safari, změní se i zde.
+Použít oblíbené ze Safari
+Připojit
+Odpojit
+Aktualizovat
+Zde má Safari uložené oblíbené položky. Klikněte na „%1“ a {app} přečte jen jejich seznam.
+Použít
+Oblíbené ze Safari se nepodařilo přečíst
+Oblíbené v Safari se změnily
+Otevírat složky při najetí myší
+Složka se otevře vedle. Kliknutím se otevře pod řádkem.
+Po kliknutí na oblíbenou položku
+Přejít na už otevřený panel
+Vždy otevřít nový panel
+Otevřít v aktuálním panelu
+Příště se neptat
+V části {acessoDisco} klikněte na + a vyberte {app}.
+Klikněte na „{escolherPastas}“ a vyberte složku Safari. Pokud není vidět, stiskněte ⇧⌘G a vložte už zkopírovanou cestu.
+Prázdná složka
+
 Vaše data
 Žádná telemetrie. Vše zůstává na tomto Macu.
 Uložené panely a nastavení

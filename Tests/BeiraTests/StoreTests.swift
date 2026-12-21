@@ -368,4 +368,53 @@ struct MemoriaTests {
         #expect(Buscador.outro.inicio(site: "duas palavras") == "https://www.google.com/")
         #expect(Buscador.outro.pesquisa("zen") == "https://www.google.com/search?q=zen")
     }
+
+    @Test func favoritosDoSafariComPastas() throws {
+        func site(_ t: String, _ u: String) -> [String: Any] { ["WebBookmarkType": "WebBookmarkTypeLeaf", "WebBookmarkUUID": UUID().uuidString, "URLString": u, "URIDictionary": ["title": t]] }
+        func lista(_ t: String, _ f: [[String: Any]]) -> [String: Any] { ["WebBookmarkType": "WebBookmarkTypeList", "WebBookmarkUUID": UUID().uuidString, "Title": t, "Children": f] }
+        let raiz: [String: Any] = ["WebBookmarkType": "WebBookmarkTypeList", "Title": "", "Children": [
+            ["WebBookmarkType": "WebBookmarkTypeProxy", "Title": "History", "WebBookmarkUUID": "h"],
+            lista("BookmarksBar", [site("Google", "https://www.google.com/"), lista("Trabalho", [site("GitHub", "https://github.com"), lista("Vazia", [])]), site("Atalho", "javascript:alert(1)")]),
+            lista("BookmarksMenu", [site("Menu", "https://menu.example")]),
+            lista("com.apple.ReadingList", [site("Ler depois", "https://ler.example")]),
+            lista("Estudo", [site("", "https://khanacademy.org/a")]),
+        ]]
+        let d = try PropertyListSerialization.data(fromPropertyList: raiz, format: .binary, options: 0)
+        let i = try #require(FavoritosDoSafari.decifrar(d))
+        #expect(i.map(\.titulo) == ["Google", "Trabalho", "Menu", "Estudo"])
+        #expect(i[1].filhos?.map(\.titulo) == ["GitHub", "Vazia"])
+        #expect(i[3].filhos?.first?.titulo == "khanacademy.org")
+        #expect(FavoritosDoSafari.decifrar(Data("lixo".utf8)) == nil)
+
+        // Quem já está nos favoritos daqui não aparece duas vezes; cor e ícone ficam na biblioteca, não no Safari.
+        let store = Store.shared, antes = store.library
+        defer { store.library = antes; FavoritosDoSafari.shared.exemplo([]); Prefs.favoritosDoSafari = false }
+        store.library.spaces[store.activeIndex].links = []
+        store.favoritar(title: "Meu Google", url: "https://google.com")
+        FavoritosDoSafari.shared.exemplo(i)
+        #expect(store.favoritos.count == 1)
+        Prefs.favoritosDoSafari = true
+        #expect(store.favoritos.count == 4)
+        let ref = PastaRef.safari(i[1].id)
+        store.enfeitar(ref) { $0.cor = "#5E8BFF"; $0.aberta = true }
+        #expect(store.pasta(ref)?.cor == "#5E8BFF" && store.pasta(ref)?.aberta == true)
+        #expect(store.itens(ref).count == 2)
+    }
+
+    @Test func bibliotecaAntigaSemCorNasPastas() throws {
+        let f = try JSONDecoder().decode(Folder.self, from: Data(#"{"id":"6F9619FF-8B86-D011-B42D-00CF4FC964FF","name":"teste","order":1,"collapsed":true}"#.utf8))
+        #expect(f.colorHex == nil && f.symbol == nil)
+    }
+
+    @Test func iconeDeclaradoNaPagina() {
+        let base = URL(string: "https://chatgpt.com/")!
+        let html = """
+        <link rel="icon" href="/a/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/a/48.png" sizes="48x48"/>
+        <link rel='apple-touch-icon' href='/a/180.png' sizes='180x180'><link rel="mask-icon" href="/m.svg"><link rel=stylesheet href=/x.css>
+        """
+        let u = BuscaDeIcone.icones(html, base: base).map(\.lastPathComponent)
+        #expect(u == ["favicon.svg", "48.png", "180.png"])
+        #expect(BuscaDeIcone.icones("<link rel=\"shortcut icon\" href=\"//cdn.x.com/i.png?a=1&amp;b=2\">", base: base).first?.absoluteString == "https://cdn.x.com/i.png?a=1&b=2")
+        #expect(BuscaDeIcone.icones("nada", base: base).isEmpty)
+    }
 }

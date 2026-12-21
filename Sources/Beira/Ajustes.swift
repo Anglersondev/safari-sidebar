@@ -289,8 +289,6 @@ struct AbaGeral: View {
     @AppStorage("iconeMenu") private var iconeMenu = true
     @AppStorage("buscador") private var buscador = Buscador.google
     @AppStorage("novaAbaSite") private var novaAbaSite = ""
-    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
-    @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
 
     var body: some View {
         Secao(T("Início")) {
@@ -313,22 +311,12 @@ struct AbaGeral: View {
                 }
             })
             Separador()
-            Linha("star", T("Mostrar os favoritos"), T("Ocultos, eles continuam guardados."), direita: {
-                HStack(spacing: 12) {
-                    if mostrarFavoritos {
-                        Picker(T("Favoritos"), selection: $favoritosComo) {
-                            ForEach(FavoritosComo.allCases) { Text($0.nome).tag($0) }
-                        }.labelsHidden().fixedSize()
-                    }
-                    Pilula(nome: T("Mostrar os favoritos"), ligado: $mostrarFavoritos)
-                }
-            })
-            Separador()
             Linha("menubar.rectangle", T("Mostrar na barra de menus"), T("Sem o ícone, abra o {app} de novo para ver os ajustes."), direita: {
                 Pilula(nome: T("Mostrar na barra de menus"), ligado: $iconeMenu)
             })
             .onChange(of: iconeMenu) { (NSApp.delegate as? AppDelegate)?.mostrarIcone() }
         }
+        AjustesDosFavoritos()
         Secao(T("Idioma")) {
             Linha("globe", T("Idioma"), direita: {
                 Picker(T("Idioma"), selection: Binding(get: { Idioma.escolhido }, set: { Idioma.escolher($0) })) {
@@ -347,6 +335,63 @@ struct AbaGeral: View {
             Separador()
             Linha("trash", T("Desinstalar o {app}"), direita: {
                 Button(T("Desinstalar"), role: .destructive) { Instalador.desinstalar() }
+            })
+        }
+    }
+}
+
+private struct AjustesDosFavoritos: View {
+    @ObservedObject private var safari = FavoritosDoSafari.shared
+    @AppStorage("mostrarFavoritos") private var mostrar = true
+    @AppStorage("favoritosComo") private var como = FavoritosComo.icones
+    @AppStorage("favoritosDoSafari") private var doSafari = false
+    @AppStorage("pastaAoPassar") private var aoPassar = true
+    @AppStorage("abrirFavorito") private var abrir = AbrirFavorito.aberta
+    @Local private var passos = false
+
+    var body: some View {
+        Secao(T("Favoritos")) {
+            Linha("star", T("Mostrar os favoritos"), T("Ocultos, eles continuam guardados."), direita: {
+                HStack(spacing: 12) {
+                    if mostrar {
+                        Picker(T("Favoritos"), selection: $como) {
+                            ForEach(FavoritosComo.allCases) { Text($0.nome).tag($0) }
+                        }.labelsHidden().fixedSize()
+                    }
+                    Pilula(nome: T("Mostrar os favoritos"), ligado: $mostrar)
+                }
+            })
+            Separador()
+            Linha("safari", T("Favoritos do Safari"), safari.semAcesso ? T("Os favoritos do Safari mudaram") : T("Com as mesmas pastas. O que mudar no Safari muda aqui."), direita: {
+                HStack {
+                    if doSafari {
+                        Button(T("Desconectar")) { safari.desconectar(); passos = false }
+                        Button(T("Atualizar")) { Task { if await !safari.ler() { safari.conectar() } } }
+                    } else { Button(T("Conectar")) { safari.conectar() } }
+                }
+            })
+            // O Mac deixou de permitir (acontece ao reiniciar): dá para liberar de vez nos Ajustes dele.
+            if doSafari && (safari.semAcesso || passos) {
+                Separador()
+                VStack(alignment: .leading, spacing: 8) {
+                    if passos {
+                        Text("1. " + T("Em {acessoDisco}, clique em + e escolha o {app}."))
+                        Text("2. " + T("Clique em “{escolherPastas}” e escolha a pasta Safari. Se ela não aparecer, aperte ⇧⌘G e cole o caminho, já copiado."))
+                    }
+                    Button(T("Nunca perguntar de novo")) { passos = true; safari.liberarSempre() }
+                }
+                .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                .padding(.leading, 58).padding(.trailing, 14).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Separador()
+            Linha("folder", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado. Com um clique, ela abre embaixo."), direita: {
+                Pilula(nome: T("Abrir pastas ao passar o mouse"), ligado: $aoPassar)
+            })
+            Separador()
+            Linha("cursorarrow.click", T("Ao clicar num favorito"), direita: {
+                Picker(T("Ao clicar num favorito"), selection: $abrir) {
+                    ForEach(AbrirFavorito.allCases) { Text($0.nome).tag($0) }
+                }.labelsHidden().fixedSize()
             })
         }
     }

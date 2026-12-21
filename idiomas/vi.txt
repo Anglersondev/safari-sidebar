@@ -20,6 +20,27 @@ Khi ẩn, chúng vẫn được lưu.
 Hiển thị trong thanh menu
 Khi không có biểu tượng, hãy mở lại {app} để xem cài đặt.
 
+Mục ưa thích của Safari
+Với cùng các thư mục. Thay đổi trong Safari cũng thay đổi ở đây.
+Dùng mục ưa thích của Safari
+Kết nối
+Ngắt kết nối
+Cập nhật
+Đây là nơi Safari lưu mục ưa thích. Bấm “%1” và {app} sẽ chỉ đọc danh sách mục ưa thích.
+Dùng
+Không thể đọc mục ưa thích của Safari
+Mục ưa thích của Safari đã thay đổi
+Mở thư mục khi di chuột qua
+Thư mục mở ở bên cạnh. Khi bấm, thư mục mở ở bên dưới.
+Khi bấm vào một mục ưa thích
+Đi tới tab đã mở
+Luôn mở tab mới
+Mở trong tab hiện tại
+Không hỏi lại
+Trong {acessoDisco}, bấm + rồi chọn {app}.
+Bấm “{escolherPastas}” rồi chọn thư mục Safari. Nếu không thấy, hãy nhấn ⇧⌘G và dán đường dẫn đã được sao chép sẵn.
+Thư mục trống
+
 Dữ liệu của bạn
 Không thu thập dữ liệu. Mọi thứ ở lại trên máy Mac này.
 Tab đã lưu và cài đặt

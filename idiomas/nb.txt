@@ -20,6 +20,27 @@ De forblir lagret selv om de er skjult.
 Vis i menylinjen
 Uten symbolet åpner du {app} på nytt for å se innstillingene.
 
+Favoritter fra Safari
+Med de samme mappene. Det som endres i Safari, endres også her.
+Bruk favorittene fra Safari
+Koble til
+Koble fra
+Oppdater
+Her lagrer Safari favorittene. Klikk på «%1», så leser {app} bare listen over favoritter.
+Bruk
+Kunne ikke lese favorittene fra Safari
+Favorittene i Safari er endret
+Åpne mapper når musen er over dem
+Mappen åpnes ved siden av. Med et klikk åpnes den under.
+Ved klikk på en favoritt
+Gå til den åpne fanen
+Åpne alltid en ny fane
+Åpne i gjeldende fane
+Ikke spør igjen
+Klikk på + i {acessoDisco}, og velg {app}.
+Klikk på «{escolherPastas}» og velg Safari-mappen. Hvis den ikke vises, trykker du på ⇧⌘G og limer inn banen, som allerede er kopiert.
+Tom mappe
+
 Dine data
 Ingen telemetri. Alt blir på denne Macen.
 Arkiverte faner og innstillinger

@@ -20,6 +20,27 @@ Aj skryté zostanú uložené.
 Zobraziť v lište
 Bez ikony sa k nastaveniam dostanete opätovným otvorením aplikácie {app}.
 
+Obľúbené zo Safari
+S rovnakými priečinkami. Čo sa zmení v Safari, zmení sa aj tu.
+Použiť obľúbené zo Safari
+Pripojiť
+Odpojiť
+Aktualizovať
+Tu má Safari uložené obľúbené položky. Kliknite na „%1“ a {app} prečíta len ich zoznam.
+Použiť
+Obľúbené zo Safari sa nepodarilo prečítať
+Obľúbené v Safari sa zmenili
+Otvárať priečinky pri prejdení myšou
+Priečinok sa otvorí vedľa. Kliknutím sa otvorí pod riadkom.
+Po kliknutí na obľúbenú položku
+Prejsť na už otvorený tab
+Vždy otvoriť nový tab
+Otvoriť v aktuálnom tabe
+Nabudúce sa nepýtať
+V časti {acessoDisco} kliknite na + a vyberte {app}.
+Kliknite na „{escolherPastas}“ a vyberte priečinok Safari. Ak ho nevidno, stlačte ⇧⌘G a vložte už skopírovanú cestu.
+Prázdny priečinok
+
 Vaše dáta
 Žiadna telemetria. Všetko zostáva na tomto Macu.
 Uložené taby a nastavenia

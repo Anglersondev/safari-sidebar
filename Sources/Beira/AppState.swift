@@ -33,6 +33,11 @@ enum Prefs {
     /// Pasta de favoritos na barra e na barrinha. Oculta, os favoritos continuam na biblioteca.
     @Ajuste("mostrarFavoritos") static var mostrarFavoritos = true
     @Ajuste("favoritosComo") static var favoritosComo: FavoritosComo = .icones
+    /// Mostra também os favoritos do próprio Safari, com as pastas dele.
+    @Ajuste("favoritosDoSafari") static var favoritosDoSafari = false
+    /// Passar o mouse numa pasta fechada mostra o que tem nela, ao lado da barra.
+    @Ajuste("pastaAoPassar") static var pastaAoPassar = true
+    @Ajuste("abrirFavorito") static var abrirFavorito: AbrirFavorito = .aberta
     /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
     @Ajuste("buscador") static var buscador: Buscador = .google
     @Ajuste("novaAbaSite") static var novaAbaSite = ""
@@ -58,6 +63,18 @@ enum Prefs {
     @Ajuste("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
     @Ajuste("intensidade") static var intensidade = 0.35  // força da cor sobre o vidro
     @Ajuste("destaque") static var destaque = ""          // hex; vazio = cor do espaço
+}
+
+enum AbrirFavorito: String, CaseIterable, Identifiable {
+    case aberta, nova, atual
+    var id: String { rawValue }
+    var nome: String {
+        switch self {
+        case .aberta: T("Ir para a aba já aberta")
+        case .nova: T("Sempre abrir nova aba")
+        case .atual: T("Abrir na aba atual")
+        }
+    }
 }
 
 /// Como a pasta de favoritos mostra os sites: ícones ou lista dentro da barra, ou uma lista que abre ao lado.
@@ -108,8 +125,8 @@ final class AppState: ObservableObject {
     @Published var spaceDirection = 1
     @Published var showTrash = false
     @Published var showMemoria = false
-    /// Lista de favoritos aberta ao lado da barra (ou da barrinha).
-    @Published var favoritosAoLado = false
+    /// O que está aberto ao lado da barra (ou da barrinha): os favoritos ou uma pasta.
+    @Published var aoLado: AlvoAoLado?
     /// Barra recolhida na barrinha que imita a faixa de abas do Safari.
     @Published var mini = false
     /// Com a barrinha na tela, se a barra inteira continua pronta por baixo (mouse por perto, ou recolhida agora há pouco).
@@ -148,6 +165,7 @@ final class AppState: ObservableObject {
             tabs = await BrowserBridge.liveTabs(Browser.running)
         }
         track(tabs)
+        FavoritosDoSafari.shared.conferir()
         if tabs != liveTabs { liveTabs = tabs }
     }
 
@@ -176,6 +194,16 @@ final class AppState: ObservableObject {
 
     /// Clique numa aba salva: se já está aberta, vai até ela; se está suspensa, abre.
     func activate(_ link: Link) {
+        // Favoritos seguem a escolha dos Ajustes; com ⌘, sempre uma nova aba.
+        if link.pinned {
+            let como: AbrirFavorito = NSEvent.modifierFlags.contains(.command) ? .nova : Prefs.abrirFavorito
+            if como != .aberta {
+                store.markOpened(link.id)
+                if como == .nova { BrowserBridge.open(link.url) } else { BrowserBridge.abrirNaAtual(link.url) }
+                Task { try? await Task.sleep(for: .milliseconds(500)); await refreshTabs() }
+                return
+            }
+        }
         store.markOpened(link.id)
         let matches = liveMatches(link)
         if let t = matches.first(where: \.active) ?? matches.first {

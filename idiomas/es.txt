@@ -20,6 +20,27 @@ Aunque los ocultes, siguen guardados.
 Mostrar en la barra de menús
 Sin el icono, vuelve a abrir {app} para ver los ajustes.
 
+Favoritos de Safari
+Con las mismas carpetas. Lo que cambie en Safari cambia aquí.
+Usar los favoritos de Safari
+Conectar
+Desconectar
+Actualizar
+Aquí guarda Safari los favoritos. Haz clic en “%1” y {app} leerá solo la lista de favoritos.
+Usar
+No se pudieron leer los favoritos de Safari
+Los favoritos de Safari cambiaron
+Abrir carpetas al pasar el ratón
+La carpeta se abre al lado. Con un clic, se abre debajo.
+Al hacer clic en un favorito
+Ir a la pestaña ya abierta
+Abrir siempre una pestaña nueva
+Abrir en la pestaña actual
+No volver a preguntar
+En {acessoDisco}, haz clic en + y elige {app}.
+Haz clic en “{escolherPastas}” y elige la carpeta Safari. Si no aparece, pulsa ⇧⌘G y pega la ruta, ya copiada.
+Carpeta vacía
+
 Tus datos
 Sin telemetría. Todo queda en este Mac.
 Pestañas guardadas y ajustes

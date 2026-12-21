@@ -20,6 +20,27 @@ De förblir sparade även när de är gömda.
 Visa i menyraden
 Utan symbolen öppnar du {app} igen för att se inställningarna.
 
+Favoriter från Safari
+Med samma mappar. Det som ändras i Safari ändras också här.
+Använd favoriterna från Safari
+Anslut
+Koppla från
+Uppdatera
+Här sparar Safari favoriterna. Klicka på ”%1” så läser {app} bara listan med favoriter.
+Använd
+Det gick inte att läsa favoriterna från Safari
+Favoriterna i Safari har ändrats
+Öppna mappar när pekaren är över dem
+Mappen öppnas bredvid. Med ett klick öppnas den under.
+Vid klick på en favorit
+Gå till den öppna fliken
+Öppna alltid en ny flik
+Öppna i den aktuella fliken
+Fråga inte igen
+Klicka på + i {acessoDisco} och välj {app}.
+Klicka på ”{escolherPastas}” och välj mappen Safari. Om den inte syns trycker du på ⇧⌘G och klistrar in sökvägen, som redan är kopierad.
+Tom mapp
+
 Dina data
 Ingen telemetri. Allt stannar på den här datorn.
 Sparade flikar och inställningar

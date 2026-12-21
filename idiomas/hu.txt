@@ -20,6 +20,27 @@ Elrejtve is mentve maradnak.
 Megjelenítés a menüsorban
 Az ikon nélkül a beállításokhoz nyissa meg újra a(z) {app} appot.
 
+A Safari kedvencei
+Ugyanazokkal a mappákkal. Ami a Safariban változik, itt is változik.
+A Safari kedvenceinek használata
+Csatlakoztatás
+Leválasztás
+Frissítés
+A Safari itt tárolja a kedvenceket. Kattintson erre: „%1”, és a(z) {app} csak a kedvencek listáját olvassa be.
+Használat
+A Safari kedvencei nem olvashatók
+A Safari kedvencei megváltoztak
+Mappák megnyitása rámutatáskor
+A mappa oldalt nyílik meg. Kattintásra alatta nyílik meg.
+Kedvencre kattintáskor
+Ugrás a már megnyitott lapra
+Mindig új lap megnyitása
+Megnyitás az aktuális lapon
+Ne kérdezze újra
+Itt: {acessoDisco}, kattintson a + gombra, és válassza ezt: {app}.
+Kattintson erre: „{escolherPastas}”, és válassza a Safari mappát. Ha nem látható, nyomja meg a ⇧⌘G billentyűket, és illessze be a már kimásolt útvonalat.
+Üres mappa
+
 Az Ön adatai
 Nincs telemetria. Minden ezen a Macen marad.
 Mentett lapok és beállítások

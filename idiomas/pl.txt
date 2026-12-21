@@ -20,6 +20,27 @@ Ukryte pozostają zapisane.
 Pokazuj na pasku menu
 Bez ikony otwórz ponownie {app}, aby przejść do ustawień.
 
+Ulubione z Safari
+Z tymi samymi folderami. Zmiany w Safari pojawiają się też tutaj.
+Użyj ulubionych z Safari
+Połącz
+Rozłącz
+Uaktualnij
+Tutaj Safari przechowuje ulubione. Kliknij „%1”, a {app} odczyta tylko listę ulubionych.
+Użyj
+Nie udało się odczytać ulubionych z Safari
+Ulubione w Safari się zmieniły
+Otwieraj foldery po najechaniu myszą
+Folder otwiera się obok. Po kliknięciu otwiera się pod spodem.
+Po kliknięciu ulubionej strony
+Przejdź do już otwartej karty
+Zawsze otwieraj nową kartę
+Otwórz w bieżącej karcie
+Nie pytaj ponownie
+W sekcji {acessoDisco} kliknij + i wybierz {app}.
+Kliknij „{escolherPastas}” i wybierz folder Safari. Jeśli go nie widać, naciśnij ⇧⌘G i wklej skopiowaną już ścieżkę.
+Pusty folder
+
 Twoje dane
 Bez telemetrii. Wszystko zostaje na tym Macu.
 Zachowane karty i ustawienia

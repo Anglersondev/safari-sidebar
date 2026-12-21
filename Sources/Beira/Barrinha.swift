@@ -11,8 +11,8 @@ struct Barrinha: View {
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
     @Local private var alvo = false
-    @Local private var area = CGRect.zero
-    private var favoritos: [Link] { mostrarFavoritos ? store.pinned : [] }
+    @ObservedObject private var safari = FavoritosDoSafari.shared
+    private var favoritos: [ItemDePasta] { mostrarFavoritos ? store.favoritos : [] }
 
     private var abas: [LiveTab] { state.liveTabs.filter { $0.window == 1 } }
 
@@ -23,23 +23,23 @@ struct Barrinha: View {
             Self.cor(cs, escuro: 0x262626, claro: 0xDEDEDE)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 17) {
-                    if (store.favoritosFechados || favoritosComo == .lado) && !favoritos.isEmpty {
-                        MiniPasta(links: favoritos, lado: 26).help(T("Favoritos"))
-                            .frame(width: 38, height: 26).contentShape(Rectangle())
-                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
-                            .onTapGesture {
-                                if favoritosComo == .lado { FavoritosAoLado.shared.alternar(area) } else { withAnimation(Theme.spring) { store.alternarFavoritos() } }
-                            }
+                    // Muitos, ou recolhidos: uma pastinha só, para as abas continuarem à vista.
+                    if !favoritos.isEmpty && (store.favoritosFechados || favoritosComo == .lado || favoritos.count > 5) {
+                        PastaNaBarrinha(alvo: .favoritos, links: favoritos.compactMap(\.link), nome: T("Favoritos"))
                     } else {
-                        ForEach(favoritos) { l in
-                            icone(l.url, ativo: false).help(l.title).onTapGesture { state.activate(l) }
+                        ForEach(favoritos) { i in
+                            switch i {
+                            case .link(let l): icone(l.url, ativo: false).help(l.title).botao { state.activate(l) }
+                            case .pasta(let p):
+                                if let v = store.pasta(p) { PastaNaBarrinha(alvo: .pasta(p), links: store.itens(p).compactMap(\.link), nome: v.nome, vista: v) }
+                            }
                         }
                     }
                     if !favoritos.isEmpty && !abas.isEmpty {
                         Rectangle().fill(Self.cor(cs, escuro: 0x484848, claro: 0xD6D6D6)).frame(width: 20, height: 1)
                     }
                     ForEach(abas) { t in
-                        icone(t.url, ativo: t.active).help(t.title).onTapGesture { BrowserBridge.focus(t) }
+                        icone(t.url, ativo: t.active).help(t.title).botao { BrowserBridge.focus(t) }
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -85,6 +85,31 @@ struct Barrinha: View {
     }
 }
 
+extension View {
+    /// Botão de verdade: nas linhas, um `onTapGesture` perdia parte dos cliques quando a barra se redesenhava.
+    /// Desligado, o conteúdo fica solto (um campo de texto não pode viver dentro de um botão).
+    @ViewBuilder func botao(_ ligado: Bool = true, _ acao: @escaping () -> Void) -> some View {
+        if ligado { Button(action: acao) { contentShape(Rectangle()) }.buttonStyle(.plain) } else { self }
+    }
+}
+
+/// Clicar abre a lista ao lado da barrinha.
+private struct PastaNaBarrinha: View {
+    let alvo: AlvoAoLado
+    let links: [Link]
+    let nome: String
+    var vista: PastaVista?
+    @Local private var area = CGRect.zero
+
+    var body: some View {
+        MiniPasta(links: links, lado: 26, vista: vista).help(nome)
+            .frame(width: 38, height: 26)
+            .botao { FavoritosAoLado.shared.alternar(alvo, area) }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
+            .accessibilityElement().accessibilityLabel(nome).accessibilityAddTraits(.isButton)
+    }
+}
+
 /// Conteúdo da barra lateral: a barra inteira ou a barrinha, com troca suave por opacidade.
 /// A barra inteira tem largura fixa para não se espremer enquanto o painel abre.
 struct RaizDaBarra: View {
@@ -101,8 +126,11 @@ struct RaizDaBarra: View {
                     .opacity(state.mini ? 0 : 1)
                     .allowsHitTesting(!state.mini)
             }
-            if state.mini {
-                Barrinha().frame(width: state.larguraMini).frame(maxHeight: .infinity).transition(.opacity)
+            // Sempre montada, só troca a opacidade: saindo da tela com transição, um vaivém rápido do mouse
+            // podia deixar a barrinha presa por cima da barra aberta.
+            if Prefs.placement == .attached {
+                Barrinha().frame(width: state.larguraMini).frame(maxHeight: .infinity)
+                    .opacity(state.mini ? 1 : 0).allowsHitTesting(state.mini).accessibilityHidden(!state.mini)
                     .contextMenu {
                         Picker(T("Barra lateral"), selection: Binding(get: { Prefs.modoBarra }, set: {
                             Prefs.modoBarra = $0

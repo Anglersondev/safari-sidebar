@@ -20,6 +20,27 @@ I skriveni ostaju spremljeni.
 Prikaži u traci s izbornicima
 Bez ikone ponovno otvorite {app} da biste vidjeli postavke.
 
+Favoriti iz Safarija
+S istim mapama. Što se promijeni u Safariju, mijenja se i ovdje.
+Koristi favorite iz Safarija
+Poveži
+Odspoji
+Ažuriraj
+Ovdje Safari čuva favorite. Kliknite „%1” i {app} će pročitati samo popis favorita.
+Koristi
+Favoriti iz Safarija nisu se mogli pročitati
+Favoriti u Safariju su se promijenili
+Otvaraj mape prelaskom miša
+Mapa se otvara sa strane. Klikom se otvara ispod.
+Kad se klikne favorit
+Idi na već otvorenu karticu
+Uvijek otvori novu karticu
+Otvori u trenutačnoj kartici
+Ne pitaj ponovno
+U odjeljku {acessoDisco} kliknite + i odaberite {app}.
+Kliknite „{escolherPastas}” i odaberite mapu Safari. Ako se ne vidi, pritisnite ⇧⌘G i zalijepite već kopiranu putanju.
+Prazna mapa
+
 Vaši podaci
 Bez telemetrije. Sve ostaje na ovom Macu.
 Spremljene kartice i postavke

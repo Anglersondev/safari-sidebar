@@ -20,6 +20,27 @@ Ook als ze verborgen zijn, blijven ze bewaard.
 Toon in menubalk
 Open {app} zonder het symbool opnieuw om de instellingen te zien.
 
+Favorieten van Safari
+Met dezelfde mappen. Wat in Safari verandert, verandert ook hier.
+Gebruik de favorieten van Safari
+Verbind
+Verbreek
+Werk bij
+Hier bewaart Safari de favorieten. Klik op ‘%1’ en {app} leest alleen de lijst met favorieten.
+Gebruik
+Kon de favorieten van Safari niet lezen
+De favorieten van Safari zijn gewijzigd
+Open mappen bij aanwijzen
+De map gaat ernaast open. Met een klik gaat de map eronder open.
+Bij klikken op een favoriet
+Ga naar het al geopende tabblad
+Open altijd een nieuw tabblad
+Open in het huidige tabblad
+Vraag dit niet meer
+Klik in {acessoDisco} op + en kies {app}.
+Klik op ‘{escolherPastas}’ en kies de map Safari. Zie je de map niet, druk dan op ⇧⌘G en plak het pad, dat al is gekopieerd.
+Lege map
+
 Je gegevens
 Geen telemetrie. Alles blijft op deze Mac.
 Bewaarde tabbladen en instellingen

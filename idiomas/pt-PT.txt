@@ -20,6 +20,27 @@ Ocultos, continuam guardados.
 Mostrar na barra de menus
 Sem o ícone, volte a abrir o {app} para ver as definições.
 
+Favoritos do Safari
+Com as mesmas pastas. O que mudar no Safari muda aqui.
+Usar os favoritos do Safari
+Ligar
+Desligar
+Atualizar
+É aqui que o Safari guarda os favoritos. Clique em “%1” e o {app} lê apenas a lista de favoritos.
+Usar
+Não foi possível ler os favoritos do Safari
+Os favoritos do Safari mudaram
+Abrir pastas ao passar o rato
+A pasta abre ao lado. Com um clique, abre por baixo.
+Ao clicar num favorito
+Ir para o separador já aberto
+Abrir sempre um novo separador
+Abrir no separador atual
+Não voltar a perguntar
+Em {acessoDisco}, clique em + e escolha o {app}.
+Clique em “{escolherPastas}” e escolha a pasta Safari. Se não aparecer, prima ⇧⌘G e cole o caminho, já copiado.
+Pasta vazia
+
 Os seus dados
 Sem telemetria. Tudo fica neste Mac.
 Separadores guardados e definições

@@ -20,6 +20,27 @@ Kätkettyinäkin ne pysyvät tallessa.
 Näytä valikkorivillä
 Ilman kuvaketta pääset asetuksiin avaamalla sovelluksen {app} uudelleen.
 
+Safarin suosikit
+Samoilla kansioilla. Safarissa tehdyt muutokset näkyvät myös täällä.
+Käytä Safarin suosikkeja
+Yhdistä
+Katkaise yhteys
+Päivitä
+Safari säilyttää suosikit täällä. Klikkaa ”%1”, niin {app} lukee vain suosikkiluettelon.
+Käytä
+Safarin suosikkeja ei voitu lukea
+Safarin suosikit ovat muuttuneet
+Avaa kansiot osoittamalla
+Kansio avautuu viereen. Klikkaamalla se avautuu alle.
+Kun suosikkia klikataan
+Siirry jo avoimeen välilehteen
+Avaa aina uusi välilehti
+Avaa nykyisessä välilehdessä
+Älä kysy uudelleen
+Klikkaa kohdassa {acessoDisco} + ja valitse {app}.
+Klikkaa ”{escolherPastas}” ja valitse Safari-kansio. Jos sitä ei näy, paina ⇧⌘G ja sijoita valmiiksi kopioitu polku.
+Tyhjä kansio
+
 Omat tiedot
 Ei telemetriaa. Kaikki pysyy tällä Macilla.
 Tallennetut välilehdet ja asetukset

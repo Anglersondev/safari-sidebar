@@ -20,6 +20,27 @@ When hidden, they stay saved.
 Show in the menu bar
 Without the icon, open {app} again to get to the settings.
 
+Safari favorites
+With the same folders. Whatever changes in Safari changes here.
+Use your Safari favorites
+Connect
+Disconnect
+Update
+This is where Safari keeps your favorites. Click “%1” and {app} will read only the list of favorites.
+Use
+Couldn’t read your Safari favorites
+Your Safari favorites changed
+Open folders on hover
+The folder opens to the side. Click it to open it underneath.
+When clicking a favorite
+Go to the tab if it’s open
+Always open a new tab
+Open in the current tab
+Don’t ask again
+In {acessoDisco}, click + and choose {app}.
+Click “{escolherPastas}” and choose the Safari folder. If you don’t see it, press ⇧⌘G and paste the path, already copied.
+Empty folder
+
 Your data
 No telemetry. Everything stays on this Mac.
 Saved tabs and settings

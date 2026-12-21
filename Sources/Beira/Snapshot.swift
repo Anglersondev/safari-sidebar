@@ -26,7 +26,6 @@ enum Snapshot {
             LiveTab(browser: .safari, window: 1, index: 2, title: "Google", url: "https://www.google.com/search?q=zen", active: false),
             LiveTab(browser: .safari, window: 1, index: 3, title: "YouTube", url: "https://www.youtube.com", active: false),
         ]
-        Prefs.liveTabs = true
         BrowserBridge.lastBrowser = .safari; BrowserBridge.snapshotMode = true
         for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             NSApp.appearance = NSAppearance(named: appearance)
@@ -46,6 +45,10 @@ enum Snapshot {
             render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
                    size: NSSize(width: 248, height: 600), to: "\(dir)/favoritos-\(nome).png", appearance: aparencia)
         }
+        func painel(_ alvo: AlvoAoLado, _ nome: String, _ aparencia: NSAppearance.Name, _ altura: CGFloat = 250) {
+            render(PainelAoLado(alvo: alvo).environmentObject(AppState.shared).environmentObject(store),
+                   size: NSSize(width: 280, height: altura), to: "\(dir)/favoritos-\(nome).png", appearance: aparencia)
+        }
         // Ajustes só nesta execução, sem gravar: várias cópias podem estar gerando telas ao mesmo tempo.
         func com(_ ajustes: [String: Any], _ telas: () -> Void) {
             let d = UserDefaults.standard, args = d.volatileDomain(forName: UserDefaults.argumentDomain)
@@ -58,12 +61,33 @@ enum Snapshot {
             pasta("lista"); pasta("lista-light", .aqua)
             com(["favoritosComo": "lado"]) { pasta("lado") }
             for (nome, aparencia) in [("painel", NSAppearance.Name.darkAqua), ("painel-light", .aqua)] {
-                render(PainelFavoritos().environmentObject(AppState.shared).environmentObject(store),
-                       size: NSSize(width: 280, height: 210), to: "\(dir)/favoritos-\(nome).png", appearance: aparencia)
+                painel(.favoritos, nome, aparencia)
             }
             for n in 1...8 { store.favoritar(title: "Site \(n)", url: "https://s\(n).example") }
             pasta("lista-cheia")
         }
+        store.library = biblioteca
+        // Favoritos do Safari, com pastas: uma colorida, uma aberta e uma com ícone.
+        let site = { (t: String, u: String) in ItemDoSafari(id: UUID().uuidString, titulo: t, url: u) }
+        FavoritosDoSafari.shared.exemplo([
+            site("YouTube", "https://www.youtube.com"),
+            ItemDoSafari(id: "trabalho", titulo: "Trabalho", filhos: [site("GitHub", "https://github.com"), site("Figma", "https://www.figma.com"), site("Gmail", "https://mail.google.com")]),
+            ItemDoSafari(id: "estudo", titulo: "Estudo", filhos: [site("Wikipedia", "https://www.wikipedia.org"), site("Khan Academy", "https://www.khanacademy.org")]),
+            ItemDoSafari(id: "viagem", titulo: "Viagem", filhos: [site("Booking", "https://www.booking.com")]),
+        ])
+        store.enfeitar(.safari("trabalho")) { $0.cor = "#5E8BFF"; $0.aberta = true }
+        store.enfeitar(.safari("viagem")) { $0.simbolo = "✈️" }
+        for (como, nome) in [("icones", "safari"), ("lista", "safari-lista"), ("lado", "safari-lado")] {
+            com(["favoritosComo": como, "favoritosDoSafari": true]) { pasta(nome); pasta(nome + "-light", .aqua) }
+        }
+        com(["favoritosDoSafari": true]) {
+            painel(.favoritos, "painel-safari", .darkAqua, 330); painel(.pasta(.safari("trabalho")), "painel-pasta", .darkAqua, 170); painel(.pasta(.safari("trabalho")), "painel-pasta-light", .aqua, 170)
+            for (n, a) in [("dark", NSAppearance.Name.darkAqua), ("light", .aqua)] {
+                render(Barrinha().environmentObject(AppState.shared).environmentObject(store),
+                       size: NSSize(width: 53, height: 420), to: "\(dir)/favoritos-barrinha-safari-\(n).png", appearance: a)
+            }
+        }
+        FavoritosDoSafari.shared.exemplo([])
         store.library = biblioteca
         for u in ["youtube.com", "github.com", "apple.com", "wikipedia.org", "figma.com", "openai.com"] { store.favoritar(title: u, url: "https://www." + u) }
         pasta("varios")

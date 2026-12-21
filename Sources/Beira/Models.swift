@@ -4,6 +4,14 @@ struct Library: Codable, Equatable {
     var version = 1
     var spaces: [Space] = [Space(name: T("Pessoal"), colorHex: "#9D7BFF", symbol: "😴")]
     var activeSpaceID: UUID?
+    /// Cor, ícone e aberta/fechada das pastas que vêm do Safari.
+    var pastasDoSafari: [String: Enfeite]?
+}
+
+struct Enfeite: Codable, Equatable {
+    var cor: String?
+    var simbolo: String?
+    var aberta: Bool?
 }
 
 struct Space: Codable, Identifiable, Equatable {
@@ -25,6 +33,8 @@ struct Folder: Codable, Identifiable, Equatable {
     var parentID: UUID?
     var order: Int = 0
     var collapsed = false
+    var colorHex: String?
+    var symbol: String?
 }
 
 struct Link: Codable, Identifiable, Equatable {

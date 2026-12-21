@@ -26,6 +26,7 @@ for f in sorted(os.listdir(A)):
             # A mesma permissão mudou de nome: até o macOS 26, do 27.0 ao 27.2 e do 27.3 em diante.
             "dispositivo": tab(avi, c, d).get("window.title.accessibility"), "protecao": pr.get("ACCESSIBILITY"),
             "sempre": pr.get("ACCESSIBILITY_DESTINATION_ALLOWED"), "perguntar": pr.get("ACCESSIBILITY_DESTINATION_ASK"), "escolherApps": pr.get("ACCESSIBILITY_ADD_CHOOSE_APPS"),
+            "acessoDisco": pr.get("ALL_FILES"), "escolherPastas": pr.get("FDA_ASK_CHOOSE_FOLDERS"),
             "permitir": tab(tcc, c, d).get("REQUEST_ACCESS_ALLOW"), "abrirAjustes": tab(seg, c, d).get("933.title")}
     # Alguns textos vêm com variação por aparelho: vale a do Mac.
     r[c] = {k: v["NSStringDeviceSpecificRuleType"]["mac"] if isinstance(v, dict) else v for k, v in r[c].items()}

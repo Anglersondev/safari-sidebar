@@ -20,6 +20,27 @@ Masqués, ils restent enregistrés.
 Afficher dans la barre des menus
 Sans l’icône, rouvrez {app} pour accéder aux réglages.
 
+Favoris de Safari
+Avec les mêmes dossiers. Ce qui change dans Safari change ici.
+Utiliser les favoris de Safari
+Connecter
+Déconnecter
+Actualiser
+C’est ici que Safari conserve les favoris. Cliquez sur « %1 » et {app} ne lira que la liste des favoris.
+Utiliser
+Impossible de lire les favoris de Safari
+Les favoris de Safari ont changé
+Ouvrir les dossiers au survol
+Le dossier s’ouvre à côté. D’un clic, il s’ouvre en dessous.
+Au clic sur un favori
+Aller à l’onglet déjà ouvert
+Toujours ouvrir un nouvel onglet
+Ouvrir dans l’onglet actuel
+Ne plus demander
+Dans {acessoDisco}, cliquez sur + et choisissez {app}.
+Cliquez sur « {escolherPastas} » et choisissez le dossier Safari. S’il n’apparaît pas, appuyez sur ⇧⌘G et collez le chemin, déjà copié.
+Dossier vide
+
 Vos données
 Aucune télémétrie. Tout reste sur ce Mac.
 Onglets enregistrés et réglages
