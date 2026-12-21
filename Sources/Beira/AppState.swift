@@ -152,6 +152,8 @@ final class AppState: ObservableObject {
     @Published var showMemoria = false
     /// O que está aberto ao lado da barra (ou da barrinha): os favoritos ou uma pasta.
     @Published var aoLado: AlvoAoLado?
+    /// As subpastas abertas ao lado dela, uma dentro da outra.
+    @Published var aoLadoDentro: [AlvoAoLado] = []
     /// Algo salvo ou favorito está sendo arrastado.
     @Published var arrastando = false
     private var arrastado: (url: String, item: Solto)?

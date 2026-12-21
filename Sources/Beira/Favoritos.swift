@@ -140,7 +140,7 @@ struct ConteudoDosFavoritos: View {
     let itens: [ItemDePasta]
     let grade: Bool
     let maximo: CGFloat
-    var noPainel = false
+    var lista = FavoritosAoLado.shared
     var aoAbrir: () -> Void = {}
     var body: some View {
         let linha = Theme.rowHeight - 4, links = grade ? itens.compactMap(\.link) : [], resto = grade ? itens.filter { $0.link == nil } : itens
@@ -149,7 +149,7 @@ struct ConteudoDosFavoritos: View {
             if !itens.isEmpty {
                 Rolavel(maximo: maximo, estimativa: CGFloat((links.count + 2) / 3) * 50 + CGFloat(resto.count) * (linha + 2)) {
                     if !links.isEmpty { FavoritesGrid(links: links).padding(.bottom, resto.isEmpty ? 0 : 4) }
-                    ListaDeItens(itens: resto, altura: linha, noPainel: noPainel, aoAbrir: aoAbrir)
+                    ListaDeItens(itens: resto, altura: linha, lista: lista, aoAbrir: aoAbrir)
                 }
             }
         }
@@ -191,6 +191,8 @@ struct PainelAoLado: View {
     @ObservedObject private var safari = FavoritosDoSafari.shared
     @AppStorage("destaque") private var destaque = ""
     let alvo: AlvoAoLado
+    var dono = FavoritosAoLado.shared
+    nonisolated static let espaco = "listaAoLado"
 
     var body: some View {
         if case .icone(let e) = alvo { PainelDeIcone(alvo: e) } else { lista }
@@ -202,7 +204,7 @@ struct PainelAoLado: View {
             case .icone: EmptyView()
             case .favoritos:
                 titulo(T("Favoritos")) { EstrelaFavoritos(cor: Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)) }
-                ConteudoDosFavoritos(itens: store.favoritos, grade: false, maximo: 460, noPainel: true) { FavoritosAoLado.shared.fechar() }
+                ConteudoDosFavoritos(itens: store.favoritos, grade: false, maximo: 460, lista: dono.filho) { FavoritosAoLado.shared.fechar() }
             case .pasta(let ref):
                 if let v = store.pasta(ref) {
                     let itens = store.itens(ref)
@@ -211,13 +213,13 @@ struct PainelAoLado: View {
                         Text(T("Pasta vazia")).font(.system(size: 12)).foregroundStyle(.secondary).padding(.horizontal, 9).padding(.bottom, 6)
                     } else {
                         Rolavel(maximo: 460, estimativa: CGFloat(itens.count) * (Theme.rowHeight - 2)) {
-                            ListaDeItens(itens: itens, altura: Theme.rowHeight - 4, noPainel: true) { FavoritosAoLado.shared.fechar() }
+                            ListaDeItens(itens: itens, altura: Theme.rowHeight - 4, lista: dono.filho) { FavoritosAoLado.shared.fechar() }
                         }
                     }
                 }
             }
         }
-        .padding(8).frame(width: 280)
+        .padding(8).frame(width: 280).coordinateSpace(name: Self.espaco)
         .dropDestination(for: Solto.self) { itens, _ in alvo == .favoritos && state.favoritar(itens) }
     }
 
@@ -227,7 +229,7 @@ struct PainelAoLado: View {
             Text(nome).font(.barra(13.5, .semibold)).lineLimit(1)
             Spacer(minLength: 0)
             if case .pasta(let ref) = alvo {
-                IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(.pasta(ref)), FavoritosAoLado.shared.area) }
+                IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { dono.alternar(.icone(.pasta(ref)), dono.area) }
             }
             if alvo == .favoritos { IconButton("plus", size: 11, help: T("Adicionar aos favoritos")) { state.favoritarAtual() } }
         }
@@ -237,10 +239,14 @@ struct PainelAoLado: View {
 
 /// Abre e fecha a lista ao lado da barra ou da barrinha. É um `NSPopover` só para as duas, que decide
 /// aqui o que o fecha: clique fora, Esc, abrir um site, a barra recolher, outro clique ou, aberto só de
-/// passar o mouse, o mouse sair.
+/// passar o mouse, o mouse sair. Uma subpasta abre ao lado da lista em que está, no `filho`, e assim por diante.
 @MainActor
 final class FavoritosAoLado: NSObject, NSPopoverDelegate {
-    static let shared = FavoritosAoLado()
+    static let shared = FavoritosAoLado(pai: nil)
+    private(set) weak var pai: FavoritosAoLado?
+    private(set) lazy var filho = FavoritosAoLado(pai: self)
+    private init(pai: FavoritosAoLado?) { self.pai = pai }
+
     private var pop: NSPopover?
     private var alvo: AlvoAoLado?
     private var monitores: [Any] = []
@@ -250,14 +256,24 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
     /// Onde a lista de agora está presa, para trocá-la por outra no mesmo lugar.
     private(set) var area = CGRect.zero
     var janela: NSWindow? { pop?.contentViewController?.view.window }
+    /// A lista aberta mais para o lado. (Só olha o `filho` de quem está aberto, para não criar um atrás do outro.)
+    var ultima: FavoritosAoLado { pop != nil && filho.pop != nil ? filho.ultima : self }
+    var editando: Bool { pop != nil && (alvo?.editando == true || filho.editando) }
+    private static var escEm: TimeInterval = 0
 
     /// Clique. `area`: a linha (ou o ícone da barrinha), medida a partir do alto da barra.
     func alternar(_ a: AlvoAoLado, _ area: CGRect) {
         espera?.cancel(); espera = nil
         if pop != nil, alvo == a {
             // Já aberto pelo mouse: o clique só o deixa fixo.
-            if vigia != nil { vigia?.invalidate(); vigia = nil } else { fechar() }
+            if vigia != nil { fixar() } else { fechar() }
         } else { abrir(a, area, peloMouse: false) }
+    }
+
+    /// Quem clica quer a lista parada, e também as de antes dela.
+    private func fixar() {
+        vigia?.invalidate(); vigia = nil
+        pai?.fixar()
     }
 
     /// Mouse entrou ou saiu de uma linha. Abre depois de um instante; quem fecha é o `vigia`.
@@ -277,9 +293,9 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
     private func abrir(_ a: AlvoAoLado, _ area: CGRect, peloMouse: Bool) {
         let trocando = pop != nil
         if trocando { pop?.animates = false; fechar() }
-        guard let v = SidebarController.shared.vista else { return }
+        guard let v = pai == nil ? SidebarController.shared.vista : pai?.pop?.contentViewController?.view else { return }
         let state = AppState.shared
-        let host = NSHostingController(rootView: PainelAoLado(alvo: a).environmentObject(state.store).environmentObject(state)
+        let host = NSHostingController(rootView: PainelAoLado(alvo: a, dono: self).environmentObject(state.store).environmentObject(state)
             .environment(\.layoutDirection, Idioma.direcao))
         host.sizingOptions = .preferredContentSize
         let p = NSPopover()
@@ -290,8 +306,8 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
         let r = v.isFlipped ? area : NSRect(x: area.minX, y: v.bounds.height - area.maxY, width: area.width, height: area.height)
         p.show(relativeTo: r, of: v, preferredEdge: Prefs.side == .left ? .maxX : .minX)
         pop = p; alvo = a; self.area = area
-        state.aoLado = a
-        if peloMouse, let w = v.window { vigiar(w.convertToScreen(v.convert(r, to: nil))) }
+        if pai == nil { state.aoLado = a } else { state.aoLadoDentro.append(a) }
+        if !peloMouse { fixar() } else if let w = v.window { vigiar(w.convertToScreen(v.convert(r, to: nil))) }
         // Clique fora ou Esc fecha. O clique na própria linha fica com ela, senão fecharia e abriria de novo.
         monitores = [
             NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
@@ -301,7 +317,8 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
                 MainActor.assumeIsolated {
                     guard let self else { return }
                     if e.type == .keyDown {
-                        if e.keyCode == 53 && AppState.shared.editingID == nil { self.fechar() }
+                        // Esc fecha uma lista por vez, da última para a primeira.
+                        if e.keyCode == 53, AppState.shared.editingID == nil, self.filho.pop == nil, Self.escEm != e.timestamp { Self.escEm = e.timestamp; self.fechar() }
                     } else if e.window === v?.window {
                         if let v, !r.contains(v.convert(e.locationInWindow, from: nil)) { self.fechar() }
                     } else if let w = e.window, !self.dentro(w) { self.fechar() }
@@ -339,9 +356,11 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
     func fechar() {
         espera?.cancel(); espera = nil
         guard let p = pop else { return }
+        let temFilho = filho.pop != nil
         // Solta já: o aviso de fechado chega depois da animação, quando outra lista pode estar aberta.
         limpar()
-        p.performClose(nil)
+        // Com outra lista presa nela, o macOS recusaria o pedido comum.
+        if temFilho { p.close() } else { p.performClose(nil) }
     }
 
     func popoverDidClose(_ n: Notification) {
@@ -351,8 +370,10 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
     private func limpar() {
         vigia?.invalidate(); vigia = nil
         monitores.forEach(NSEvent.removeMonitor); monitores = []
-        pop = nil; alvo = nil
-        AppState.shared.aoLado = nil
+        pop = nil
+        if filho.pop != nil { filho.fechar() }
+        if pai == nil { AppState.shared.aoLado = nil } else { AppState.shared.aoLadoDentro.removeAll { $0 == alvo } }
+        alvo = nil
     }
 }
 

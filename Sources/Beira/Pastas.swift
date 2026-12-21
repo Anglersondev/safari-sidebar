@@ -196,8 +196,8 @@ struct NoDePasta: View {
     @AppStorage("pastaAoClicar") private var aoClicar = PastaAoClicar.lado
     let ref: PastaRef
     var altura = Theme.rowHeight
-    /// Já dentro da lista ao lado: ali as pastas só abrem embaixo.
-    var noPainel = false
+    /// Quem mostra esta pasta ao lado: a barra ou, numa subpasta, a lista em que ela está.
+    var lista = FavoritosAoLado.shared
     var aoAbrir: () -> Void = {}
     @Local private var targeted = false
     @Local private var area = CGRect.zero
@@ -208,7 +208,7 @@ struct NoDePasta: View {
                 linha(v)
                 if v.aberta {
                     VStack(alignment: .leading, spacing: 2) {
-                        ListaDeItens(itens: store.itens(ref), altura: altura, noPainel: noPainel, aoAbrir: aoAbrir)
+                        ListaDeItens(itens: store.itens(ref), altura: altura, lista: lista, aoAbrir: aoAbrir)
                     }
                     .padding(.leading, 14)
                     .transition(.opacity.combined(with: .offset(y: -6)))
@@ -220,8 +220,8 @@ struct NoDePasta: View {
     private var minha: UUID? { if case .minha(let id) = ref { id } else { nil } }
 
     private func linha(_ v: PastaVista) -> some View {
-        // Dentro da lista que já está ao lado, ou com a pasta aberta embaixo, o clique só abre e fecha ali.
-        let embaixo = noPainel || aoClicar == .baixo || v.aberta
+        // Com a pasta aberta embaixo, o clique só a recolhe.
+        let embaixo = aoClicar == .baixo || v.aberta, aoLado = lista.pai == nil ? state.aoLado == .pasta(ref) : state.aoLadoDentro.contains(.pasta(ref))
         return HStack(spacing: 10) {
             IconeDePasta(vista: v).frame(width: 20)
             if let id = minha, state.editingID == id {
@@ -233,7 +233,7 @@ struct NoDePasta: View {
         }
         .miolo(altura)
         .pegavel(minha == nil || state.editingID != minha, item: { state.arrasto(.pasta(ref)) }) {
-            if embaixo { abrirEmbaixo(!v.aberta) } else { FavoritosAoLado.shared.alternar(.pasta(ref), area) }
+            if embaixo { abrirEmbaixo(!v.aberta) } else { lista.alternar(.pasta(ref), area) }
         }
         .overlay(alignment: .trailing) {
             Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
@@ -242,13 +242,14 @@ struct NoDePasta: View {
                 .botao { abrirEmbaixo(!v.aberta) }
                 .help(T("Abrir embaixo"))
         }
-        .surfaceRow(targeted: targeted || state.aoLado == .pasta(ref), height: altura, margem: 0)
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
-        .onHover { if !noPainel && (aoPassar || !$0) { FavoritosAoLado.shared.mouse($0 && !v.aberta, .pasta(ref), area) } }
+        .surfaceRow(targeted: targeted || aoLado, height: altura, margem: 0)
+        // Na lista ao lado, a janela tem uma folga em volta que não conta.
+        .onGeometryChange(for: CGRect.self) { [naBarra = lista.pai == nil] in $0.frame(in: naBarra ? .global : .named(PainelAoLado.espaco)) } action: { area = $0 }
+        .onHover { if aoPassar || !$0 { lista.mouse($0 && !v.aberta, .pasta(ref), area) } }
         .dropDestination(for: Solto.self) { itens, _ in soltar(itens) } isTargeted: { targeted = $0 && minha != nil }
         .contextMenu {
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }
-            MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: noPainel ? FavoritosAoLado.shared.area : area) { c in store.enfeitar(ref) { $0.cor = c } }
+            MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: lista.pai == nil ? area : FavoritosAoLado.shared.area) { c in store.enfeitar(ref) { $0.cor = c } }
             if let id = minha {
                 Button(T("Renomear")) { state.editingID = id }
                 Button(T("Nova subpasta")) { let f = store.addFolder(name: T("Nova pasta"), parent: id); state.editingID = f.id }
@@ -264,7 +265,7 @@ struct NoDePasta: View {
     }
 
     private func abrirEmbaixo(_ sim: Bool) {
-        if !noPainel { FavoritosAoLado.shared.fechar() }
+        lista.fechar()
         withAnimation(Theme.spring) { store.enfeitar(ref) { $0.aberta = sim } }
     }
 
@@ -289,7 +290,7 @@ struct NoDePasta: View {
 struct ListaDeItens: View {
     let itens: [ItemDePasta]
     var altura = Theme.rowHeight
-    var noPainel = false
+    var lista = FavoritosAoLado.shared
     var aoAbrir: () -> Void = {}
 
     var body: some View {
@@ -297,7 +298,7 @@ struct ListaDeItens: View {
             switch i {
             case .link(let l):
                 if l.pinned { FavoriteRow(link: l, altura: altura, aoAbrir: aoAbrir) } else { LinkRow(link: l, altura: altura, aoAbrir: aoAbrir) }
-            case .pasta(let p): NoDePasta(ref: p, altura: altura, noPainel: noPainel, aoAbrir: aoAbrir)
+            case .pasta(let p): NoDePasta(ref: p, altura: altura, lista: lista, aoAbrir: aoAbrir)
             }
         }
     }

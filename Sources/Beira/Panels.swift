@@ -911,7 +911,7 @@ final class SidebarController {
         let zone = panel.frame.insetBy(dx: grudada ? -14 : -36, dy: grudada ? -14 : -36)
         let dentro = NSMouseInRect(p, zone, false)
         if dentro { peloAtalho = false }
-        if dentro || peloAtalho || sobreJanelaNossa(p) || state.editingID != nil || state.aoLado?.editando == true || (NSColorPanel.sharedColorPanelExists && NSColorPanel.shared.isVisible) || NSApp.modalWindow != nil || hasOpenMenu {
+        if dentro || peloAtalho || sobreJanelaNossa(p) || state.editingID != nil || FavoritosAoLado.shared.editando || (NSColorPanel.sharedColorPanelExists && NSColorPanel.shared.isVisible) || NSApp.modalWindow != nil || hasOpenMenu {
             hideWork?.cancel(); hideWork = nil
         } else if hideWork == nil {
             let work = DispatchWorkItem { [weak self] in
@@ -953,7 +953,7 @@ final class SidebarController {
 
     /// Edição inline precisa da sua janela como janela-chave: a barra ou a lista aberta ao lado dela.
     func focusForTyping() {
-        (FavoritosAoLado.shared.janela ?? panel)?.makeKey()
+        (FavoritosAoLado.shared.ultima.janela ?? panel)?.makeKey()
     }
 
     /// Onde encostar o mouse para a barra voltar: a borda da janela e, com as abas verticais
