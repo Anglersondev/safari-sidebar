@@ -248,9 +248,12 @@ final class SidebarController {
 
     /// A barrinha cobre a faixa do Safari: começa embaixo da barra de ferramentas e para um pouco
     /// antes do fim da janela, onde a faixa do Safari (da mesma cor) contorna o canto arredondado.
+    /// Deixa livre a borda direita da faixa (a linha do Safari), para dar para arrastar e alargar as abas.
+    static let bordaLivre: CGFloat = 3
     static func barrinha(janela win: NSRect, faixa: CGFloat, barra: CGFloat) -> NSRect {
         let baixo: CGFloat = 12
-        return NSRect(x: win.minX, y: win.minY + baixo, width: faixa, height: max(200, win.height - barra - baixo))
+        return NSRect(x: win.minX, y: win.minY + baixo, width: max(20, faixa - bordaLivre),
+                      height: max(200, win.height - barra - baixo))
     }
 
     private func attachedFrame(to win: NSRect) -> NSRect {
@@ -270,7 +273,9 @@ final class SidebarController {
 
     /// Mede a janela do navegador em segundo plano, no máximo uma vez por segundo.
     private func pedirMedida() {
-        guard !medindo, Date().timeIntervalSince(medidaEm) > 0.9, Acesso.permitido,
+        // Enquanto o botão do mouse está apertado (arrastando a borda das abas), mede bem mais vezes.
+        let intervalo = NSEvent.pressedMouseButtons != 0 ? 0.12 : 0.9
+        guard !medindo, Date().timeIntervalSince(medidaEm) > intervalo, Acesso.permitido,
               let pid = BrowserBridge.preferred?.app?.processIdentifier else { return }
         medindo = true
         DispatchQueue.global(qos: .utility).async {

@@ -28,9 +28,7 @@ struct Barrinha: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 14).padding(.bottom, 24)
             }
-            .padding(.trailing, 1)
-            // A linha que separa a faixa da página, igual à do Safari.
-            Rectangle().fill(Self.cor(cs, escuro: 0x484848, claro: 0xD6D6D6)).frame(width: 1)
+            // A linha que separa a faixa da página é a do próprio Safari, deixada à vista.
         }
     }
 

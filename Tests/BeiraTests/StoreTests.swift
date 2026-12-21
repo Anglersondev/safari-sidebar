@@ -144,7 +144,7 @@ struct MemoriaTests {
     @Test @MainActor func barrinhaNoLugarDaFaixa() {
         let janela = NSRect(x: 0, y: 0, width: 2560, height: 1409)
         let f = SidebarController.barrinha(janela: janela, faixa: 53, barra: 52)
-        #expect(f.minX == 0 && f.width == 53)
+        #expect(f.minX == 0 && f.width == 53 - SidebarController.bordaLivre)
         #expect(f.maxY == 1409 - 52 && f.minY > 0)
     }
 
