@@ -102,4 +102,11 @@ struct MemoriaTests {
         #expect(s.parked.count == 1)                               // salva não vira "suspensa"
         #expect(s.active.links.first?.scrollY == 50)
     }
+
+    @Test func configAntigaMantemRegras() throws {
+        let antiga = #"{"padrao":600,"excecoes":["a.com"],"intensivos":[],"sites":{"g1.globo.com":{"tempo":60,"pausa":false}},"abas":{},"alvoAba":[]}"#
+        let c = try JSONDecoder().decode(MemoriaConfig.self, from: Data(antiga.utf8))
+        #expect(c.padrao == 600 && c.sites["g1.globo.com"]?.tempo == 60)
+        #expect(c.protegerMidia && c.protegerEdicao && c.limpeza)
+    }
 }

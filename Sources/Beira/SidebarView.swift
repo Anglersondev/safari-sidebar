@@ -119,6 +119,13 @@ struct SidebarView: View {
                         Text("Nunca").tag(0)
                         ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
                     }
+                    Toggle("Economia sem suspender", isOn: Binding(
+                        get: { MemoriaLeve.shared.config.limpeza }, set: { MemoriaLeve.shared.config.limpeza = $0 }))
+                    Toggle("Proteger mídia tocando", isOn: Binding(
+                        get: { MemoriaLeve.shared.config.protegerMidia }, set: { MemoriaLeve.shared.config.protegerMidia = $0 }))
+                    Toggle("Proteger formulários", isOn: Binding(
+                        get: { MemoriaLeve.shared.config.protegerEdicao }, set: { MemoriaLeve.shared.config.protegerEdicao = $0 }))
+                    Divider()
                     Button("Opções da aba atual  \(HotKeys.memoriaPainel.label)") { MemoriaPanelController.shared.show() }
                     Button("Suspender abas salvas abertas") { state.suspendAllSaved() }
                     Divider()

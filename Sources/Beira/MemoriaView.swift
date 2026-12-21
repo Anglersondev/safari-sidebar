@@ -107,8 +107,9 @@ struct MemoriaCompacta: View {
             linha("Economia sem suspender") {
                 Picker("", selection: regras.nivel) {
                     Text("Baixo").tag(0); Text("Médio").tag(1); Text("Alto").tag(2)
-                }.pickerStyle(.segmented).labelsHidden()
-                Text(MemoriaLeve.ajudaNivel[ml.nivel(url)]).font(.system(size: 11)).foregroundStyle(.secondary)
+                }.pickerStyle(.segmented).labelsHidden().disabled(!ml.config.limpeza)
+                Text(ml.config.limpeza ? MemoriaLeve.ajudaNivel[ml.nivel(url)] : "Desligada na engrenagem › Memória Leve.")
+                    .font(.system(size: 11)).foregroundStyle(.secondary)
             }
             linha("Suspender ou recarregar após") {
                 Picker("", selection: Binding(

@@ -24,6 +24,26 @@ struct MemoriaConfig: Codable, Equatable {
     var sites: [String: RegraSite] = [:] // por host
     var abas: [String: RegraSite] = [:]  // por URL ("Esta aba")
     var alvoAba: Set<String> = []        // URLs em que o painel aplica "Esta aba"
+    // Proteções e limpeza do script, agora opcionais (todas ligadas por padrão).
+    var protegerMidia = true             // não suspende/recarrega com mídia tocando
+    var protegerEdicao = true            // não suspende/recarrega com formulário editado ou campo em uso
+    var limpeza = true                   // economia sem suspender (níveis Baixo/Médio/Alto)
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let p = MemoriaConfig()
+        padrao = try c.decodeIfPresent(Int.self, forKey: .padrao) ?? p.padrao
+        excecoes = try c.decodeIfPresent([String].self, forKey: .excecoes) ?? p.excecoes
+        intensivos = try c.decodeIfPresent([String].self, forKey: .intensivos) ?? p.intensivos
+        sites = try c.decodeIfPresent([String: RegraSite].self, forKey: .sites) ?? [:]
+        abas = try c.decodeIfPresent([String: RegraSite].self, forKey: .abas) ?? [:]
+        alvoAba = try c.decodeIfPresent(Set<String>.self, forKey: .alvoAba) ?? []
+        protegerMidia = try c.decodeIfPresent(Bool.self, forKey: .protegerMidia) ?? true
+        protegerEdicao = try c.decodeIfPresent(Bool.self, forKey: .protegerEdicao) ?? true
+        limpeza = try c.decodeIfPresent(Bool.self, forKey: .limpeza) ?? true
+    }
 }
 
 @MainActor
@@ -136,7 +156,7 @@ final class MemoriaLeve: ObservableObject {
     private func reaplicar(_ url: String, restaurar: Bool) {
         estados[url]?.limpou = false
         guard let t = AppState.shared.liveTabs.first(where: { $0.url == url }), jsLiberado(t.browser) else { return }
-        let ativo = nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url))
+        let ativo = config.limpeza && nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url))
         Task {
             if restaurar { _ = await js(t, Self.jsRestaurar) }
             _ = await js(t, Self.jsPreparar(rede: ativo))
@@ -172,7 +192,7 @@ final class MemoriaLeve: ObservableObject {
             let ativa = t.url.hasPrefix("http") && !excecao(host) && !pausado(t.url)
             // Prepara a página assim que aparece: anota campos editados e, no Alto, a limitação de rede.
             if !e.preparado && t.url.hasPrefix("http") && !excecao(host) && jsLiberado(t.browser) {
-                if await js(t, Self.jsPreparar(rede: ativa && nivel(t.url) == 2)) != nil { e.preparado = true }
+                if await js(t, Self.jsPreparar(rede: ativa && config.limpeza && nivel(t.url) == 2)) != nil { e.preparado = true }
             }
             if t.active {
                 if e.limpou { await restaurar(t) }
@@ -188,7 +208,7 @@ final class MemoriaLeve: ObservableObject {
             if tp > 0 && decorrido >= tp && !e.agiu {
                 if await executar(t, modo: modo(t.url), manual: false) { estados[k]?.agiu = true; continue }
             }
-            if !e.limpou && decorrido >= Self.atrasos[nv] && jsLiberado(t.browser) {
+            if config.limpeza && !e.limpou && decorrido >= Self.atrasos[nv] && jsLiberado(t.browser) {
                 estados[k]?.limpou = true
                 await liberar(t, nivel: nv)
             }
@@ -214,7 +234,7 @@ final class MemoriaLeve: ObservableObject {
     @discardableResult
     func executar(_ t: LiveTab, modo: Modo, manual: Bool) async -> Bool {
         var rolagem: Int?
-        switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsImpedimento) {
+        switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsImpedimento(midia: config.protegerMidia, edicao: config.protegerEdicao)) {
         case .moved: return false
         case .notAllowed:
             jsPermitido[t.browser] = false; jsTeste[t.browser] = Date()
@@ -262,7 +282,8 @@ final class MemoriaLeve: ObservableObject {
     }
 
     func liberar(_ t: LiveTab, nivel: Int) async {
-        if let r = await js(t, Self.jsLiberar(nivel: nivel)), !r.isEmpty { resumo[t.url] = r }
+        let js = Self.jsLiberar(nivel: nivel, midia: config.protegerMidia, edicao: config.protegerEdicao)
+        if let r = await self.js(t, js), !r.isEmpty { resumo[t.url] = r }
     }
 
     func restaurar(_ t: LiveTab) async {
@@ -323,8 +344,8 @@ final class MemoriaLeve: ObservableObject {
 
     static let jsNucleo = """
     (function(){var W=window,d=document;
-    if(W.__beiraML&&W.__beiraML.v===2)return W.__beiraML;
-    var S={v:2,mapa:new Map(),alt:new Set(),campos:new WeakSet(),ctl:null};
+    var V=W.__beiraML;if(V&&V.v===3)return V;
+    var S={v:3,mapa:(V&&V.mapa)||new Map(),alt:(V&&V.alt)||new Set(),campos:(V&&V.campos)||new WeakSet(),ctl:(V&&V.ctl)||null};
     var ed=function(e){return !!e&&(e.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));};
     S.mudou=function(t){if(t.isContentEditable)return t.textContent.trim().length>0;
     if(/^(checkbox|radio)$/.test(t.type))return t.checked!==t.defaultChecked;
@@ -335,13 +356,15 @@ final class MemoriaLeve: ObservableObject {
     d.addEventListener('input',function(e){if(e.isTrusted)S.anotar(e.composedPath()[0]);},true);
     if(performance.now()>15000){var f=d.querySelectorAll('input,textarea,select,[contenteditable=true],[contenteditable=plaintext-only]');
     for(var i=0;i<f.length&&i<500;i++){var t=f[i];if(/^(hidden|submit|button|reset|image|file)$/.test(t.type))continue;try{if(S.mudou(t))S.anotar(t);}catch(x){}}}
-    S.impedimento=function(){var a=d.activeElement;
+    S.impedimento=function(midia,edicao){var a=d.activeElement;
+    if(edicao!==false){
     if(a&&a.tagName==='IFRAME')return 'campo ou quadro em uso';
     if(ed(a)&&(!d.hidden||S.mudou(a)))return 'campo ou quadro em uso';
     var r='';S.alt.forEach(function(ref){if(r)return;var t=ref.deref();
     if(!t||!t.isConnected){if(t)S.campos.delete(t);S.alt.delete(ref);return;}
     try{if(S.mudou(t))r='possível edição não salva';}catch(x){}});
-    if(r)return r;
+    if(r)return r;}
+    if(midia===false)return '';
     if(d.pictureInPictureElement||(navigator.mediaSession&&navigator.mediaSession.playbackState==='playing'))return 'mídia em reprodução';
     var m=d.querySelectorAll('audio,video');
     for(var n=0;n<m.length;n++){var v=m[n];if((v.srcObject&&v.srcObject.active)||v.webkitPresentationMode==='picture-in-picture'||(!v.paused&&!v.ended&&!v.muted&&v.volume>0))return 'mídia em reprodução';}
@@ -384,12 +407,14 @@ final class MemoriaLeve: ObservableObject {
     }
 
     /// Mesmo critério de `impedimento()` do script. Retorna "motivo|rolagem".
-    static let jsImpedimento = "(function(){var S=\(jsNucleo);return S.impedimento()+'|'+Math.round(scrollY);})()"
+    static func jsImpedimento(midia: Bool, edicao: Bool) -> String {
+        "(function(){var S=\(jsNucleo);return S.impedimento(\(midia),\(edicao))+'|'+Math.round(scrollY);})()"
+    }
 
     /// Porte de `liberar()`: troca imagens fora da tela por um GIF vazio, descarrega vídeos parados ou mudos,
     /// esvazia quadros de anúncios (e de redes sociais no Médio, todos os externos no Alto) e, no Alto com a aba
     /// oculta, limita rede e intervalos. Tudo é reversível com `jsRestaurar`.
-    static func jsLiberar(nivel: Int) -> String {
+    static func jsLiberar(nivel: Int, midia: Bool = true, edicao: Bool = true) -> String {
         """
         (function(){var S=\(jsNucleo),W=window,d=document;
         var VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -398,7 +423,7 @@ final class MemoriaLeve: ObservableObject {
         if(max){var c=S.rede();c.dormir();
         extra=(c.pronto===3&&c.ativo()===3)?' Última limpeza com limitação de rede e intervalos.':' Limitação de rede parcial ou indisponível neste site.';
         if(d.readyState==='complete')try{W.stop();}catch(x){}}
-        else{var imp=S.impedimento();if(imp)return 'Limpeza adiada por '+imp+'.';}
+        else{var imp=S.impedimento(\(midia),\(edicao));if(imp)return 'Limpeza adiada por '+imp+'.';}
         if(S.mapa.size&&!max)return 'Use Restaurar para trazer os itens de volta.';
         var total=max?120:forte?80:40,lista=[],imgs=d.images,min=forte?4096:25600;
         for(var i=Math.min(imgs.length,forte?1600:600)-1;i>=0&&lista.length<total;i--){var img=imgs[i];

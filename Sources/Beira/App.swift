@@ -192,6 +192,9 @@ struct MemoriaSettings: View {
                 Text("Nunca").tag(0)
                 ForEach(MemoriaLeve.tempos, id: \.self) { n in Text(n < 60 ? "\(n) s" : "\(n / 60) min").tag(n) }
             }
+            Toggle("Economia sem suspender (níveis Baixo, Médio e Alto)", isOn: $ml.config.limpeza)
+            Toggle("Não suspender com mídia tocando", isOn: $ml.config.protegerMidia)
+            Toggle("Não suspender com formulário editado ou campo em uso", isOn: $ml.config.protegerEdicao)
             TextField("Nunca suspender (exceções)", text: lista(\.excecoes), axis: .vertical)
             TextField("Sites intensivos (economia Alta)", text: lista(\.intensivos), axis: .vertical)
             Text("Suspender fecha a aba no navegador (libera a memória de verdade) e a deixa na barra para reabrir na mesma posição. Ajustes por site: \(HotKeys.memoriaPainel.label).")
