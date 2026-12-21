@@ -35,7 +35,7 @@ private func fichas(_ b: Library) -> [String: Ficha] {
         for f in s.folders { var f = f; f.collapsed = false; r[f.id.uuidString] = .pasta(f, s.id) }
         for l in s.links { var l = l; l.lastOpenedAt = nil; l.scrollY = nil; r[l.id.uuidString] = .site(l, s.id) }
     }
-    for (k, e) in b.pastasDoSafari ?? [:] where e.cor != nil || e.simbolo != nil || e.oculto != nil {
+    for (k, e) in b.pastasDoSafari ?? [:] where e.cor != nil || e.simbolo != nil || e.oculto != nil || e.solta != nil {
         var e = e; e.aberta = nil; r["safari/" + k] = .enfeite(e)
     }
     return r

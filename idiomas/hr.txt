@@ -44,6 +44,8 @@ Kad se klikne mapa
 Strelica mape uvijek je otvara ispod.
 Otvori ispod
 Ponovno prikaži sve
+Prikaži samo sadržaj
+Vrati u mapu „%1”
 
 Prostori
 Svaki prostor ima svoje kartice

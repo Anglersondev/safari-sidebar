@@ -44,6 +44,8 @@ Saat mengeklik folder
 Panah folder selalu membukanya di bawah.
 Buka di bawah
 Tampilkan semua lagi
+Tampilkan isinya saja
+Satukan lagi ke folder “%1”
 
 Ruang
 Setiap ruang dengan tabnya sendiri

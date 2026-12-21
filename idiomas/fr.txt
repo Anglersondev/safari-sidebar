@@ -44,6 +44,8 @@ Au clic sur un dossier
 La flèche du dossier l’ouvre toujours en dessous.
 Ouvrir en dessous
 Tout afficher à nouveau
+Afficher seulement son contenu
+Regrouper dans le dossier « %1 »
 
 Espaces
 À chaque espace ses onglets

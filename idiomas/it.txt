@@ -44,6 +44,8 @@ Facendo clic su una cartella
 La freccia della cartella la apre sempre sotto.
 Apri sotto
 Mostra di nuovo tutti
+Mostra solo il contenuto
+Riunisci nella cartella “%1”
 
 Spazi
 Ogni spazio con i suoi pannelli

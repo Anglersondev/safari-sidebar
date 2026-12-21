@@ -44,6 +44,8 @@ La clic pe un dosar
 Săgeata dosarului îl deschide mereu dedesubt.
 Deschide dedesubt
 Arată-le din nou pe toate
+Arată doar conținutul
+Grupează din nou în dosarul „%1”
 
 Spații
 Fiecare spațiu cu filele lui

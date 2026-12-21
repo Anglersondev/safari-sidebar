@@ -653,6 +653,7 @@ struct IconButton: View {
             Image(systemName: symbol).font(.system(size: size, weight: .medium))
                 .frame(width: size + 14, height: size + 14)
                 .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .contentShape(Rectangle())   // o quadrado todo aceita o clique, não só o desenho
         }
         .buttonStyle(.plain).foregroundStyle(.secondary).onHover { hover = $0 }.help(help)
     }

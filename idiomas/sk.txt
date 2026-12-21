@@ -44,6 +44,8 @@ Po kliknutí na priečinok
 Šípka priečinka ho vždy otvorí pod riadkom.
 Otvoriť pod riadkom
 Znova zobraziť všetko
+Zobraziť len obsah
+Vrátiť do priečinka „%1“
 
 Priestory
 Každý priestor má svoje taby

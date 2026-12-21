@@ -44,6 +44,8 @@ Al hacer clic en una carpeta
 La flecha de la carpeta siempre la abre debajo.
 Abrir debajo
 Mostrar todos de nuevo
+Mostrar solo lo que hay dentro
+Volver a juntar en la carpeta “%1”
 
 Espacios
 Cada espacio con sus pestañas

@@ -44,6 +44,8 @@ Kun kansiota klikataan
 Kansion nuoli avaa sen aina alle.
 Avaa alle
 Näytä taas kaikki
+Näytä vain sisältö
+Kokoa takaisin kansioon ”%1”
 
 Tilat
 Jokaisella tilalla omat välilehdet

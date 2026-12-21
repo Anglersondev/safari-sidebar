@@ -44,6 +44,8 @@ Po kliknięciu folderu
 Strzałka folderu zawsze otwiera go pod spodem.
 Otwieraj pod spodem
 Pokaż znowu wszystkie
+Pokaż tylko zawartość
+Zbierz ponownie w folderze „%1”
 
 Przestrzenie
 Każda przestrzeń ma swoje karty

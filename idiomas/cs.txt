@@ -44,6 +44,8 @@ Po kliknutí na složku
 Šipka složky ji vždy otevře pod řádkem.
 Otevřít pod řádkem
 Znovu zobrazit vše
+Zobrazit jen obsah
+Vrátit do složky „%1“
 
 Prostory
 Každý prostor má své panely

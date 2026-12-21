@@ -44,6 +44,8 @@ Mappára kattintáskor
 A mappa nyila mindig alatta nyitja meg.
 Megnyitás alatta
 Minden megjelenítése újra
+Csak a tartalom megjelenítése
+Visszarendezés ebbe a mappába: „%1”
 
 Terek
 Minden térnek saját lapjai

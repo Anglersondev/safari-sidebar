@@ -44,6 +44,8 @@ Bir klasör tıklandığında
 Klasörün oku onu her zaman altta açar.
 Altta aç
 Tümünü yeniden göster
+Yalnızca içindekileri göster
+Yeniden “%1” klasöründe topla
 
 Alanlar
 Her alanın kendi sekmeleri

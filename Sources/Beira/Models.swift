@@ -14,6 +14,8 @@ struct Enfeite: Codable, Equatable {
     var aberta: Bool?
     /// Tirado dos favoritos daqui; no Safari continua como está.
     var oculto: Bool?
+    /// Sem a pasta: o que tem nela aparece direto na lista em que ela estaria.
+    var solta: Bool?
 }
 
 struct Space: Codable, Identifiable, Equatable {

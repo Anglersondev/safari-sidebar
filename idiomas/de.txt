@@ -44,6 +44,8 @@ Beim Klicken auf einen Ordner
 Der Pfeil des Ordners öffnet ihn immer darunter.
 Darunter öffnen
 Alle wieder anzeigen
+Nur den Inhalt anzeigen
+Wieder im Ordner „%1“ zusammenfassen
 
 Bereiche
 Jeder Bereich mit eigenen Tabs

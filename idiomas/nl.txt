@@ -44,6 +44,8 @@ Bij klikken op een map
 De pijl van de map opent hem altijd eronder.
 Open eronder
 Toon alles weer
+Alleen de inhoud tonen
+Weer samenvoegen in de map ‘%1’
 
 Ruimtes
 Elke ruimte met eigen tabbladen

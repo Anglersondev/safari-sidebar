@@ -44,6 +44,8 @@ When clicking a folder
 The folder’s arrow always opens it underneath.
 Open underneath
 Show all again
+Show only what’s inside
+Put back in the “%1” folder
 
 Spaces
 Each space has its own tabs

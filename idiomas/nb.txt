@@ -44,6 +44,8 @@ Ved klikk på en mappe
 Pilen på mappen åpner den alltid under.
 Åpne under
 Vis alle igjen
+Vis bare innholdet
+Samle igjen i mappen «%1»
 
 Områder
 Hvert område med sine egne faner

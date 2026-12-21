@@ -44,6 +44,8 @@ Ao clicar numa pasta
 A seta da pasta abre sempre por baixo.
 Abrir por baixo
 Mostrar todos de novo
+Mostrar só o que está dentro
+Voltar a juntar na pasta “%1”
 
 Espaços
 Cada espaço com os seus separadores

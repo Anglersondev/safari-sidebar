@@ -113,7 +113,7 @@ struct PastaFavoritos: View {
         if Prefs.favoritosDoSafari {
             Menu(T("Favoritos do Safari")) {
                 // O que está marcado aparece aqui; desmarcar não mexe no Safari.
-                ForEach(safari.itens, id: \.chave) { i in
+                ForEach(store.soltos(safari.itens), id: \.chave) { i in
                     Toggle(isOn: Binding(get: { !store.oculto(i.chave) }, set: { v in withAnimation(Theme.spring) { store.ocultar(i.chave, !v) } })) {
                         Label(i.titulo, systemImage: i.filhos == nil ? "globe" : "folder")
                     }
@@ -121,6 +121,9 @@ struct PastaFavoritos: View {
                 Divider()
                 if store.temOcultos { Button(T("Mostrar todos de novo")) { withAnimation(Theme.spring) { store.mostrarOcultos() } } }
                 Button(T("Desconectar")) { safari.desconectar() }
+            }
+            ForEach(store.pastasSoltas, id: \.id) { p in
+                Button(T("Juntar de novo na pasta “%1”", p.titulo)) { withAnimation(Theme.spring) { store.soltar(pastaDoSafari: p.id, false) } }
             }
             Button(safari.semAcesso ? T("Os favoritos do Safari mudaram") + " · " + T("Atualizar") : T("Atualizar")) { Task { if await !safari.ler() { safari.conectar() } } }
         } else { Button(T("Importar do Safari…")) { safari.conectar() } }
@@ -228,6 +231,12 @@ struct PainelAoLado: View {
             icone()
             Text(nome).font(.barra(13.5, .semibold)).lineLimit(1)
             Spacer(minLength: 0)
+            if case .pasta(.safari(let id)) = alvo {
+                IconButton("arrow.up.left.and.arrow.down.right", size: 10, help: T("Mostrar só o que tem dentro")) {
+                    FavoritosAoLado.shared.fechar()
+                    withAnimation(Theme.spring) { store.soltar(pastaDoSafari: id) }
+                }
+            }
             if case .pasta(let ref) = alvo {
                 IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { dono.alternar(.icone(.pasta(ref)), dono.area) }
             }

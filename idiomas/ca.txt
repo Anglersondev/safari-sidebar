@@ -44,6 +44,8 @@ En fer clic en una carpeta
 La fletxa de la carpeta sempre l’obre a sota.
 Obre a sota
 Torna a mostrar-ho tot
+Mostra només el que hi ha dins
+Torna-ho a ajuntar a la carpeta “%1”
 
 Espais
 Cada espai amb les seves pestanyes

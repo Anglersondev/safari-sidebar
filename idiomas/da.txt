@@ -44,6 +44,8 @@ Ved klik på en mappe
 Mappens pil åbner den altid nedenunder.
 Åbn nedenunder
 Vis alle igen
+Vis kun indholdet
+Saml igen i mappen “%1”
 
 Områder
 Hvert område med sine egne faner

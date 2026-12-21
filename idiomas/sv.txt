@@ -44,6 +44,8 @@ Vid klick på en mapp
 Mappens pil öppnar den alltid under.
 Öppna under
 Visa alla igen
+Visa bara innehållet
+Samla igen i mappen ”%1”
 
 Utrymmen
 Varje utrymme med egna flikar

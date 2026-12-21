@@ -44,6 +44,8 @@ Apabila mengklik folder
 Anak panah folder sentiasa membukanya di bawah.
 Buka di bawah
 Tunjukkan semua semula
+Tunjukkan kandungannya sahaja
+Satukan semula ke dalam folder “%1”
 
 Ruang
 Setiap ruang dengan tabnya sendiri

@@ -67,6 +67,29 @@ import Testing
         let mudou = eu.carimbar(s.library); #expect(!mudou)
     }
 
+    /// Os favoritos de um perfil do Safari vêm numa pasta só ("Work"): dá para mostrar o que tem nela direto.
+    @Test func pastaDoSafariSolta() throws {
+        let s = Store.shared, antes = s.library
+        defer { s.library = antes; FavoritosDoSafari.shared.exemplo([]); Prefs.favoritosDoSafari = false }
+        s.library = Library(); s.library.activeSpaceID = s.library.spaces[0].id
+        func site(_ n: String) -> ItemDoSafari { ItemDoSafari(id: UUID().uuidString, titulo: n, url: "https://\(n).com") }
+        FavoritosDoSafari.shared.exemplo([site("google"), ItemDoSafari(id: "work", titulo: "Work", filhos: [site("google"), site("chat"),
+            ItemDoSafari(id: "dia", titulo: "DIA A DIA", filhos: [site("banco")]), ItemDoSafari(id: "ias", titulo: "IAS", filhos: [site("ia")])])])
+        Prefs.favoritosDoSafari = true
+        func nomes() -> [String] { s.favoritos.map { i in switch i { case .link(let l): l.title; case .pasta(let p): s.pasta(p)?.nome ?? "?" } } }
+        #expect(nomes() == ["google", "Work"] && s.pastasSoltas.isEmpty)
+        s.soltar(pastaDoSafari: "work")
+        #expect(nomes() == ["google", "chat", "DIA A DIA", "IAS"] && s.pastasSoltas.map(\.titulo) == ["Work"])   // sem repetir o google
+        #expect(AppState.shared.soltarNasAbas([.pasta(.safari("ias"))]) && nomes() == ["google", "chat", "DIA A DIA"])
+        s.soltar(pastaDoSafari: "dia"); #expect(nomes() == ["google", "chat", "banco"])                          // uma dentro da outra
+        s.soltar(pastaDoSafari: "dia", false)
+        // Vai para os outros Macs, e juntar de novo também.
+        var eu = Copia(biblioteca: Library()); eu.carimbar(s.library)
+        #expect(Copia(biblioteca: antes).juntar([eu.paraFora]).biblioteca.pastasDoSafari?["work"]?.solta == true)
+        s.soltar(pastaDoSafari: "work", false); s.mostrarOcultos()
+        #expect(nomes() == ["google", "Work"] && s.itens(.safari("work")).count == 4 && s.pastasSoltas.isEmpty)
+    }
+
     @Test func todosOsEmojis() throws {
         let u = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Resources/emojis.txt")
         let g = try String(contentsOf: u, encoding: .utf8).split(separator: "\n").map { $0.split(separator: " ").map(String.init) }

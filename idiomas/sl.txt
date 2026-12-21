@@ -44,6 +44,8 @@ Ob kliku na mapo
 Puščica mape jo vedno odpre spodaj.
 Odpri spodaj
 Znova pokaži vse
+Prikaži samo vsebino
+Vrni v mapo »%1«
 
 Prostori
 Vsak prostor ima svoje zavihke

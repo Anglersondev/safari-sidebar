@@ -40,7 +40,17 @@ extension Store {
     }
 
     private func itens(_ l: [ItemDoSafari]) -> [ItemDePasta] {
-        l.filter { !oculto($0.chave) }.compactMap { i in i.filhos != nil ? .pasta(.safari(i.id)) : i.link.map(ItemDePasta.link) }
+        soltos(l).filter { !oculto($0.chave) }.compactMap { i in i.filhos != nil ? .pasta(.safari(i.id)) : i.link.map(ItemDePasta.link) }
+    }
+
+    /// Troca cada pasta solta pelo que tem nela.
+    func soltos(_ l: [ItemDoSafari]) -> [ItemDoSafari] {
+        l.flatMap { i in if let f = i.filhos, library.pastasDoSafari?[i.id]?.solta == true, !oculto(i.id) { soltos(f) } else { [i] } }
+    }
+    func soltar(pastaDoSafari id: String, _ sim: Bool = true) { enfeitar(.safari(id)) { $0.solta = sim ? true : nil } }
+    /// As que a pessoa soltou e ainda existem no Safari, para poder juntar de novo.
+    var pastasSoltas: [ItemDoSafari] {
+        (library.pastasDoSafari ?? [:]).filter { $0.value.solta == true && $0.value.oculto != true }.keys.compactMap(FavoritosDoSafari.shared.item).sorted { $0.titulo < $1.titulo }
     }
 
     // MARK: Tirar daqui o que é do Safari (lá, nada muda)
@@ -66,8 +76,9 @@ extension Store {
     var favoritos: [ItemDePasta] {
         let meus = pinned
         guard Prefs.favoritosDoSafari else { return meus.map(ItemDePasta.link) }
-        let ja = Set(meus.map { $0.url.urlKey })
-        return meus.map(ItemDePasta.link) + itens(FavoritosDoSafari.shared.itens.filter { i in i.url.map { !ja.contains($0.urlKey) } ?? true })
+        // Um site só aparece uma vez, mesmo que também esteja numa pasta solta.
+        var ja = Set(meus.map { $0.url.urlKey })
+        return meus.map(ItemDePasta.link) + itens(FavoritosDoSafari.shared.itens).filter { i in i.link.map { ja.insert($0.url.urlKey).inserted } ?? true }
     }
 
     func enfeitar(_ p: PastaRef, _ muda: (inout Enfeite) -> Void) {
@@ -256,6 +267,7 @@ struct NoDePasta: View {
                 Divider()
                 Button(T("Apagar pasta (links vão para a lixeira)"), role: .destructive) { store.deleteFolder(id) }
             } else if case .safari(let id) = ref {
+                Button(T("Mostrar só o que tem dentro")) { FavoritosAoLado.shared.fechar(); withAnimation(Theme.spring) { store.soltar(pastaDoSafari: id) } }
                 Button(T("Salvar no espaço")) { state.guardar([.pasta(ref)]) }
                 Divider()
                 Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(id) } }
