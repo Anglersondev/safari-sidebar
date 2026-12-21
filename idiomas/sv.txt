@@ -209,6 +209,7 @@ Dra en webbplats hit eller klicka på +.
 Göm favoriter
 Symboler
 Lista
+Öppna vid sidan
 Spara i utrymmet
 Spara och pausa
 Sparad och pausad

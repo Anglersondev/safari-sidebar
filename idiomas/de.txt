@@ -209,6 +209,7 @@ Ziehe eine Website hierher oder klicke auf +.
 Favoriten ausblenden
 Symbole
 Liste
+Daneben öffnen
 Im Bereich sichern
 Sichern und anhalten
 Gesichert und angehalten

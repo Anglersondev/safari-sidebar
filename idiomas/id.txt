@@ -209,6 +209,7 @@ Seret situs ke sini atau klik +.
 Sembunyikan favorit
 Ikon
 Daftar
+Buka di samping
 Simpan ke ruang
 Simpan dan tangguhkan
 Disimpan dan ditangguhkan

@@ -209,6 +209,7 @@ Przeciągnij tu witrynę lub kliknij +.
 Ukryj ulubione
 Ikony
 Lista
+Otwieraj z boku
 Zachowaj w przestrzeni
 Zachowaj i uśpij
 Zachowano i uśpiono

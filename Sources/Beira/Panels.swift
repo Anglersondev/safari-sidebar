@@ -611,6 +611,7 @@ final class SidebarController {
     /// Barrinha → barra inteira, abrindo para a direita por cima da página.
     private func expandir() {
         guard let win = janelaAtual, state.mini else { return }
+        FavoritosAoLado.shared.fechar()
         abrirWork?.cancel(); abrirWork = nil
         hideWork?.cancel(); hideWork = nil
         let c = cobertura
@@ -630,6 +631,7 @@ final class SidebarController {
     /// Barra inteira → barrinha de novo.
     private func recolher() {
         guard let win = janelaAtual, !state.mini else { return }
+        FavoritosAoLado.shared.fechar()
         hideWork?.cancel(); hideWork = nil
         peloAtalho = false
         MemoriaPanelController.shared.hide()
@@ -649,6 +651,7 @@ final class SidebarController {
 
     func hide() {
         guard visible else { return }
+        FavoritosAoLado.shared.fechar()
         peloAtalho = false
         abrirWork?.cancel(); abrirWork = nil
         MemoriaPanelController.shared.hide()
@@ -852,8 +855,13 @@ final class SidebarController {
         if e.phase == .ended || e.phase == .cancelled { swipeX = 0 }
     }
 
-    /// Edição inline precisa do painel como janela-chave.
-    func focusForTyping() { panel.makeKey() }
+    /// Onde se prendem as janelinhas que abrem ao lado.
+    var vista: NSView? { panel.contentView }
+
+    /// Edição inline precisa da sua janela como janela-chave: a barra ou a lista aberta ao lado dela.
+    func focusForTyping() {
+        (FavoritosAoLado.shared.janela ?? panel).makeKey()
+    }
 
     /// Onde encostar o mouse para a barra voltar: a borda da janela e, com as abas verticais
     /// do Safari, a faixa delas inteira (abaixo da barra de ferramentas).

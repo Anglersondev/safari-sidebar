@@ -287,7 +287,7 @@ struct AbaGeral: View {
     @AppStorage("liveTabs") private var liveTabs = true
     @AppStorage("iconeMenu") private var iconeMenu = true
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
-    @AppStorage("favoritosEmLista") private var favoritosEmLista = false
+    @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
 
     var body: some View {
         Secao(T("Início")) {
@@ -302,9 +302,9 @@ struct AbaGeral: View {
             Linha("star", T("Mostrar os favoritos"), T("Ocultos, eles continuam guardados."), direita: {
                 HStack(spacing: 12) {
                     if mostrarFavoritos {
-                        Picker(T("Favoritos"), selection: $favoritosEmLista) {
-                            Text(T("Ícones")).tag(false); Text(T("Lista")).tag(true)
-                        }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                        Picker(T("Favoritos"), selection: $favoritosComo) {
+                            ForEach(FavoritosComo.allCases) { Text($0.nome).tag($0) }
+                        }.labelsHidden().fixedSize()
                     }
                     Pilula(nome: T("Mostrar os favoritos"), ligado: $mostrarFavoritos)
                 }

@@ -196,13 +196,15 @@ final class Store: ObservableObject {
         return pinned.first { $0.id == l.id }
     }
 
-    /// Entra antes do favorito indicado, ou no fim. Também serve para reordenar.
-    func favoritar(_ id: UUID, antesDe alvo: UUID? = nil) {
+    /// Ocupa o lugar do favorito indicado, ou vai para o fim. Também serve para reordenar, nos dois sentidos.
+    func favoritar(_ id: UUID, noLugarDe alvo: UUID? = nil) {
         guard id != alvo, active.links.contains(where: { $0.id == id && !$0.isTrashed }) else { return }
         var ids = pinned.map(\.id)
         if alvo == nil, ids.contains(id) { return }
+        // Posição medida antes de tirar o site: quem desce passa para depois do alvo, quem sobe fica antes.
+        let lugar = alvo.flatMap(ids.firstIndex(of:)) ?? ids.count
         ids.removeAll { $0 == id }
-        ids.insert(id, at: alvo.flatMap(ids.firstIndex(of:)) ?? ids.count)
+        ids.insert(id, at: min(lugar, ids.count))
         // Só os favoritos se comparam entre si: basta numerar na ordem nova.
         for (n, i) in ids.enumerated() { update(i) { $0.pinned = true; $0.order = n + 1 } }
     }

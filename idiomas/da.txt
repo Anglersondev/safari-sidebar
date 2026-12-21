@@ -209,6 +209,7 @@ Træk et websted hertil, eller klik på +.
 Skjul favoritter
 Symboler
 Liste
+Åbn ved siden af
 Arkiver i område
 Arkiver og sæt på pause
 Arkiveret og på pause

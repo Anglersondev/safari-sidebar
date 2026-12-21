@@ -209,6 +209,7 @@ Arrossega un lloc aquí o fes clic a +.
 Oculta els favorits
 Icones
 Llista
+Obre al costat
 Desar a l’espai
 Desar i suspendre
 Desada i suspesa

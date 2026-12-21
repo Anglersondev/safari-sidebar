@@ -209,6 +209,7 @@ Glissez un site ici ou cliquez sur +.
 Masquer les favoris
 Icônes
 Liste
+Ouvrir à côté
 Enregistrer dans l’espace
 Enregistrer et suspendre
 Enregistré et suspendu

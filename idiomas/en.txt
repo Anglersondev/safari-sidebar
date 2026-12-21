@@ -209,6 +209,7 @@ Drag a site here or click +.
 Hide favorites
 Icons
 List
+Open to the side
 Save to space
 Save and suspend
 Saved and suspended

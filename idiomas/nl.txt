@@ -209,6 +209,7 @@ Sleep een site hierheen of klik op +.
 Verberg favorieten
 Symbolen
 Lijst
+Open ernaast
 Bewaar in ruimte
 Bewaar en pauzeer
 Bewaard en gepauzeerd

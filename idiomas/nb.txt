@@ -209,6 +209,7 @@ Dra et nettsted hit eller klikk på +.
 Skjul favoritter
 Symboler
 Liste
+Åpne ved siden av
 Arkiver i området
 Arkiver og pause
 Arkivert og pauset

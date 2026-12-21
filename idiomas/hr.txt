@@ -209,6 +209,7 @@ Povucite stranicu ovamo ili kliknite +.
 Sakrij favorite
 Ikone
 Popis
+Otvori sa strane
 Spremi u prostor
 Spremi i obustavi
 Spremljeno i obustavljeno

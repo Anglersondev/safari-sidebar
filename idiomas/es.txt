@@ -209,6 +209,7 @@ Arrastra un sitio aquí o haz clic en +.
 Ocultar los favoritos
 Iconos
 Lista
+Abrir al lado
 Guardar en el espacio
 Guardar y suspender
 Guardada y suspendida

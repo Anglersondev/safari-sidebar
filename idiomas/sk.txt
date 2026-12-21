@@ -209,6 +209,7 @@ Potiahnite sem stránku alebo kliknite na +.
 Skryť obľúbené
 Ikony
 Zoznam
+Otvoriť vedľa
 Uložiť do priestoru
 Uložiť a uspať
 Uložené a uspané

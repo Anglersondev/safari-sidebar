@@ -209,6 +209,7 @@ Buraya bir site sürükleyin veya + simgesine tıklayın.
 Favorileri gizle
 Simgeler
 Liste
+Yanda aç
 Alana kaydet
 Kaydet ve askıya al
 Kaydedildi ve askıya alındı

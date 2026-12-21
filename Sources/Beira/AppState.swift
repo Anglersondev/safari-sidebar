@@ -32,8 +32,7 @@ enum Prefs {
     @Ajuste("iconeMenu") static var iconeMenu = true
     /// Pasta de favoritos na barra e na barrinha. Oculta, os favoritos continuam na biblioteca.
     @Ajuste("mostrarFavoritos") static var mostrarFavoritos = true
-    /// Pasta de favoritos com o nome dos sites, um por linha, em vez de só os ícones.
-    @Ajuste("favoritosEmLista") static var favoritosEmLista = false
+    @Ajuste("favoritosComo") static var favoritosComo: FavoritosComo = .icones
     @Ajuste("placement") static var placement: Placement = .attached
     @Ajuste("makeRoom") static var makeRoom = true
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.
@@ -56,6 +55,26 @@ enum Prefs {
     @Ajuste("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
     @Ajuste("intensidade") static var intensidade = 0.35  // força da cor sobre o vidro
     @Ajuste("destaque") static var destaque = ""          // hex; vazio = cor do espaço
+}
+
+/// Como a pasta de favoritos mostra os sites: ícones ou lista dentro da barra, ou uma lista que abre ao lado.
+enum FavoritosComo: String, CaseIterable, Identifiable {
+    case icones, lista, lado
+    var id: String { rawValue }
+    var nome: String {
+        switch self {
+        case .icones: T("Ícones")
+        case .lista: T("Lista")
+        case .lado: T("Abrir ao lado")
+        }
+    }
+    var simbolo: String {
+        switch self {
+        case .icones: "square.grid.2x2"
+        case .lista: "list.bullet"
+        case .lado: Prefs.side == .left ? "rectangle.righthalf.inset.filled" : "rectangle.lefthalf.inset.filled"
+        }
+    }
 }
 
 enum Fundo: String { case vidro, solido }
@@ -86,6 +105,8 @@ final class AppState: ObservableObject {
     @Published var spaceDirection = 1
     @Published var showTrash = false
     @Published var showMemoria = false
+    /// Lista de favoritos aberta ao lado da barra (ou da barrinha).
+    @Published var favoritosAoLado = false
     /// Barra recolhida na barrinha que imita a faixa de abas do Safari.
     @Published var mini = false
     @Published var larguraMini: CGFloat = 53
@@ -254,23 +275,23 @@ final class AppState: ObservableObject {
             guard let tab = await BrowserBridge.currentTab(b) else { return show(T("Não consegui ler a aba do %1", b.name)) }
             withAnimation(Theme.spring) {
                 guard store.favoritar(title: tab.title, url: tab.url) != nil else { return }
-                if store.favoritosFechados { store.alternarFavoritos() }
+                if store.favoritosFechados && Prefs.favoritosComo != .lado { store.alternarFavoritos() }
             }
             show(T("Salvo em %1", T("Favoritos")))
         }
     }
 
-    /// Sites e links soltos na pasta, num favorito (entra antes dele) ou na barrinha.
-    func favoritar(_ itens: [Solto], antesDe alvo: UUID? = nil) -> Bool {
+    /// Sites e links soltos na pasta, num favorito (fica no lugar dele) ou na barrinha.
+    func favoritar(_ itens: [Solto], noLugarDe alvo: UUID? = nil) -> Bool {
         let antes = store.pinned.count
         var ok = false
         withAnimation(Theme.spring) {
             for i in itens {
                 switch i {
-                case .salvo(let id): store.favoritar(id, antesDe: alvo); ok = true
+                case .salvo(let id): store.favoritar(id, noLugarDe: alvo); ok = true
                 case .site(let url):
                     guard let l = store.favoritar(title: titulo(de: url), url: url) else { continue }
-                    if let alvo { store.favoritar(l.id, antesDe: alvo) }
+                    if let alvo { store.favoritar(l.id, noLugarDe: alvo) }
                     ok = true
                 }
             }

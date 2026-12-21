@@ -209,6 +209,7 @@ Arraste um site para cá ou clique em +.
 Ocultar os favoritos
 Ícones
 Lista
+Abrir ao lado
 Salvar no espaço
 Salvar e suspender
 Salva e suspensa

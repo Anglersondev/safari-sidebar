@@ -209,6 +209,7 @@ Trage un site aici sau fă clic pe +.
 Ascunde favoritele
 Pictograme
 Listă
+Deschide alături
 Salvează în spațiu
 Salvează și suspendă
 Salvată și suspendată

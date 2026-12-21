@@ -209,6 +209,7 @@ Vedä sivusto tähän tai osoita +.
 Kätke suosikit
 Kuvakkeet
 Luettelo
+Avaa viereen
 Tallenna tilaan
 Tallenna ja keskeytä
 Tallennettu ja keskeytetty

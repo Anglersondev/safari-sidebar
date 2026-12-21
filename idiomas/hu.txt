@@ -209,6 +209,7 @@ Húzzon ide egy webhelyet, vagy kattintson a + gombra.
 Kedvencek elrejtése
 Ikonok
 Lista
+Megnyitás oldalt
 Mentés a térbe
 Mentés és felfüggesztés
 Mentve és felfüggesztve

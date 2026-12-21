@@ -53,9 +53,14 @@ enum Snapshot {
             telas()
             d.setVolatileDomain(args, forName: UserDefaults.argumentDomain)
         }
-        com(["favoritosEmLista": true]) {
+        com(["favoritosComo": "lista"]) {
             store.favoritar(title: "YouTube", url: "https://www.youtube.com"); store.favoritar(title: "Figma: the collaborative interface design tool", url: "https://www.figma.com")
             pasta("lista"); pasta("lista-light", .aqua)
+            com(["favoritosComo": "lado"]) { pasta("lado") }
+            for (nome, aparencia) in [("painel", NSAppearance.Name.darkAqua), ("painel-light", .aqua)] {
+                render(PainelFavoritos().environmentObject(AppState.shared).environmentObject(store),
+                       size: NSSize(width: 280, height: 210), to: "\(dir)/favoritos-\(nome).png", appearance: aparencia)
+            }
             for n in 1...8 { store.favoritar(title: "Site \(n)", url: "https://s\(n).example") }
             pasta("lista-cheia")
         }

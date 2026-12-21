@@ -209,6 +209,7 @@ Kéo trang web vào đây hoặc bấm vào +.
 Ẩn mục ưa thích
 Biểu tượng
 Danh sách
+Mở ở bên cạnh
 Lưu vào không gian
 Lưu và tạm ngưng
 Đã lưu và tạm ngưng

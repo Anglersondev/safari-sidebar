@@ -9,7 +9,9 @@ struct Barrinha: View {
     @Environment(\.colorScheme) private var cs
 
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
+    @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
     @Local private var alvo = false
+    @Local private var area = CGRect.zero
     private var favoritos: [Link] { mostrarFavoritos ? store.pinned : [] }
 
     private var abas: [LiveTab] { state.liveTabs.filter { $0.window == 1 } }
@@ -19,10 +21,13 @@ struct Barrinha: View {
             Self.cor(cs, escuro: 0x262626, claro: 0xECECEC)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 17) {
-                    if store.favoritosFechados && !favoritos.isEmpty {
+                    if (store.favoritosFechados || favoritosComo == .lado) && !favoritos.isEmpty {
                         MiniPasta(links: favoritos, lado: 26).help(T("Favoritos"))
                             .frame(width: 38, height: 26).contentShape(Rectangle())
-                            .onTapGesture { withAnimation(Theme.spring) { store.alternarFavoritos() } }
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
+                            .onTapGesture {
+                                if favoritosComo == .lado { FavoritosAoLado.shared.alternar(area) } else { withAnimation(Theme.spring) { store.alternarFavoritos() } }
+                            }
                     } else {
                         ForEach(favoritos) { l in
                             icone(l.url, ativo: false).help(l.title).onTapGesture { state.activate(l) }

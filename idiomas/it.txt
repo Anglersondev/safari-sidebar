@@ -209,6 +209,7 @@ Trascina qui un sito o fai clic su +.
 Nascondi i preferiti
 Icone
 Elenco
+Apri a lato
 Salva nello spazio
 Salva e sospendi
 Salvato e sospeso

@@ -209,6 +209,7 @@ Přetáhněte sem web nebo klikněte na +.
 Skrýt oblíbené
 Ikony
 Seznam
+Otevřít vedle
 Uložit do prostoru
 Uložit a uspat
 Uloženo a uspáno
