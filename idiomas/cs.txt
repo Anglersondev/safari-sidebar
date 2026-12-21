@@ -46,6 +46,10 @@ Otevřít pod řádkem
 Znovu zobrazit vše
 Zobrazit jen obsah
 Vrátit do složky „%1“
+Po kliknutí na Nový panel
+Vyhledávací pole jako Spotlight
+Stránka vyhledávače
+Hledejte nebo zadejte adresu
 
 Prostory
 Každý prostor má své panely

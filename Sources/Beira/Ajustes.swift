@@ -289,6 +289,7 @@ struct AbaGeral: View {
     @AppStorage("iconeMenu") private var iconeMenu = true
     @AppStorage("buscador") private var buscador = Buscador.google
     @AppStorage("novaAbaSite") private var novaAbaSite = ""
+    @AppStorage("novaAba") private var novaAba = NovaAba.busca
     @AppStorage("nuvem") private var nuvem = false
 
     var body: some View {
@@ -300,6 +301,8 @@ struct AbaGeral: View {
             Linha("square.on.square", T("Mostrar as abas abertas do navegador"), T("Espelha as abas na barra. Fechar no {app} fecha no navegador."), direita: {
                 Pilula(nome: T("Mostrar as abas abertas do navegador"), ligado: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             })
+            Separador()
+            Linha("plus", T("Ao clicar em Nova aba"), direita: { EscolhaDaNovaAba().labelsHidden().fixedSize() })
             Separador()
             Linha("magnifyingglass", T("Buscador"), T("Abre em Nova aba e faz as pesquisas."), direita: {
                 HStack(spacing: 8) {
@@ -483,7 +486,7 @@ struct AbaBarra: View {
     @AppStorage("mostrarEmTelaCheia") private var mostrarEmTelaCheia = false
     @AppStorage("sumirAoMover") private var sumirAoMover = false
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
-    @AppStorage("mostrarEndereco") private var mostrarEndereco = true
+    @AppStorage("mostrarEndereco") private var mostrarEndereco = false
     @AppStorage("mostrarSetas") private var mostrarSetas = true
     @AppStorage("mostrarDownloads") private var mostrarDownloads = true
     @ObservedObject private var permissoes = Permissoes.shared

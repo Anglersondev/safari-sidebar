@@ -46,6 +46,10 @@ Darunter öffnen
 Alle wieder anzeigen
 Nur den Inhalt anzeigen
 Wieder im Ordner „%1“ zusammenfassen
+Beim Klicken auf „Neuer Tab“
+Suchleiste wie bei Spotlight
+Seite der Suchmaschine
+Suchen oder Adresse eingeben
 
 Bereiche
 Jeder Bereich mit eigenen Tabs

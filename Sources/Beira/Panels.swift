@@ -993,7 +993,9 @@ final class CommandPanelController {
 
     func toggle() { panel?.isVisible == true ? hide() : show() }
 
-    func show() {
+    private var topo: CGFloat = 0
+
+    func show(novaAba: Bool = false) {
         if panel == nil {
             panel = makeGlassPanel(size: NSSize(width: 640, height: 420), radius: 16) {
                 CommandView(model: CommandPanelController.shared.model).environmentObject(Store.shared)
@@ -1005,8 +1007,10 @@ final class CommandPanelController {
         }
         guard let panel else { return }
         let vf = screenWithMouse().visibleFrame
-        panel.setFrameOrigin(NSPoint(x: vf.midX - 320, y: vf.minY + vf.height * 0.62 - 210))
-        model.reset()
+        topo = vf.minY + vf.height * 0.62 + 210
+        model.reset(); model.novaAba = novaAba
+        altura(novaAba ? 56 : 420)
+        panel.setFrameOrigin(NSPoint(x: vf.midX - 320, y: topo - panel.frame.height))
         panel.alphaValue = 0
         panel.orderFrontRegardless()
         panel.makeKey()
@@ -1015,6 +1019,13 @@ final class CommandPanelController {
     }
 
     func hide() { panel?.orderOut(nil) }
+
+    /// Cresce para baixo, com o alto parado no mesmo lugar.
+    func altura(_ h: CGFloat) {
+        guard let panel, abs(panel.frame.height - h) > 0.5 else { return }
+        let f = panel.frame
+        panel.setFrame(NSRect(x: f.minX, y: (topo == 0 ? f.maxY : topo) - h, width: f.width, height: h), display: true)
+    }
 }
 
 // MARK: - Toast

@@ -46,6 +46,10 @@ Deschide dedesubt
 Arată-le din nou pe toate
 Arată doar conținutul
 Grupează din nou în dosarul „%1”
+La clic pe Filă nouă
+Bară de căutare, ca Spotlight
+Pagina motorului de căutare
+Caută sau introdu o adresă
 
 Spații
 Fiecare spațiu cu filele lui

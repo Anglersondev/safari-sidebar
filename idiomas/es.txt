@@ -46,6 +46,10 @@ Abrir debajo
 Mostrar todos de nuevo
 Mostrar solo lo que hay dentro
 Volver a juntar en la carpeta “%1”
+Al hacer clic en Nueva pestaña
+Barra de búsqueda, como en Spotlight
+Página del buscador
+Busca o escribe una dirección
 
 Espacios
 Cada espacio con sus pestañas

@@ -46,6 +46,10 @@ Obre a sota
 Torna a mostrar-ho tot
 Mostra només el que hi ha dins
 Torna-ho a ajuntar a la carpeta “%1”
+En fer clic a Pestanya nova
+Barra de cerca, com a Spotlight
+Pàgina del cercador
+Cerca o escriu una adreça
 
 Espais
 Cada espai amb les seves pestanyes

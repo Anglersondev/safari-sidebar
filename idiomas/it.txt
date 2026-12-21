@@ -46,6 +46,10 @@ Apri sotto
 Mostra di nuovo tutti
 Mostra solo il contenuto
 Riunisci nella cartella “%1”
+Facendo clic su Nuovo pannello
+Barra di ricerca, come Spotlight
+Pagina del motore di ricerca
+Cerca o inserisci un indirizzo
 
 Spazi
 Ogni spazio con i suoi pannelli

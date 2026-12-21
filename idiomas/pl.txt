@@ -46,6 +46,10 @@ Otwieraj pod spodem
 Pokaż znowu wszystkie
 Pokaż tylko zawartość
 Zbierz ponownie w folderze „%1”
+Po kliknięciu Nowa karta
+Pasek wyszukiwania jak w Spotlight
+Strona wyszukiwarki
+Szukaj lub wpisz adres
 
 Przestrzenie
 Każda przestrzeń ma swoje karty

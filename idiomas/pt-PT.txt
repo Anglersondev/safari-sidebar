@@ -46,6 +46,10 @@ Abrir por baixo
 Mostrar todos de novo
 Mostrar só o que está dentro
 Voltar a juntar na pasta “%1”
+Ao clicar em Novo separador
+Barra de pesquisa, como no Spotlight
+Página do motor de pesquisa
+Pesquisar ou escrever um endereço
 
 Espaços
 Cada espaço com os seus separadores

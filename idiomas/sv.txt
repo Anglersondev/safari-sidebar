@@ -46,6 +46,10 @@ Mappens pil öppnar den alltid under.
 Visa alla igen
 Visa bara innehållet
 Samla igen i mappen ”%1”
+När du klickar på Ny flik
+Sökfält, som Spotlight
+Sökmotorns sida
+Sök eller ange en adress
 
 Utrymmen
 Varje utrymme med egna flikar

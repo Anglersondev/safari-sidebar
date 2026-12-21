@@ -46,6 +46,10 @@ Otvori ispod
 Ponovno prikaži sve
 Prikaži samo sadržaj
 Vrati u mapu „%1”
+Klikom na Nova kartica
+Traka za pretraživanje kao Spotlight
+Stranica tražilice
+Pretražite ili upišite adresu
 
 Prostori
 Svaki prostor ima svoje kartice

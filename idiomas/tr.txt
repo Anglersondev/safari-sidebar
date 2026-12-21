@@ -46,6 +46,10 @@ Altta aç
 Tümünü yeniden göster
 Yalnızca içindekileri göster
 Yeniden “%1” klasöründe topla
+Yeni Sekme’yi tıklayınca
+Spotlight gibi arama çubuğu
+Arama motoru sayfası
+Arayın veya adres yazın
 
 Alanlar
 Her alanın kendi sekmeleri

@@ -46,6 +46,10 @@ Open eronder
 Toon alles weer
 Alleen de inhoud tonen
 Weer samenvoegen in de map ‘%1’
+Bij klikken op Nieuw tabblad
+Zoekbalk, zoals Spotlight
+Pagina van de zoekmachine
+Zoek of voer een adres in
 
 Ruimtes
 Elke ruimte met eigen tabbladen

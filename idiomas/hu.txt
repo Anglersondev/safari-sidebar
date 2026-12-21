@@ -46,6 +46,10 @@ Megnyitás alatta
 Minden megjelenítése újra
 Csak a tartalom megjelenítése
 Visszarendezés ebbe a mappába: „%1”
+Az Új lap gombra kattintva
+Keresősáv, mint a Spotlight
+A keresőmotor oldala
+Keressen, vagy írjon be egy címet
 
 Terek
 Minden térnek saját lapjai

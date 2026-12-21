@@ -7,7 +7,7 @@ struct SidebarView: View {
     @Environment(\.colorScheme) private var cs
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     @AppStorage("mostrarSetas") private var mostrarSetas = true
-    @AppStorage("mostrarEndereco") private var mostrarEndereco = true
+    @AppStorage("mostrarEndereco") private var mostrarEndereco = false
     @AppStorage("mostrarDownloads") private var mostrarDownloads = true
     @Local private var soltandoAqui = false
 
@@ -85,9 +85,14 @@ struct SidebarView: View {
             VStack(alignment: .leading, spacing: 2) {
                 SpaceTitle()
                 if !store.espacoFechado {
-                    Group {
-                        ForEach(store.folders(parent: nil)) { NoDePasta(ref: .minha($0.id)) }
-                        ForEach(store.links(in: nil)) { LinkRow(link: $0) }
+                    // Mais baixas e recuadas, com um fio na cor do espaço: fica claro que estão dentro dele.
+                    VStack(alignment: .leading, spacing: 1) {
+                        ForEach(store.folders(parent: nil)) { NoDePasta(ref: .minha($0.id), altura: Theme.rowHeight - 4) }
+                        ForEach(store.links(in: nil)) { LinkRow(link: $0, altura: Theme.rowHeight - 4) }
+                    }
+                    .padding(.leading, 14)
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(Color(hex: store.active.colorHex).opacity(0.45)).frame(width: 2).padding(.leading, 18).padding(.vertical, 4)
                     }
                     .transition(.opacity.combined(with: .offset(y: -6)))
                 }
@@ -244,12 +249,14 @@ struct SpaceTitle: View {
         let editando = state.editingID == store.active.id, fechado = store.espacoFechado
         let salvos = store.active.links.reduce(0) { $0 + ($1.isTrashed || $1.pinned ? 0 : 1) }, vazio = salvos == 0 && store.active.folders.isEmpty
         HStack(spacing: 10) {
-            SpaceIcon(symbol: store.active.symbol, size: 15, tint: Color(hex: store.active.colorHex), filled: true)
-                .frame(width: 20)
+            // A pasta principal: ícone num quadrado da cor do espaço e nome em negrito.
+            SpaceIcon(symbol: store.active.symbol, size: 14, tint: Color(hex: store.active.colorHex), filled: true)
+                .frame(width: 26, height: 26)
+                .background(Color(hex: store.active.colorHex).opacity(0.2), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
             if editando {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
-                Text(store.active.name).font(.barra(14, .semibold)).lineLimit(1)
+                Text(store.active.name).font(.barra(15, .bold)).foregroundStyle(.primary).lineLimit(1)
             }
             Spacer(minLength: hover ? 88 : 14)
             if fechado && salvos > 0 && !hover {
@@ -257,7 +264,7 @@ struct SpaceTitle: View {
             }
         }
         .foregroundStyle(.secondary)
-        .padding(.horizontal, 9).frame(height: 36)
+        .padding(.horizontal, 6).frame(height: 40)
         .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .botao(!editando) { if !vazio { withAnimation(Theme.spring) { store.alternarEspaco() } } }
         .overlay(alignment: .trailing) {
@@ -368,6 +375,8 @@ struct NewTabRow: View {
                 .opacity(state.arrastando ? 1 : 0).allowsHitTesting(false)
         }
         .contextMenu {
+            EscolhaDaNovaAba().pickerStyle(.inline)
+            Divider()
             EscolhaDoBuscador().pickerStyle(.inline)
             Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
         }

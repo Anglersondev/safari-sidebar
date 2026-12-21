@@ -46,6 +46,10 @@ Otvoriť pod riadkom
 Znova zobraziť všetko
 Zobraziť len obsah
 Vrátiť do priečinka „%1“
+Po kliknutí na Nová karta
+Vyhľadávací panel ako Spotlight
+Stránka vyhľadávača
+Hľadajte alebo zadajte adresu
 
 Priestory
 Každý priestor má svoje taby

@@ -46,6 +46,10 @@ Avaa alle
 Näytä taas kaikki
 Näytä vain sisältö
 Kokoa takaisin kansioon ”%1”
+Kun klikkaat Uusi välilehti
+Hakupalkki, kuten Spotlight
+Hakukoneen sivu
+Hae tai kirjoita osoite
 
 Tilat
 Jokaisella tilalla omat välilehdet

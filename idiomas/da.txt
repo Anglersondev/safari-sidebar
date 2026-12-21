@@ -46,6 +46,10 @@ Mappens pil åbner den altid nedenunder.
 Vis alle igen
 Vis kun indholdet
 Saml igen i mappen “%1”
+Ved klik på Ny fane
+Søgelinje som Spotlight
+Søgemaskinens side
+Søg, eller skriv en adresse
 
 Områder
 Hvert område med sine egne faner

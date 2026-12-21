@@ -46,6 +46,10 @@ Ouvrir en dessous
 Tout afficher à nouveau
 Afficher seulement son contenu
 Regrouper dans le dossier « %1 »
+En cliquant sur Nouvel onglet
+Barre de recherche, comme Spotlight
+Page du moteur de recherche
+Rechercher ou saisir une adresse
 
 Espaces
 À chaque espace ses onglets

@@ -46,6 +46,10 @@ Abrir embaixo
 Mostrar todos de novo
 Mostrar só o que tem dentro
 Juntar de novo na pasta “%1”
+Ao clicar em Nova aba
+Barra de busca, como no Spotlight
+Página do buscador
+Pesquisar ou digitar um endereço
 
 Espaços
 Cada espaço com as suas abas

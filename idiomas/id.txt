@@ -46,6 +46,10 @@ Buka di bawah
 Tampilkan semua lagi
 Tampilkan isinya saja
 Satukan lagi ke folder “%1”
+Saat mengeklik Tab Baru
+Bilah pencarian, seperti Spotlight
+Halaman mesin pencari
+Cari atau masukkan alamat
 
 Ruang
 Setiap ruang dengan tabnya sendiri

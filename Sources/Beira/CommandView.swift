@@ -18,6 +18,8 @@ final class CommandModel: ObservableObject {
     @Published var query = "" { didSet { selection = 0 } }
     @Published var selection = 0
     @Published var tabs: [LiveTab] = []
+    /// Aberto pela Nova aba: só a barra, e o que for digitado abre numa aba nova, com a pesquisa primeiro.
+    @Published var novaAba = false
 
     func reset() { query = ""; selection = 0 }
 
@@ -28,6 +30,13 @@ final class CommandModel: ObservableObject {
     var items: [Item] {
         let store = Store.shared
         let q = query.trimmingCharacters(in: .whitespaces)
+        if novaAba {
+            guard !q.isEmpty else { return [] }
+            let lq = q.lowercased()
+            let endereco: [Item] = q.contains(".") ? Store.normalize(q).map { [.openURL($0)] } ?? [] : []
+            return endereco + [.web(q)] + store.search(q).prefix(5).map(Item.link)
+                + tabs.filter { $0.title.lowercased().contains(lq) || $0.url.lowercased().contains(lq) }.prefix(4).map(Item.tab)
+        }
         var out: [Item] = store.search(q).map(Item.link)
         let lq = q.lowercased()
         out += tabs.filter { lq.isEmpty || $0.title.lowercased().contains(lq) || $0.url.lowercased().contains(lq) }.prefix(12).map(Item.tab)
@@ -69,12 +78,13 @@ struct CommandView: View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").font(.system(size: 17)).foregroundStyle(.secondary)
-                TextField(T("Buscar salvos e abas, ou digitar um endereço"), text: $model.query)
+                TextField(model.novaAba ? T("Pesquisar ou digitar um endereço") : T("Buscar salvos e abas, ou digitar um endereço"), text: $model.query)
                     .textFieldStyle(.plain).font(.system(size: 19))
                     .focused($focused)
                     .onSubmit { if items.indices.contains(model.selection) { model.run(items[model.selection]) } }
             }
             .padding(.horizontal, 18).frame(height: 56)
+            if !items.isEmpty {
             Divider().opacity(0.5)
             ScrollViewReader { proxy in
                 ScrollView {
@@ -98,7 +108,10 @@ struct CommandView: View {
                 Text(store.active.name).font(.system(size: 11)).foregroundStyle(.tertiary)
             }
             .padding(.horizontal, 16).frame(height: 30)
+            }
         }
+        // Como o Spotlight: só a barra, e a lista cresce com o que aparece.
+        .onChange(of: items.isEmpty ? 56 : min(CGFloat(items.count) * 48 + 16, 330) + 88, initial: true) { CommandPanelController.shared.altura($1) }
         .background(SpaceBackground(hex: store.active.colorHex).opacity(0.55))
         .onAppear { focused = true }
         .onKeyPress(.downArrow) { model.selection = min(model.selection + 1, max(items.count - 1, 0)); return .handled }

@@ -46,6 +46,10 @@ Open underneath
 Show all again
 Show only what’s inside
 Put back in the “%1” folder
+When clicking New Tab
+Search bar, like Spotlight
+Search engine page
+Search or enter an address
 
 Spaces
 Each space has its own tabs

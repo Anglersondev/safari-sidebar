@@ -47,9 +47,24 @@ enum Buscador: String, CaseIterable, Identifiable {
     }
 
     @MainActor static func abrirNovaAba() {
+        if Prefs.novaAba == .busca { CommandPanelController.shared.show(novaAba: true); return }
         BrowserBridge.open(Prefs.buscador.inicio())
         // A aba aparece na barra logo, sem esperar a próxima leitura.
         Task { try? await Task.sleep(for: .milliseconds(500)); await AppState.shared.refreshTabs() }
+    }
+}
+
+/// O que o clique em Nova aba faz: a barra de busca no meio da tela, como no Arc e no Spotlight, ou a página do buscador.
+enum NovaAba: String, CaseIterable, Identifiable {
+    case busca, pagina
+    var id: String { rawValue }
+    var nome: String { self == .busca ? T("Barra de busca, como no Spotlight") : T("Página do buscador") }
+}
+
+struct EscolhaDaNovaAba: View {
+    @AppStorage("novaAba") private var novaAba = NovaAba.busca
+    var body: some View {
+        Picker(T("Ao clicar em Nova aba"), selection: $novaAba) { ForEach(NovaAba.allCases) { Text($0.nome).tag($0) } }
     }
 }
 

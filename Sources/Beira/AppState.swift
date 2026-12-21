@@ -45,7 +45,7 @@ enum Prefs {
     @Ajuste("pastaAoClicar") static var pastaAoClicar: PastaAoClicar = .lado
     /// Partes da barra que a pessoa pode tirar.
     @Ajuste("mostrarSetas") static var mostrarSetas = true
-    @Ajuste("mostrarEndereco") static var mostrarEndereco = true
+    @Ajuste("mostrarEndereco") static var mostrarEndereco = false
     @Ajuste("mostrarDownloads") static var mostrarDownloads = true
     /// Some enquanto a janela do navegador anda e volta no lugar: nenhuma tremida, em troca de sair de vista.
     @Ajuste("sumirAoMover") static var sumirAoMover = false
@@ -55,6 +55,7 @@ enum Prefs {
     /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
     @Ajuste("buscador") static var buscador: Buscador = .google
     @Ajuste("novaAbaSite") static var novaAbaSite = ""
+    @Ajuste("novaAba") static var novaAba: NovaAba = .busca
     @Ajuste("placement") static var placement: Placement = .attached
     @Ajuste("makeRoom") static var makeRoom = true
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.

@@ -46,6 +46,10 @@ Mở ở bên dưới
 Hiện lại tất cả
 Chỉ hiển thị nội dung bên trong
 Gộp lại vào thư mục “%1”
+Khi bấm Tab mới
+Thanh tìm kiếm, như Spotlight
+Trang công cụ tìm kiếm
+Tìm kiếm hoặc nhập địa chỉ
 
 Không gian
 Mỗi không gian có các tab riêng

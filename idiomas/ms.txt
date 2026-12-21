@@ -46,6 +46,10 @@ Buka di bawah
 Tunjukkan semua semula
 Tunjukkan kandungannya sahaja
 Satukan semula ke dalam folder “%1”
+Apabila mengklik Tab Baharu
+Bar carian, seperti Spotlight
+Halaman enjin carian
+Cari atau masukkan alamat
 
 Ruang
 Setiap ruang dengan tabnya sendiri

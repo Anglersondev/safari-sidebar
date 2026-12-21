@@ -46,6 +46,10 @@ Pilen på mappen åpner den alltid under.
 Vis alle igjen
 Vis bare innholdet
 Samle igjen i mappen «%1»
+Ved klikk på Ny fane
+Søkefelt, som Spotlight
+Søkemotorens side
+Søk eller skriv inn en adresse
 
 Områder
 Hvert område med sine egne faner
