@@ -82,6 +82,8 @@ final class Vidro: NSVisualEffectView {
                 : recorte == .zero ? [.layerMinXMinYCorner] : [.layerMinXMinYCorner, .layerMinXMaxYCorner]
             if let r = recorte, r != .zero {
                 maskImage = Self.molde(r)
+            } else if recorte == nil {
+                maskImage = Self.redondo(raio)
             } else { maskImage = nil }
             tamanho = .zero
             needsLayout = true
@@ -120,8 +122,22 @@ final class Vidro: NSVisualEffectView {
             m.path = Self.contorno(bounds.size, r)
             conteudo.layer?.mask = m
         } else { conteudo.layer?.mask = nil }
+        // O vidro arredonda o fundo, mas não os filhos: sem isto a cor sólida aparece quadrada nos cantos.
+        conteudo.layer?.cornerRadius = recorte == nil ? raio : 0
+        conteudo.layer?.cornerCurve = .continuous
+        conteudo.layer?.masksToBounds = recorte == nil
         if margens != Margens() { esconderMargens() }
         window?.invalidateShadow()
+    }
+
+    /// Máscara de cantos redondos que estica com a janela; também dá à sombra o formato certo.
+    static func redondo(_ r: CGFloat) -> NSImage {
+        let img = NSImage(size: NSSize(width: r * 2 + 1, height: r * 2 + 1), flipped: false) { rect in
+            NSColor.black.setFill(); NSBezierPath(roundedRect: rect, xRadius: r, yRadius: r).fill(); return true
+        }
+        img.capInsets = NSEdgeInsets(top: r, left: r, bottom: r, right: r)
+        img.resizingMode = .stretch
+        return img
     }
 
     /// Origem embaixo, à esquerda. Avança 1 pt sobre a borda do Safari, para não sobrar um fio do fundo na emenda.
