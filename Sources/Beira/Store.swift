@@ -26,15 +26,16 @@ final class Store: ObservableObject {
             library = Library()
         }
         if library.activeSpaceID == nil { library.activeSpaceID = library.spaces.first?.id }
+        if library.spaces.contains(where: { $0.ordem == nil }) { numerarEspacos() }
         purgeOldTrash()
     }
 
     // MARK: Persistência
 
-    static let encoder: JSONEncoder = {
+    nonisolated static let encoder: JSONEncoder = {
         let e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .sortedKeys]; e.dateEncodingStrategy = .iso8601; return e
     }()
-    static let decoder: JSONDecoder = { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d }()
+    nonisolated static let decoder: JSONDecoder = { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d }()
 
     private func scheduleSave() {
         saveWork?.cancel()
@@ -46,20 +47,68 @@ final class Store: ObservableObject {
     func saveNow() {
         guard let data = try? Self.encoder.encode(library) else { return }
         try? data.write(to: fileURL, options: .atomic)
+        guard self === Store.shared else { return }
+        dailyBackup()   // o app pode ficar dias aberto
+        Nuvem.shared.mudou()
+    }
+
+    private var diaDoBackup = 0
+    func dailyBackup() {
+        let dia = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
+        guard dia != diaDoBackup else { return }
+        diaDoBackup = dia
+        Self.backup(library, em: backupDir)
     }
 
     /// Um backup por dia, mantém os 10 mais recentes.
-    func dailyBackup() {
-        try? FileManager.default.createDirectory(at: backupDir, withIntermediateDirectories: true)
+    nonisolated static func backup(_ b: Library, em pasta: URL) {
+        try? FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true)
         let day = ISO8601DateFormatter.string(from: Date(), timeZone: .current, formatOptions: [.withFullDate])
-        let target = backupDir.appendingPathComponent("library-\(day).json")
-        if !FileManager.default.fileExists(atPath: target.path), let data = try? Self.encoder.encode(library) {
+        let target = pasta.appendingPathComponent("library-\(day).json")
+        if !FileManager.default.fileExists(atPath: target.path), let data = try? encoder.encode(b) {
             try? data.write(to: target, options: .atomic)
         }
-        let files = (try? FileManager.default.contentsOfDirectory(at: backupDir, includingPropertiesForKeys: nil)) ?? []
-        for old in files.sorted(by: { $0.lastPathComponent > $1.lastPathComponent }).dropFirst(10) {
-            try? FileManager.default.removeItem(at: old)
-        }
+        for old in backups(em: pasta).dropFirst(10) { try? FileManager.default.removeItem(at: old) }
+    }
+
+    /// Do mais novo para o mais antigo.
+    nonisolated static func backups(em pasta: URL) -> [URL] {
+        ((try? FileManager.default.contentsOfDirectory(at: pasta, includingPropertiesForKeys: nil)) ?? [])
+            .filter { $0.lastPathComponent.hasPrefix("library-") && $0.pathExtension == "json" }
+            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+    }
+
+    /// Os backups deste Mac e os do iCloud, um por dia.
+    func backups() -> [URL] {
+        var dias = Set<String>()
+        return (Self.backups(em: backupDir) + (Prefs.nuvem ? Self.backups(em: Nuvem.shared.pastaDeBackups) : []))
+            .filter { dias.insert($0.lastPathComponent).inserted }
+            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+    }
+
+    private var antesDeRestaurar: URL { directory.appendingPathComponent("antes-de-restaurar.json") }
+    var podeDesfazer: Bool { FileManager.default.fileExists(atPath: antesDeRestaurar.path) }
+
+    /// Troca a biblioteca pela do backup. A de agora fica guardada, para desfazer.
+    func restaurar(_ u: URL) throws {
+        let b = try Self.decoder.decode(Library.self, from: Data(contentsOf: u))
+        guard !b.spaces.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+        try Self.encoder.encode(library).write(to: antesDeRestaurar, options: .atomic)
+        trocar(por: b)
+    }
+
+    func desfazerRestauracao() throws {
+        trocar(por: try Self.decoder.decode(Library.self, from: Data(contentsOf: antesDeRestaurar)))
+        try? FileManager.default.removeItem(at: antesDeRestaurar)
+    }
+
+    private func trocar(por nova: Library) {
+        var b = nova
+        // As cópias do iCloud não levam as abas suspensas deste Mac: continuam as de agora.
+        for i in b.spaces.indices where b.spaces[i].parked == nil { b.spaces[i].parked = library.spaces.first { $0.id == b.spaces[i].id }?.parked }
+        if !b.spaces.contains(where: { $0.id == library.activeSpaceID }) { b.activeSpaceID = b.spaces.first?.id } else { b.activeSpaceID = library.activeSpaceID }
+        library = b
+        if library.spaces.contains(where: { $0.ordem == nil }) { numerarEspacos() }
     }
 
     private func purgeOldTrash() {
@@ -81,10 +130,20 @@ final class Store: ObservableObject {
     @discardableResult
     func addSpace(name: String) -> Space {
         let n = library.spaces.count
-        let s = Space(name: name, colorHex: Theme.palette[n % Theme.palette.count].hex,
+        var s = Space(name: name, colorHex: Theme.palette[n % Theme.palette.count].hex,
                       symbol: Theme.emojis[n % Theme.emojis.count])
+        s.ordem = (library.spaces.compactMap(\.ordem).max() ?? 0) + 1
         library.spaces.append(s)
         return s
+    }
+
+    private func numerarEspacos() { for i in library.spaces.indices { library.spaces[i].ordem = i + 1 } }
+
+    /// Ocupa o lugar do outro espaço, nos dois sentidos.
+    func moverEspaco(_ id: UUID, noLugarDe alvo: UUID) {
+        guard id != alvo, let de = library.spaces.firstIndex(where: { $0.id == id }), let para = library.spaces.firstIndex(where: { $0.id == alvo }) else { return }
+        library.spaces.insert(library.spaces.remove(at: de), at: para)
+        numerarEspacos()
     }
 
     func setSpace(_ id: UUID, color: String? = nil, symbol: String? = nil) {
@@ -99,8 +158,10 @@ final class Store: ObservableObject {
     }
 
     func deleteSpace(_ id: UUID) {
-        guard library.spaces.count > 1 else { return }
+        guard library.spaces.count > 1, let s = library.spaces.first(where: { $0.id == id }) else { return }
         library.spaces.removeAll { $0.id == id }
+        // Os favoritos são de todos os espaços: não vão embora com este.
+        library.spaces[0].links += s.links.filter { $0.pinned && !$0.isTrashed }.map { var l = $0; l.folderID = nil; return l }
         if library.activeSpaceID == id { library.activeSpaceID = library.spaces.first?.id }
     }
 
@@ -127,6 +188,17 @@ final class Store: ObservableObject {
         }
     }
 
+    func link(_ id: UUID) -> Link? {
+        for s in library.spaces { if let l = s.links.first(where: { $0.id == id }) { return l } }
+        return nil
+    }
+
+    /// Guarda o site neste espaço, solto ou numa pasta. Vale também para tirar dos favoritos.
+    func guardar(_ id: UUID, pasta: UUID? = nil) {
+        moveLink(id, toSpace: active.id)
+        update(id) { $0.folderID = pasta; $0.pinned = false }
+    }
+
     /// Move um link para outro espaço (fica sem pasta no destino).
     func moveLink(_ id: UUID, toSpace target: UUID) {
         guard let to = library.spaces.firstIndex(where: { $0.id == target }) else { return }
@@ -144,16 +216,16 @@ final class Store: ObservableObject {
 
     var parked: [Link] { active.parked ?? [] }
 
-    func park(title: String, url: String, scrollY: Int?) {
-        let k = url.urlKey
-        if active.links.contains(where: { $0.url.urlKey == k && !$0.isTrashed }) {
+    func park(title: String, url: String, scrollY: Int?, espaco: UUID? = nil) {
+        let k = url.urlKey, e = library.spaces.firstIndex { $0.id == espaco } ?? activeIndex, links = library.spaces[e].links
+        if links.contains(where: { $0.url.urlKey == k && !$0.isTrashed }) {
             // Já é uma aba salva: só guarda a rolagem.
-            for l in active.links.indices where active.links[l].url.urlKey == k { library.spaces[activeIndex].links[l].scrollY = scrollY }
+            for l in links.indices where links[l].url.urlKey == k { library.spaces[e].links[l].scrollY = scrollY }
             return
         }
-        var list = parked.filter { $0.url.urlKey != k }
+        var list = (library.spaces[e].parked ?? []).filter { $0.url.urlKey != k }
         list.insert(Link(title: title, url: url, scrollY: scrollY), at: 0)
-        library.spaces[activeIndex].parked = Array(list.prefix(60))
+        library.spaces[e].parked = Array(list.prefix(60))
     }
 
     func unpark(_ id: UUID) {
@@ -165,7 +237,8 @@ final class Store: ObservableObject {
     func emptyTrash() { library.spaces[activeIndex].links.removeAll(where: \.isTrashed) }
     func markOpened(_ id: UUID) { update(id) { $0.lastOpenedAt = Date() } }
 
-    var pinned: [Link] { active.links.filter { $0.pinned && !$0.isTrashed }.sorted { $0.order < $1.order } }
+    /// Os favoritos são os mesmos em todos os espaços, como no Arc.
+    var pinned: [Link] { library.spaces.flatMap(\.links).filter { $0.pinned && !$0.isTrashed }.sorted { $0.order < $1.order } }
     var trashed: [Link] { active.links.filter(\.isTrashed).sorted { ($0.deletedAt ?? .distantPast) > ($1.deletedAt ?? .distantPast) } }
 
     func links(in folder: UUID?) -> [Link] {
@@ -173,14 +246,11 @@ final class Store: ObservableObject {
     }
 
     func move(_ id: UUID, by delta: Int) {
-        guard let link = active.links.first(where: { $0.id == id }) else { return }
-        let siblings = link.pinned ? pinned : links(in: link.folderID)
-        guard let pos = siblings.firstIndex(where: { $0.id == id }) else { return }
-        let target = pos + delta
-        guard siblings.indices.contains(target) else { return }
-        let other = siblings[target]
-        update(id) { $0.order = other.order }
-        update(other.id) { $0.order = link.order }
+        guard let link = link(id) else { return }
+        var ids = (link.pinned ? pinned : links(in: link.folderID)).map(\.id)
+        guard let pos = ids.firstIndex(of: id), ids.indices.contains(pos + delta) else { return }
+        ids.swapAt(pos, pos + delta)
+        for (n, i) in ids.enumerated() { update(i) { $0.order = n + 1 } }
     }
 
     // MARK: Favoritos
@@ -191,6 +261,7 @@ final class Store: ObservableObject {
     /// Põe um site nos favoritos; se ele já estava salvo no espaço, só muda de lugar.
     @discardableResult
     func favoritar(title: String, url: String) -> Link? {
+        if let u = Self.normalize(url), let ja = pinned.first(where: { $0.url == u }) { return ja }
         guard let l = save(title: title, url: url) else { return nil }
         favoritar(l.id)
         return pinned.first { $0.id == l.id }
@@ -198,7 +269,7 @@ final class Store: ObservableObject {
 
     /// Ocupa o lugar do favorito indicado, ou vai para o fim. Também serve para reordenar, nos dois sentidos.
     func favoritar(_ id: UUID, noLugarDe alvo: UUID? = nil) {
-        guard id != alvo, active.links.contains(where: { $0.id == id && !$0.isTrashed }) else { return }
+        guard id != alvo, let l = link(id), !l.isTrashed else { return }
         var ids = pinned.map(\.id)
         if alvo == nil, ids.contains(id) { return }
         // Posição medida antes de tirar o site: quem desce passa para depois do alvo, quem sobe fica antes.
@@ -302,11 +373,13 @@ final class Store: ObservableObject {
     func importFile(_ url: URL) throws -> Int {
         let data = try Data(contentsOf: url)
         if let lib = try? Self.decoder.decode(Library.self, from: data) {
-            library.spaces.append(contentsOf: lib.spaces.map { var s = $0; s.id = UUID(); return s })
+            library.spaces.append(contentsOf: lib.spaces.map(\.renovado))
+            numerarEspacos()
             return lib.spaces.reduce(0) { $0 + $1.links.count }
         }
         let spaces = try SSBImporter.parse(data)
         library.spaces.append(contentsOf: spaces)
+        numerarEspacos()
         if let first = spaces.first { library.activeSpaceID = first.id }
         return spaces.reduce(0) { $0 + $1.links.count }
     }

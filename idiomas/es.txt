@@ -41,6 +41,25 @@ En {acessoDisco}, haz clic en + y elige {app}.
 Haz clic en “{escolherPastas}” y elige la carpeta Safari. Si no aparece, pulsa ⇧⌘G y pega la ruta, ya copiada.
 Carpeta vacía
 
+Espacios
+Cada espacio con sus pestañas
+La pestaña solo aparece en el espacio donde se abrió. Los favoritos aparecen en todos.
+Ir a un espacio
+¿Eliminar el espacio “%1”?
+Los sitios guardados en él también se eliminarán.
+Sincronizar con iCloud
+Los mismos espacios, carpetas y favoritos en todos tus Mac.
+Guardado en iCloud
+Enviando a iCloud…
+Activa iCloud Drive en los Ajustes del Mac.
+El Mac no ha permitido usar iCloud Drive.
+Sin telemetría. Todo queda en tus Mac y en tu iCloud.
+Copia de seguridad
+Una copia al día. Se conservan las 10 últimas.
+Restaurar…
+Deshacer la restauración
+Biblioteca restaurada
+
 Tus datos
 Sin telemetría. Todo queda en este Mac.
 Pestañas guardadas y ajustes
@@ -369,3 +388,4 @@ Minimizar
 Traer todo al frente
 
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
+{app} guarda tus espacios y sitios guardados en tu iCloud Drive.

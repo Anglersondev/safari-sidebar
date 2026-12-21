@@ -41,6 +41,25 @@ V razdelku {acessoDisco} kliknite + in izberite {app}.
 Kliknite »{escolherPastas}« in izberite mapo Safari. Če je ne vidite, pritisnite ⇧⌘G in prilepite že kopirano pot.
 Prazna mapa
 
+Prostori
+Vsak prostor ima svoje zavihke
+Zavihek je viden samo v prostoru, v katerem je bil odprt. Priljubljene so v vseh.
+Pojdi v prostor
+Želite izbrisati prostor »%1«?
+Izbrisana bodo tudi mesta, shranjena v njem.
+Sinhroniziraj z iCloudom
+Isti prostori, mape in priljubljene na vseh vaših Macih.
+Shranjeno v iCloud
+Pošiljanje v iCloud …
+Vklopite iCloud Drive v nastavitvah Maca.
+Mac ni dovolil uporabe iCloud Drive.
+Brez telemetrije. Vse ostane na vaših Macih in v vašem iCloudu.
+Varnostna kopija
+Ena kopija na dan. Ohrani se zadnjih 10.
+Povrni …
+Razveljavi povrnitev
+Knjižnica povrnjena
+
 Vaši podatki
 Brez telemetrije. Vse ostane na tem Macu.
 Shranjeni zavihki in nastavitve
@@ -369,3 +388,4 @@ Minimiraj
 Postavi vse v ospredje
 
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
+{app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

@@ -285,7 +285,7 @@ final class MemoriaLeve: ObservableObject {
         let hora = Date().formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: Idioma.locale))
         switch modo {
         case .susp:
-            Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: rolagem)
+            Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: rolagem, espaco: AppState.shared.espaco(de: t))
             BrowserBridge.closeChecked(t)
             resumo[t.url] = T("Suspensa às %1.", hora)
         case .rec:

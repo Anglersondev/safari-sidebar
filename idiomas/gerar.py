@@ -14,4 +14,5 @@ for arq in sorted(glob.glob(A + "/*.txt")):
     gravar(L + "/Localizable.strings", t)
     # Nomes do Safari e dos Ajustes: o app usa os do idioma do Mac, que é o que aparece na tela da pessoa.
     gravar(L + "/Apple.strings", nomes)
-    gravar(L + "/InfoPlist.strings", {"NSAppleEventsUsageDescription": g[-1][0].replace("{app}", app)})
+    gravar(L + "/InfoPlist.strings", {"NSAppleEventsUsageDescription": g[-1][0].replace("{app}", app),
+                                      "NSFileProviderDomainUsageDescription": g[-1][1].replace("{app}", app)})

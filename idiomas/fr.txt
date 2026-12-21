@@ -41,6 +41,25 @@ Dans {acessoDisco}, cliquez sur + et choisissez {app}.
 Cliquez sur « {escolherPastas} » et choisissez le dossier Safari. S’il n’apparaît pas, appuyez sur ⇧⌘G et collez le chemin, déjà copié.
 Dossier vide
 
+Espaces
+À chaque espace ses onglets
+Un onglet n’apparaît que dans l’espace où il a été ouvert. Les favoris apparaissent dans tous.
+Aller à un espace
+Supprimer l’espace « %1 » ?
+Les sites qui y sont enregistrés seront aussi supprimés.
+Synchroniser avec iCloud
+Les mêmes espaces, dossiers et favoris sur tous vos Mac.
+Enregistré dans iCloud
+Envoi vers iCloud…
+Activez iCloud Drive dans les réglages du Mac.
+Le Mac n’a pas autorisé l’accès à iCloud Drive.
+Aucune télémétrie. Tout reste sur vos Mac et dans votre iCloud.
+Sauvegarde
+Une copie par jour. Les 10 dernières sont conservées.
+Rétablir…
+Annuler le rétablissement
+Bibliothèque rétablie
+
 Vos données
 Aucune télémétrie. Tout reste sur ce Mac.
 Onglets enregistrés et réglages
@@ -369,3 +388,4 @@ Minimiser
 Tout ramener au premier plan
 
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
+{app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

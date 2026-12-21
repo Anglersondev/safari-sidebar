@@ -41,6 +41,25 @@ In {acessoDisco}, fai clic su + e scegli {app}.
 Fai clic su “{escolherPastas}” e scegli la cartella Safari. Se non compare, premi ⇧⌘G e incolla il percorso, già copiato.
 Cartella vuota
 
+Spazi
+Ogni spazio con i suoi pannelli
+Il pannello appare solo nello spazio in cui è stato aperto. I preferiti appaiono in tutti.
+Vai a uno spazio
+Eliminare lo spazio “%1”?
+Verranno eliminati anche i siti salvati al suo interno.
+Sincronizza con iCloud
+Stessi spazi, cartelle e preferiti su tutti i tuoi Mac.
+Salvato su iCloud
+Invio a iCloud…
+Attiva iCloud Drive nelle impostazioni del Mac.
+Il Mac non ha consentito l’uso di iCloud Drive.
+Nessuna telemetria. Tutto resta sui tuoi Mac e nel tuo iCloud.
+Backup
+Una copia al giorno. Vengono conservate le ultime 10.
+Ripristina…
+Annulla ripristino
+Libreria ripristinata
+
 I tuoi dati
 Nessuna telemetria. Tutto resta su questo Mac.
 Pannelli salvati e impostazioni
@@ -369,3 +388,4 @@ Contrai
 Porta tutto in primo piano
 
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
+{app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

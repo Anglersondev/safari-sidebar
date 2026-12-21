@@ -41,6 +41,25 @@ Dalam {acessoDisco}, klik + dan pilih {app}.
 Klik “{escolherPastas}” dan pilih folder Safari. Jika tidak kelihatan, tekan ⇧⌘G dan tampal laluan yang sudah disalin.
 Folder kosong
 
+Ruang
+Setiap ruang dengan tabnya sendiri
+Tab hanya muncul dalam ruang tempat ia dibuka. Kegemaran muncul dalam semua ruang.
+Pergi ke ruang
+Padam ruang “%1”?
+Laman yang disimpan di dalamnya juga akan dipadam.
+Selaraskan dengan iCloud
+Ruang, folder dan kegemaran yang sama pada semua Mac anda.
+Disimpan ke iCloud
+Menghantar ke iCloud…
+Hidupkan iCloud Drive dalam seting Mac.
+Mac tidak membenarkan penggunaan iCloud Drive.
+Tiada telemetri. Semuanya kekal pada Mac dan iCloud anda.
+Sandaran
+Satu salinan sehari. 10 yang terakhir disimpan.
+Pulihkan…
+Buat asal pemulihan
+Pustaka dipulihkan
+
 Data anda
 Tiada telemetri. Semuanya kekal pada Mac ini.
 Tab disimpan dan seting
@@ -369,3 +388,4 @@ Minimumkan
 Hantar Semua ke Depan Sekali
 
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
+{app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

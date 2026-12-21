@@ -37,6 +37,10 @@ enum Prefs {
     @Ajuste("favoritosDoSafari") static var favoritosDoSafari = false
     /// Passar o mouse numa pasta fechada mostra o que tem nela, ao lado da barra.
     @Ajuste("pastaAoPassar") static var pastaAoPassar = true
+    /// Cada aba aparece só no espaço em que foi aberta.
+    @Ajuste("abasPorEspaco") static var abasPorEspaco = true
+    /// Sincroniza a biblioteca pelo iCloud Drive da pessoa.
+    @Ajuste("nuvem") static var nuvem = false
     @Ajuste("abrirFavorito") static var abrirFavorito: AbrirFavorito = .aberta
     /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
     @Ajuste("buscador") static var buscador: Buscador = .google
@@ -146,6 +150,7 @@ final class AppState: ObservableObject {
 
     func startPolling() {
         guard Prefs.liveTabs, pollTask == nil else { return }
+        if historico.abas.isEmpty { recuperarAbas() }
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refreshTabs()
@@ -156,9 +161,14 @@ final class AppState: ObservableObject {
 
     func stopPolling() { pollTask?.cancel(); pollTask = nil }
 
-    /// Grudada: só as abas da janela da frente do navegador ao lado. Borda da tela: todos os navegadores.
-    private var historico = Historico()
+    var historico = Historico()
+    /// Última vez que a pessoa trocou de espaço pela barra.
+    var trocouEm = Date.distantPast
+    var abasGravadas: [String: UUID] = [:]
+    private var gravouAbas = Date()
+    private var irParaAba: Task<Void, Never>?
 
+    /// Grudada: só as abas da janela da frente do navegador ao lado. Borda da tela: todos os navegadores.
     func refreshTabs() async {
         var tabs: [LiveTab]
         if Prefs.placement == .attached, let b = BrowserBridge.preferred {
@@ -167,9 +177,12 @@ final class AppState: ObservableObject {
             tabs = await BrowserBridge.liveTabs(Browser.running)
         }
         track(tabs)
-        historico.acompanhar(tabs.map(\.url))
+        let antes = historico.abas.map(\.espaco)
+        let passo = historico.acompanhar(tabs.map(\.url), janela: tabs.first?.browser.isSafari == true && Prefs.placement == .attached ? BrowserBridge.janelaDaFrente : nil, ativa: tabs.firstIndex { $0.active && $0.window == 1 }, espaco: store.active.id)
         FavoritosDoSafari.shared.conferir()
-        if tabs != liveTabs { liveTabs = tabs }
+        if tabs != liveTabs { liveTabs = tabs } else if antes != historico.abas.map(\.espaco) { objectWillChange.send() }
+        seguir(passo)
+        if Date().timeIntervalSince(gravouAbas) > 30 { gravouAbas = Date(); lembrarAbas() }
     }
 
     // MARK: Abas salvas e suspensão
@@ -191,8 +204,9 @@ final class AppState: ObservableObject {
     /// Abas abertas que não estão salvas no espaço atual (aparecem abaixo da divisória).
     var unsavedTabs: [LiveTab] {
         // Favoritos ocultos não escondem a aba aberta: ela volta para a lista.
-        let saved = Set(store.active.links.filter { !$0.isTrashed && (Prefs.mostrarFavoritos || !$0.pinned) }.map { $0.url.urlKey })
-        return liveTabs.filter { !saved.contains($0.url.urlKey) }
+        let daqui = store.active.links.filter { !$0.isTrashed && !$0.pinned }
+        let saved = Set((daqui + (Prefs.mostrarFavoritos ? store.pinned : [])).map { $0.url.urlKey })
+        return abasDaqui.filter { !saved.contains($0.url.urlKey) }
     }
 
     /// Clique numa aba salva: se já está aberta, vai até ela; se está suspensa, abre.
@@ -210,6 +224,7 @@ final class AppState: ObservableObject {
         store.markOpened(link.id)
         let matches = liveMatches(link)
         if let t = matches.first(where: \.active) ?? matches.first {
+            levar(t, para: store.active.id)   // aberta em outro espaço: agora é usada neste
             BrowserBridge.focus(t)
         } else {
             BrowserBridge.open(link.url)
@@ -263,12 +278,17 @@ final class AppState: ObservableObject {
 
     // MARK: Espaços
 
-    func selectSpace(_ id: UUID) {
+    func selectSpace(_ id: UUID, comAba: Bool = true) {
         let spaces = store.library.spaces
         guard let to = spaces.firstIndex(where: { $0.id == id }), id != store.active.id else { return }
         spaceDirection = to > store.activeIndex ? 1 : -1
         editingID = nil
         withAnimation(Theme.spring) { store.selectSpace(id) }
+        guard comAba else { return }
+        trocouEm = Date()
+        // Passando por vários espaços, só a aba do último aparece.
+        irParaAba?.cancel()
+        irParaAba = Task { try? await Task.sleep(for: .milliseconds(350)); if !Task.isCancelled { mostrarAbaDaqui() } }
     }
 
     func switchSpace(by delta: Int) {
@@ -281,6 +301,7 @@ final class AppState: ObservableObject {
         let s = store.addSpace(name: T("Espaço %1", store.library.spaces.count + 1))
         selectSpace(s.id)
         editingID = s.id
+        ajustarAtalhos()
     }
 
     /// URL da aba em foco na janela da frente do último navegador usado.

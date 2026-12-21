@@ -69,6 +69,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Store.shared.dailyBackup()
         SidebarController.shared.setUp()
         MemoriaLeve.shared.start()
+        AppState.shared.ajustarAtalhos()
+        Nuvem.shared.comecar()
 
         let hk = HotKeys.shared
         hk.register(HotKeys.toggleSidebar) { SidebarController.shared.toggle() }
@@ -95,7 +97,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Escondido, os ajustes abrem pela engrenagem da barra ou abrindo o app de novo.
     func mostrarIcone() { statusItem?.isVisible = Prefs.iconeMenu }
 
-    func applicationWillTerminate(_ note: Notification) { if ligado { Store.shared.saveNow() } }
+    func applicationWillTerminate(_ note: Notification) { if ligado { Store.shared.saveNow(); AppState.shared.lembrarAbas() } }
 
     /// Links abertos pelo esquema safari-sidebar://save?url=…&title=…
     func application(_ app: NSApplication, open urls: [URL]) {

@@ -32,6 +32,22 @@ final class HotKeys {
         }
     }
 
+    private var dosEspacos: [EventHotKeyRef] = []
+
+    /// ⌃1, ⌃2… para os espaços; 0 solta as teclas.
+    func espacos(_ n: Int, _ ir: @escaping (Int) -> Void) {
+        guard n != dosEspacos.count else { return }
+        installIfNeeded()
+        dosEspacos.forEach { UnregisterEventHotKey($0) }; dosEspacos = []
+        let teclas = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5, kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
+        for i in 0..<n {
+            let id = UInt32(100 + i)
+            handlers[id] = { ir(i) }
+            var ref: EventHotKeyRef?
+            if RegisterEventHotKey(UInt32(teclas[i]), UInt32(controlKey), EventHotKeyID(signature: OSType(0x42454952), id: id), GetApplicationEventTarget(), 0, &ref) == noErr, let ref { dosEspacos.append(ref) }
+        }
+    }
+
     private func installIfNeeded() {
         guard !installed else { return }
         installed = true

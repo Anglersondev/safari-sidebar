@@ -41,6 +41,25 @@ Nu mai întreba
 Apasă pe „{escolherPastas}” și alege dosarul Safari. Dacă nu apare, apasă ⇧⌘G și lipește calea, deja copiată.
 Dosar gol
 
+Spații
+Fiecare spațiu cu filele lui
+Fila apare doar în spațiul în care a fost deschisă. Favoritele apar în toate.
+Mergi la un spațiu
+Ștergi spațiul „%1”?
+Site-urile salvate în el vor fi șterse și ele.
+Sincronizează cu iCloud
+Aceleași spații, dosare și favorite pe toate Mac-urile tale.
+Salvat în iCloud
+Se trimite în iCloud…
+Activează iCloud Drive în configurările Mac-ului.
+Mac-ul nu a permis utilizarea iCloud Drive.
+Fără telemetrie. Totul rămâne pe Mac-urile tale și în iCloud-ul tău.
+Backup
+O copie pe zi. Se păstrează ultimele 10.
+Restaurează…
+Anulează restaurarea
+Bibliotecă restaurată
+
 Datele tale
 Fără telemetrie. Totul rămâne pe acest Mac.
 File salvate și configurări
@@ -369,3 +388,4 @@ Minimizați
 Aduceți tot în față
 
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
+{app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

@@ -68,7 +68,7 @@ extension Store {
         }
     }
 
-    func tem(_ link: UUID) -> Bool { active.links.contains { $0.id == link } }
+    func tem(_ id: UUID) -> Bool { link(id) != nil }
     /// O que vai junto ao arrastar: o que é daqui vai pelo id; o do Safari, como um site.
     func arrasto(_ l: Link) -> String { tem(l.id) ? l.id.uuidString : l.url }
 }
@@ -197,7 +197,7 @@ struct NoDePasta: View {
         var ok = false
         for i in itens {
             switch i {
-            case .salvo(let l): store.update(l) { $0.folderID = id; $0.pinned = false }; ok = true
+            case .salvo(let l): store.guardar(l, pasta: id); ok = true
             case .site(let url): if store.save(title: state.titulo(de: url), url: url, folder: id) != nil { ok = true }
             }
         }

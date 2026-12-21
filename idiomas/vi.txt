@@ -41,6 +41,25 @@ Trong {acessoDisco}, bấm + rồi chọn {app}.
 Bấm “{escolherPastas}” rồi chọn thư mục Safari. Nếu không thấy, hãy nhấn ⇧⌘G và dán đường dẫn đã được sao chép sẵn.
 Thư mục trống
 
+Không gian
+Mỗi không gian có các tab riêng
+Tab chỉ xuất hiện trong không gian đã mở nó. Mục ưa thích xuất hiện ở mọi không gian.
+Đi tới một không gian
+Xóa không gian “%1”?
+Các trang đã lưu trong đó cũng sẽ bị xóa.
+Đồng bộ với iCloud
+Cùng không gian, thư mục và mục ưa thích trên mọi máy Mac của bạn.
+Đã lưu vào iCloud
+Đang gửi lên iCloud…
+Hãy bật iCloud Drive trong cài đặt của máy Mac.
+Máy Mac không cho phép dùng iCloud Drive.
+Không thu thập dữ liệu. Mọi thứ ở lại trên các máy Mac và iCloud của bạn.
+Bản sao lưu
+Mỗi ngày một bản sao. Giữ lại 10 bản gần nhất.
+Khôi phục…
+Hoàn tác khôi phục
+Đã khôi phục thư viện
+
 Dữ liệu của bạn
 Không thu thập dữ liệu. Mọi thứ ở lại trên máy Mac này.
 Tab đã lưu và cài đặt
@@ -369,3 +388,4 @@ Thu nhỏ
 Đưa tất cả lên Phía trước
 
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
+{app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

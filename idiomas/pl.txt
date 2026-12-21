@@ -41,6 +41,25 @@ W sekcji {acessoDisco} kliknij + i wybierz {app}.
 Kliknij „{escolherPastas}” i wybierz folder Safari. Jeśli go nie widać, naciśnij ⇧⌘G i wklej skopiowaną już ścieżkę.
 Pusty folder
 
+Przestrzenie
+Każda przestrzeń ma swoje karty
+Karta pojawia się tylko w przestrzeni, w której ją otwarto. Ulubione są widoczne we wszystkich.
+Przejdź do przestrzeni
+Usunąć przestrzeń „%1”?
+Zachowane w niej witryny też zostaną usunięte.
+Synchronizuj z iCloud
+Te same przestrzenie, foldery i ulubione na wszystkich Twoich Macach.
+Zachowano w iCloud
+Wysyłanie do iCloud…
+Włącz iCloud Drive w ustawieniach Maca.
+Mac nie zezwolił na dostęp do iCloud Drive.
+Bez telemetrii. Wszystko zostaje na Twoich Macach i w Twoim iCloud.
+Kopia zapasowa
+Jedna kopia dziennie. Przechowywanych jest 10 ostatnich.
+Przywróć…
+Cofnij przywracanie
+Przywrócono bibliotekę
+
 Twoje dane
 Bez telemetrii. Wszystko zostaje na tym Macu.
 Zachowane karty i ustawienia
@@ -369,3 +388,4 @@ Minimalizuj okno
 Umieść wszystko na wierzchu
 
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
+{app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

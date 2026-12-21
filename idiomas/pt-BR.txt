@@ -41,6 +41,25 @@ Em {acessoDisco}, clique em + e escolha o {app}.
 Clique em “{escolherPastas}” e escolha a pasta Safari. Se ela não aparecer, aperte ⇧⌘G e cole o caminho, já copiado.
 Pasta vazia
 
+Espaços
+Cada espaço com as suas abas
+A aba aparece só no espaço em que foi aberta. Os favoritos aparecem em todos.
+Ir para um espaço
+Apagar o espaço “%1”?
+Os sites salvos nele também serão apagados.
+Sincronizar com o iCloud
+Espaços, pastas e favoritos iguais em todos os seus Macs.
+Salvo no iCloud
+Enviando ao iCloud…
+Ligue o iCloud Drive nos Ajustes do Mac.
+O Mac não deixou usar o iCloud Drive.
+Sem telemetria. Tudo fica nos seus Macs e no seu iCloud.
+Backup
+Uma cópia por dia. Ficam guardadas as 10 últimas.
+Restaurar…
+Desfazer a restauração
+Biblioteca restaurada
+
 Seus dados
 Sem telemetria. Tudo fica neste Mac.
 Abas salvas e ajustes
@@ -369,3 +388,4 @@ Minimizar
 Trazer Todas para a Frente
 
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
+O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

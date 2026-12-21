@@ -41,6 +41,25 @@ Di {acessoDisco}, klik + lalu pilih {app}.
 Klik “{escolherPastas}” lalu pilih folder Safari. Jika tidak terlihat, tekan ⇧⌘G lalu tempel jalur yang sudah disalin.
 Folder kosong
 
+Ruang
+Setiap ruang dengan tabnya sendiri
+Tab hanya muncul di ruang tempat tab dibuka. Favorit muncul di semua ruang.
+Buka ruang
+Hapus ruang “%1”?
+Situs yang disimpan di dalamnya juga akan dihapus.
+Selaraskan dengan iCloud
+Ruang, folder, dan favorit yang sama di semua Mac Anda.
+Disimpan di iCloud
+Mengirim ke iCloud…
+Nyalakan iCloud Drive di pengaturan Mac.
+Mac tidak mengizinkan penggunaan iCloud Drive.
+Tanpa telemetri. Semua tetap di Mac dan iCloud Anda.
+Cadangan
+Satu salinan per hari. 10 terakhir disimpan.
+Pulihkan…
+Urungkan pemulihan
+Perpustakaan dipulihkan
+
 Data Anda
 Tanpa telemetri. Semua tetap di Mac ini.
 Tab tersimpan dan pengaturan
@@ -369,3 +388,4 @@ Minikan
 Pindahkan Semua ke Depan
 
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
+{app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

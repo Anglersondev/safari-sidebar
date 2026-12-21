@@ -14,7 +14,7 @@ struct Barrinha: View {
     @ObservedObject private var safari = FavoritosDoSafari.shared
     private var favoritos: [ItemDePasta] { mostrarFavoritos ? store.favoritos : [] }
 
-    private var abas: [LiveTab] { state.liveTabs.filter { $0.window == 1 } }
+    private var abas: [LiveTab] { state.abasDaqui.filter { $0.window == 1 } }
 
     var body: some View {
         ZStack(alignment: .trailing) {

@@ -41,6 +41,25 @@ U odjeljku {acessoDisco} kliknite + i odaberite {app}.
 Kliknite „{escolherPastas}” i odaberite mapu Safari. Ako se ne vidi, pritisnite ⇧⌘G i zalijepite već kopiranu putanju.
 Prazna mapa
 
+Prostori
+Svaki prostor ima svoje kartice
+Kartica se prikazuje samo u prostoru u kojem je otvorena. Favoriti su u svima.
+Idi na prostor
+Obrisati prostor „%1”?
+Obrisat će se i web-stranice spremljene u njemu.
+Sinkroniziraj s iCloudom
+Isti prostori, mape i favoriti na svim vašim Macovima.
+Spremljeno na iCloud
+Slanje na iCloud…
+Uključite iCloud Drive u postavkama Maca.
+Mac nije dopustio korištenje iCloud Drivea.
+Bez telemetrije. Sve ostaje na vašim Macovima i na vašem iCloudu.
+Sigurnosna kopija
+Jedna kopija dnevno. Čuva se posljednjih 10.
+Vrati…
+Poništi vraćanje
+Medijateka vraćena
+
 Vaši podaci
 Bez telemetrije. Sve ostaje na ovom Macu.
 Spremljene kartice i postavke
@@ -369,3 +388,4 @@ Smanji
 Postavi sve naprijed
 
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
+{app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

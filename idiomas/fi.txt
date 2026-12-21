@@ -41,6 +41,25 @@ Klikkaa kohdassa {acessoDisco} + ja valitse {app}.
 Klikkaa ”{escolherPastas}” ja valitse Safari-kansio. Jos sitä ei näy, paina ⇧⌘G ja sijoita valmiiksi kopioitu polku.
 Tyhjä kansio
 
+Tilat
+Jokaisella tilalla omat välilehdet
+Välilehti näkyy vain siinä tilassa, jossa se avattiin. Suosikit näkyvät kaikissa.
+Siirry tilaan
+Poistetaanko tila ”%1”?
+Myös siihen tallennetut sivustot poistetaan.
+Synkronoi iCloudin kanssa
+Samat tilat, kansiot ja suosikit kaikilla Maceillasi.
+Tallennettu iCloudiin
+Lähetetään iCloudiin…
+Ota iCloud Drive käyttöön Macin asetuksissa.
+Mac ei sallinut iCloud Driven käyttöä.
+Ei telemetriaa. Kaikki pysyy Maceillasi ja iCloudissasi.
+Varmuuskopio
+Yksi kopio päivässä. 10 viimeisintä säilytetään.
+Palauta…
+Kumoa palautus
+Kirjasto palautettu
+
 Omat tiedot
 Ei telemetriaa. Kaikki pysyy tällä Macilla.
 Tallennetut välilehdet ja asetukset
@@ -369,3 +388,4 @@ Pienennä
 Tuo kaikki eteen
 
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
+{app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

@@ -41,6 +41,25 @@ A {acessoDisco}, fes clic a + i tria {app}.
 Fes clic a “{escolherPastas}” i tria la carpeta Safari. Si no apareix, prem ⇧⌘G i enganxa el camí, ja copiat.
 Carpeta buida
 
+Espais
+Cada espai amb les seves pestanyes
+La pestanya només apareix a l’espai on s’ha obert. Els favorits apareixen a tots.
+Anar a un espai
+Vols eliminar l’espai “%1”?
+Els llocs desats en aquest espai també s’eliminaran.
+Sincronitzar amb l’iCloud
+Els mateixos espais, carpetes i favorits a tots els teus Mac.
+Desat a l’iCloud
+S’està enviant a l’iCloud…
+Activa l’iCloud Drive a la configuració del Mac.
+El Mac no ha permès utilitzar l’iCloud Drive.
+Sense telemetria. Tot es queda als teus Mac i al teu iCloud.
+Còpia de seguretat
+Una còpia al dia. Es conserven les 10 últimes.
+Restaurar…
+Desfer la restauració
+Biblioteca restaurada
+
 Les teves dades
 Sense telemetria. Tot es queda en aquest Mac.
 Pestanyes desades i configuració
@@ -369,3 +388,4 @@ Minimitza
 Porta‑ho tot a primer pla
 
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
+{app} guarda els teus espais i llocs desats a l’iCloud Drive.

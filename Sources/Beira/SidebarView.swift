@@ -24,8 +24,6 @@ struct SidebarView: View {
             if mostrarFavoritos {
                 PastaFavoritos()
                     .padding(.horizontal, 8).padding(.bottom, 8)
-                    .id("fav-" + store.active.id.uuidString)
-                    .transition(spaceTransition)
             }
             ScrollView {
                 Group {
@@ -158,8 +156,11 @@ struct SidebarView: View {
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
             Spacer(minLength: 4)
-            HStack(spacing: 2) {
-                ForEach(store.library.spaces) { SpaceDot(space: $0) }
+            // Muitos espaços: os ícones encolhem até virar pontos, como no Arc.
+            let lado = min(28, (state.larguraCheia - 104) / CGFloat(max(1, store.library.spaces.count)))
+            HStack(spacing: 0) {
+                ForEach(Array(store.library.spaces.enumerated()), id: \.element.id) { i, s in SpaceDot(space: s, lado: lado, numero: i + 1) }
+                IconButton("plus", size: 11, help: T("Novo espaço")) { state.newSpace() }.opacity(0.6)
             }
             Spacer(minLength: 4)
             IconButton("square.and.arrow.down", size: 14, help: T("Abrir Downloads")) { state.openDownloads() }
@@ -246,7 +247,7 @@ struct SpaceMenu: View {
         Button(T("Nova pasta")) { state.selectSpace(space.id); let f = store.addFolder(name: T("Nova pasta")); state.editingID = f.id }
         if store.library.spaces.count > 1 {
             Divider()
-            Button(T("Apagar espaço"), role: .destructive) { withAnimation(Theme.spring) { store.deleteSpace(space.id) } }
+            Button(T("Apagar espaço"), role: .destructive) { state.apagarEspaco(space) }
         }
     }
 }
@@ -256,31 +257,37 @@ struct SpaceDot: View {
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     let space: Space
+    var lado: CGFloat = 28
+    var numero = 1
     @Local private var hover = false
+    @Local private var alvo = false
 
     var body: some View {
         let active = space.id == store.active.id
-        SpaceIcon(symbol: space.symbol, size: 13, tint: active ? Color(hex: space.colorHex) : .secondary, filled: active)
+        Group {
+            if lado >= 20 || active {
+                SpaceIcon(symbol: space.symbol, size: 13, tint: active ? Color(hex: space.colorHex) : .secondary, filled: active)
+            } else {
+                Circle().fill(Color(hex: space.colorHex)).frame(width: 6, height: 6)
+            }
+        }
             .grayscale(active || hover ? 0 : 0.6)
             .opacity(active || hover ? 1 : 0.55)
-            .frame(width: 28, height: 28)
+            .frame(width: lado, height: 28)
             .background {
-                Circle().fill(Theme.fill(.hover, cs)).opacity(hover ? 1 : 0)
+                Circle().fill(Theme.fill(.hover, cs)).opacity(hover || alvo ? 1 : 0)
             }
             .scaleEffect(active ? 1 : hover ? 1.08 : 1)
             .animation(Theme.spring, value: active)
             .animation(.easeOut(duration: 0.12), value: hover)
             .contentShape(Circle())
             .onHover { hover = $0 }
-            .onTapGesture { state.selectSpace(space.id) }
-            .help(space.name)
+            .botao { state.selectSpace(space.id) }
+            .accessibilityLabel(space.name)
+            .help(numero < 10 && store.library.spaces.count > 1 ? "\(space.name) (⌃\(numero))" : space.name)
             .contextMenu { SpaceMenu(space: space) }
-            .dropDestination(for: String.self) { items, _ in
-                let ids = items.compactMap(UUID.init(uuidString:))
-                ids.forEach { store.moveLink($0, toSpace: space.id) }
-                if !ids.isEmpty { state.show(T("Movido para %1", space.name)) }
-                return !ids.isEmpty
-            }
+            .draggable(space.id.uuidString)
+            .dropDestination(for: Solto.self) { itens, _ in state.soltar(itens, em: space) } isTargeted: { alvo = $0 }
     }
 }
 
@@ -312,7 +319,8 @@ struct NewTabRow: View {
 
 struct LiveTabsList: View {
     @EnvironmentObject var state: AppState
-    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true  // muda quais abas aparecem aqui
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true  // mudam quais abas aparecem aqui
+    @AppStorage("abasPorEspaco") private var abasPorEspaco = true
     @Environment(\.colorScheme) private var cs
 
     var body: some View {
@@ -402,13 +410,13 @@ struct LinkMenu: View {
         if store.tem(link.id) {
             if mostrarFavoritos {
                 Button(link.pinned ? T("Remover dos favoritos") : T("Adicionar aos favoritos")) {
-                    withAnimation(Theme.spring) { store.update(link.id) { $0.pinned.toggle() } }
+                    withAnimation(Theme.spring) { if link.pinned { store.guardar(link.id) } else { store.favoritar(link.id) } }
                 }
             }
             Menu(T("Mover para")) {
-                Button(T("Sem pasta")) { store.update(link.id) { $0.folderID = nil; $0.pinned = false } }
+                Button(T("Sem pasta")) { store.guardar(link.id) }
                 ForEach(store.active.folders) { f in
-                    Button(f.name) { store.update(link.id) { $0.folderID = f.id; $0.pinned = false } }
+                    Button(f.name) { store.guardar(link.id, pasta: f.id) }
                 }
             }
             // Em ícones o nome não aparece, então não há onde digitar.
@@ -447,9 +455,7 @@ struct TabRow: View {
                 } label: { Image(systemName: "pin").font(.system(size: 10.5, weight: .medium)) }
                 .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Salvar no espaço")).opacity(hover ? 1 : 0)
                 Button {
-                    BrowserBridge.close(tab)
-                    state.liveTabs.removeAll { $0.id == tab.id }
-                    Task { try? await Task.sleep(for: .milliseconds(300)); await state.refreshTabs() }
+                    state.fechar(tab)
                 } label: {
                     Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
                         .frame(width: 18, height: 18).background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
@@ -472,9 +478,16 @@ struct TabRow: View {
             if mostrarFavoritos {
                 Button(T("Adicionar aos favoritos")) { withAnimation(Theme.spring) { _ = store.favoritar(title: tab.title, url: tab.url) } }
             }
+            if state.separa {
+                Menu(T("Mover para")) {
+                    ForEach(store.library.spaces.filter { $0.id != store.active.id }) { s in
+                        Button(s.name) { withAnimation(Theme.spring) { state.levar(tab, para: s.id) } }
+                    }
+                }
+            }
             if tab.url.hasPrefix("http") { MemoriaMenu(url: tab.url, tab: tab) }
             Divider()
-            Button(T("Fechar aba")) { BrowserBridge.close(tab) }
+            Button(T("Fechar aba")) { state.fechar(tab) }
         }
         .draggable(URL(string: tab.url) ?? URL(string: "about:blank")!)
     }
@@ -482,7 +495,7 @@ struct TabRow: View {
     /// Uma aba só aparece aqui sendo favorita quando os favoritos estão ocultos: salvar a traz para a lista.
     private func salvar() -> Bool {
         guard let l = store.save(title: tab.title, url: tab.url) else { return false }
-        if l.pinned { store.update(l.id) { $0.pinned = false } }
+        if l.pinned { store.guardar(l.id) }
         return true
     }
 }

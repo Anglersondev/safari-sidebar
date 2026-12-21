@@ -35,6 +35,7 @@ enum BrowserBridge {
             if let id = app?.bundleIdentifier, let b = Browser(rawValue: id) {
                 MainActor.assumeIsolated { lastBrowser = b }
             }
+            MainActor.assumeIsolated { AppState.shared.ajustarAtalhos() }
         }
     }
 
@@ -93,6 +94,7 @@ enum BrowserBridge {
     /// Janelas de navegação do Safari, pelo número que o sistema dá a cada uma. Serve para não confundir
     /// com elas a lista de sugestões do endereço ou a janela de ajustes, que também são janelas dele.
     @MainActor private(set) static var janelas: Set<Int> = []
+    @MainActor private(set) static var janelaDaFrente: Int?
 
     /// Só os números das janelas (leve), para quando aparece na frente uma que ainda não conhecemos.
     @MainActor static func lerJanelas(_ b: Browser) {
@@ -113,8 +115,8 @@ enum BrowserBridge {
                         if b.isSafari {
                             guard let l = Eventos.abasDoSafari(b.rawValue) else { return }
                             all += l.abas.map { LiveTab(browser: b, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa) }
-                            let n = Set(l.janelas)
-                            DispatchQueue.main.async { MainActor.assumeIsolated { if janelas != n { janelas = n } } }
+                            let n = Set(l.janelas), frente = l.janelas.first
+                            DispatchQueue.main.async { MainActor.assumeIsolated { if janelas != n { janelas = n }; janelaDaFrente = frente } }
                         } else if let raw = run(tabsScript(b)) { all += parse(raw, browser: b) }
                     }
                 }

@@ -41,6 +41,25 @@ Em {acessoDisco}, clique em + e escolha o {app}.
 Clique em “{escolherPastas}” e escolha a pasta Safari. Se não aparecer, prima ⇧⌘G e cole o caminho, já copiado.
 Pasta vazia
 
+Espaços
+Cada espaço com os seus separadores
+O separador aparece só no espaço em que foi aberto. Os favoritos aparecem em todos.
+Ir para um espaço
+Apagar o espaço “%1”?
+Os sites guardados nele também serão apagados.
+Sincronizar com o iCloud
+Espaços, pastas e favoritos iguais em todos os seus Macs.
+Guardado no iCloud
+A enviar para o iCloud…
+Ligue a iCloud Drive nas Definições do Mac.
+O Mac não deixou usar a iCloud Drive.
+Sem telemetria. Tudo fica nos seus Macs e no seu iCloud.
+Cópia de segurança
+Uma cópia por dia. Ficam guardadas as 10 últimas.
+Restaurar…
+Desfazer o restauro
+Biblioteca restaurada
+
 Os seus dados
 Sem telemetria. Tudo fica neste Mac.
 Separadores guardados e definições
@@ -369,3 +388,4 @@ Minimizar
 Passar tudo para a frente
 
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
+O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

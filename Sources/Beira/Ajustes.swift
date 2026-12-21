@@ -289,6 +289,7 @@ struct AbaGeral: View {
     @AppStorage("iconeMenu") private var iconeMenu = true
     @AppStorage("buscador") private var buscador = Buscador.google
     @AppStorage("novaAbaSite") private var novaAbaSite = ""
+    @AppStorage("nuvem") private var nuvem = false
 
     var body: some View {
         Secao(T("Início")) {
@@ -317,6 +318,8 @@ struct AbaGeral: View {
             .onChange(of: iconeMenu) { (NSApp.delegate as? AppDelegate)?.mostrarIcone() }
         }
         AjustesDosFavoritos()
+        AjustesDosEspacos()
+        AjustesDaNuvem()
         Secao(T("Idioma")) {
             Linha("globe", T("Idioma"), direita: {
                 Picker(T("Idioma"), selection: Binding(get: { Idioma.escolhido }, set: { Idioma.escolher($0) })) {
@@ -324,7 +327,7 @@ struct AbaGeral: View {
                 }.labelsHidden().fixedSize()
             })
         }
-        Secao(T("Seus dados"), rodape: T("Sem telemetria. Tudo fica neste Mac.")) {
+        Secao(T("Seus dados"), rodape: nuvem ? T("Sem telemetria. Tudo fica nos seus Macs e no seu iCloud.") : T("Sem telemetria. Tudo fica neste Mac.")) {
             Linha("folder", T("Abas salvas e ajustes"), direita: {
                 Button(T("Mostrar no Finder")) { NSWorkspace.shared.activateFileViewerSelecting([Store.shared.directory]) }
             })
@@ -394,6 +397,69 @@ private struct AjustesDosFavoritos: View {
                 }.labelsHidden().fixedSize()
             })
         }
+    }
+}
+
+private struct AjustesDosEspacos: View {
+    @AppStorage("abasPorEspaco") private var separar = true
+    var body: some View {
+        Secao(T("Espaços")) {
+            Linha("square.on.square", T("Cada espaço com as suas abas"), T("A aba aparece só no espaço em que foi aberta. Os favoritos aparecem em todos."), direita: {
+                Pilula(nome: T("Cada espaço com as suas abas"), ligado: $separar)
+            })
+        }
+    }
+}
+
+private struct AjustesDaNuvem: View {
+    @EnvironmentObject var state: AppState
+    @ObservedObject private var nuvem = Nuvem.shared
+    @Local private var backups: [URL] = []
+
+    private var situacao: String {
+        switch nuvem.estado {
+        case .desligada: T("Espaços, pastas e favoritos iguais em todos os seus Macs.")
+        case .salvo: T("Salvo no iCloud")
+        case .enviando: T("Enviando ao iCloud…")
+        case .semDrive: T("Ligue o iCloud Drive nos Ajustes do Mac.")
+        case .negado: T("O Mac não deixou usar o iCloud Drive.")
+        }
+    }
+
+    var body: some View {
+        Secao("iCloud") {
+            Linha("icloud", T("Sincronizar com o iCloud"), situacao, direita: {
+                HStack {
+                    if nuvem.estado == .negado { Button(T("Abrir Ajustes")) { Acesso.abrirAjustes("Privacy_FilesAndFolders") }.fixedSize() }
+                    Pilula(nome: T("Sincronizar com o iCloud"), ligado: Binding(get: { nuvem.estado != .desligada }, set: { $0 ? nuvem.ligar() : nuvem.desligar() }))
+                }
+            })
+            Separador()
+            Linha("clock.arrow.circlepath", T("Backup"), T("Uma cópia por dia. Ficam guardadas as 10 últimas."), direita: {
+                Menu(T("Restaurar…")) {
+                    if Store.shared.podeDesfazer {
+                        Button(T("Desfazer a restauração")) { fazer { try Store.shared.desfazerRestauracao() } }
+                        Divider()
+                    }
+                    ForEach(backups, id: \.self) { u in Button(Self.dia(u)) { fazer { try Store.shared.restaurar(u) } } }
+                }
+                .fixedSize().disabled(backups.isEmpty && !Store.shared.podeDesfazer)
+            })
+        }
+        .onAppear { backups = Store.shared.backups() }
+        .onChange(of: nuvem.estado) { backups = Store.shared.backups() }
+    }
+
+    private func fazer(_ f: () throws -> Void) {
+        do { try withAnimation(Theme.spring) { try f() }; state.show(T("Biblioteca restaurada")) } catch { state.show(T("Arquivo não reconhecido")) }
+        backups = Store.shared.backups()
+    }
+
+    /// library-2026-12-21.json, na data do idioma da pessoa.
+    private static func dia(_ u: URL) -> String {
+        let d = String(u.deletingPathExtension().lastPathComponent.dropFirst(8))
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        return f.date(from: d)?.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: Idioma.locale)) ?? d
     }
 }
 
@@ -642,6 +708,7 @@ struct AbaAtalhos: View {
         ("square.stack", "Salvar todas as abas", HotKeys.saveAllTabs.label),
         ("memorychip", "Painel Memória Leve", HotKeys.memoriaPainel.label),
         ("moon.zzz", "Suspender a aba agora", HotKeys.suspenderAgora.label),
+        ("square.on.square", "Ir para um espaço", "⌃1 … ⌃9"),
         ("pin", "Abrir item fixado (barra em foco)", "⌘1 … ⌘9"),
     ]
     var body: some View {

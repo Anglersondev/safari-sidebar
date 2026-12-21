@@ -25,6 +25,20 @@ struct Space: Codable, Identifiable, Equatable {
     var parked: [Link]?
     /// Pasta de favoritos recolhida (nil = aberta).
     var favoritosFechados: Bool?
+    /// Lugar entre os espaços, igual em todos os Macs.
+    var ordem: Int?
+}
+
+extension Space {
+    /// Uma cópia com identificações novas, para importar sem se confundir com o que já existe.
+    var renovado: Space {
+        var s = self, novas: [UUID: UUID] = [:]
+        s.id = UUID(); s.ordem = nil
+        for f in s.folders { novas[f.id] = UUID() }
+        for i in s.folders.indices { s.folders[i].id = novas[s.folders[i].id]!; s.folders[i].parentID = s.folders[i].parentID.flatMap { novas[$0] } }
+        for i in s.links.indices { s.links[i].id = UUID(); s.links[i].folderID = s.links[i].folderID.flatMap { novas[$0] } }
+        return s
+    }
 }
 
 struct Folder: Codable, Identifiable, Equatable {

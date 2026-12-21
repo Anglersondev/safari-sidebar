@@ -41,6 +41,25 @@ Klik på + i {acessoDisco}, og vælg {app}.
 Klik på “{escolherPastas}”, og vælg mappen Safari. Hvis den ikke vises, skal du trykke på ⇧⌘G og indsætte stien, som allerede er kopieret.
 Tom mappe
 
+Områder
+Hvert område med sine egne faner
+En fane vises kun i det område, hvor den blev åbnet. Favoritter vises i dem alle.
+Gå til et område
+Slet området “%1”?
+Websteder, der er arkiveret i det, slettes også.
+Synkroniser med iCloud
+De samme områder, mapper og favoritter på alle dine Mac-computere.
+Arkiveret i iCloud
+Sender til iCloud…
+Slå iCloud Drive til i indstillingerne på din Mac.
+Din Mac gav ikke adgang til iCloud Drive.
+Ingen telemetri. Alt bliver på dine Mac-computere og i din iCloud.
+Sikkerhedskopi
+En kopi om dagen. De seneste 10 gemmes.
+Gendan…
+Fortryd gendannelse
+Biblioteket er gendannet
+
 Dine data
 Ingen telemetri. Alt bliver på denne Mac.
 Arkiverede faner og indstillinger
@@ -369,3 +388,4 @@ Minimer
 Anbring alle forrest
 
 {app} læser browserens åbne faner for at vise dem, arkivere den aktuelle side og skifte fane. Intet forlader din Mac.
+{app} opbevarer dine områder og arkiverede websteder i dit iCloud Drive.

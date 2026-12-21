@@ -41,6 +41,25 @@ In {acessoDisco}, click + and choose {app}.
 Click “{escolherPastas}” and choose the Safari folder. If you don’t see it, press ⇧⌘G and paste the path, already copied.
 Empty folder
 
+Spaces
+Each space has its own tabs
+A tab only appears in the space where it was opened. Favorites appear in all of them.
+Go to a space
+Delete the space “%1”?
+The sites saved in it will be deleted too.
+Sync with iCloud
+The same spaces, folders and favorites on all your Macs.
+Saved to iCloud
+Uploading to iCloud…
+Turn on iCloud Drive in your Mac’s settings.
+Your Mac didn’t allow access to iCloud Drive.
+No telemetry. Everything stays on your Macs and in your iCloud.
+Backup
+One copy a day. The last 10 are kept.
+Restore…
+Undo restore
+Library restored
+
 Your data
 No telemetry. Everything stays on this Mac.
 Saved tabs and settings
@@ -369,3 +388,4 @@ Minimize
 Bring All to Front
 
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
+{app} keeps your spaces and saved sites in your iCloud Drive.

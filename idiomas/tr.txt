@@ -41,6 +41,25 @@ Yeniden sorma
 “{escolherPastas}” düğmesini tıklayın ve Safari klasörünü seçin. Görünmüyorsa ⇧⌘G tuşlarına basın ve kopyalanmış olan yolu yapıştırın.
 Boş klasör
 
+Alanlar
+Her alanın kendi sekmeleri
+Sekme yalnızca açıldığı alanda görünür. Favoriler hepsinde görünür.
+Bir alana git
+“%1” alanı silinsin mi?
+İçine kaydedilen siteler de silinecek.
+iCloud ile eşzamanla
+Tüm Mac’lerinizde aynı alanlar, klasörler ve favoriler.
+iCloud’a kaydedildi
+iCloud’a gönderiliyor…
+Mac’in ayarlarında iCloud Drive’ı açın.
+Mac, iCloud Drive kullanımına izin vermedi.
+Telemetri yok. Her şey Mac’lerinizde ve iCloud’unuzda kalır.
+Yedek
+Günde bir kopya. Son 10 kopya saklanır.
+Geri Yükle…
+Geri yüklemeyi geri al
+Arşiv geri yüklendi
+
 Verileriniz
 Telemetri yok. Her şey bu Mac’te kalır.
 Kaydedilen sekmeler ve ayarlar
@@ -369,3 +388,4 @@ Simge Durumuna Küçült
 Tümünü Öne Getir
 
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
+{app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

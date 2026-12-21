@@ -41,6 +41,25 @@ Klik in {acessoDisco} op + en kies {app}.
 Klik op ‘{escolherPastas}’ en kies de map Safari. Zie je de map niet, druk dan op ⇧⌘G en plak het pad, dat al is gekopieerd.
 Lege map
 
+Ruimtes
+Elke ruimte met eigen tabbladen
+Een tabblad verschijnt alleen in de ruimte waarin het is geopend. Favorieten verschijnen overal.
+Ga naar een ruimte
+Ruimte ‘%1’ verwijderen?
+De sites die erin zijn bewaard, worden ook verwijderd.
+Synchroniseer met iCloud
+Dezelfde ruimtes, mappen en favorieten op al je Macs.
+Bewaard in iCloud
+Uploaden naar iCloud…
+Schakel iCloud Drive in bij de instellingen van de Mac.
+De Mac gaf geen toegang tot iCloud Drive.
+Geen telemetrie. Alles blijft op je Macs en in je iCloud.
+Reservekopie
+Eén kopie per dag. De laatste 10 worden bewaard.
+Herstel…
+Maak herstel ongedaan
+Bibliotheek hersteld
+
 Je gegevens
 Geen telemetrie. Alles blijft op deze Mac.
 Bewaarde tabbladen en instellingen
@@ -369,3 +388,4 @@ Minimaliseer
 Alles op voorgrond
 
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
+{app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

@@ -41,6 +41,25 @@ Itt: {acessoDisco}, kattintson a + gombra, és válassza ezt: {app}.
 Kattintson erre: „{escolherPastas}”, és válassza a Safari mappát. Ha nem látható, nyomja meg a ⇧⌘G billentyűket, és illessze be a már kimásolt útvonalat.
 Üres mappa
 
+Terek
+Minden térnek saját lapjai
+A lap csak abban a térben látszik, ahol megnyitották. A kedvencek mindegyikben ott vannak.
+Ugrás egy térre
+Törli a(z) „%1” teret?
+A benne mentett webhelyek is törlődnek.
+Szinkronizálás az iClouddal
+Ugyanazok a terek, mappák és kedvencek az összes Maceden.
+Mentve az iCloudra
+Küldés az iCloudra…
+Kapcsold be az iCloud Drive-ot a Mac beállításaiban.
+A Mac nem engedélyezte az iCloud Drive használatát.
+Nincs telemetria. Minden a Macjeiden és az iCloudodban marad.
+Biztonsági mentés
+Naponta egy másolat. Az utolsó 10 marad meg.
+Visszaállítás…
+Visszaállítás visszavonása
+Könyvtár visszaállítva
+
 Az Ön adatai
 Nincs telemetria. Minden ezen a Macen marad.
 Mentett lapok és beállítások
@@ -369,3 +388,4 @@ Kis méret
 Összes előtérbe hozása
 
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
+A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

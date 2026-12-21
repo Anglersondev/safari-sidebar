@@ -41,6 +41,25 @@ V části {acessoDisco} klikněte na + a vyberte {app}.
 Klikněte na „{escolherPastas}“ a vyberte složku Safari. Pokud není vidět, stiskněte ⇧⌘G a vložte už zkopírovanou cestu.
 Prázdná složka
 
+Prostory
+Každý prostor má své panely
+Panel se zobrazuje jen v prostoru, kde byl otevřen. Oblíbené jsou ve všech.
+Přejít do prostoru
+Smazat prostor „%1“?
+Smažou se i weby, které jsou v něm uložené.
+Synchronizovat s iCloudem
+Stejné prostory, složky a oblíbené na všech vašich Macích.
+Uloženo na iCloudu
+Odesílání na iCloud…
+Zapněte iCloud Drive v nastavení Macu.
+Mac nepovolil přístup k iCloud Drivu.
+Žádná telemetrie. Vše zůstává na vašich Macích a na vašem iCloudu.
+Záloha
+Jedna kopie denně. Uchovává se posledních 10.
+Obnovit…
+Vrátit obnovení
+Knihovna obnovena
+
 Vaše data
 Žádná telemetrie. Vše zůstává na tomto Macu.
 Uložené panely a nastavení
@@ -369,3 +388,4 @@ Minimalizovat
 Převést vše do popředí
 
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
+{app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

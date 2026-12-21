@@ -41,6 +41,25 @@ Klicka på + i {acessoDisco} och välj {app}.
 Klicka på ”{escolherPastas}” och välj mappen Safari. Om den inte syns trycker du på ⇧⌘G och klistrar in sökvägen, som redan är kopierad.
 Tom mapp
 
+Utrymmen
+Varje utrymme med egna flikar
+En flik visas bara i utrymmet där den öppnades. Favoriter visas i alla.
+Gå till ett utrymme
+Vill du radera utrymmet ”%1”?
+Webbplatserna som sparats i det raderas också.
+Synkronisera med iCloud
+Samma utrymmen, mappar och favoriter på alla dina Mac-datorer.
+Sparat i iCloud
+Skickar till iCloud…
+Slå på iCloud Drive i datorns inställningar.
+Datorn tillät inte åtkomst till iCloud Drive.
+Ingen telemetri. Allt stannar på dina Mac-datorer och i din iCloud.
+Säkerhetskopia
+En kopia per dag. De 10 senaste sparas.
+Återställ…
+Ångra återställning
+Biblioteket återställt
+
 Dina data
 Ingen telemetri. Allt stannar på den här datorn.
 Sparade flikar och inställningar
@@ -369,3 +388,4 @@ Minimera
 Lägg alla överst
 
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
+{app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.

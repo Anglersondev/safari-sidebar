@@ -41,6 +41,25 @@ Klicke unter „{acessoDisco}“ auf + und wähle {app}.
 Klicke auf „{escolherPastas}“ und wähle den Ordner „Safari“. Falls er fehlt, drücke ⇧⌘G und setze den bereits kopierten Pfad ein.
 Leerer Ordner
 
+Bereiche
+Jeder Bereich mit eigenen Tabs
+Ein Tab erscheint nur in dem Bereich, in dem er geöffnet wurde. Favoriten erscheinen in allen.
+Zu einem Bereich gehen
+Bereich „%1“ löschen?
+Die darin gesicherten Websites werden ebenfalls gelöscht.
+Mit iCloud synchronisieren
+Gleiche Bereiche, Ordner und Favoriten auf allen deinen Macs.
+In iCloud gesichert
+Wird in iCloud geladen …
+Aktiviere iCloud Drive in den Einstellungen des Mac.
+Der Mac hat den Zugriff auf iCloud Drive nicht erlaubt.
+Keine Telemetrie. Alles bleibt auf deinen Macs und in deiner iCloud.
+Backup
+Eine Kopie pro Tag. Die letzten 10 bleiben erhalten.
+Zurücksetzen …
+Zurücksetzen widerrufen
+Bibliothek zurückgesetzt
+
 Deine Daten
 Keine Telemetrie. Alles bleibt auf diesem Mac.
 Gesicherte Tabs und Einstellungen
@@ -369,3 +388,4 @@ Im Dock ablegen
 Alle nach vorne bringen
 
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
+{app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.
