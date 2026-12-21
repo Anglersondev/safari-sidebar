@@ -93,6 +93,8 @@ Cao
 Dọn phương tiện sau 45 giây.
 Sau 10 giây, gồm cả hình ảnh thích ứng và video tắt tiếng.
 Sau 5 giây, có thể làm gián đoạn phản hồi, kết nối và việc lưu.
+Các tab nặng nhất lúc này
+Tổng cộng dùng %1. Khi tạm ngưng, nội dung bạn đã gõ trên trang mà chưa gửi sẽ bị mất.
 Tạm ngưng tab
 Tạm ngưng trong nền sau
 Đóng tab trong trình duyệt và giữ trên thanh để mở lại đúng vị trí cũ.

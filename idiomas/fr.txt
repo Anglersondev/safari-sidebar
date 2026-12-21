@@ -93,6 +93,8 @@ Haut
 Nettoie les médias après 45 s.
 Après 10 s, inclut les images adaptatives et les vidéos muettes.
 Après 5 s, peut interrompre réponses, connexions et enregistrements.
+Onglets les plus lourds en ce moment
+Ensemble, ils utilisent %1. Suspendre un onglet fait perdre ce que vous y avez écrit sans l’envoyer.
 Suspendre des onglets
 Suspendre en arrière-plan après
 Ferme l’onglet dans le navigateur et le garde dans la barre pour le rouvrir à la même position.

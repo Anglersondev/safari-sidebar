@@ -93,6 +93,8 @@ Høy
 Tømmer medier etter 45 s.
 Etter 10 s også responsive bilder og videoer uten lyd.
 Etter 5 s, kan avbryte svar, tilkoblinger og arkivering.
+Tyngste faner akkurat nå
+Til sammen bruker de %1. Når en fane settes på pause, mister du det du har skrevet på siden og ikke sendt.
 Pause faner
 Pause i bakgrunnen etter
 Lukker fanen i nettleseren og beholder den i panelet, så den kan åpnes på samme sted.

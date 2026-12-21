@@ -109,6 +109,8 @@ final class AppState: ObservableObject {
     @Published var favoritosAoLado = false
     /// Barra recolhida na barrinha que imita a faixa de abas do Safari.
     @Published var mini = false
+    /// Com a barrinha na tela, se a barra inteira continua pronta por baixo (mouse por perto, ou recolhida agora há pouco).
+    @Published var montada = false
     @Published var larguraMini: CGFloat = 53
     @Published var larguraCheia: CGFloat = CGFloat(Prefs.width)
     /// Colada na janela do Safari: canto que a barra deixa livre para a barra de ferramentas dele. Solta: nil.

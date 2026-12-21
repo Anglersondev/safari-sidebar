@@ -93,6 +93,8 @@ Magas
 45 mp után törli a médiát.
 10 mp után a reszponzív képeket és a némított videókat is.
 5 mp után; megszakíthat válaszokat, kapcsolatokat és mentéseket.
+A legnagyobb lapok most
+Együtt %1 memóriát használnak. Felfüggesztéskor elvész, amit az oldalon beírt, de nem küldött el.
 Lapok felfüggesztése
 Felfüggesztés a háttérben ennyi idő után
 Bezárja a lapot a böngészőben, és a sávban tartja, hogy ugyanott nyíljon meg újra.

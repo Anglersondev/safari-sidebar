@@ -93,6 +93,8 @@ Vysoká
 Vyčistí média po 45 s.
 Po 10 s i responzivní obrázky a ztlumená videa.
 Po 5 s; může přerušit odpovědi, připojení a ukládání.
+Nejnáročnější panely právě teď
+Dohromady využívají %1. Uspáním přijdete o text, který jste na stránce napsali a neodeslali.
 Uspávání panelů
 Uspat na pozadí po
 Zavře panel v prohlížeči a nechá ho v liště, aby šel znovu otevřít na stejném místě.

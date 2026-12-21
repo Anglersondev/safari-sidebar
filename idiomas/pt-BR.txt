@@ -93,6 +93,8 @@ Alto
 Limpa mídia após 45 s.
 Após 10 s, inclui imagens responsivas e vídeos mudos.
 Após 5 s, pode interromper respostas, conexões e salvamentos.
+Abas mais pesadas agora
+Somadas, usam %1. Ao suspender, perde-se o que foi escrito na página e não foi enviado.
 Suspender abas
 Suspender em segundo plano após
 Fecha a aba no navegador e a deixa na barra para reabrir na mesma posição.

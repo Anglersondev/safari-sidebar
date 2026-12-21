@@ -93,6 +93,8 @@ Hög
 Rensar medier efter 45 s.
 Efter 10 s även responsiva bilder och videor utan ljud.
 Efter 5 s, kan avbryta svar, anslutningar och sparande.
+Tyngsta flikarna just nu
+Tillsammans använder de %1. När en flik pausas försvinner det du har skrivit på sidan och inte skickat.
 Pausa flikar
 Pausa i bakgrunden efter
 Stänger fliken i webbläsaren och behåller den i fältet så att den kan öppnas på samma ställe.

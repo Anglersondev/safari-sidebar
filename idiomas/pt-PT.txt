@@ -93,6 +93,8 @@ Alta
 Limpa multimédia após 45 s.
 Após 10 s, inclui imagens adaptáveis e vídeos sem som.
 Após 5 s, pode interromper respostas, ligações e gravações.
+Separadores mais pesados agora
+Somados, usam %1. Ao suspender, perde-se o que foi escrito na página e não foi enviado.
 Suspender separadores
 Suspender em segundo plano após
 Fecha o separador no navegador e deixa-o na barra para reabrir na mesma posição.

@@ -93,6 +93,8 @@ Tinggi
 Mengosongkan media selepas 45 s.
 Selepas 10 s, termasuk imej responsif dan video disenyapkan.
 Selepas 5 s, boleh mengganggu balasan, sambungan dan simpanan.
+Tab paling berat sekarang
+Kesemuanya menggunakan %1. Apabila digantung, teks yang anda tulis pada halaman dan belum dihantar akan hilang.
 Gantung tab
 Gantung di latar belakang selepas
 Menutup tab dalam pelayar dan menyimpannya dalam bar untuk dibuka semula pada kedudukan yang sama.

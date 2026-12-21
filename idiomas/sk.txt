@@ -93,6 +93,8 @@ Vysoká
 Vyčistí médiá po 45 s.
 Po 10 s aj responzívne obrázky a stlmené videá.
 Po 5 s; môže prerušiť odpovede, pripojenia a ukladanie.
+Najnáročnejšie taby práve teraz
+Spolu využívajú %1. Uspaním prídete o text, ktorý ste na stránke napísali a neodoslali.
 Uspávanie tabov
 Uspať na pozadí po
 Zatvorí tab v prehliadači a nechá ho v lište, aby sa dal znova otvoriť na rovnakom mieste.

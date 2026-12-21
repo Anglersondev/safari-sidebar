@@ -93,6 +93,8 @@ Visoka
 Čisti medije nakon 45 s.
 Nakon 10 s i prilagodljive slike i utišane videozapise.
 Nakon 5 s; može prekinuti odgovore, veze i spremanja.
+Trenutačno najteže kartice
+Zajedno koriste %1. Obustavom se gubi ono što ste na stranici napisali, a niste poslali.
 Obustava kartica
 Obustavi u pozadini nakon
 Zatvara karticu u pregledniku i ostavlja je u traci za ponovno otvaranje na istom mjestu.

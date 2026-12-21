@@ -48,6 +48,7 @@ struct MemoriaCompacta: View {
     @Local private var custom = false
     @Local private var minutos = ""
     @Local private var segundos = ""
+    @Local private var peso: Peso?
     @Environment(\.colorScheme) private var cs
 
     private var regras: MemoriaRegras { MemoriaRegras(url: url) }
@@ -74,6 +75,7 @@ struct MemoriaCompacta: View {
             custom = ml.tempoExplicito(url).map { $0 > 0 && !MemoriaLeve.tempos.contains($0) } ?? false
             preencher()
         }
+        .task(id: url) { peso = await BrowserBridge.pesos().first { $0.aba.url == url } }
     }
 
     private var cabecalho: some View {
@@ -81,7 +83,7 @@ struct MemoriaCompacta: View {
             Favicon(url: url, size: 16).frame(width: 18)
             VStack(alignment: .leading, spacing: 1) {
                 Text(host.isEmpty ? T("Esta página") : host).font(.system(size: 13, weight: .semibold)).lineLimit(1)
-                Text(resumoLinha).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
+                Text(peso.map { resumoLinha + " · " + $0.texto } ?? resumoLinha).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(2)
             }
             Spacer(minLength: 0)
             if let fechar {

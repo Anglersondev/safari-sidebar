@@ -81,6 +81,7 @@ final class Assistente: NSObject, NSWindowDelegate {
         UserDefaults.standard.set(true, forKey: "configurado")
         ligarBarra()
         if !SettingsWindow.shared.aberta { NSApp.setActivationPolicy(.accessory) }
+        Faxina.soltar(window); window = nil
     }
 
     private func ligarBarra() { aoLiberarNavegador?(); aoLiberarNavegador = nil }

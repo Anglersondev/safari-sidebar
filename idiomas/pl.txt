@@ -93,6 +93,8 @@ Wysoka
 Czyści multimedia po 45 s.
 Po 10 s także obrazy responsywne i wyciszone wideo.
 Po 5 s; może przerwać odpowiedzi, połączenia i zapisy.
+Najcięższe karty w tej chwili
+Razem używają %1. Uśpienie karty usuwa to, co wpisano na stronie i nie wysłano.
 Usypianie kart
 Uśpij w tle po
 Zamyka kartę w przeglądarce i zostawia ją na pasku, aby otworzyć ją w tym samym miejscu.

@@ -93,6 +93,8 @@ High
 Clears media after 45 s.
 After 10 s, includes responsive images and muted videos.
 After 5 s, may interrupt replies, connections and saves.
+Heaviest tabs right now
+Together they use %1. Suspending a tab loses anything you typed on the page and didn’t send.
 Suspend tabs
 Suspend in the background after
 Closes the tab in the browser and keeps it in the sidebar to reopen at the same position.

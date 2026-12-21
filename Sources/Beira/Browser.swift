@@ -53,19 +53,17 @@ enum BrowserBridge {
         return result?.stringValue
     }
 
+    /// Só para os outros navegadores: com o Safari a conversa é direta (Eventos.swift).
     private static func tabsScript(_ b: Browser) -> String {
-        let titleKey = b.isSafari ? "name" : "title"
-        let current = b.isSafari ? "index of current tab of w" : "active tab index of w"
-        return """
+        """
         tell application id "\(b.rawValue)"
           set out to ""
           set wi to 0
           repeat with w in windows
             set wi to wi + 1
-            \(b.isSafari ? "set out to out & \"J\(US)\" & (id of w) & \"\(RS)\"" : "")
             set ct to 0
             try
-              set ct to \(current)
+              set ct to active tab index of w
             end try
             set ti to 0
             repeat with t in tabs of w
@@ -74,7 +72,7 @@ enum BrowserBridge {
               set n to ""
               try
                 set u to URL of t
-                set n to \(titleKey) of t
+                set n to title of t
               end try
               set out to out & wi & "\(US)" & ti & "\(US)" & (ti = ct) & "\(US)" & n & "\(US)" & u & "\(RS)"
             end repeat
@@ -96,19 +94,11 @@ enum BrowserBridge {
     /// com elas a lista de sugestões do endereço ou a janela de ajustes, que também são janelas dele.
     @MainActor private(set) static var janelas: Set<Int> = []
 
-    static func janelas(_ raw: String) -> Set<Int> {
-        Set(raw.components(separatedBy: RS).compactMap { row in
-            let f = row.components(separatedBy: US)
-            return f.count == 2 && f[0].hasSuffix("J") ? Int(f[1]) : nil
-        })
-    }
-
     /// Só os números das janelas (leve), para quando aparece na frente uma que ainda não conhecemos.
     @MainActor static func lerJanelas(_ b: Browser) {
         guard b.isSafari, !snapshotMode else { return }
         queue.async {
-            guard let raw = run("tell application id \"\(b.rawValue)\"\nset out to \"\"\nrepeat with w in windows\nset out to out & \"J\(US)\" & (id of w) & \"\(RS)\"\nend repeat\nreturn out\nend tell") else { return }
-            let n = janelas(raw)
+            guard let n = Eventos.janelasDoSafari(b.rawValue).map({ Set($0) }) else { return }
             DispatchQueue.main.async { MainActor.assumeIsolated { janelas = n } }
         }
     }
@@ -119,11 +109,13 @@ enum BrowserBridge {
             queue.async {
                 var all: [LiveTab] = []
                 for b in browsers {
-                    guard let raw = run(tabsScript(b)) else { continue }
-                    all += parse(raw, browser: b)
-                    if b.isSafari {
-                        let n = janelas(raw)
-                        DispatchQueue.main.async { MainActor.assumeIsolated { janelas = n } }
+                    autoreleasepool {
+                        if b.isSafari {
+                            guard let l = Eventos.abasDoSafari(b.rawValue) else { return }
+                            all += l.abas.map { LiveTab(browser: b, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa) }
+                            let n = Set(l.janelas)
+                            DispatchQueue.main.async { MainActor.assumeIsolated { if janelas != n { janelas = n } } }
+                        } else if let raw = run(tabsScript(b)) { all += parse(raw, browser: b) }
                     }
                 }
                 cont.resume(returning: all)
@@ -131,13 +123,29 @@ enum BrowserBridge {
         }
     }
 
-    /// Aba em foco do navegador (Smart Save / Smart Copy).
-    static func currentTab(_ b: Browser) async -> (title: String, url: String)? {
-        let script = b.isSafari
-            ? "tell application id \"\(b.rawValue)\" to return (name of current tab of front window) & \"\(US)\" & (URL of current tab of front window)"
-            : "tell application id \"\(b.rawValue)\" to return (title of active tab of front window) & \"\(US)\" & (URL of active tab of front window)"
+    /// Quanta memória cada aba do Safari usa agora, da mais pesada para a mais leve. Só mede quando alguém pergunta.
+    static func pesos() async -> [Peso] {
+        if await snapshotMode { return await MainActor.run { AppState.shared.liveTabs.enumerated().map { Peso(aba: $1, bytes: Int64(897 - 131 * $0) << 20) } } }
+        guard Browser.safari.app != nil else { return [] }
         return await withCheckedContinuation { cont in
             queue.async {
+                let abas = Eventos.abasDoSafari(Browser.safari.rawValue, processos: true)?.abas ?? []
+                cont.resume(returning: Peso.dividir(abas.map {
+                    (LiveTab(browser: .safari, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa), $0.processo)
+                }, medir: Peso.memoria))
+            }
+        }
+    }
+
+    /// Aba em foco do navegador (Smart Save / Smart Copy).
+    static func currentTab(_ b: Browser) async -> (title: String, url: String)? {
+        let script = "tell application id \"\(b.rawValue)\" to return (title of active tab of front window) & \"\(US)\" & (URL of active tab of front window)"
+        return await withCheckedContinuation { cont in
+            queue.async {
+                if b.isSafari {
+                    let t = Eventos.abaAtual(1), u = Eventos.url(b.rawValue, t)
+                    return cont.resume(returning: u.isEmpty ? nil : (Eventos.texto(Eventos.ler(b.rawValue, Eventos.propriedade("pnam", de: t))), u))
+                }
                 guard let raw = run(script) else { return cont.resume(returning: nil) }
                 let f = raw.components(separatedBy: US)
                 cont.resume(returning: f.count == 2 && !f[1].isEmpty ? (f[0], f[1]) : nil)
@@ -146,9 +154,8 @@ enum BrowserBridge {
     }
 
     static func focus(_ t: LiveTab) {
-        let script = t.browser.isSafari
-            ? "tell application id \"\(t.browser.rawValue)\"\nset current tab of window \(t.window) to tab \(t.index) of window \(t.window)\nset index of window \(t.window) to 1\nactivate\nend tell"
-            : "tell application id \"\(t.browser.rawValue)\"\nset active tab index of window \(t.window) to \(t.index)\nset index of window \(t.window) to 1\nactivate\nend tell"
+        if t.browser.isSafari { return queue.async { Eventos.mostrar(t.browser.rawValue, aba: t.index, janela: t.window) } }
+        let script = "tell application id \"\(t.browser.rawValue)\"\nset active tab index of window \(t.window) to \(t.index)\nset index of window \(t.window) to 1\nactivate\nend tell"
         queue.async { _ = run(script) }
     }
 
@@ -162,8 +169,14 @@ enum BrowserBridge {
 
     /// Executa JS numa aba específica, conferindo antes se a URL ainda é a mesma.
     static func runJS(_ b: Browser, window: Int, index: Int, url: String, js: String) async -> JSResult {
+        if b.isSafari {
+            return await noSafari(b) {
+                let t = Eventos.aba(index, window)
+                return Eventos.url(b.rawValue, t) == url ? t : nil
+            } js: { js }
+        }
         let tab = "tab \(index) of window \(window)"
-        let exec = b.isSafari ? "do JavaScript \(asString(js)) in t" : "execute t javascript \(asString(js))"
+        let exec = "execute t javascript \(asString(js))"
         let script = """
         tell application id "\(b.rawValue)"
           set t to \(tab)
@@ -184,10 +197,22 @@ enum BrowserBridge {
         }
     }
 
+    private static func noSafari(_ b: Browser, _ aba: @escaping () -> Eventos.D?, js: @escaping () -> String) async -> JSResult {
+        await withCheckedContinuation { cont in
+            queue.async {
+                autoreleasepool {
+                    guard let t = aba() else { return cont.resume(returning: .moved) }
+                    do { cont.resume(returning: .ok(try Eventos.javaScript(b.rawValue, js(), em: t))) } catch { cont.resume(returning: .notAllowed) }
+                }
+            }
+        }
+    }
+
     /// JS na aba da frente da janela da frente.
     static func runJSFront(_ b: Browser, js: String) async -> JSResult {
-        let tab = b.isSafari ? "current tab of front window" : "active tab of front window"
-        let exec = b.isSafari ? "do JavaScript \(asString(js)) in t" : "execute t javascript \(asString(js))"
+        if b.isSafari { return await noSafari(b) { Eventos.abaAtual(1) } js: { js } }
+        let tab = "active tab of front window"
+        let exec = "execute t javascript \(asString(js))"
         let script = "tell application id \"\(b.rawValue)\"\nset t to \(tab)\nset r to \(exec)\nif r is missing value then return \"\"\nreturn r as text\nend tell"
         return await withCheckedContinuation { cont in
             queue.async {
@@ -200,10 +225,26 @@ enum BrowserBridge {
 
     enum EstadoJS: Equatable { case ok, desligado, semSite, semAutomacao }
 
+    private static func testarSafari(_ app: String) -> EstadoJS {
+        do {
+            let n = Eventos.lista(try Eventos.enviar(app, "core", "getd", Eventos.propriedade("ID  ", de: Eventos.todos("cwin")), limite: 5)).count
+            // Uma janela com site: a da frente pode ser a de ajustes do próprio Safari.
+            guard n > 0, let j = (1...n).first(where: { Eventos.url(app, Eventos.abaAtual($0)).hasPrefix("http") }) else { return .semSite }
+            _ = try Eventos.javaScript(app, "1+1", em: Eventos.abaAtual(j))
+            return .ok
+        } catch let e as Eventos.Erro {
+            if e.numero == -1743 { return .semAutomacao }
+            return e.numero == 8 || e.mensagem.localizedCaseInsensitiveContains("javascript") ? .desligado : .semSite
+        } catch { return .semSite }
+    }
+
     /// Testa o JavaScript dos Eventos Apple na aba da frente, dizendo por que falhou.
     static func testarJS(_ b: Browser) async -> EstadoJS {
-        let tab = b.isSafari ? "current tab" : "active tab"
-        let exec = b.isSafari ? "do JavaScript \"1+1\" in t" : "execute t javascript \"1+1\""
+        if b.isSafari {
+            return await withCheckedContinuation { cont in queue.async { cont.resume(returning: testarSafari(b.rawValue)) } }
+        }
+        let tab = "active tab"
+        let exec = "execute t javascript \"1+1\""
         // Procura uma janela com site: a da frente pode ser a de ajustes do próprio navegador.
         let s = """
         with timeout of 5 seconds
@@ -242,9 +283,7 @@ enum BrowserBridge {
     static func abrirAjustesDoSafari() async -> Bool {
         await withCheckedContinuation { cont in
             queue.async {
-                var err: NSDictionary?
-                NSAppleScript(source: "with timeout of 5 seconds\ntell application id \"com.apple.Safari\" to show extensions preferences \"\"\nend timeout")?.executeAndReturnError(&err)
-                cont.resume(returning: err == nil)
+                cont.resume(returning: (try? Eventos.enviar("com.apple.Safari", "sfri", "ssep", .init(string: ""), limite: 5)) != nil)
             }
         }
     }
@@ -252,6 +291,14 @@ enum BrowserBridge {
     /// Fecha (em todas as janelas) as abas cujas URLs estão no conjunto.
     static func closeTabs(_ b: Browser, urls: Set<String>) {
         guard !urls.isEmpty else { return }
+        if b.isSafari {
+            return queue.async {
+                // De trás para a frente: fechar uma não muda o lugar das que faltam.
+                for t in (Eventos.abasDoSafari(b.rawValue)?.abas ?? []).reversed() where urls.contains(t.url) {
+                    Eventos.fechar(b.rawValue, aba: t.indice, janela: t.janela, url: t.url)
+                }
+            }
+        }
         let list = urls.map { "\"" + $0.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\"" }.joined(separator: ", ")
         let script = """
         tell application id "\(b.rawValue)"
@@ -271,6 +318,7 @@ enum BrowserBridge {
 
     /// Fecha exatamente esta aba, só se ela ainda estiver no mesmo lugar com a mesma URL.
     static func closeChecked(_ t: LiveTab) {
+        if t.browser.isSafari { return queue.async { Eventos.fechar(t.browser.rawValue, aba: t.index, janela: t.window, url: t.url) } }
         let s = "tell application id \"\(t.browser.rawValue)\"\nset tb to tab \(t.index) of window \(t.window)\nif (URL of tb) is \(asString(t.url)) then close tb\nend tell"
         queue.async { _ = run(s) }
     }
@@ -278,6 +326,14 @@ enum BrowserBridge {
     /// Fecha a aba no navegador de verdade. Confere o endereço: se as abas mudaram de lugar desde
     /// a última leitura, procura a mesma aba na janela em vez de fechar outra.
     static func close(_ t: LiveTab) {
+        if t.browser.isSafari {
+            return queue.async {
+                let app = t.browser.rawValue
+                if Eventos.fechar(app, aba: t.index, janela: t.window, url: t.url) { return }
+                let u = Eventos.ler(app, Eventos.propriedade("pURL", de: Eventos.todos("bTab", em: Eventos.item("cwin", t.window)))).map(Eventos.lista) ?? []
+                if let i = u.firstIndex(where: { Eventos.texto($0) == t.url }) { Eventos.fechar(app, aba: i + 1, janela: t.window, url: t.url) }
+            }
+        }
         let u = asString(t.url)
         let s = """
         tell application id "\(t.browser.rawValue)"
@@ -304,6 +360,7 @@ enum BrowserBridge {
     @MainActor static func setBounds(_ b: Browser, _ r: NSRect) {
         let h = NSScreen.screens.first?.frame.height ?? 0
         let l = Int(r.minX), t = Int(h - r.maxY), rr = Int(r.maxX), bb = Int(h - r.minY)
+        if b.isSafari { return queue.async { Eventos.moldura(b.rawValue, janela: 1, [l, t, rr, bb]) } }
         queue.async { _ = run("tell application id \"\(b.rawValue)\" to set bounds of front window to {\(l), \(t), \(rr), \(bb)}") }
     }
 
@@ -313,17 +370,21 @@ enum BrowserBridge {
     /// que exige "Permitir JavaScript dos Eventos Apple" no menu Desenvolvedor.
     static func navigate(_ b: Browser, _ nav: Nav) async -> Bool {
         let id = b.rawValue
-        let script: String
         if b.isSafari {
-            switch nav {
-            case .back: script = "tell application id \"\(id)\" to do JavaScript \"history.back()\" in current tab of front window"
-            case .forward: script = "tell application id \"\(id)\" to do JavaScript \"history.forward()\" in current tab of front window"
-            case .reload: script = "tell application id \"\(id)\" to set URL of current tab of front window to (URL of current tab of front window)"
+            return await withCheckedContinuation { cont in
+                queue.async {
+                    let t = Eventos.abaAtual(1)
+                    if nav == .reload {
+                        let u = Eventos.url(id, t)
+                        if !u.isEmpty { Eventos.mudar(id, Eventos.propriedade("pURL", de: t), para: .init(string: u)) }
+                        return cont.resume(returning: !u.isEmpty)
+                    }
+                    cont.resume(returning: (try? Eventos.javaScript(id, nav == .back ? "history.back()" : "history.forward()", em: t)) != nil)
+                }
             }
-        } else {
-            let verb = nav == .back ? "go back" : nav == .forward ? "go forward" : "reload"
-            script = "tell application id \"\(id)\" to \(verb) active tab of front window"
         }
+        let verb = nav == .back ? "go back" : nav == .forward ? "go forward" : "reload"
+        let script = "tell application id \"\(id)\" to \(verb) active tab of front window"
         return await withCheckedContinuation { cont in
             queue.async {
                 var err: NSDictionary?

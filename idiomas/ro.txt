@@ -93,6 +93,8 @@ Ridicat
 Curăță conținutul media după 45 s.
 După 10 s, include imagini adaptive și videouri fără sunet.
 După 5 s, poate întrerupe răspunsuri, conexiuni și salvări.
+Cele mai grele file acum
+Împreună folosesc %1. La suspendare se pierde ce ați scris în pagină și nu ați trimis.
 Suspendă file
 Suspendă în fundal după
 Închide fila în browser și o păstrează în bară pentru a o redeschide în aceeași poziție.

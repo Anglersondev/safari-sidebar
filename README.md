@@ -4,8 +4,8 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 
 | | Referência mapeada | Safari Sidebar |
 |---|---|---|
-| Pacote | 95 MB | **1,4 MB** (universal) |
-| Binário | 80,8 MB | 1,3 MB |
+| Pacote | 95 MB | **4,9 MB** (universal, com 35 idiomas) |
+| Binário | 80,8 MB | 3,6 MB |
 | Dependências | Sentry, PostHog, Sparkle, MLX, transformers, CloudKit | nenhuma |
 | Telemetria | sim | **nenhuma** |
 | Permissão de Acessibilidade | obrigatória | opcional, só para o navegador |
@@ -20,7 +20,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - **Command Panel** ⌥⌘K: busca aproximada em salvos e abas, abre endereços digitados, pesquisa na web, ações rápidas.
 - Arraste links para a barra ou para uma pasta; arraste links entre pastas.
 - **Abas salvas e suspensas** (estilo Zen): o que está salvo no espaço fica na barra mesmo fechado no navegador. Aberta = normal; suspensa = esmaecida, sem gastar RAM. A lua 🌙 suspende na hora.
-- **Memória Leve** (porte nativo do userscript do usuário): exceções, sites intensivos, níveis Baixo/Médio/Alto de limpeza de mídia, suspender ou recarregar após 30 s a 60 min, por aba ou por site, protegendo mídia tocando e formulários editados. Suspender aqui fecha a aba de verdade (libera o processo) e a guarda na barra com a posição de rolagem. Painel ⌃⌥R, suspender agora ⌃⌥S.
+- **Memória Leve** (porte nativo do userscript do usuário): exceções, sites intensivos, níveis Baixo/Médio/Alto de limpeza de mídia, suspender ou recarregar após 30 s a 60 min, por aba ou por site, protegendo mídia tocando e formulários editados. Suspender aqui fecha a aba de verdade (libera o processo) e a guarda na barra com a posição de rolagem. Painel ⌃⌥R, suspender agora ⌃⌥S. Os Ajustes listam as abas do Safari que mais pesam no momento, com a memória de cada uma.
 - **Cores e aparência**: vidro ou sólido, cor de fundo pronta ou qualquer cor, intensidade sobre o vidro, cor de cada espaço e cor de destaque. Na engrenagem e em Ajustes; tudo fica salvo.
 - Lixeira de 30 dias, backup diário automático (10 últimos), importação do backup `.ssb` e exportação JSON.
 - Light/Dark automático, animações só de opacidade e deslocamento.
@@ -56,7 +56,10 @@ Sources/Beira/
   SidebarView.swift  interface da barra (SwiftUI)
   CommandView.swift  Command Panel
   Store.swift        biblioteca JSON, busca, lixeira, import/export
-  Browser.swift      ponte AppleScript com os navegadores
+  Browser.swift      ponte com os navegadores (AppleScript só fora do Safari)
+  Eventos.swift      pedidos diretos ao Safari, sem compilar script
+  Peso.swift         memória de cada aba do Safari
+  Faxina.swift       solta as janelas fechadas
   HotKeys.swift      atalhos globais (Carbon, sem permissão)
   Favicon.swift      favicons direto do site, com cache
 ```

@@ -93,6 +93,8 @@ Yüksek
 45 sn sonra ortamları temizler.
 10 sn sonra uyarlanabilir görüntüleri ve sessiz videoları da kapsar.
 5 sn sonra; yanıtları, bağlantıları ve kayıtları kesebilir.
+Şu anda en ağır sekmeler
+Toplam %1 kullanıyorlar. Askıya alınca sayfaya yazıp göndermedikleriniz kaybolur.
 Sekmeleri askıya alma
 Arka planda şu süreden sonra askıya al
 Sekmeyi tarayıcıda kapatır ve aynı konumda yeniden açmak için çubukta tutar.

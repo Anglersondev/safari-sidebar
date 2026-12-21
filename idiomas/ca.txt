@@ -93,6 +93,8 @@ Alt
 Neteja els continguts multimèdia al cap de 45 s.
 Al cap de 10 s, inclou imatges adaptables i vídeos sense so.
 Al cap de 5 s, pot interrompre respostes, connexions i desats.
+Pestanyes més pesades ara
+Juntes fan servir %1. En suspendre una pestanya es perd el que hi has escrit i no has enviat.
 Suspendre pestanyes
 Suspendre en segon pla al cap de
 Tanca la pestanya al navegador i la deixa a la barra per reobrir-la a la mateixa posició.

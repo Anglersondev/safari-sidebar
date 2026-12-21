@@ -93,6 +93,8 @@ Hoog
 Wist media na 45 s.
 Na 10 s ook responsieve afbeeldingen en gedempte video’s.
 Na 5 s; kan antwoorden, verbindingen en bewaaracties onderbreken.
+Zwaarste tabbladen op dit moment
+Samen gebruiken ze %1. Bij pauzeren verlies je wat je op de pagina hebt getypt en niet hebt verstuurd.
 Tabbladen pauzeren
 Pauzeer op de achtergrond na
 Sluit het tabblad in de browser en houdt het in de balk om op dezelfde plek te heropenen.

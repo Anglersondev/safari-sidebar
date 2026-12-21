@@ -93,6 +93,8 @@ Alto
 Pulisce i contenuti multimediali dopo 45 s.
 Dopo 10 s, include immagini adattive e video senza audio.
 Dopo 5 s, può interrompere risposte, connessioni e salvataggi.
+Pannelli più pesanti adesso
+Insieme usano %1. Sospendendo un pannello si perde ciò che hai scritto nella pagina e non hai inviato.
 Sospendi pannelli
 Sospendi in background dopo
 Chiude il pannello nel browser e lo tiene nella barra per riaprirlo nello stesso punto.

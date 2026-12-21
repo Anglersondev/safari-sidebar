@@ -90,12 +90,15 @@ struct RaizDaBarra: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            SidebarView()
-                .environment(\.layoutDirection, Idioma.direcao)
-                .frame(width: state.larguraCheia)
-                .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .opacity(state.mini ? 0 : 1)
-                .allowsHitTesting(!state.mini)
+            // Recolhida há um tempo, a barra inteira sai da memória; volta quando o mouse chega.
+            if !state.mini || state.montada {
+                SidebarView()
+                    .environment(\.layoutDirection, Idioma.direcao)
+                    .frame(width: state.larguraCheia)
+                    .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .opacity(state.mini ? 0 : 1)
+                    .allowsHitTesting(!state.mini)
+            }
             if state.mini {
                 Barrinha().frame(width: state.larguraMini).frame(maxHeight: .infinity).transition(.opacity)
                     .contextMenu {

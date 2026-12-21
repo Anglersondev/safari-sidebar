@@ -228,10 +228,10 @@ struct MemoriaTests {
         #expect(SidebarController.janelaDeNavegacao([outra, safari], conhecidas: [])?.number == 151)
     }
 
-    @Test func numerosDasJanelasVemComAsAbas() {
-        let raw = "J\u{1F}138\u{1E}1\u{1F}1\u{1F}true\u{1F}Google\u{1F}https://www.google.com\u{1E}J\u{1F}150\u{1E}"
-        #expect(BrowserBridge.janelas(raw) == [138, 150])
-        #expect(BrowserBridge.parse(raw, browser: .safari).count == 1)
+    @Test func abasDosOutrosNavegadores() {
+        let raw = "1\u{1F}1\u{1F}true\u{1F}Google\u{1F}https://www.google.com\u{1E}1\u{1F}2\u{1F}false\u{1F}\u{1F}missing value\u{1E}"
+        let abas = BrowserBridge.parse(raw, browser: .chrome)
+        #expect(abas.count == 1 && abas[0].active && abas[0].title == "Google")
     }
 
     @Test @MainActor func someEVoltaComOMouse() {
@@ -331,5 +331,29 @@ struct MemoriaTests {
         RunLoop.current.run(until: Date().addingTimeInterval(0.2))
         #expect(p.frame.width == 50)
         #expect(p.contentView?.frame.width == 50)
+    }
+
+    @Test func pesoDasAbas() {
+        func aba(_ i: Int) -> LiveTab { LiveTab(browser: .safari, window: 1, index: i, title: "", url: "https://s\(i).com", active: false) }
+        // Duas abas no mesmo processo (10), uma sem processo (já descarregada) e uma que não dá para medir (30).
+        let p = Peso.dividir([(aba(1), 10), (aba(2), 20), (aba(3), 10), (aba(4), 0), (aba(5), 30)]) { [10: 300, 20: 200][$0] }
+        #expect(p.map(\.aba.index) == [2, 1, 3])
+        #expect(p.map(\.bytes) == [200, 150, 150])
+        #expect((Peso.memoria(ProcessInfo.processInfo.processIdentifier) ?? 0) > 1 << 20)
+        #expect(Peso.memoria(-5) == nil)
+    }
+
+    @Test func pedidosDiretosAoSafari() {
+        #expect(Eventos.codigo("bTab") == 0x62546162)
+        // tab 3 of window 2
+        let t = Eventos.aba(3, 2)
+        #expect(t.descriptorType == Eventos.codigo("obj "))
+        let r = t.coerce(toDescriptorType: Eventos.codigo("reco"))
+        #expect(r?.forKeyword(Eventos.codigo("want"))?.typeCodeValue == Eventos.codigo("bTab"))
+        #expect(r?.forKeyword(Eventos.codigo("seld"))?.int32Value == 3)
+        #expect(Eventos.texto(.init(string: "olá")) == "olá")
+        #expect(Eventos.texto(.init(typeCode: Eventos.codigo("msng"))) == "")
+        // Um app que não está aberto não é aberto pelo pedido: só não responde.
+        #expect(Eventos.abasDoSafari("app.beira.nao-existe") == nil)
     }
 }

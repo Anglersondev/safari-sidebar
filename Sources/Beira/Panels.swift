@@ -283,6 +283,7 @@ final class SidebarController {
     let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
 
     func setUp() {
+        state.mini = Prefs.placement == .attached && usaBarrinha
         // Material de barra lateral do macOS: deixa a cor do papel de parede atravessar, como no Zen.
         panel = makeGlassPanel(size: NSSize(width: Prefs.width, height: 600), radius: 12, material: .sidebar) {
             RaizDaBarra().environmentObject(AppState.shared).environmentObject(Store.shared)
@@ -651,6 +652,7 @@ final class SidebarController {
         hideWork?.cancel(); hideWork = nil
         let c = cobertura
         state.larguraCheia = largura(c)
+        montar()
         state.mini = false
         margens = Margens()
         panel.hasShadow = true
@@ -683,6 +685,24 @@ final class SidebarController {
         }, completionHandler: { [weak self] in
             MainActor.assumeIsolated { if self?.state.mini == true { self?.panel.hasShadow = false } }
         })
+        desmontarDepois()
+    }
+
+    // Só com a barrinha na tela, a barra inteira (linhas, menus, ícones) não precisa ficar na memória.
+    private var desmonte: DispatchWorkItem?
+    private func montar() {
+        desmonte?.cancel(); desmonte = nil
+        if !state.montada { state.montada = true }
+    }
+    private func desmontarDepois() {
+        desmonte?.cancel()
+        let w = DispatchWorkItem { [weak self] in
+            guard let self, self.state.mini else { return }
+            self.state.montada = false
+            Faxina.devolver()
+        }
+        desmonte = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15, execute: w)
     }
 
     func hide() {
@@ -856,6 +876,7 @@ final class SidebarController {
                 // Passou o mouse nas abas da barrinha: abre depois de um instante (menos se for fixa recolhida).
                 if !Prefs.fixaOculta && naBarrinha(p, win) && NSEvent.pressedMouseButtons == 0 {
                     if abrirWork == nil {
+                        montar()   // já vai preparando a barra inteira enquanto espera
                         let work = DispatchWorkItem { [weak self] in
                             self?.abrirWork = nil
                             if let self, let win = self.janelaAtual, NSEvent.pressedMouseButtons == 0,
@@ -864,7 +885,7 @@ final class SidebarController {
                         abrirWork = work
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
                     }
-                } else { abrirWork?.cancel(); abrirWork = nil }
+                } else if abrirWork != nil { abrirWork?.cancel(); abrirWork = nil; desmontarDepois() }
                 return
             }
             if !visible {

@@ -93,6 +93,8 @@ Hoch
 Leert Medien nach 45 s.
 Nach 10 s auch responsive Bilder und stumme Videos.
 Nach 5 s; kann Antworten, Verbindungen und Sicherungen unterbrechen.
+Schwerste Tabs im Moment
+Zusammen belegen sie %1. Beim Anhalten geht verloren, was du auf der Seite geschrieben und nicht abgeschickt hast.
 Tabs anhalten
 Im Hintergrund anhalten nach
 Schließt den Tab im Browser und behält ihn in der Leiste, um ihn an derselben Stelle wieder zu öffnen.

@@ -41,6 +41,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ note: Notification) {
         if !Assistente.shared.aberto { NSApp.setActivationPolicy(.accessory) }
+        Faxina.soltar(window); window = nil
     }
 
     func show(_ aba: AbaAjustes? = nil) {
@@ -137,7 +138,7 @@ struct Secao<C: View>: View {
             VStack(spacing: 0) { conteudo }
                 .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Color.primary.opacity(0.045)))
                 .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(Color.primary.opacity(0.1)))
-            if let rodape { Text(rodape).font(.callout).foregroundStyle(.secondary) }
+            if let rodape { Text(rodape).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
         }
     }
 }
@@ -472,6 +473,7 @@ struct AbaAparencia: View {
 
 struct AbaMemoria: View {
     @ObservedObject var ml = MemoriaLeve.shared
+    @Local private var pesos: [Peso] = []
 
     var body: some View {
         Secao(T("Economia de memória")) {
@@ -487,6 +489,14 @@ struct AbaMemoria: View {
                 })
             }
         }
+        // Fica nesta seção, que está sempre na tela: a lista só existe depois da primeira medida.
+        .task {
+            while !Task.isCancelled {
+                pesos = await BrowserBridge.pesos()
+                try? await Task.sleep(for: .seconds(4))
+            }
+        }
+        AbasPesadas(pesos: $pesos)
         Secao(T("Suspender abas"), rodape: T("Ajustes por site: %1.", HotKeys.memoriaPainel.label)) {
             Linha("moon.zzz", T("Suspender em segundo plano após"), T("Fecha a aba no navegador e a deixa na barra para reabrir na mesma posição."), direita: {
                 Picker(T("Suspender após"), selection: $ml.config.padrao) {

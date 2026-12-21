@@ -93,6 +93,8 @@ Alto
 Limpia multimedia tras 45 s.
 Tras 10 s, incluye imágenes adaptables y vídeos sin sonido.
 Tras 5 s, puede interrumpir respuestas, conexiones y guardados.
+Pestañas más pesadas ahora
+Juntas usan %1. Al suspender una pestaña se pierde lo que escribiste en ella y no enviaste.
 Suspender pestañas
 Suspender en segundo plano tras
 Cierra la pestaña en el navegador y la deja en la barra para reabrirla en la misma posición.

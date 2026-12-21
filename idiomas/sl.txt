@@ -93,6 +93,8 @@ Visoka
 Počisti medije po 45 s.
 Po 10 s tudi odzivne slike in utišane videoposnetke.
 Po 5 s; lahko prekine odgovore, povezave in shranjevanje.
+Trenutno najtežji zavihki
+Skupaj uporabljajo %1. Ob zaustavitvi se izgubi, kar ste na strani napisali in niste poslali.
 Zaustavitev zavihkov
 Zaustavi v ozadju po
 Zapre zavihek v brskalniku in ga obdrži v vrstici za ponovno odpiranje na istem mestu.

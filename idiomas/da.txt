@@ -93,6 +93,8 @@ Høj
 Rydder medier efter 45 s.
 Efter 10 s også responsive billeder og videoer uden lyd.
 Efter 5 s; kan afbryde svar, forbindelser og arkivering.
+Tungeste faner lige nu
+Tilsammen bruger de %1. Når en fane sættes på pause, mistes det, du har skrevet på siden og ikke sendt.
 Sæt faner på pause
 Sæt på pause i baggrunden efter
 Lukker fanen i browseren og beholder den i bjælken, så den kan åbnes samme sted.
