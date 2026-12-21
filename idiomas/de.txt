@@ -1,0 +1,309 @@
+Allgemein
+Seitenleiste
+Erscheinungsbild
+Leichter Speicher
+Kurzbefehle
+Berechtigungen
+{app}-Einstellungen
+Ein
+Aus
+Start
+Beim Start des Mac öffnen
+{app} ist direkt neben dem Browser bereit.
+Offene Browser-Tabs anzeigen
+Spiegelt die Tabs in der Leiste. Schließen in {app} schließt im Browser.
+
+Deine Daten
+Keine Telemetrie. Alles bleibt auf diesem Mac.
+Gesicherte Tabs und Einstellungen
+Im Finder zeigen
+Bibliothek
+Importieren …
+Exportieren …
+Sprache
+Automatisch (Sprache des Mac)
+
+Aussehen der Leiste
+Modus
+Immer geöffnet
+Öffnet sich beim Darüberfahren
+Fest eingeklappt
+Fest eingeklappt öffnet sich nicht per Maus: nur mit der unteren Taste oder %1.
+Wann anzeigen
+Wenn der Zeiger den Rand berührt
+Nur per Kurzbefehl
+Immer sichtbar
+Position
+Am Browser angedockt
+Am Bildschirmrand
+Seite
+Links
+Rechts
+Größe der geöffneten Leiste
+Breite
+
+Browser
+Vertikale Safari-Tabs verdecken
+Folgt der Breite der Safari-Tabs über die Bedienungshilfen.
+Ohne Bedienungshilfen die Breite von Hand einstellen.
+Breite der Safari-Tabs
+Platz schaffen und Fenster verschieben
+Das Browserfenster rückt zur Seite, nichts wird verdeckt.
+Im Vollbild anzeigen
+Aus: in jedem Vollbild ausgeblendet. Ein: nur bei Video ausgeblendet.
+
+Hintergrund
+Material
+Glas lässt den Hintergrund durchscheinen. Einfarbig ist deckend.
+Glas
+Einfarbig
+Hintergrundfarbe
+Wähle eine Vorgabe oder eine beliebige Farbe.
+Eigene
+Farbintensität
+Farbe des Bereichs
+Akzent
+Farben
+Standardfarben
+Zurücksetzen
+
+System
+Graphit
+Nachtblau
+Kaffee
+Wald
+Sand
+Nebel
+Blau
+Flieder
+Rosa
+Koralle
+Bernstein
+Grün
+Aqua
+
+Speicher sparen
+Auf allen Websites sparen, ohne anzuhalten
+Leert, was Tabs im Hintergrund nicht verwenden.
+Sparstärke
+Niedrig
+Mittel
+Hoch
+Leert Medien nach 45 s.
+Nach 10 s auch responsive Bilder und stumme Videos.
+Nach 5 s; kann Antworten, Verbindungen und Sicherungen unterbrechen.
+Tabs anhalten
+Im Hintergrund anhalten nach
+Schließt den Tab im Browser und behält ihn in der Leiste, um ihn an derselben Stelle wieder zu öffnen.
+Anhalten nach
+Nie
+Laufende Medien schützen
+Hält nicht an, solange Ton oder Video läuft.
+Formulare schützen
+Hält nicht an, wenn ein Formular bearbeitet oder ein Feld benutzt wird.
+Einstellungen pro Website: %1.
+
+Nie anfassen (Ausnahmen)
+Werden nie geleert oder angehalten. Gut für Musik, Video und Anrufe.
+Immer hohes Sparen (schwere Websites)
+Erhalten im Hintergrund die stärkste Einsparung.
+Website hinzufügen, z. B. netflix.com
+Hinzufügen
+Aktuell geöffnete Website hinzufügen: %1
+%1 entfernen
+Keine Website erkannt. Schreibe sie so: netflix.com
+Bereits in der Liste.
+
+Tastaturkurzbefehle
+Leiste anzeigen oder einklappen
+Befehlspalette
+Aktuellen Tab sichern
+Aktuellen Link kopieren
+Alle Tabs sichern
+Leichter-Speicher-Fenster
+Tab jetzt anhalten
+Angehefteten Eintrag öffnen (Leiste aktiv)
+
+Erlaubt: %1 von 3. Alles bleibt auf diesem Mac.
+%1 steuern
+Spiegelt, wechselt, schließt und sichert Tabs.
+Erlaubt
+Erlauben
+Einstellungen öffnen
+Aktiviere unter {automacao} %1 bei {app}.
+Öffne %1, um es zu erlauben.
+Misst die Safari-Tabs, damit die schmale Leiste genau passt.
+Falls {app} dort schon aktiv ist, schalte es aus und wieder ein.
+Damit Leichter Speicher in den Seiten sparen kann.
+Testen
+Aktiviere in den Safari-Einstellungen unter „{avancado}“ die Option „{recursos}“.
+Aktiviere danach unter „{desenvolvedor}“ die Option „{eventos}“.
+Öffne eine Website und klicke auf „Testen“.
+Aktiviere im Menü „Darstellung“ › „Entwickler“ die Option „{eventos}“.
+In %1 noch ausgeschaltet.
+Öffne eine Website in %1 und teste erneut.
+Erlaube zuerst die Steuerung von %1.
+Alle fehlenden anfordern
+
+{app} erscheint neben deinem Browser. %1 blendet sie ein und aus.
+Seitenleiste anzeigen
+Backup importieren …
+Bibliothek exportieren …
+Einstellungen …
+Berechtigungen …
+Beenden
+Wähle ein .ssb-Backup oder eine von {app} exportierte JSON-Datei
+Importierte Links: %1
+Datei nicht erkannt
+Bibliothek exportiert
+Export fehlgeschlagen
+Automatischer Start konnte nicht geändert werden
+
+Gesichert in %1
+Bewegt nach %1
+Link kopiert
+Tab angehalten · Speicher freigegeben
+Angehaltene Tabs: %1
+In neuem Ordner gesicherte Tabs: %1
+Tabs vom %1
+Bereich %1
+Keine gesicherten Tabs zum Anhalten geöffnet
+Keine Tabs gefunden
+Kein aktiver Tab
+Kein Browser geöffnet
+Öffne einen Browser, um die Seite zu sichern
+Tab von %1 konnte nicht gelesen werden
+
+Gesichertes und Tabs suchen oder Adresse eingeben
+Suchen oder Adresse eingeben
+%1 öffnen
+Im Web nach „%1“ suchen
+öffnen
+navigieren
+schließen
+Angeheftet
+Gesichert
+Aktion
+Ganze Leiste öffnen
+Leiste ausblenden (%1)
+Zurück
+Vorwärts
+Neu laden
+Downloads öffnen
+Link kopieren
+
+Neuer Bereich
+Neuer Ordner
+Neuer Unterordner
+Neuer Tab
+Umbenennen
+Farbe
+Andere Farbe …
+Symbol
+Bereich löschen
+Ordner löschen (Links kommen in den Papierkorb)
+Alle Links öffnen
+Kein Ordner
+Bewegen nach
+Nach oben
+Nach unten
+Öffnen
+Zu Favoriten hinzufügen
+Aus Favoriten entfernen
+Im Bereich sichern
+Sichern und anhalten
+Gesichert und angehalten
+Tab schließen
+Wieder öffnen
+Verwerfen
+Angehalten
+
+Papierkorb
+Papierkorb schließen
+In den Papierkorb
+Leeren
+Gelöschte Objekte bleiben 30 Tage hier.
+Leerer Bereich
+Ziehe einen Link hierher oder drücke %1 bei geöffneter Seite.
+Hier siehst du deine offenen Tabs
+macOS fragt einmal pro Browser nach der Erlaubnis.
+Aktivieren
+Persönlich
+Importiert
+Weitere Farboptionen …
+Offene gesicherte Tabs anhalten
+Optionen für den aktuellen Tab
+Einstellungen für Leichter Speicher …
+
+Diese Website ist eine Ausnahme: Sie wird nie geleert oder angehalten.
+Aus Ausnahmen entfernen
+Diese Seite
+Nie anhalten
+Diese Website nie anhalten
+Automatik auf dieser Website pausiert
+Automatik auf dieser Website aktiviert
+Automatik auf dieser Website
+Nur sparen, nicht anhalten
+Sparen ohne Anhalten
+Deaktiviert unter Einstellungen › Leichter Speicher.
+Hält nach %1 im Hintergrund an
+Lädt nach %1 im Hintergrund neu
+Anhalten oder neu laden nach
+Standard
+Aus
+Eigene …
+Anwenden
+Wähle zwischen 10 Sekunden und 35.791 Minuten. Zum Deaktivieren „Aus“ wählen.
+Wenn es so weit ist
+Anhalten
+Gilt für
+Diese Website
+Nur diesen Tab
+Jetzt anhalten
+Jetzt neu laden
+Speicher jetzt freigeben
+Inhalte wiederherstellen
+Geschlossen · öffnet sich per Klick in der Leiste
+Leichter Speicher für diesen Tab
+Öffne eine Seite im Browser, um ihr Sparen anzupassen.
+
+Um Medien zu leeren und Formulare zu schützen, aktiviere „{eventos}“ in den Browsereinstellungen.
+Nur auf diesen Tab angewendet.
+Einstellung auf diese Website angewendet.
+Verschoben: Ohne „{eventos}“ lassen sich Medien und Formulare nicht prüfen.
+Verschoben: %1.
+Feld oder Rahmen in Benutzung
+möglicherweise ungesicherte Änderung
+laufende Medien
+Angehalten um %1.
+Neu geladen um %1.
+Erkannt: %1.
+Du könntest Änderungen verlieren oder die Wiedergabe unterbrechen. Fortfahren?
+Fortfahren
+Abbrechen
+Inhalte wiederhergestellt.
+Mit „Inhalte wiederherstellen“ holst du sie zurück.
+Bilder: %1 · Videos: %2 · externe Rahmen: %3
+Netzwerkbegrenzung auf dieser Website teilweise oder nicht verfügbar.
+
+{app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
+{app}-Installation
+{app} benötigt macOS 14 oder neuer.
+{app} %1 wird in %2 installiert.
+Außerdem wird eine lokale Signatur nur für diesen Mac erstellt, damit er die Berechtigungen nach Updates nicht vergisst.
+Drücke die Eingabetaste, um fortzufahren, oder schließe dieses Fenster, um abzubrechen.
+Lokale Signatur bereit
+App signiert
+{app} in %1 installiert
+Alte Berechtigungen wurden gelöscht. Der Mac fragt erneut.
+Berechtigungen beibehalten
+Fertig. {app} ist geöffnet und fragt nacheinander nach den Berechtigungen.
+Fertig. {app} wurde aktualisiert.
+Die App konnte nicht signiert werden.
+Keine Schreibberechtigung für %1.
+{app} deinstallieren
+Um auch gesicherte Tabs und Einstellungen zu löschen, gib 1 ein und drücke die Eingabetaste. Zum Behalten nur die Eingabetaste drücken.
+App in den Papierkorb bewegt
+Gesicherte Tabs und Einstellungen beibehalten
+Gesicherte Tabs und Einstellungen in den Papierkorb bewegt
+Fertig.

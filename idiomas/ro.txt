@@ -1,0 +1,309 @@
+General
+Bară laterală
+Aspect
+Memorie Ușoară
+Scurtături
+Permisiuni
+Configurări {app}
+Activat
+Dezactivat
+Pornire
+Deschide la pornirea Mac-ului
+{app} este gata lângă browser.
+Afișează filele deschise ale browserului
+Oglindește filele în bară. Închiderea în {app} închide în browser.
+
+Datele tale
+Fără telemetrie. Totul rămâne pe acest Mac.
+File salvate și configurări
+Arată în Finder
+Bibliotecă
+Importă…
+Exportă…
+Limbă
+Automat (limba Mac-ului)
+
+Cum arată bara
+Mod
+Mereu deschisă
+Se deschide la trecerea cursorului
+Fixă și restrânsă
+Fixă și restrânsă nu se deschide cu mausul: doar cu butonul de jos sau %1.
+Când se afișează
+Când cursorul atinge marginea
+Doar cu scurtătura
+Mereu vizibilă
+Poziție
+Lipită de browser
+La marginea ecranului
+Parte
+Stânga
+Dreapta
+Dimensiunea barei deschise
+Lățime
+
+Browser
+Acoperă filele verticale din Safari
+Urmează lățimea filelor Safari prin Accesibilitate.
+Fără Accesibilitate, reglează lățimea manual.
+Lățimea filelor Safari
+Fă loc mutând fereastra
+Fereastra browserului se dă la o parte și nimic nu rămâne dedesubt.
+Afișează pe tot ecranul
+Dezactivat: se ascunde la orice ecran complet. Activat: doar la video.
+
+Fundal
+Material
+Sticla lasă să se vadă ce e în spate. Solid este o culoare uniformă.
+Sticlă
+Solid
+Culoare de fundal
+Alege una predefinită sau orice culoare.
+Personalizată
+Intensitatea culorii
+Culoarea spațiului
+Accent
+Culori
+Culori implicite
+Restaurează
+
+De sistem
+Grafit
+Albastru de noapte
+Cafea
+Pădure
+Nisip
+Ceață
+Albastru
+Lila
+Roz
+Coral
+Chihlimbar
+Verde
+Apă
+
+Economie de memorie
+Economisește pe toate site-urile, fără suspendare
+Curăță ce nu folosesc filele din fundal.
+Nivelul economiei
+Scăzut
+Mediu
+Ridicat
+Curăță conținutul media după 45 s.
+După 10 s, include imagini adaptive și videouri fără sunet.
+După 5 s, poate întrerupe răspunsuri, conexiuni și salvări.
+Suspendă file
+Suspendă în fundal după
+Închide fila în browser și o păstrează în bară pentru a o redeschide în aceeași poziție.
+Suspendă după
+Niciodată
+Protejează redarea media
+Nu suspendă cât timp se redă sunet sau video.
+Protejează formularele
+Nu suspendă dacă un formular e editat sau un câmp e în uz.
+Configurări pe site: %1.
+
+Nu atinge niciodată (excepții)
+Nu sunt curățate sau suspendate niciodată. Bun pentru muzică, video și apeluri.
+Economie ridicată mereu (site-uri grele)
+Primesc cea mai puternică economie când sunt în fundal.
+Adaugă un site, ex.: netflix.com
+Adaugă
+Adaugă site-ul deschis acum: %1
+Elimină %1
+Site nerecunoscut. Scrie-l așa: netflix.com
+Este deja în listă.
+
+Scurtături de tastatură
+Afișează sau restrânge bara
+Panou de comenzi
+Salvează fila curentă
+Copiază linkul curent
+Salvează toate filele
+Panoul Memorie Ușoară
+Suspendă fila acum
+Deschide elementul fixat (bara activă)
+
+Permise: %1 din 3. Totul rămâne pe acest Mac.
+Controlează %1
+Oglindește, schimbă, închide și salvează file.
+Permis
+Permite
+Deschide Configurări
+În {automacao}, activează %1 sub {app}.
+Deschide %1 pentru a permite.
+Măsoară filele Safari pentru ca bara subțire să se potrivească exact.
+Dacă {app} este deja activată acolo, dezactiveaz-o și activeaz-o din nou.
+Pentru ca Memorie Ușoară să economisească în pagini.
+Testează
+În configurările Safari, la {avancado}, bifează „{recursos}”.
+Apoi, la {desenvolvedor}, bifează „{eventos}”.
+Deschide un site și apasă Testează.
+În meniul Vizualizare › Dezvoltator, bifează „{eventos}”.
+Încă dezactivat în %1.
+Deschide un site în %1 și testează din nou.
+Permite mai întâi controlul pentru %1.
+Cere toate cele lipsă
+
+{app} apare lângă browser. %1 o afișează și o ascunde.
+Afișează bara laterală
+Importă backup…
+Exportă biblioteca…
+Configurări…
+Permisiuni…
+Închide aplicația
+Alege un backup .ssb sau un JSON exportat de {app}
+Linkuri importate: %1
+Fișier nerecunoscut
+Bibliotecă exportată
+Exportul a eșuat
+Pornirea automată nu a putut fi schimbată
+
+Salvat în %1
+Mutat în %1
+Link copiat
+Filă suspendată · memorie eliberată
+File suspendate: %1
+File salvate într-un dosar nou: %1
+File din %1
+Spațiul %1
+Nicio filă salvată deschisă de suspendat
+Nicio filă găsită
+Nicio filă activă
+Niciun browser deschis
+Deschide un browser pentru a salva pagina
+Fila din %1 nu a putut fi citită
+
+Caută în salvate și file sau scrie o adresă
+Caută sau scrie o adresă
+Deschide %1
+Caută „%1” pe web
+deschide
+navighează
+închide
+Fixat
+Salvat
+Acțiune
+Deschide bara întreagă
+Ascunde bara (%1)
+Înapoi
+Înainte
+Reîncarcă
+Deschide Descărcări
+Copiază linkul
+
+Spațiu nou
+Dosar nou
+Subdosar nou
+Filă nouă
+Redenumește
+Culoare
+Altă culoare…
+Pictogramă
+Șterge spațiul
+Șterge dosarul (linkurile ajung în coș)
+Deschide toate linkurile
+Fără dosar
+Mută în
+Mută mai sus
+Mută mai jos
+Deschide
+Adaugă la favorite
+Elimină din favorite
+Salvează în spațiu
+Salvează și suspendă
+Salvată și suspendată
+Închide fila
+Redeschide
+Renunță
+Suspendată
+
+Coș
+Închide coșul
+Mută în coș
+Golește
+Elementele șterse rămân aici 30 de zile.
+Spațiu gol
+Trage un link aici sau apasă %1 cu o pagină deschisă.
+Vezi aici filele deschise
+macOS cere permisiunea o singură dată pentru fiecare browser.
+Activează
+Personal
+Importat
+Mai multe opțiuni de culoare…
+Suspendă filele salvate deschise
+Opțiuni pentru fila curentă
+Configurări Memorie Ușoară…
+
+Acest site este o excepție: nu este curățat sau suspendat.
+Elimină din excepții
+Această pagină
+Nu suspenda niciodată
+Nu suspenda niciodată acest site
+Automat în pauză pe acest site
+Automat activat pe acest site
+Automat pe acest site
+Doar economie, fără suspendare
+Economie fără suspendare
+Dezactivat în Configurări › Memorie Ușoară.
+Suspendă după %1 în fundal
+Reîncarcă după %1 în fundal
+Suspendă sau reîncarcă după
+Implicit
+Dezactivat
+Personalizat…
+Aplică
+Alege între 10 secunde și 35.791 de minute. Pentru a opri, folosește Dezactivat.
+Când vine momentul
+Suspendă
+Se aplică la
+Acest site
+Doar această filă
+Suspendă acum
+Reîncarcă acum
+Eliberează memoria acum
+Restaurează elementele
+Închisă · se deschide cu un clic în bară
+Memorie Ușoară pentru această filă
+Deschide o pagină în browser pentru a-i regla economia.
+
+Pentru a curăța media și a proteja formularele, activează „{eventos}” în configurările browserului.
+Aplicat doar acestei file.
+Preferință aplicată acestui site.
+Amânat: fără „{eventos}” nu pot verifica media și formularele.
+Amânat: %1.
+câmp sau cadru în uz
+posibilă modificare nesalvată
+media în redare
+Suspendată la %1.
+Reîncărcată la %1.
+Detectat: %1.
+Poți pierde modificări sau întrerupe redarea. Continui?
+Continuă
+Anulează
+Elemente restaurate.
+Folosește Restaurează elementele pentru a le aduce înapoi.
+Imagini: %1 · videouri: %2 · cadre externe: %3
+Limitarea rețelei este parțială sau indisponibilă pe acest site.
+
+{app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
+Instalare {app}
+{app} necesită macOS 14 sau mai nou.
+Se instalează {app} %1 în %2.
+Se creează și o semnătură locală, doar pentru acest Mac, ca să nu uite permisiunile la fiecare actualizare.
+Apasă Enter pentru a continua sau închide această fereastră pentru a anula.
+Semnătură locală pregătită
+Aplicație semnată
+{app} instalată în %1
+Permisiunile vechi au fost șterse. Mac-ul le va cere din nou.
+Permisiuni păstrate
+Gata. {app} s-a deschis și va cere permisiunile, pe rând.
+Gata. {app} a fost actualizată.
+Aplicația nu a putut fi semnată.
+Fără permisiune de scriere în %1.
+Dezinstalează {app}
+Pentru a șterge și filele salvate și configurările, scrie 1 și Enter. Pentru a le păstra, apasă doar Enter.
+Aplicație mutată în Coș
+File salvate și configurări păstrate
+File salvate și configurări mutate în Coș
+Gata.

@@ -9,7 +9,7 @@
 #   4. Abre a Beira na tela de configuração, onde se liberam as permissões.
 #
 # Uso interno: --so-assinar <app> assina um app no lugar (usado pelo build.sh).
-# Para testes: BEIRA_DESTINO, BEIRA_ASSINATURA e BEIRA_TESTE=1 (não fecha, não abre, não mexe nas permissões).
+# Para testes: BEIRA_IDIOMA (ex.: ja), BEIRA_DESTINO, BEIRA_ASSINATURA e BEIRA_TESTE=1 (não fecha, não abre, não mexe nas permissões).
 set -euo pipefail
 
 AQUI="${0:A:h}"
@@ -24,6 +24,36 @@ TESTE="${BEIRA_TESTE:-}"
 diz()  { print -r -- "$@"; }
 ok()   { print -r -- "  ✓ $@"; }
 erro() { print -r -- ""; print -r -- "✗ $@" >&2; exit 1; }
+
+# Textos no idioma do Mac (ou no escolhido na Beira). Vêm do próprio app; sem ele, em inglês.
+TEXTOS=""
+achar_textos() {
+  local r="$1/Contents/Resources" l b
+  local -a pref; pref=("$(defaults read "$ID" idioma 2>/dev/null || true)")
+  [[ -n "${BEIRA_IDIOMA:-}" ]] && pref=("$BEIRA_IDIOMA")
+  pref+=(${(f)"$(defaults read -g AppleLanguages 2>/dev/null | sed -n 's/^ *"\{0,1\}\([A-Za-z0-9-]*\)"\{0,1\},\{0,1\}$/\1/p')"})
+  for l in $pref en; do
+    [[ -n "$l" ]] || continue
+    case "$l" in
+      zh-Hans*|zh-CN*|zh-SG*|zh) l=zh-Hans ;;
+      zh*) l=zh-Hant ;;
+      no|no-*|nn*) l=nb ;;
+      pt-PT|pt-AO|pt-MZ|pt-CV) l=pt-PT ;;
+      pt*) l=pt-BR ;;
+    esac
+    for b in "$l" "${l%%-*}"; do
+      [[ -f "$r/$b.lproj/Instalador.strings" ]] && { TEXTOS="$r/$b.lproj/Instalador.strings"; return 0; }
+    done
+  done
+  return 0
+}
+# t <chave> <texto reserva> [valores de %1, %2…]
+t() {
+  local s="" n=1 v m
+  [[ -n "$TEXTOS" ]] && s=$(plutil -extract "$1" raw -o - "$TEXTOS" 2>/dev/null) || s="$2"
+  for v in "${@:3}"; do m="%$n"; s="${s/$m/$v}"; n=$((n+1)); done
+  print -r -- "$s"
+}
 
 # Assinatura local: um certificado só deste Mac, num chaveiro próprio (não toca no chaveiro de login).
 criar_assinatura() {
@@ -85,51 +115,48 @@ if [[ "${1:-}" == "--so-assinar" ]]; then
   exit 0
 fi
 
-diz ""
-diz "Instalador da Beira"
-diz "-------------------"
-
-# 1. Requisitos
-VERSAO_MAC=$(sw_vers -productVersion)
-[[ "${VERSAO_MAC%%.*}" -ge 14 ]] || erro "A Beira precisa do macOS 14 ou mais novo (este Mac tem o $VERSAO_MAC)."
-
-# 2. Acha ou compila o app
+# 1. Acha ou compila o app
 ORIGEM=""
 if [[ -d "$AQUI/Beira.app" ]]; then
   ORIGEM="$AQUI/Beira.app"
 elif [[ -x "$AQUI/../build.sh" ]]; then
-  command -v swift >/dev/null || erro "Para compilar preciso das Ferramentas de Linha de Comando da Apple. Rode: xcode-select --install"
-  diz "Compilando a Beira (leva cerca de um minuto)…"
-  BEIRA_SEM_ASSINAR=1 "$AQUI/../build.sh" >/dev/null || erro "A compilação falhou. Rode ./build.sh para ver o motivo."
+  command -v swift >/dev/null || erro "Command Line Tools: xcode-select --install"
+  diz "Swift…"
+  BEIRA_SEM_ASSINAR=1 "$AQUI/../build.sh" >/dev/null || erro "./build.sh"
   ORIGEM="${BEIRA_SAIDA:-$AQUI/../build}/Beira.app"
 fi
-[[ -d "$ORIGEM" ]] || erro "Não achei a Beira.app ao lado deste instalador."
+[[ -d "$ORIGEM" ]] || erro "Beira.app ?"
+achar_textos "$ORIGEM"
 VERSAO=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$ORIGEM/Contents/Info.plist" 2>/dev/null || echo "?")
 
-diz "Vou instalar a Beira $VERSAO em $DESTINO."
-if [[ ! -f "$CHAVEIRO" ]]; then
-  diz "Também crio a assinatura \"$NOME\", só deste Mac, para ele não esquecer"
-  diz "as permissões da Beira a cada atualização."
-fi
+diz ""
+diz "$(t i01 "Beira Installer")"
+diz "-------------------"
+
+# 2. Requisitos e confirmação
+VERSAO_MAC=$(sw_vers -productVersion)
+[[ "${VERSAO_MAC%%.*}" -ge 14 ]] || erro "$(t i02 "Beira needs macOS 14 or later.") ($VERSAO_MAC)"
+
+diz "$(t i03 "Beira %1 will be installed in %2." "$VERSAO" "$DESTINO")"
+[[ -f "$CHAVEIRO" ]] || diz "$(t i04 "A local signature, only for this Mac, is also created.")"
 if [[ "${1:-}" != "--sim" && -t 0 ]]; then
   diz ""
-  read "?Aperte Enter para continuar, ou feche esta janela para cancelar. "
+  print -rn -- "$(t i05 "Press Enter to continue, or close this window to cancel.") "
+  read
 fi
 diz ""
 
 # 3. Assinatura
-NOVA_ASSINATURA=""
-[[ -f "$CHAVEIRO" ]] || NOVA_ASSINATURA=1
-criar_assinatura || erro "Não consegui criar a assinatura local."
-[[ -n "$NOVA_ASSINATURA" ]] && ok "Assinatura \"$NOME\" criada" || ok "Assinatura \"$NOME\" já existia"
+criar_assinatura || erro "$(t i13 "The app could not be signed.")"
+ok "$(t i06 "Local signature ready")"
 
 PREPARO=$(mktemp -d)
 ditto "$ORIGEM" "$PREPARO/Beira.app"
-assinar "$PREPARO/Beira.app" || erro "Não consegui assinar o app."
-ok "App assinado"
+assinar "$PREPARO/Beira.app" || erro "$(t i13 "The app could not be signed.")"
+ok "$(t i07 "App signed")"
 
 # 4. Instala
-[[ -w "$DESTINO" ]] || erro "Sem permissão para escrever em $DESTINO."
+[[ -w "$DESTINO" ]] || erro "$(t i14 "No permission to write to %1." "$DESTINO")"
 if [[ -z "$TESTE" ]]; then
   osascript -e "tell application id \"$ID\" to quit" >/dev/null 2>&1 || true
   for i in {1..20}; do pgrep -x Beira >/dev/null || break; sleep 0.2; done
@@ -143,16 +170,16 @@ ditto "$PREPARO/Beira.app" "$DESTINO/Beira.app"
 rm -rf "$PREPARO"
 AGORA=$(requisito "$DESTINO/Beira.app")
 print -r -- "$AGORA" > "$PASTA/instalado"
-ok "Beira $VERSAO em $DESTINO"
+ok "$(t i08 "Beira installed in %1" "$DESTINO")"
 
 # 5. Permissões antigas, presas a uma assinatura que não vale mais, só atrapalham: o Mac mostra
 #    "ligado" e bloqueia. Apaga só as da Beira, e só quando a assinatura mudou.
 if [[ "$ANTES" != "$AGORA" && -z "$TESTE" ]]; then
   tccutil reset Accessibility "$ID" >/dev/null 2>&1 || true
   tccutil reset AppleEvents "$ID" >/dev/null 2>&1 || true
-  ok "Permissões antigas da Beira apagadas (o Mac vai pedir de novo, pela última vez)"
+  ok "$(t i09 "Old permissions were erased. The Mac will ask again.")"
 else
-  ok "Permissões mantidas"
+  ok "$(t i10 "Permissions kept")"
 fi
 
 # 6. Abre na configuração
@@ -160,11 +187,11 @@ if [[ -z "$TESTE" ]]; then
   if [[ "$ANTES" != "$AGORA" ]]; then
     open "$DESTINO/Beira.app" --args --configurar
     diz ""
-    diz "Pronto. A Beira abriu e vai pedir as permissões, uma de cada vez."
+    diz "$(t i11 "Done. Beira is open and will ask for permissions, one at a time.")"
   else
     open "$DESTINO/Beira.app"
     diz ""
-    diz "Pronto. Beira atualizada, com as mesmas permissões."
+    diz "$(t i12 "Done. Beira was updated.")"
   fi
 fi
 diz ""

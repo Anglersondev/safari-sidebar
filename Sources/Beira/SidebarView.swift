@@ -50,8 +50,8 @@ struct SidebarView: View {
         HStack(spacing: 6) {
             IconButton("sidebar.left", size: 13, help: T("Esconder barra (%1)", HotKeys.toggleSidebar.label)) { SidebarController.shared.toggle() }
             Spacer(minLength: 0)
-            IconButton("arrow.left", size: 13, help: T("Voltar")) { state.navigate(.back) }
-            IconButton("arrow.right", size: 13, help: T("Avançar")) { state.navigate(.forward) }
+            IconButton("arrow.backward", size: 13, help: T("Voltar")) { state.navigate(.back) }
+            IconButton("arrow.forward", size: 13, help: T("Avançar")) { state.navigate(.forward) }
             IconButton("arrow.clockwise", size: 13, help: T("Recarregar")) { state.navigate(.reload) }
         }
         .padding(.horizontal, 6).padding(.top, 8).frame(height: 42)
@@ -420,8 +420,8 @@ struct FolderNode: View {
                     Text(folder.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
-                    .rotationEffect(.degrees(folder.collapsed ? 0 : 90))
+                Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
+                    .rotationEffect(.degrees(folder.collapsed ? 0 : (Idioma.direcao == .rightToLeft ? -90 : 90)))
             }
             .surfaceRow(targeted: targeted)
             .onTapGesture { withAnimation(Theme.spring) { store.toggleFolder(folder.id) } }

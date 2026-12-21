@@ -1,0 +1,309 @@
+Všeobecné
+Bočný panel
+Vzhľad
+Ľahká pamäť
+Skratky
+Povolenia
+Nastavenia {app}
+Zapnuté
+Vypnuté
+Spustenie
+Otvoriť po spustení Macu
+{app} je pripravená vedľa prehliadača.
+Zobraziť otvorené taby prehliadača
+Zrkadlí taby v lište. Zatvorením v {app} sa zatvoria aj v prehliadači.
+
+Vaše dáta
+Žiadna telemetria. Všetko zostáva na tomto Macu.
+Uložené taby a nastavenia
+Zobraziť vo Finderi
+Knižnica
+Importovať…
+Exportovať…
+Jazyk
+Automaticky (jazyk Macu)
+
+Ako lišta vyzerá
+Režim
+Vždy otvorená
+Otvorí sa po prejdení myšou
+Trvalo zbalená
+Trvalo zbalená sa myšou neotvorí: iba dolným tlačidlom alebo %1.
+Kedy zobraziť
+Keď sa kurzor dotkne okraja
+Iba skratkou
+Vždy viditeľná
+Umiestnenie
+Pripojená k prehliadaču
+Pri okraji obrazovky
+Strana
+Vľavo
+Vpravo
+Veľkosť otvorenej lišty
+Šírka
+
+Prehliadač
+Zakryť zvislé taby Safari
+Sleduje šírku tabov Safari cez Prístupnosť.
+Bez Prístupnosti nastavte šírku ručne.
+Šírka tabov Safari
+Urobiť miesto posunutím okna
+Okno prehliadača sa posunie nabok a nič nezostane pod lištou.
+Zobraziť na celej obrazovke
+Vypnuté: skryje sa na každej celej obrazovke. Zapnuté: skryje sa iba pri videu.
+
+Pozadie
+Materiál
+Sklo prepúšťa to, čo je za ním. Jednofarebné je plná farba.
+Sklo
+Jednofarebné
+Farba pozadia
+Vyberte hotovú alebo ľubovoľnú farbu.
+Vlastná
+Intenzita farby
+Farba priestoru
+Zvýraznenie
+Farby
+Predvolené farby
+Obnoviť
+
+Systémová
+Grafitová
+Polnočná modrá
+Kávová
+Lesná
+Piesková
+Hmlistá
+Modrá
+Orgovánová
+Ružová
+Koralová
+Jantárová
+Zelená
+Vodová
+
+Úspora pamäte
+Šetriť na všetkých stránkach bez uspávania
+Vyčistí to, čo taby na pozadí nepoužívajú.
+Sila úspory
+Nízka
+Stredná
+Vysoká
+Vyčistí médiá po 45 s.
+Po 10 s aj responzívne obrázky a stlmené videá.
+Po 5 s; môže prerušiť odpovede, pripojenia a ukladanie.
+Uspávanie tabov
+Uspať na pozadí po
+Zatvorí tab v prehliadači a nechá ho v lište, aby sa dal znova otvoriť na rovnakom mieste.
+Uspať po
+Nikdy
+Chrániť prehrávané médiá
+Neuspí, kým hrá zvuk alebo video.
+Chrániť formuláre
+Neuspí pri upravenom formulári alebo používanom poli.
+Nastavenia pre stránku: %1.
+
+Nikdy sa nedotýkať (výnimky)
+Nikdy sa nečistia ani neuspávajú. Vhodné pre hudbu, video a hovory.
+Vždy vysoká úspora (náročné stránky)
+Na pozadí dostanú najsilnejšiu úsporu.
+Pridať stránku, napr. netflix.com
+Pridať
+Pridať práve otvorenú stránku: %1
+Odstrániť %1
+Stránka nebola rozpoznaná. Napíšte ju takto: netflix.com
+Už je v zozname.
+
+Klávesové skratky
+Zobraziť alebo zbaliť lištu
+Panel príkazov
+Uložiť aktuálny tab
+Kopírovať aktuálny odkaz
+Uložiť všetky taby
+Okno Ľahká pamäť
+Uspať tab teraz
+Otvoriť pripnutú položku (lišta aktívna)
+
+Povolené: %1 z 3. Všetko zostáva na tomto Macu.
+Ovládať %1
+Zrkadlí, prepína, zatvára a ukladá taby.
+Povolené
+Povoliť
+Otvoriť Nastavenia
+V časti {automacao} zapnite %1 pod {app}.
+Ak to chcete povoliť, otvorte %1.
+Meria taby Safari, aby úzka lišta presne sedela.
+Ak je tam {app} už zapnutá, vypnite ju a znova zapnite.
+Aby Ľahká pamäť mohla šetriť vnútri stránok.
+Otestovať
+V nastaveniach Safari v časti {avancado} označte „{recursos}“.
+Potom v časti {desenvolvedor} označte „{eventos}“.
+Otvorte stránku a kliknite na Otestovať.
+V menu Zobraziť › Vývojár označte „{eventos}“.
+Stále vypnuté: %1.
+Otvorte stránku (%1) a otestujte znova.
+Najprv povoľte ovládanie: %1.
+Požiadať o všetky chýbajúce
+
+{app} sa zobrazuje vedľa prehliadača. %1 ju zobrazí a skryje.
+Zobraziť bočný panel
+Importovať zálohu…
+Exportovať knižnicu…
+Nastavenia…
+Povolenia…
+Ukončiť
+Vyberte zálohu .ssb alebo JSON exportovaný z {app}
+Importované odkazy: %1
+Súbor nebol rozpoznaný
+Knižnica exportovaná
+Export zlyhal
+Automatické spustenie sa nepodarilo zmeniť
+
+Uložené do: %1
+Presunuté do: %1
+Odkaz skopírovaný
+Tab uspaný · pamäť uvoľnená
+Uspané taby: %1
+Taby uložené do nového priečinka: %1
+Taby z %1
+Priestor %1
+Žiadne otvorené uložené taby na uspanie
+Nenašli sa žiadne taby
+Žiadny aktívny tab
+Žiadny otvorený prehliadač
+Ak chcete stránku uložiť, otvorte prehliadač
+Tab sa nepodarilo prečítať: %1
+
+Hľadajte uložené a taby alebo zadajte adresu
+Hľadať alebo zadať adresu
+Otvoriť %1
+Hľadať „%1“ na webe
+otvoriť
+prechádzať
+zatvoriť
+Pripnuté
+Uložené
+Akcia
+Otvoriť celú lištu
+Skryť lištu (%1)
+Späť
+Dopredu
+Obnoviť stránku
+Otvoriť Stiahnuté
+Kopírovať odkaz
+
+Nový priestor
+Nový priečinok
+Nový podpriečinok
+Nový tab
+Premenovať
+Farba
+Iná farba…
+Ikona
+Vymazať priestor
+Vymazať priečinok (odkazy prejdú do koša)
+Otvoriť všetky odkazy
+Bez priečinka
+Presunúť do
+Posunúť nahor
+Posunúť nadol
+Otvoriť
+Pridať k obľúbeným
+Odstrániť z obľúbených
+Uložiť do priestoru
+Uložiť a uspať
+Uložené a uspané
+Zatvoriť tab
+Znova otvoriť
+Zahodiť
+Uspané
+
+Kôš
+Zatvoriť kôš
+Presunúť do koša
+Vyprázdniť
+Vymazané položky tu zostanú 30 dní.
+Prázdny priestor
+Potiahnite sem odkaz alebo stlačte %1 pri otvorenej stránke.
+Tu uvidíte otvorené taby
+macOS žiada o povolenie raz pre každý prehliadač.
+Zapnúť
+Osobné
+Importované
+Ďalšie možnosti farieb…
+Uspať otvorené uložené taby
+Možnosti aktuálneho tabu
+Nastavenia Ľahkej pamäte…
+
+Táto stránka je výnimka: nečistí sa ani neuspáva.
+Odstrániť z výnimiek
+Táto stránka
+Nikdy neuspávať
+Nikdy neuspávať túto stránku
+Automatika je na tejto stránke pozastavená
+Automatika je na tejto stránke zapnutá
+Automaticky na tejto stránke
+Iba úspora, bez uspávania
+Úspora bez uspávania
+Vypnuté v Nastavenia › Ľahká pamäť.
+Uspí po %1 na pozadí
+Obnoví po %1 na pozadí
+Uspať alebo obnoviť po
+Predvolené
+Vypnuté
+Vlastné…
+Použiť
+Zvoľte 10 sekúnd až 35 791 minút. Na vypnutie použite Vypnuté.
+Keď príde čas
+Uspať
+Platí pre
+Túto stránku
+Iba tento tab
+Uspať teraz
+Obnoviť teraz
+Uvoľniť pamäť teraz
+Obnoviť položky
+Zatvorené · otvorí sa kliknutím v lište
+Ľahká pamäť pre tento tab
+Otvorte v prehliadači stránku a upravte jej úsporu.
+
+Ak chcete čistiť médiá a chrániť formuláre, zapnite v nastaveniach prehliadača „{eventos}“.
+Použité iba na tento tab.
+Predvoľba použitá na túto stránku.
+Odložené: bez „{eventos}“ sa nedajú skontrolovať médiá a formuláre.
+Odložené: %1.
+používané pole alebo rám
+možná neuložená úprava
+prehrávané médiá
+Uspané o %1.
+Obnovené o %1.
+Zistené: %1.
+Môžete prísť o zmeny alebo prerušiť prehrávanie. Pokračovať?
+Pokračovať
+Zrušiť
+Položky obnovené.
+Späť ich vrátite voľbou Obnoviť položky.
+Obrázky: %1 · videá: %2 · externé rámy: %3
+Obmedzenie siete je na tejto stránke čiastočné alebo nedostupné.
+
+{app} číta otvorené taby prehliadača, aby ich zobrazila, uložila aktuálnu stránku a prepínala taby. Nič neopúšťa váš Mac.
+Inštalácia {app}
+{app} vyžaduje macOS 14 alebo novší.
+{app} %1 sa nainštaluje do %2.
+Vytvorí sa aj lokálny podpis iba pre tento Mac, aby pri aktualizáciách nezabúdal povolenia.
+Pokračujte klávesom Enter alebo zatvorením okna inštaláciu zrušte.
+Lokálny podpis pripravený
+Aplikácia podpísaná
+{app} nainštalovaná do %1
+Staré povolenia boli vymazané. Mac o ne požiada znova.
+Povolenia zachované
+Hotovo. {app} je otvorená a postupne požiada o povolenia.
+Hotovo. {app} bola aktualizovaná.
+Aplikáciu sa nepodarilo podpísať.
+Chýba povolenie na zápis do %1.
+Odinštalovať {app}
+Ak chcete vymazať aj uložené taby a nastavenia, napíšte 1 a stlačte Enter. Na zachovanie stlačte iba Enter.
+Aplikácia presunutá do koša
+Uložené taby a nastavenia zachované
+Uložené taby a nastavenia presunuté do koša
+Hotovo.

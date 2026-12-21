@@ -1,0 +1,309 @@
+Genel
+Kenar çubuğu
+Görünüm
+Hafif Bellek
+Kestirmeler
+İzinler
+{app} Ayarları
+Açık
+Kapalı
+Başlangıç
+Mac başlarken aç
+{app} tarayıcının yanında hazır olur.
+Tarayıcının açık sekmelerini göster
+Sekmeleri çubukta yansıtır. {app} içinde kapatmak tarayıcıda da kapatır.
+
+Verileriniz
+Telemetri yok. Her şey bu Mac’te kalır.
+Kaydedilen sekmeler ve ayarlar
+Finder’da Göster
+Arşiv
+İçe Aktar…
+Dışa Aktar…
+Dil
+Otomatik (Mac’in dili)
+
+Çubuğun görünümü
+Mod
+Her zaman açık
+Üzerine gelince açılır
+Sabit daraltılmış
+Sabit daraltılmış fareyle açılmaz: yalnızca alttaki düğmeyle veya %1 ile açılır.
+Ne zaman gösterilsin
+İmleç kenara değdiğinde
+Yalnızca kestirmeyle
+Her zaman görünür
+Konum
+Tarayıcıya bitişik
+Ekranın kenarında
+Taraf
+Sol
+Sağ
+Açık çubuğun boyutu
+Genişlik
+
+Tarayıcı
+Safari’nin dikey sekmelerini ört
+Erişilebilirlik sayesinde Safari sekmelerinin genişliğini izler.
+Erişilebilirlik olmadan genişliği elle ayarlayın.
+Safari sekmelerinin genişliği
+Pencereyi iterek yer aç
+Tarayıcı penceresi yana kayar, altında hiçbir şey kalmaz.
+Tam ekranda göster
+Kapalı: her tam ekranda gizlenir. Açık: yalnızca videoda gizlenir.
+
+Arka plan
+Malzeme
+Cam arkasını gösterir. Düz tek renktir.
+Cam
+Düz
+Arka plan rengi
+Hazır bir renk veya istediğiniz rengi seçin.
+Özel
+Renk yoğunluğu
+Alan rengi
+Vurgu
+Renkler
+Varsayılan renkler
+Geri Yükle
+
+Sistem
+Grafit
+Gece mavisi
+Kahve
+Orman
+Kum
+Sis
+Mavi
+Leylak
+Pembe
+Mercan
+Kehribar
+Yeşil
+Su
+
+Bellek tasarrufu
+Askıya almadan her sitede tasarruf et
+Arka plandaki sekmelerin kullanmadıklarını temizler.
+Tasarruf düzeyi
+Düşük
+Orta
+Yüksek
+45 sn sonra ortamları temizler.
+10 sn sonra uyarlanabilir görüntüleri ve sessiz videoları da kapsar.
+5 sn sonra; yanıtları, bağlantıları ve kayıtları kesebilir.
+Sekmeleri askıya alma
+Arka planda şu süreden sonra askıya al
+Sekmeyi tarayıcıda kapatır ve aynı konumda yeniden açmak için çubukta tutar.
+Şu süreden sonra askıya al
+Hiçbir zaman
+Çalan ortamı koru
+Ses veya video çalarken askıya almaz.
+Formları koru
+Düzenlenmiş form veya kullanılan alan varken askıya almaz.
+Site ayarları: %1.
+
+Hiç dokunma (istisnalar)
+Hiç temizlenmez veya askıya alınmaz. Müzik, video ve aramalar için uygundur.
+Her zaman Yüksek tasarruf (ağır siteler)
+Arka plandayken en güçlü tasarrufu alır.
+Site ekleyin, örn. netflix.com
+Ekle
+Şu an açık olan siteyi ekle: %1
+Kaldır: %1
+Site tanınmadı. Şöyle yazın: netflix.com
+Zaten listede.
+
+Klavye kestirmeleri
+Çubuğu göster veya daralt
+Komut paneli
+Geçerli sekmeyi kaydet
+Geçerli bağlantıyı kopyala
+Tüm sekmeleri kaydet
+Hafif Bellek paneli
+Sekmeyi şimdi askıya al
+Sabitlenen öğeyi aç (çubuk etkin)
+
+İzin verilen: %1/3. Her şey bu Mac’te kalır.
+%1 denetimi
+Sekmeleri yansıtır, değiştirir, kapatır ve kaydeder.
+İzin verildi
+İzin Ver
+Ayarları Aç
+{automacao} bölümünde {app} altında %1 seçeneğini açın.
+İzin vermek için %1 uygulamasını açın.
+İnce çubuk tam otursun diye Safari sekmelerini ölçer.
+{app} orada zaten açıksa kapatıp yeniden açın.
+Hafif Bellek’in sayfaların içinde tasarruf etmesi için.
+Sına
+Safari ayarlarında, {avancado} bölümünde “{recursos}” seçeneğini işaretleyin.
+Sonra {desenvolvedor} bölümünde “{eventos}” seçeneğini işaretleyin.
+Bir site açıp Sına’yı tıklayın.
+Görünüm › Geliştirici menüsünde “{eventos}” seçeneğini işaretleyin.
+Hâlâ kapalı: %1.
+Bir site açıp (%1) yeniden sınayın.
+Önce denetime izin verin: %1.
+Eksik olanların tümünü iste
+
+{app} tarayıcınızın yanında görünür. %1 gösterir ve gizler.
+Kenar çubuğunu göster
+Yedeği içe aktar…
+Arşivi dışa aktar…
+Ayarlar…
+İzinler…
+Çık
+{app} tarafından dışa aktarılan JSON’u veya bir .ssb yedeği seçin
+İçe aktarılan bağlantılar: %1
+Dosya tanınmadı
+Arşiv dışa aktarıldı
+Dışa aktarılamadı
+Otomatik başlatma değiştirilemedi
+
+Kaydedildi: %1
+Taşındı: %1
+Bağlantı kopyalandı
+Sekme askıya alındı · bellek boşaltıldı
+Askıya alınan sekmeler: %1
+Yeni klasöre kaydedilen sekmeler: %1
+Sekmeler, %1
+Alan %1
+Askıya alınacak açık kayıtlı sekme yok
+Sekme bulunamadı
+Etkin sekme yok
+Açık tarayıcı yok
+Sayfayı kaydetmek için bir tarayıcı açın
+Sekme okunamadı: %1
+
+Kayıtlarda ve sekmelerde arayın veya adres yazın
+Ara veya adres yaz
+Aç: %1
+Web’de “%1” ara
+aç
+gezin
+kapat
+Sabitlendi
+Kaydedildi
+Eylem
+Tüm çubuğu aç
+Çubuğu gizle (%1)
+Geri
+İleri
+Yeniden Yükle
+İndirilenler’i Aç
+Bağlantıyı Kopyala
+
+Yeni alan
+Yeni klasör
+Yeni alt klasör
+Yeni sekme
+Yeniden Adlandır
+Renk
+Başka renk…
+Simge
+Alanı sil
+Klasörü sil (bağlantılar çöpe gider)
+Tüm bağlantıları aç
+Klasör yok
+Şuraya taşı
+Yukarı taşı
+Aşağı taşı
+Aç
+Favorilere ekle
+Favorilerden kaldır
+Alana kaydet
+Kaydet ve askıya al
+Kaydedildi ve askıya alındı
+Sekmeyi kapat
+Yeniden aç
+At
+Askıda
+
+Çöp
+Çöpü kapat
+Çöpe taşı
+Boşalt
+Silinen öğeler 30 gün burada kalır.
+Boş alan
+Buraya bir bağlantı sürükleyin veya sayfa açıkken %1 tuşlarına basın.
+Açık sekmelerinizi burada görün
+macOS her tarayıcı için bir kez izin ister.
+Aç
+Kişisel
+İçe aktarılan
+Diğer renk seçenekleri…
+Açık kayıtlı sekmeleri askıya al
+Geçerli sekme seçenekleri
+Hafif Bellek ayarları…
+
+Bu site bir istisna: temizlenmez ve askıya alınmaz.
+İstisnalardan kaldır
+Bu sayfa
+Hiç askıya alma
+Bu siteyi hiç askıya alma
+Bu sitede otomatik duraklatıldı
+Bu sitede otomatik açıldı
+Bu sitede otomatik
+Yalnızca tasarruf, askıya alma yok
+Askıya almadan tasarruf
+Ayarlar › Hafif Bellek’te kapalı.
+Arka planda %1 sonra askıya alır
+Arka planda %1 sonra yeniden yükler
+Şu süreden sonra askıya al veya yeniden yükle
+Varsayılan
+Kapalı
+Özel…
+Uygula
+10 saniye ile 35.791 dakika arasında seçin. Devre dışı bırakmak için Kapalı’yı kullanın.
+Zamanı gelince
+Askıya al
+Geçerli olduğu yer
+Bu site
+Yalnızca bu sekme
+Şimdi askıya al
+Şimdi yeniden yükle
+Belleği şimdi boşalt
+Öğeleri geri yükle
+Kapalı · çubukta tıklayınca açılır
+Bu sekme için Hafif Bellek
+Tasarrufunu ayarlamak için tarayıcıda bir sayfa açın.
+
+Ortamları temizlemek ve formları korumak için tarayıcı ayarlarında “{eventos}” seçeneğini açın.
+Yalnızca bu sekmeye uygulandı.
+Tercih bu siteye uygulandı.
+Ertelendi: “{eventos}” olmadan ortamlar ve formlar denetlenemez.
+Ertelendi: %1.
+alan veya çerçeve kullanımda
+kaydedilmemiş olası değişiklik
+ortam çalıyor
+Askıya alındı: %1.
+Yeniden yüklendi: %1.
+Algılandı: %1.
+Değişiklikleri kaybedebilir veya çalmayı kesebilirsiniz. Devam edilsin mi?
+Devam
+Vazgeç
+Öğeler geri yüklendi.
+Geri getirmek için Öğeleri geri yükle’yi kullanın.
+Görüntüler: %1 · videolar: %2 · dış çerçeveler: %3
+Ağ sınırlaması bu sitede kısmi veya kullanılamıyor.
+
+{app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
+{app} Yükleyici
+{app}, macOS 14 veya daha yenisini gerektirir.
+{app} %1, %2 içine yüklenecek.
+Güncellemelerde izinlerin unutulmaması için yalnızca bu Mac’e özel yerel bir imza da oluşturulur.
+Devam etmek için Enter’a basın, vazgeçmek için bu pencereyi kapatın.
+Yerel imza hazır
+Uygulama imzalandı
+{app} yüklendi: %1
+Eski izinler silindi. Mac yeniden soracak.
+İzinler korundu
+Bitti. {app} açıldı ve izinleri tek tek isteyecek.
+Bitti. {app} güncellendi.
+Uygulama imzalanamadı.
+Yazma izni yok: %1.
+{app} Kaldır
+Kayıtlı sekmeleri ve ayarları da silmek için 1 yazıp Enter’a basın. Korumak için yalnızca Enter’a basın.
+Uygulama Çöp Sepeti’ne taşındı
+Kayıtlı sekmeler ve ayarlar korundu
+Kayıtlı sekmeler ve ayarlar Çöp Sepeti’ne taşındı
+Bitti.

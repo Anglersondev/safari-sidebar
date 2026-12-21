@@ -2,7 +2,7 @@
 # Desinstala a Beira. Dois cliques no Finder.
 # Fecha a Beira, manda o app para a Lixeira e apaga as permissões dela.
 # As abas salvas só são apagadas se você pedir.
-# Para testes: BEIRA_DESTINO, BEIRA_DADOS, BEIRA_LIXEIRA e BEIRA_TESTE=1.
+# Para testes: BEIRA_IDIOMA (ex.: ja), BEIRA_DESTINO, BEIRA_DADOS, BEIRA_LIXEIRA e BEIRA_TESTE=1.
 set -euo pipefail
 
 ID="app.beira.sidebar"
@@ -13,16 +13,55 @@ TESTE="${BEIRA_TESTE:-}"
 
 diz() { print -r -- "$@"; }
 ok()  { print -r -- "  ✓ $@"; }
+# Textos no idioma do Mac (ou no escolhido na Beira). Vêm do próprio app; sem ele, em inglês.
+TEXTOS=""
+achar_textos() {
+  local r="$1/Contents/Resources" l b
+  local -a pref; pref=("$(defaults read "$ID" idioma 2>/dev/null || true)")
+  [[ -n "${BEIRA_IDIOMA:-}" ]] && pref=("$BEIRA_IDIOMA")
+  pref+=(${(f)"$(defaults read -g AppleLanguages 2>/dev/null | sed -n 's/^ *"\{0,1\}\([A-Za-z0-9-]*\)"\{0,1\},\{0,1\}$/\1/p')"})
+  for l in $pref en; do
+    [[ -n "$l" ]] || continue
+    case "$l" in
+      zh-Hans*|zh-CN*|zh-SG*|zh) l=zh-Hans ;;
+      zh*) l=zh-Hant ;;
+      no|no-*|nn*) l=nb ;;
+      pt-PT|pt-AO|pt-MZ|pt-CV) l=pt-PT ;;
+      pt*) l=pt-BR ;;
+    esac
+    for b in "$l" "${l%%-*}"; do
+      [[ -f "$r/$b.lproj/Instalador.strings" ]] && { TEXTOS="$r/$b.lproj/Instalador.strings"; return 0; }
+    done
+  done
+  return 0
+}
+# t <chave> <texto reserva> [valores de %1, %2…]
+t() {
+  local s="" n=1 v m
+  [[ -n "$TEXTOS" ]] && s=$(plutil -extract "$1" raw -o - "$TEXTOS" 2>/dev/null) || s="$2"
+  for v in "${@:3}"; do m="%$n"; s="${s/$m/$v}"; n=$((n+1)); done
+  print -r -- "$s"
+}
 lixo() { [[ -e "$1" ]] || return 0; mkdir -p "$LIXEIRA"; mv "$1" "$LIXEIRA/${1:t} $(date +%Y-%m-%d\ %H.%M.%S)"; }
 
+for a in "$DESTINO/Beira.app" "${0:A:h}/Beira.app"; do
+  [[ -z "$TEXTOS" && -d "$a" ]] && achar_textos "$a"
+done
+# O app sai daqui a pouco, então os textos do fim são lidos agora.
+MOVIDO=$(t i17 "App moved to the Trash")
+MANTIDOS=$(t i18 "Saved tabs and settings kept")
+APAGADOS=$(t i19 "Saved tabs and settings moved to the Trash")
+FIM=$(t i20 "Done.")
+
 diz ""
-diz "Desinstalar a Beira"
+diz "$(t i15 "Uninstall Beira")"
 diz "-------------------"
 APAGAR_DADOS="${1:-}"
 if [[ -t 0 && -z "$APAGAR_DADOS" ]]; then
-  read "?Aperte Enter para desinstalar, ou feche esta janela para cancelar. "
-  read "r?Apagar também as abas salvas e os ajustes? [s/N] "
-  [[ "$r" == [sS]* ]] && APAGAR_DADOS="--tudo"
+  diz "$(t i05 "Press Enter to continue, or close this window to cancel.")"
+  print -rn -- "$(t i16 "To also delete saved tabs and settings, type 1 and Enter. To keep them, just press Enter.") "
+  read r
+  [[ "$r" == 1* ]] && APAGAR_DADOS="--tudo"
 fi
 diz ""
 
@@ -31,20 +70,19 @@ if [[ -z "$TESTE" ]]; then
   sleep 1; pkill -x Beira 2>/dev/null || true
   tccutil reset Accessibility "$ID" >/dev/null 2>&1 || true
   tccutil reset AppleEvents "$ID" >/dev/null 2>&1 || true
-  ok "Beira fechada e permissões apagadas"
 fi
 
-lixo "$DESTINO/Beira.app"; ok "App movido para a Lixeira"
+lixo "$DESTINO/Beira.app"; ok "$MOVIDO"
 
 if [[ "$APAGAR_DADOS" == "--tudo" ]]; then
   CHAVEIRO="$DADOS/assinatura/beira-assinatura.keychain-db"
   [[ -f "$CHAVEIRO" ]] && security delete-keychain "$CHAVEIRO" >/dev/null 2>&1 || true
   lixo "$DADOS"
   [[ -z "$TESTE" ]] && defaults delete "$ID" >/dev/null 2>&1 || true
-  ok "Abas salvas, ajustes e assinatura local movidos para a Lixeira"
+  ok "$APAGADOS"
 else
-  ok "Abas salvas e ajustes mantidos em: $DADOS"
+  ok "$MANTIDOS ($DADOS)"
 fi
 diz ""
-diz "Pronto. Se a Beira estava para abrir ao ligar o Mac, o sistema tira ela da lista sozinho."
+diz "$FIM"
 diz ""

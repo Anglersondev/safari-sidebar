@@ -1,0 +1,309 @@
+Geral
+Barra lateral
+Aspeto
+Memória Leve
+Atalhos
+Permissões
+Definições da {app}
+Ativado
+Desativado
+Arranque
+Abrir ao ligar o Mac
+A {app} fica pronta ao lado do navegador.
+Mostrar os separadores abertos do navegador
+Espelha os separadores na barra. Fechar na {app} fecha no navegador.
+
+Os seus dados
+Sem telemetria. Tudo fica neste Mac.
+Separadores guardados e definições
+Mostrar no Finder
+Biblioteca
+Importar…
+Exportar…
+Idioma
+Automático (idioma do Mac)
+
+Como a barra fica
+Modo
+Sempre aberta
+Abre ao passar o rato
+Fixa recolhida
+Fixa recolhida não abre com o rato: só pelo botão de baixo ou por %1.
+Quando mostrar
+Ao encostar o rato à margem
+Só pelo atalho
+Sempre visível
+Posição
+Encostada ao navegador
+Na margem do ecrã
+Lado
+Esquerda
+Direita
+Tamanho da barra aberta
+Largura
+
+Navegador
+Tapar os separadores verticais do Safari
+Acompanha a largura dos separadores do Safari pela Acessibilidade.
+Sem a Acessibilidade, acerte a largura à mão.
+Largura dos separadores do Safari
+Abrir espaço empurrando a janela
+A janela do navegador desvia-se e nada fica por baixo.
+Aparecer em ecrã completo
+Desligado, esconde-se em qualquer ecrã completo. Ligado, só no vídeo.
+
+Fundo
+Material
+O vidro deixa ver o que está atrás. Sólido é uma cor lisa.
+Vidro
+Sólido
+Cor do fundo
+Escolha uma predefinida ou qualquer cor.
+Personalizada
+Intensidade da cor
+Cor do espaço
+Destaque
+Cores
+Cores predefinidas
+Restaurar
+
+Do sistema
+Grafite
+Azul-noite
+Café
+Floresta
+Areia
+Névoa
+Azul
+Lilás
+Rosa
+Coral
+Âmbar
+Verde
+Água
+
+Poupança de memória
+Poupar em todos os sites, sem suspender
+Limpa o que os separadores em segundo plano não estão a usar.
+Força da poupança
+Baixa
+Média
+Alta
+Limpa multimédia após 45 s.
+Após 10 s, inclui imagens adaptáveis e vídeos sem som.
+Após 5 s, pode interromper respostas, ligações e gravações.
+Suspender separadores
+Suspender em segundo plano após
+Fecha o separador no navegador e deixa-o na barra para reabrir na mesma posição.
+Suspender após
+Nunca
+Proteger multimédia em reprodução
+Não suspende enquanto há som ou vídeo a tocar.
+Proteger formulários
+Não suspende com um formulário editado ou campo em uso.
+Definições por site: %1.
+
+Nunca mexer (exceções)
+Nunca são limpos nem suspensos. Bom para música, vídeo e chamadas.
+Poupança Alta sempre (sites pesados)
+Recebem a poupança mais forte quando ficam em segundo plano.
+Adicionar site, ex.: netflix.com
+Adicionar
+Adicionar o site aberto agora: %1
+Remover %1
+Não reconheci um site. Escreva assim: netflix.com
+Já está na lista.
+
+Atalhos de teclado
+Mostrar ou recolher a barra
+Painel de comandos
+Guardar o separador atual
+Copiar a ligação atual
+Guardar todos os separadores
+Painel Memória Leve
+Suspender o separador agora
+Abrir item fixado (barra em foco)
+
+Permitidas: %1 de 3. Tudo fica só neste Mac.
+Controlar o %1
+Espelha, troca, fecha e guarda os separadores.
+Permitida
+Permitir
+Abrir Definições
+Em {automacao}, ligue o %1 dentro da {app}.
+Abra o %1 para permitir.
+Mede os separadores do Safari para a barra fina ficar na medida certa.
+Se a {app} já aparece ligada lá, desligue e volte a ligar.
+Para a Memória Leve poupar dentro das páginas.
+Testar
+Nas definições do Safari, em {avancado}, assinale “{recursos}”.
+Depois, em {desenvolvedor}, assinale “{eventos}”.
+Abra um site e clique em Testar.
+No menu Ver › Programador, assinale “{eventos}”.
+Ainda está desligado no %1.
+Abra um site no %1 e teste de novo.
+Permita primeiro o controlo do %1.
+Pedir todas as que faltam
+
+A {app} aparece ao lado do seu navegador. %1 mostra e esconde.
+Mostrar barra lateral
+Importar cópia de segurança…
+Exportar biblioteca…
+Definições…
+Permissões…
+Sair
+Escolha uma cópia .ssb ou um JSON exportado pela {app}
+Ligações importadas: %1
+Ficheiro não reconhecido
+Biblioteca exportada
+Falha ao exportar
+Não foi possível alterar o arranque automático
+
+Guardado em %1
+Movido para %1
+Ligação copiada
+Separador suspenso · memória libertada
+Separadores suspensos: %1
+Separadores guardados numa pasta nova: %1
+Separadores de %1
+Espaço %1
+Nenhum separador guardado aberto para suspender
+Nenhum separador encontrado
+Nenhum separador em foco
+Nenhum navegador aberto
+Abra um navegador para guardar a página
+Não foi possível ler o separador do %1
+
+Procurar guardados e separadores, ou escrever um endereço
+Procurar ou escrever endereço
+Abrir %1
+Pesquisar “%1” na web
+abrir
+navegar
+fechar
+Fixado
+Guardado
+Ação
+Abrir a barra inteira
+Esconder barra (%1)
+Recuar
+Avançar
+Recarregar
+Abrir Descargas
+Copiar ligação
+
+Novo espaço
+Nova pasta
+Nova subpasta
+Novo separador
+Mudar o nome
+Cor
+Outra cor…
+Ícone
+Apagar espaço
+Apagar pasta (as ligações vão para o lixo)
+Abrir todas as ligações
+Sem pasta
+Mover para
+Subir
+Descer
+Abrir
+Adicionar aos favoritos
+Remover dos favoritos
+Guardar no espaço
+Guardar e suspender
+Guardado e suspenso
+Fechar separador
+Reabrir
+Descartar
+Suspenso
+
+Lixo
+Fechar lixo
+Mover para o lixo
+Esvaziar
+Os itens apagados ficam aqui durante 30 dias.
+Espaço vazio
+Arraste uma ligação para aqui ou prima %1 com uma página aberta.
+Veja aqui os separadores abertos
+O macOS pede permissão uma vez por navegador.
+Ativar
+Pessoal
+Importado
+Mais opções de cor…
+Suspender separadores guardados abertos
+Opções do separador atual
+Definições da Memória Leve…
+
+Este site está nas exceções: não é limpo nem suspenso.
+Remover das exceções
+Esta página
+Nunca suspender
+Nunca suspender este site
+Automático em pausa neste site
+Automático ativado neste site
+Automático neste site
+Só poupança, sem suspender
+Poupança sem suspender
+Desligada em Definições › Memória Leve.
+Suspende após %1 em segundo plano
+Recarrega após %1 em segundo plano
+Suspender ou recarregar após
+Predefinição
+Desligado
+Personalizado…
+Aplicar
+Escolha entre 10 segundos e 35 791 minutos. Para desativar, use Desligado.
+Quando chegar a hora
+Suspender
+Aplica-se a
+Este site
+Só este separador
+Suspender agora
+Recarregar agora
+Libertar memória agora
+Restaurar itens
+Fechado · abre com um clique na barra
+Memória Leve deste separador
+Abra uma página no navegador para ajustar a poupança.
+
+Para limpar multimédia e proteger formulários, ligue “{eventos}” nas definições do navegador.
+Aplicado só a este separador.
+Preferência aplicada a este site.
+Adiado: sem “{eventos}” não consigo verificar multimédia e formulários.
+Adiado: %1.
+campo ou moldura em uso
+possível edição por guardar
+multimédia em reprodução
+Suspenso às %1.
+Recarregado às %1.
+Detetado: %1.
+Pode perder alterações ou interromper a reprodução. Continuar?
+Continuar
+Cancelar
+Itens restaurados.
+Use Restaurar itens para os trazer de volta.
+Imagens: %1 · vídeos: %2 · molduras externas: %3
+Limitação de rede parcial ou indisponível neste site.
+
+A {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
+Instalador da {app}
+A {app} precisa do macOS 14 ou posterior.
+Vou instalar a {app} %1 em %2.
+Também é criada uma assinatura local, só deste Mac, para não esquecer as permissões em cada atualização.
+Prima Enter para continuar ou feche esta janela para cancelar.
+Assinatura local pronta
+App assinada
+{app} instalada em %1
+As permissões antigas foram apagadas. O Mac vai pedir de novo.
+Permissões mantidas
+Pronto. A {app} abriu e vai pedir as permissões, uma de cada vez.
+Pronto. {app} atualizada.
+Não foi possível assinar a app.
+Sem permissão para escrever em %1.
+Desinstalar a {app}
+Para apagar também os separadores guardados e as definições, escreva 1 e Enter. Para manter, prima só Enter.
+App movida para o Lixo
+Separadores guardados e definições mantidos
+Separadores guardados e definições movidos para o Lixo
+Pronto.

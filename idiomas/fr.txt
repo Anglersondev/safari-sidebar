@@ -1,0 +1,309 @@
+Général
+Barre latérale
+Apparence
+Mémoire légère
+Raccourcis
+Autorisations
+Réglages de {app}
+Activé
+Désactivé
+Démarrage
+Ouvrir au démarrage du Mac
+{app} est prête à côté du navigateur.
+Afficher les onglets ouverts du navigateur
+Reflète les onglets dans la barre. Fermer dans {app} ferme dans le navigateur.
+
+Vos données
+Aucune télémétrie. Tout reste sur ce Mac.
+Onglets enregistrés et réglages
+Afficher dans le Finder
+Bibliothèque
+Importer…
+Exporter…
+Langue
+Automatique (langue du Mac)
+
+Apparence de la barre
+Mode
+Toujours ouverte
+S’ouvre au survol
+Réduite et fixe
+Réduite et fixe ne s’ouvre pas au survol : seulement avec le bouton du bas ou %1.
+Quand l’afficher
+Quand le pointeur touche le bord
+Seulement avec le raccourci
+Toujours visible
+Position
+Collée au navigateur
+Au bord de l’écran
+Côté
+Gauche
+Droite
+Taille de la barre ouverte
+Largeur
+
+Navigateur
+Couvrir les onglets verticaux de Safari
+Suit la largeur des onglets de Safari grâce à l’accessibilité.
+Sans l’accessibilité, réglez la largeur à la main.
+Largeur des onglets de Safari
+Faire de la place en poussant la fenêtre
+La fenêtre du navigateur se décale et rien n’est caché dessous.
+Afficher en plein écran
+Désactivé : masquée dans tout plein écran. Activé : masquée seulement pour la vidéo.
+
+Fond
+Matière
+Le verre laisse voir l’arrière-plan. Uni est une couleur pleine.
+Verre
+Uni
+Couleur de fond
+Choisissez une couleur prête ou n’importe laquelle.
+Personnalisée
+Intensité de la couleur
+Couleur de l’espace
+Accent
+Couleurs
+Couleurs par défaut
+Rétablir
+
+Système
+Graphite
+Bleu nuit
+Café
+Forêt
+Sable
+Brume
+Bleu
+Lilas
+Rose
+Corail
+Ambre
+Vert
+Eau
+
+Économie de mémoire
+Économiser sur tous les sites, sans suspendre
+Nettoie ce que les onglets en arrière-plan n’utilisent pas.
+Niveau d’économie
+Bas
+Moyen
+Haut
+Nettoie les médias après 45 s.
+Après 10 s, inclut les images adaptatives et les vidéos muettes.
+Après 5 s, peut interrompre réponses, connexions et enregistrements.
+Suspendre des onglets
+Suspendre en arrière-plan après
+Ferme l’onglet dans le navigateur et le garde dans la barre pour le rouvrir à la même position.
+Suspendre après
+Jamais
+Protéger les médias en lecture
+Ne suspend pas pendant la lecture audio ou vidéo.
+Protéger les formulaires
+Ne suspend pas si un formulaire est modifié ou un champ utilisé.
+Réglages par site : %1.
+
+Ne jamais toucher (exceptions)
+Jamais nettoyés ni suspendus. Idéal pour musique, vidéo et appels.
+Économie haute toujours (sites lourds)
+Reçoivent l’économie la plus forte en arrière-plan.
+Ajouter un site, ex. : netflix.com
+Ajouter
+Ajouter le site ouvert : %1
+Supprimer %1
+Site non reconnu. Écrivez-le ainsi : netflix.com
+Déjà dans la liste.
+
+Raccourcis clavier
+Afficher ou réduire la barre
+Panneau de commandes
+Enregistrer l’onglet actuel
+Copier le lien actuel
+Enregistrer tous les onglets
+Panneau Mémoire légère
+Suspendre l’onglet maintenant
+Ouvrir un élément épinglé (barre active)
+
+Accordées : %1 sur 3. Tout reste sur ce Mac.
+Contrôler %1
+Reflète, change, ferme et enregistre les onglets.
+Accordée
+Autoriser
+Ouvrir Réglages
+Dans {automacao}, activez %1 sous {app}.
+Ouvrez %1 pour l’autoriser.
+Mesure les onglets de Safari pour ajuster exactement la barre fine.
+Si {app} y est déjà activée, désactivez-la puis réactivez-la.
+Pour que Mémoire légère économise dans les pages.
+Tester
+Dans les réglages de Safari, sous {avancado}, cochez « {recursos} ».
+Puis, sous {desenvolvedor}, cochez « {eventos} ».
+Ouvrez un site et cliquez sur Tester.
+Dans le menu Afficher › Développeur, cochez « {eventos} ».
+Toujours désactivé dans %1.
+Ouvrez un site dans %1 et testez à nouveau.
+Autorisez d’abord le contrôle de %1.
+Demander toutes celles qui manquent
+
+{app} apparaît à côté de votre navigateur. %1 l’affiche et la masque.
+Afficher la barre latérale
+Importer une sauvegarde…
+Exporter la bibliothèque…
+Réglages…
+Autorisations…
+Quitter
+Choisissez une sauvegarde .ssb ou un JSON exporté par {app}
+Liens importés : %1
+Fichier non reconnu
+Bibliothèque exportée
+Échec de l’exportation
+Impossible de modifier l’ouverture automatique
+
+Enregistré dans %1
+Déplacé vers %1
+Lien copié
+Onglet suspendu · mémoire libérée
+Onglets suspendus : %1
+Onglets enregistrés dans un nouveau dossier : %1
+Onglets du %1
+Espace %1
+Aucun onglet enregistré ouvert à suspendre
+Aucun onglet trouvé
+Aucun onglet actif
+Aucun navigateur ouvert
+Ouvrez un navigateur pour enregistrer la page
+Impossible de lire l’onglet de %1
+
+Rechercher éléments et onglets, ou saisir une adresse
+Rechercher ou saisir une adresse
+Ouvrir %1
+Rechercher « %1 » sur le web
+ouvrir
+naviguer
+fermer
+Épinglé
+Enregistré
+Action
+Ouvrir la barre entière
+Masquer la barre (%1)
+Précédent
+Suivant
+Recharger
+Ouvrir Téléchargements
+Copier le lien
+
+Nouvel espace
+Nouveau dossier
+Nouveau sous-dossier
+Nouvel onglet
+Renommer
+Couleur
+Autre couleur…
+Icône
+Supprimer l’espace
+Supprimer le dossier (les liens vont à la corbeille)
+Ouvrir tous les liens
+Sans dossier
+Déplacer vers
+Monter
+Descendre
+Ouvrir
+Ajouter aux favoris
+Retirer des favoris
+Enregistrer dans l’espace
+Enregistrer et suspendre
+Enregistré et suspendu
+Fermer l’onglet
+Rouvrir
+Ignorer
+Suspendu
+
+Corbeille
+Fermer la corbeille
+Placer dans la corbeille
+Vider
+Les éléments supprimés restent ici 30 jours.
+Espace vide
+Glissez un lien ici ou appuyez sur %1 avec une page ouverte.
+Voyez ici vos onglets ouverts
+macOS demande l’autorisation une fois par navigateur.
+Activer
+Personnel
+Importé
+Plus d’options de couleur…
+Suspendre les onglets enregistrés ouverts
+Options de l’onglet actuel
+Réglages de Mémoire légère…
+
+Ce site est une exception : ni nettoyé ni suspendu.
+Retirer des exceptions
+Cette page
+Ne jamais suspendre
+Ne jamais suspendre ce site
+Automatique en pause sur ce site
+Automatique activé sur ce site
+Automatique sur ce site
+Économie seule, sans suspendre
+Économie sans suspendre
+Désactivée dans Réglages › Mémoire légère.
+Suspend après %1 en arrière-plan
+Recharge après %1 en arrière-plan
+Suspendre ou recharger après
+Par défaut
+Désactivé
+Personnalisé…
+Appliquer
+Choisissez entre 10 secondes et 35 791 minutes. Pour désactiver, utilisez Désactivé.
+Le moment venu
+Suspendre
+S’applique à
+Ce site
+Cet onglet seulement
+Suspendre maintenant
+Recharger maintenant
+Libérer la mémoire maintenant
+Restaurer les éléments
+Fermé · s’ouvre d’un clic dans la barre
+Mémoire légère de cet onglet
+Ouvrez une page dans le navigateur pour régler son économie.
+
+Pour nettoyer les médias et protéger les formulaires, activez « {eventos} » dans les réglages du navigateur.
+Appliqué à cet onglet seulement.
+Préférence appliquée à ce site.
+Reporté : sans « {eventos} », impossible de vérifier médias et formulaires.
+Reporté : %1.
+champ ou cadre utilisé
+modification peut-être non enregistrée
+média en lecture
+Suspendu à %1.
+Rechargé à %1.
+Détecté : %1.
+Vous pouvez perdre des modifications ou interrompre la lecture. Continuer ?
+Continuer
+Annuler
+Éléments restaurés.
+Utilisez Restaurer les éléments pour les récupérer.
+Images : %1 · vidéos : %2 · cadres externes : %3
+Limitation réseau partielle ou indisponible sur ce site.
+
+{app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
+Installation de {app}
+{app} nécessite macOS 14 ou ultérieur.
+Installation de {app} %1 dans %2.
+Une signature locale, propre à ce Mac, est aussi créée pour qu’il n’oublie pas les autorisations à chaque mise à jour.
+Appuyez sur Entrée pour continuer, ou fermez cette fenêtre pour annuler.
+Signature locale prête
+App signée
+{app} installée dans %1
+Les anciennes autorisations ont été effacées. Le Mac les redemandera.
+Autorisations conservées
+Terminé. {app} est ouverte et demandera les autorisations, une par une.
+Terminé. {app} mise à jour.
+Impossible de signer l’app.
+Pas d’autorisation d’écriture dans %1.
+Désinstaller {app}
+Pour supprimer aussi les onglets enregistrés et les réglages, tapez 1 puis Entrée. Pour les garder, appuyez seulement sur Entrée.
+App placée dans la corbeille
+Onglets enregistrés et réglages conservés
+Onglets enregistrés et réglages placés dans la corbeille
+Terminé.

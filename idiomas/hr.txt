@@ -1,0 +1,309 @@
+Općenito
+Bočna traka
+Izgled
+Lagana memorija
+Prečaci
+Dozvole
+Postavke za {app}
+Uključeno
+Isključeno
+Pokretanje
+Otvori pri pokretanju Maca
+{app} je spremna pored preglednika.
+Prikaži otvorene kartice preglednika
+Preslikava kartice u traku. Zatvaranje u {app} zatvara ih u pregledniku.
+
+Vaši podaci
+Bez telemetrije. Sve ostaje na ovom Macu.
+Spremljene kartice i postavke
+Prikaži u Finderu
+Medijateka
+Uvezi…
+Izvezi…
+Jezik
+Automatski (jezik Maca)
+
+Izgled trake
+Način rada
+Uvijek otvorena
+Otvara se prelaskom miša
+Trajno sažeta
+Trajno sažeta ne otvara se mišem: samo donjom tipkom ili %1.
+Kada prikazati
+Kad pokazivač dodirne rub
+Samo prečacem
+Uvijek vidljiva
+Položaj
+Uz preglednik
+Na rubu zaslona
+Strana
+Lijevo
+Desno
+Veličina otvorene trake
+Širina
+
+Preglednik
+Prekrij okomite kartice Safarija
+Prati širinu kartica Safarija putem Pristupačnosti.
+Bez Pristupačnosti širinu podesite ručno.
+Širina kartica Safarija
+Napravi mjesta pomicanjem prozora
+Prozor preglednika pomiče se u stranu i ništa ne ostaje ispod.
+Prikaži na cijelom zaslonu
+Isključeno: skriva se na svakom cijelom zaslonu. Uključeno: skriva se samo za video.
+
+Pozadina
+Materijal
+Staklo propušta ono što je iza. Jednobojno je puna boja.
+Staklo
+Jednobojno
+Boja pozadine
+Odaberite gotovu ili bilo koju boju.
+Prilagođena
+Intenzitet boje
+Boja prostora
+Isticanje
+Boje
+Zadane boje
+Vrati
+
+Sustavska
+Grafitna
+Ponoćno plava
+Kava
+Šuma
+Pijesak
+Magla
+Plava
+Lila
+Ružičasta
+Koraljna
+Jantarna
+Zelena
+Vodena
+
+Ušteda memorije
+Štedi na svim stranicama, bez obustave
+Čisti ono što kartice u pozadini ne koriste.
+Jačina uštede
+Niska
+Srednja
+Visoka
+Čisti medije nakon 45 s.
+Nakon 10 s i prilagodljive slike i utišane videozapise.
+Nakon 5 s; može prekinuti odgovore, veze i spremanja.
+Obustava kartica
+Obustavi u pozadini nakon
+Zatvara karticu u pregledniku i ostavlja je u traci za ponovno otvaranje na istom mjestu.
+Obustavi nakon
+Nikad
+Zaštiti medije koji se reproduciraju
+Ne obustavlja dok svira zvuk ili video.
+Zaštiti obrasce
+Ne obustavlja ako je obrazac uređen ili se polje koristi.
+Postavke po stranici: %1.
+
+Nikad ne diraj (iznimke)
+Nikad se ne čiste ni ne obustavljaju. Dobro za glazbu, video i pozive.
+Uvijek visoka ušteda (zahtjevne stranice)
+U pozadini dobivaju najjaču uštedu.
+Dodaj stranicu, npr. netflix.com
+Dodaj
+Dodaj trenutačno otvorenu stranicu: %1
+Ukloni %1
+Stranica nije prepoznata. Napišite ovako: netflix.com
+Već je na popisu.
+
+Prečaci tipkovnice
+Prikaži ili sažmi traku
+Ploča naredbi
+Spremi trenutačnu karticu
+Kopiraj trenutačnu poveznicu
+Spremi sve kartice
+Ploča Lagana memorija
+Obustavi karticu sada
+Otvori prikvačenu stavku (traka aktivna)
+
+Dopušteno: %1 od 3. Sve ostaje na ovom Macu.
+Upravljanje: %1
+Preslikava, mijenja, zatvara i sprema kartice.
+Dopušteno
+Dopusti
+Otvori Postavke
+U odjeljku {automacao} uključite %1 pod {app}.
+Otvorite %1 da biste dopustili.
+Mjeri kartice Safarija kako bi uska traka točno odgovarala.
+Ako je {app} ondje već uključena, isključite je i ponovno uključite.
+Da Lagana memorija može štedjeti unutar stranica.
+Testiraj
+U postavkama Safarija, pod {avancado}, označite „{recursos}”.
+Zatim pod {desenvolvedor} označite „{eventos}”.
+Otvorite stranicu i kliknite Testiraj.
+U izborniku Prikaz › Razvojni programer označite „{eventos}”.
+Još je isključeno: %1.
+Otvorite stranicu (%1) i testirajte ponovno.
+Najprije dopustite upravljanje: %1.
+Zatraži sve koje nedostaju
+
+{app} se pojavljuje pored preglednika. %1 je prikazuje i skriva.
+Prikaži bočnu traku
+Uvezi sigurnosnu kopiju…
+Izvezi medijateku…
+Postavke…
+Dozvole…
+Zatvori aplikaciju
+Odaberite .ssb kopiju ili JSON koji je izvezla {app}
+Uvezene poveznice: %1
+Datoteka nije prepoznata
+Medijateka izvezena
+Izvoz nije uspio
+Automatsko pokretanje nije se moglo promijeniti
+
+Spremljeno u: %1
+Premješteno u: %1
+Poveznica kopirana
+Kartica obustavljena · memorija oslobođena
+Obustavljene kartice: %1
+Kartice spremljene u novu mapu: %1
+Kartice od %1
+Prostor %1
+Nema otvorenih spremljenih kartica za obustavu
+Nema pronađenih kartica
+Nema aktivne kartice
+Nema otvorenog preglednika
+Otvorite preglednik da biste spremili stranicu
+Kartica se nije mogla pročitati: %1
+
+Pretražite spremljeno i kartice ili upišite adresu
+Pretraži ili upiši adresu
+Otvori %1
+Traži „%1” na webu
+otvori
+kretanje
+zatvori
+Prikvačeno
+Spremljeno
+Radnja
+Otvori cijelu traku
+Sakrij traku (%1)
+Natrag
+Naprijed
+Ponovno učitaj
+Otvori Preuzimanja
+Kopiraj poveznicu
+
+Novi prostor
+Nova mapa
+Nova podmapa
+Nova kartica
+Preimenuj
+Boja
+Druga boja…
+Ikona
+Obriši prostor
+Obriši mapu (poveznice idu u smeće)
+Otvori sve poveznice
+Bez mape
+Premjesti u
+Pomakni gore
+Pomakni dolje
+Otvori
+Dodaj u favorite
+Ukloni iz favorita
+Spremi u prostor
+Spremi i obustavi
+Spremljeno i obustavljeno
+Zatvori karticu
+Ponovno otvori
+Odbaci
+Obustavljeno
+
+Smeće
+Zatvori smeće
+Premjesti u smeće
+Isprazni
+Obrisane stavke ostaju ovdje 30 dana.
+Prazan prostor
+Povucite poveznicu ovamo ili pritisnite %1 dok je stranica otvorena.
+Ovdje vidite otvorene kartice
+macOS traži dopuštenje jednom po pregledniku.
+Uključi
+Osobno
+Uvezeno
+Više opcija boja…
+Obustavi otvorene spremljene kartice
+Opcije trenutačne kartice
+Postavke Lagane memorije…
+
+Ova je stranica iznimka: ne čisti se niti obustavlja.
+Ukloni iz iznimki
+Ova stranica
+Nikad ne obustavljaj
+Nikad ne obustavljaj ovo web-mjesto
+Automatika pauzirana na ovom web-mjestu
+Automatika uključena na ovom web-mjestu
+Automatski na ovom web-mjestu
+Samo ušteda, bez obustave
+Ušteda bez obustave
+Isključeno u Postavke › Lagana memorija.
+Obustavlja nakon %1 u pozadini
+Ponovno učitava nakon %1 u pozadini
+Obustavi ili ponovno učitaj nakon
+Zadano
+Isključeno
+Prilagođeno…
+Primijeni
+Odaberite između 10 sekundi i 35.791 minute. Za isključivanje koristite Isključeno.
+Kad dođe vrijeme
+Obustavi
+Vrijedi za
+Ovo web-mjesto
+Samo ovu karticu
+Obustavi sada
+Ponovno učitaj sada
+Oslobodi memoriju sada
+Vrati stavke
+Zatvoreno · otvara se klikom u traci
+Lagana memorija za ovu karticu
+Otvorite stranicu u pregledniku da biste prilagodili njezinu uštedu.
+
+Za čišćenje medija i zaštitu obrazaca uključite „{eventos}” u postavkama preglednika.
+Primijenjeno samo na ovu karticu.
+Postavka primijenjena na ovo web-mjesto.
+Odgođeno: bez „{eventos}” mediji i obrasci ne mogu se provjeriti.
+Odgođeno: %1.
+polje ili okvir u upotrebi
+moguća nespremljena izmjena
+mediji se reproduciraju
+Obustavljeno u %1.
+Ponovno učitano u %1.
+Otkriveno: %1.
+Možete izgubiti izmjene ili prekinuti reprodukciju. Nastaviti?
+Nastavi
+Odustani
+Stavke su vraćene.
+Vratite ih opcijom Vrati stavke.
+Slike: %1 · videozapisi: %2 · vanjski okviri: %3
+Ograničavanje mreže djelomično je ili nedostupno na ovom web-mjestu.
+
+{app} čita otvorene kartice preglednika kako bi ih prikazala, spremila trenutačnu stranicu i mijenjala kartice. Ništa ne napušta vaš Mac.
+Instalacija: {app}
+{app} zahtijeva macOS 14 ili noviji.
+{app} %1 instalirat će se u %2.
+Izrađuje se i lokalni potpis, samo za ovaj Mac, kako pri ažuriranju ne bi zaboravio dozvole.
+Pritisnite Enter za nastavak ili zatvorite prozor za odustajanje.
+Lokalni potpis spreman
+Aplikacija potpisana
+{app} instalirana u %1
+Stare dozvole su obrisane. Mac će ih ponovno zatražiti.
+Dozvole zadržane
+Gotovo. {app} je otvorena i tražit će dozvole jednu po jednu.
+Gotovo. {app} je ažurirana.
+Aplikacija se nije mogla potpisati.
+Nema dozvole za pisanje u %1.
+Deinstaliraj {app}
+Za brisanje i spremljenih kartica i postavki upišite 1 i Enter. Za zadržavanje pritisnite samo Enter.
+Aplikacija premještena u Smeće
+Spremljene kartice i postavke zadržane
+Spremljene kartice i postavke premještene u Smeće
+Gotovo.

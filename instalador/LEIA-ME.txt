@@ -17,6 +17,9 @@ Para atualizar
 Para desinstalar
   Dois cliques em "Desinstalar Beira.command". Ele pergunta se apaga também as abas salvas.
 
+Idioma
+  A Beira segue o idioma do Mac. Para escolher outro, abra Ajustes, Geral, Idioma.
+
 Onde ficam as coisas
   App:           /Applications/Beira.app
   Abas e ajustes: ~/Library/Application Support/Beira

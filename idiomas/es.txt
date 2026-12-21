@@ -1,0 +1,309 @@
+General
+Barra lateral
+Apariencia
+Memoria Ligera
+Atajos
+Permisos
+Ajustes de {app}
+Activado
+Desactivado
+Inicio
+Abrir al encender el Mac
+{app} queda lista junto al navegador.
+Mostrar las pestañas abiertas del navegador
+Refleja las pestañas en la barra. Cerrar en {app} cierra en el navegador.
+
+Tus datos
+Sin telemetría. Todo queda en este Mac.
+Pestañas guardadas y ajustes
+Mostrar en el Finder
+Biblioteca
+Importar…
+Exportar…
+Idioma
+Automático (idioma del Mac)
+
+Cómo se ve la barra
+Modo
+Siempre abierta
+Se abre al pasar el ratón
+Fija y contraída
+Fija y contraída no se abre con el ratón: solo con el botón inferior o %1.
+Cuándo mostrar
+Al llevar el ratón al borde
+Solo con el atajo
+Siempre visible
+Posición
+Pegada al navegador
+En el borde de la pantalla
+Lado
+Izquierda
+Derecha
+Tamaño de la barra abierta
+Ancho
+
+Navegador
+Cubrir las pestañas verticales de Safari
+Sigue el ancho de las pestañas de Safari mediante Accesibilidad.
+Sin Accesibilidad, ajusta el ancho a mano.
+Ancho de las pestañas de Safari
+Hacer espacio desplazando la ventana
+La ventana del navegador se aparta y nada queda debajo.
+Mostrar en pantalla completa
+Desactivado: se oculta en cualquier pantalla completa. Activado: solo con vídeo.
+
+Fondo
+Material
+Cristal deja ver lo que hay detrás. Sólido es un color liso.
+Cristal
+Sólido
+Color de fondo
+Elige uno predefinido o cualquier color.
+Personalizado
+Intensidad del color
+Color del espacio
+Acento
+Colores
+Colores predeterminados
+Restaurar
+
+Del sistema
+Grafito
+Azul noche
+Café
+Bosque
+Arena
+Niebla
+Azul
+Lila
+Rosa
+Coral
+Ámbar
+Verde
+Agua
+
+Ahorro de memoria
+Ahorrar en todos los sitios, sin suspender
+Limpia lo que las pestañas en segundo plano no están usando.
+Intensidad del ahorro
+Bajo
+Medio
+Alto
+Limpia multimedia tras 45 s.
+Tras 10 s, incluye imágenes adaptables y vídeos sin sonido.
+Tras 5 s, puede interrumpir respuestas, conexiones y guardados.
+Suspender pestañas
+Suspender en segundo plano tras
+Cierra la pestaña en el navegador y la deja en la barra para reabrirla en la misma posición.
+Suspender tras
+Nunca
+Proteger multimedia en reproducción
+No suspende mientras suena audio o vídeo.
+Proteger formularios
+No suspende con un formulario editado o un campo en uso.
+Ajustes por sitio: %1.
+
+No tocar nunca (excepciones)
+Nunca se limpian ni se suspenden. Ideal para música, vídeo y llamadas.
+Ahorro Alto siempre (sitios pesados)
+Reciben el ahorro más fuerte cuando están en segundo plano.
+Añadir sitio, p. ej.: netflix.com
+Añadir
+Añadir el sitio abierto ahora: %1
+Eliminar %1
+No reconozco ese sitio. Escríbelo así: netflix.com
+Ya está en la lista.
+
+Atajos de teclado
+Mostrar o contraer la barra
+Panel de comandos
+Guardar la pestaña actual
+Copiar el enlace actual
+Guardar todas las pestañas
+Panel Memoria Ligera
+Suspender la pestaña ahora
+Abrir elemento fijado (barra activa)
+
+Permitidos: %1 de 3. Todo queda en este Mac.
+Controlar %1
+Refleja, cambia, cierra y guarda pestañas.
+Permitido
+Permitir
+Abrir Ajustes
+En {automacao}, activa %1 dentro de {app}.
+Abre %1 para permitirlo.
+Mide las pestañas de Safari para que la barra fina encaje exactamente.
+Si {app} ya aparece activada allí, desactívala y actívala de nuevo.
+Para que Memoria Ligera ahorre dentro de las páginas.
+Probar
+En los ajustes de Safari, en {avancado}, marca “{recursos}”.
+Después, en {desenvolvedor}, marca “{eventos}”.
+Abre un sitio y haz clic en Probar.
+En el menú Ver › Desarrollador, marca “{eventos}”.
+Sigue desactivado en %1.
+Abre un sitio en %1 y prueba otra vez.
+Permite primero el control de %1.
+Pedir todos los que faltan
+
+{app} aparece junto a tu navegador. %1 la muestra y la oculta.
+Mostrar barra lateral
+Importar copia de seguridad…
+Exportar biblioteca…
+Ajustes…
+Permisos…
+Salir
+Elige una copia .ssb o un JSON exportado por {app}
+Enlaces importados: %1
+Archivo no reconocido
+Biblioteca exportada
+No se pudo exportar
+No se pudo cambiar el inicio automático
+
+Guardado en %1
+Movido a %1
+Enlace copiado
+Pestaña suspendida · memoria liberada
+Pestañas suspendidas: %1
+Pestañas guardadas en una carpeta nueva: %1
+Pestañas de %1
+Espacio %1
+No hay pestañas guardadas abiertas para suspender
+No se encontraron pestañas
+Ninguna pestaña activa
+Ningún navegador abierto
+Abre un navegador para guardar la página
+No se pudo leer la pestaña de %1
+
+Busca guardados y pestañas, o escribe una dirección
+Buscar o escribir una dirección
+Abrir %1
+Buscar “%1” en la web
+abrir
+navegar
+cerrar
+Fijado
+Guardado
+Acción
+Abrir la barra completa
+Ocultar barra (%1)
+Atrás
+Adelante
+Recargar
+Abrir Descargas
+Copiar enlace
+
+Nuevo espacio
+Nueva carpeta
+Nueva subcarpeta
+Nueva pestaña
+Renombrar
+Color
+Otro color…
+Icono
+Eliminar espacio
+Eliminar carpeta (los enlaces van a la papelera)
+Abrir todos los enlaces
+Sin carpeta
+Mover a
+Subir
+Bajar
+Abrir
+Añadir a favoritos
+Quitar de favoritos
+Guardar en el espacio
+Guardar y suspender
+Guardada y suspendida
+Cerrar pestaña
+Reabrir
+Descartar
+Suspendida
+
+Papelera
+Cerrar papelera
+Mover a la papelera
+Vaciar
+Los elementos eliminados quedan aquí 30 días.
+Espacio vacío
+Arrastra un enlace aquí o pulsa %1 con una página abierta.
+Mira aquí las pestañas abiertas
+macOS pide permiso una vez por navegador.
+Activar
+Personal
+Importado
+Más opciones de color…
+Suspender pestañas guardadas abiertas
+Opciones de la pestaña actual
+Ajustes de Memoria Ligera…
+
+Este sitio es una excepción: no se limpia ni se suspende.
+Quitar de las excepciones
+Esta página
+No suspender nunca
+No suspender nunca este sitio
+Automático en pausa en este sitio
+Automático activado en este sitio
+Automático en este sitio
+Solo ahorro, sin suspender
+Ahorro sin suspender
+Desactivado en Ajustes › Memoria Ligera.
+Suspende tras %1 en segundo plano
+Recarga tras %1 en segundo plano
+Suspender o recargar tras
+Predeterminado
+Desactivado
+Personalizado…
+Aplicar
+Elige entre 10 segundos y 35.791 minutos. Para desactivar, usa Desactivado.
+Cuando llegue el momento
+Suspender
+Se aplica a
+Este sitio
+Solo esta pestaña
+Suspender ahora
+Recargar ahora
+Liberar memoria ahora
+Restaurar elementos
+Cerrada · se abre con un clic en la barra
+Memoria Ligera de esta pestaña
+Abre una página en el navegador para ajustar su ahorro.
+
+Para limpiar multimedia y proteger formularios, activa “{eventos}” en los ajustes del navegador.
+Aplicado solo a esta pestaña.
+Preferencia aplicada a este sitio.
+Aplazado: sin “{eventos}” no puedo comprobar multimedia ni formularios.
+Aplazado: %1.
+campo o marco en uso
+posible edición sin guardar
+multimedia en reproducción
+Suspendida a las %1.
+Recargada a las %1.
+Detectado: %1.
+Puedes perder cambios o interrumpir la reproducción. ¿Continuar?
+Continuar
+Cancelar
+Elementos restaurados.
+Usa Restaurar elementos para recuperarlos.
+Imágenes: %1 · vídeos: %2 · marcos externos: %3
+La limitación de red es parcial o no está disponible en este sitio.
+
+{app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
+Instalador de {app}
+{app} necesita macOS 14 o posterior.
+Se instalará {app} %1 en %2.
+También se crea una firma local, solo de este Mac, para que no olvide los permisos en cada actualización.
+Pulsa Intro para continuar o cierra esta ventana para cancelar.
+Firma local lista
+App firmada
+{app} instalada en %1
+Se borraron los permisos antiguos. El Mac volverá a pedirlos.
+Permisos conservados
+Listo. {app} se abrió y pedirá los permisos, uno a uno.
+Listo. {app} actualizada.
+No se pudo firmar la app.
+Sin permiso para escribir en %1.
+Desinstalar {app}
+Para borrar también las pestañas guardadas y los ajustes, escribe 1 e Intro. Para conservarlos, pulsa solo Intro.
+App movida a la Papelera
+Pestañas guardadas y ajustes conservados
+Pestañas guardadas y ajustes movidos a la Papelera
+Listo.

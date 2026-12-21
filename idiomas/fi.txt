@@ -1,0 +1,309 @@
+Yleiset
+Sivupalkki
+Ulkoasu
+Kevyt muisti
+Pikakomennot
+Käyttöoikeudet
+{app}: asetukset
+Päällä
+Pois
+Käynnistys
+Avaa, kun Mac käynnistyy
+{app} on valmiina selaimen vieressä.
+Näytä selaimen avoimet välilehdet
+Peilaa välilehdet palkkiin. Kun suljet täällä ({app}), välilehti sulkeutuu selaimessa.
+
+Omat tiedot
+Ei telemetriaa. Kaikki pysyy tällä Macilla.
+Tallennetut välilehdet ja asetukset
+Näytä Finderissa
+Kirjasto
+Tuo…
+Vie…
+Kieli
+Automaattinen (Macin kieli)
+
+Palkin ulkoasu
+Tila
+Aina auki
+Avautuu osoittimen ollessa päällä
+Kiinteästi pienennetty
+Kiinteästi pienennetty ei avaudu hiirellä: vain alapainikkeella tai komennolla %1.
+Milloin näytetään
+Kun osoitin koskettaa reunaa
+Vain pikakomennolla
+Aina näkyvissä
+Sijainti
+Kiinni selaimessa
+Näytön reunassa
+Puoli
+Vasen
+Oikea
+Avoimen palkin koko
+Leveys
+
+Selain
+Peitä Safarin pystysuorat välilehdet
+Seuraa Safarin välilehtien leveyttä käyttöapujen kautta.
+Ilman käyttöapuja säädä leveys käsin.
+Safarin välilehtien leveys
+Tee tilaa siirtämällä ikkunaa
+Selainikkuna siirtyy sivuun, eikä mitään jää alle.
+Näytä koko näytön tilassa
+Pois: piilossa aina koko näytön tilassa. Päällä: piilossa vain videon aikana.
+
+Tausta
+Materiaali
+Lasi näyttää taustan läpi. Yksivärinen on tasainen väri.
+Lasi
+Yksivärinen
+Taustaväri
+Valitse valmis tai mikä tahansa väri.
+Muokattu
+Värin voimakkuus
+Tilan väri
+Korostus
+Värit
+Oletusvärit
+Palauta
+
+Järjestelmä
+Grafiitti
+Yönsininen
+Kahvi
+Metsä
+Hiekka
+Usva
+Sininen
+Liila
+Pinkki
+Koralli
+Meripihka
+Vihreä
+Vesi
+
+Muistin säästö
+Säästä kaikilla sivustoilla keskeyttämättä
+Tyhjentää sen, mitä taustavälilehdet eivät käytä.
+Säästön voimakkuus
+Matala
+Keskitaso
+Korkea
+Tyhjentää median 45 s kuluttua.
+10 s kuluttua myös mukautuvat kuvat ja mykistetyt videot.
+5 s kuluttua; voi katkaista vastauksia, yhteyksiä ja tallennuksia.
+Keskeytä välilehtiä
+Keskeytä taustalla, kun on kulunut
+Sulkee välilehden selaimessa ja säilyttää sen palkissa, jotta se avautuu samaan kohtaan.
+Keskeytä, kun on kulunut
+Ei koskaan
+Suojaa toistuva media
+Ei keskeytä äänen tai videon toistuessa.
+Suojaa lomakkeet
+Ei keskeytä, jos lomaketta on muokattu tai kenttä on käytössä.
+Sivustokohtaiset asetukset: %1.
+
+Älä koske (poikkeukset)
+Näitä ei tyhjennetä eikä keskeytetä. Hyvä musiikille, videoille ja puheluille.
+Aina korkea säästö (raskaat sivustot)
+Saavat vahvimman säästön ollessaan taustalla.
+Lisää sivusto, esim. netflix.com
+Lisää
+Lisää nyt avoin sivusto: %1
+Poista %1
+Sivustoa ei tunnistettu. Kirjoita näin: netflix.com
+On jo luettelossa.
+
+Näppäinkomennot
+Näytä tai pienennä palkki
+Komentopaneeli
+Tallenna nykyinen välilehti
+Kopioi nykyinen linkki
+Tallenna kaikki välilehdet
+Kevyt muisti -paneeli
+Keskeytä välilehti nyt
+Avaa kiinnitetty kohde (palkki aktiivinen)
+
+Sallittu: %1/3. Kaikki pysyy tällä Macilla.
+Ohjaa: %1
+Peilaa, vaihtaa, sulkee ja tallentaa välilehtiä.
+Sallittu
+Salli
+Avaa asetukset
+Laita %1 päälle kohdan {app} alla ({automacao}).
+Avaa %1, niin voit sallia sen.
+Mittaa Safarin välilehdet, jotta kapea palkki sopii tarkasti.
+Jos {app} on siellä jo päällä, laita se pois ja takaisin päälle.
+Jotta Kevyt muisti voi säästää sivujen sisällä.
+Testaa
+Valitse Safarin asetuksissa kohdassa {avancado} ”{recursos}”.
+Valitse sitten kohdassa {desenvolvedor} ”{eventos}”.
+Avaa sivusto ja klikkaa Testaa.
+Valitse valikosta Näytä › Kehittäjä ”{eventos}”.
+Yhä pois päältä: %1.
+Avaa sivusto (%1) ja testaa uudelleen.
+Salli ensin ohjaus: %1.
+Pyydä kaikki puuttuvat
+
+{app} näkyy selaimen vieressä. %1 näyttää ja piilottaa sen.
+Näytä sivupalkki
+Tuo varmuuskopio…
+Vie kirjasto…
+Asetukset…
+Käyttöoikeudet…
+Lopeta
+Valitse .ssb-varmuuskopio tai JSON, jonka {app} on vienyt
+Tuotuja linkkejä: %1
+Tiedostoa ei tunnistettu
+Kirjasto viety
+Vienti epäonnistui
+Automaattista käynnistystä ei voitu muuttaa
+
+Tallennettu: %1
+Siirretty: %1
+Linkki kopioitu
+Välilehti keskeytetty · muistia vapautettu
+Keskeytettyjä välilehtiä: %1
+Uuteen kansioon tallennettuja välilehtiä: %1
+Välilehdet %1
+Tila %1
+Ei avoimia tallennettuja välilehtiä keskeytettäväksi
+Välilehtiä ei löytynyt
+Ei aktiivista välilehteä
+Ei avointa selainta
+Avaa selain, jotta voit tallentaa sivun
+Välilehteä ei voitu lukea: %1
+
+Etsi tallennetuista ja välilehdistä tai kirjoita osoite
+Etsi tai kirjoita osoite
+Avaa %1
+Hae verkosta ”%1”
+avaa
+liiku
+sulje
+Kiinnitetty
+Tallennettu
+Toiminto
+Avaa koko palkki
+Piilota palkki (%1)
+Takaisin
+Eteenpäin
+Lataa uudelleen
+Avaa Lataukset
+Kopioi linkki
+
+Uusi tila
+Uusi kansio
+Uusi alikansio
+Uusi välilehti
+Nimeä uudelleen
+Väri
+Muu väri…
+Kuvake
+Poista tila
+Poista kansio (linkit siirtyvät roskakoriin)
+Avaa kaikki linkit
+Ei kansiota
+Siirrä
+Siirrä ylös
+Siirrä alas
+Avaa
+Lisää suosikkeihin
+Poista suosikeista
+Tallenna tilaan
+Tallenna ja keskeytä
+Tallennettu ja keskeytetty
+Sulje välilehti
+Avaa uudelleen
+Hylkää
+Keskeytetty
+
+Roskakori
+Sulje roskakori
+Siirrä roskakoriin
+Tyhjennä
+Poistetut kohteet säilyvät täällä 30 päivää.
+Tyhjä tila
+Vedä linkki tähän tai paina %1, kun sivu on auki.
+Näe avoimet välilehdet täällä
+macOS pyytää luvan kerran selainta kohden.
+Ota käyttöön
+Oma
+Tuotu
+Lisää värivalintoja…
+Keskeytä avoimet tallennetut välilehdet
+Nykyisen välilehden valinnat
+Kevyt muisti: asetukset…
+
+Tämä sivusto on poikkeus: sitä ei tyhjennetä eikä keskeytetä.
+Poista poikkeuksista
+Tämä sivu
+Älä keskeytä koskaan
+Älä koskaan keskeytä tätä sivustoa
+Automatiikka tauolla tällä sivustolla
+Automatiikka käytössä tällä sivustolla
+Automaattinen tällä sivustolla
+Vain säästö, ei keskeytystä
+Säästö ilman keskeytystä
+Pois päältä: Asetukset › Kevyt muisti.
+Keskeyttää, kun taustalla on kulunut %1
+Lataa uudelleen, kun taustalla on kulunut %1
+Keskeytä tai lataa uudelleen, kun on kulunut
+Oletus
+Pois päältä
+Muokattu…
+Käytä
+Valitse 10 sekunnin ja 35 791 minuutin väliltä. Poista käytöstä valitsemalla Pois päältä.
+Kun aika on kulunut
+Keskeytä
+Koskee
+Tätä sivustoa
+Vain tätä välilehteä
+Keskeytä nyt
+Lataa uudelleen nyt
+Vapauta muistia nyt
+Palauta kohteet
+Suljettu · avautuu klikkaamalla palkissa
+Kevyt muisti tälle välilehdelle
+Avaa sivu selaimessa, niin voit säätää sen säästöä.
+
+Laita ”{eventos}” päälle selaimen asetuksissa, jotta media tyhjennetään ja lomakkeet suojataan.
+Käytössä vain tällä välilehdellä.
+Asetus käytössä tällä sivustolla.
+Lykätty: ilman valintaa ”{eventos}” mediaa ja lomakkeita ei voi tarkistaa.
+Lykätty: %1.
+kenttä tai kehys käytössä
+mahdollinen tallentamaton muutos
+media toistuu
+Keskeytetty klo %1.
+Ladattu uudelleen klo %1.
+Havaittu: %1.
+Voit menettää muutoksia tai katkaista toiston. Jatketaanko?
+Jatka
+Kumoa
+Kohteet palautettu.
+Tuo kohteet takaisin valitsemalla Palauta kohteet.
+Kuvia: %1 · videoita: %2 · ulkoisia kehyksiä: %3
+Verkon rajoitus toimii osittain tai ei ole käytettävissä tällä sivustolla.
+
+{app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
+{app}: asennus
+{app} vaatii macOS 14:n tai uudemman.
+{app} %1 asennetaan kohteeseen %2.
+Lisäksi luodaan vain tälle Macille paikallinen allekirjoitus, jotta käyttöoikeudet säilyvät päivityksissä.
+Jatka painamalla rivinvaihtoa tai kumoa sulkemalla tämä ikkuna.
+Paikallinen allekirjoitus valmis
+Appi allekirjoitettu
+{app} asennettu: %1
+Vanhat käyttöoikeudet poistettiin. Mac kysyy ne uudelleen.
+Käyttöoikeudet säilytettiin
+Valmis. {app} on auki ja pyytää käyttöoikeudet yksi kerrallaan.
+Valmis. {app} on päivitetty.
+Appia ei voitu allekirjoittaa.
+Ei kirjoitusoikeutta: %1.
+Poista {app}
+Poista myös tallennetut välilehdet ja asetukset kirjoittamalla 1 ja painamalla rivinvaihtoa. Säilytä ne painamalla vain rivinvaihtoa.
+Appi siirretty roskakoriin
+Tallennetut välilehdet ja asetukset säilytettiin
+Tallennetut välilehdet ja asetukset siirretty roskakoriin
+Valmis.

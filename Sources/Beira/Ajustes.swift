@@ -86,7 +86,7 @@ struct AjustesView: View {
                     Button { modelo.aba = a } label: {
                         VStack(spacing: 7) {
                             Image(systemName: a.icone).font(.system(size: 18)).frame(height: 22)
-                            Text(a.nome).font(.system(size: 12.5, weight: .medium))
+                            Text(a.nome).font(.system(size: 12.5, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .foregroundStyle(modelo.aba == a ? .primary : .secondary)
                         .frame(width: 112, height: 60)

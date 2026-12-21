@@ -1,0 +1,309 @@
+Generelt
+Sidepanel
+Utseende
+Lett minne
+Snarveier
+Tillatelser
+Innstillinger for {app}
+På
+Av
+Oppstart
+Åpne når Macen starter
+{app} er klar ved siden av nettleseren.
+Vis åpne faner i nettleseren
+Speiler fanene i panelet. Når du lukker i {app}, lukkes de i nettleseren.
+
+Dine data
+Ingen telemetri. Alt blir på denne Macen.
+Arkiverte faner og innstillinger
+Vis i Finder
+Bibliotek
+Importer …
+Eksporter …
+Språk
+Automatisk (språket på Macen)
+
+Slik ser panelet ut
+Modus
+Alltid åpent
+Åpnes når pekeren er over
+Fast sammenslått
+Fast sammenslått åpnes ikke med musen: bare med knappen nederst eller %1.
+Når det skal vises
+Når pekeren berører kanten
+Bare med snarveien
+Alltid synlig
+Plassering
+Festet til nettleseren
+Ved skjermkanten
+Side
+Venstre
+Høyre
+Størrelse på åpent panel
+Bredde
+
+Nettleser
+Dekk de vertikale fanene i Safari
+Følger bredden på Safari-fanene via Tilgjengelighet.
+Uten Tilgjengelighet må du stille inn bredden selv.
+Bredde på Safari-fanene
+Lag plass ved å flytte vinduet
+Nettleservinduet flyttes til siden, så ingenting havner under.
+Vis i fullskjerm
+Av: skjules i all fullskjerm. På: skjules bare ved video.
+
+Bakgrunn
+Materiale
+Glass viser det som er bak. Ensfarget er en jevn farge.
+Glass
+Ensfarget
+Bakgrunnsfarge
+Velg en ferdig eller hvilken som helst farge.
+Tilpasset
+Fargeintensitet
+Farge på området
+Aksent
+Farger
+Standardfarger
+Gjenopprett
+
+System
+Grafitt
+Midnattsblå
+Kaffe
+Skog
+Sand
+Tåke
+Blå
+Lilla
+Rosa
+Korall
+Rav
+Grønn
+Aqua
+
+Minnesparing
+Spar på alle nettsteder uten å pause
+Tømmer det bakgrunnsfaner ikke bruker.
+Sparestyrke
+Lav
+Middels
+Høy
+Tømmer medier etter 45 s.
+Etter 10 s også responsive bilder og videoer uten lyd.
+Etter 5 s, kan avbryte svar, tilkoblinger og arkivering.
+Pause faner
+Pause i bakgrunnen etter
+Lukker fanen i nettleseren og beholder den i panelet, så den kan åpnes på samme sted.
+Pause etter
+Aldri
+Beskytt medier som spilles av
+Pauser ikke mens lyd eller video spilles av.
+Beskytt skjemaer
+Pauser ikke ved et endret skjema eller et felt i bruk.
+Innstillinger per nettsted: %1.
+
+Rør aldri (unntak)
+Tømmes eller pauses aldri. Bra for musikk, video og samtaler.
+Alltid høy sparing (tunge nettsteder)
+Får den sterkeste sparingen i bakgrunnen.
+Legg til nettsted, f.eks. netflix.com
+Legg til
+Legg til nettstedet som er åpent nå: %1
+Fjern %1
+Nettstedet ble ikke gjenkjent. Skriv det slik: netflix.com
+Finnes allerede på listen.
+
+Tastatursnarveier
+Vis eller slå sammen panelet
+Kommandopanel
+Arkiver gjeldende fane
+Kopier gjeldende lenke
+Arkiver alle faner
+Panelet Lett minne
+Pause fanen nå
+Åpne festet objekt (panelet aktivt)
+
+Tillatt: %1 av 3. Alt blir på denne Macen.
+Styre %1
+Speiler, bytter, lukker og arkiverer faner.
+Tillatt
+Tillat
+Åpne Innstillinger
+Slå på %1 under {app} i {automacao}.
+Åpne %1 for å tillate det.
+Måler Safari-fanene, så det smale panelet passer nøyaktig.
+Hvis {app} allerede er på der, slå av og på igjen.
+Slik at Lett minne kan spare inne på sidene.
+Test
+Slå på «{recursos}» under {avancado} i Safari-innstillingene.
+Slå deretter på «{eventos}» under {desenvolvedor}.
+Åpne et nettsted og klikk på Test.
+Slå på «{eventos}» i menyen Vis › Utvikler.
+Fortsatt av i %1.
+Åpne et nettsted i %1 og test igjen.
+Tillat først styring av %1.
+Be om alle som mangler
+
+{app} vises ved siden av nettleseren. %1 viser og skjuler.
+Vis sidepanel
+Importer sikkerhetskopi …
+Eksporter bibliotek …
+Innstillinger …
+Tillatelser …
+Avslutt
+Velg en .ssb-kopi eller en JSON-fil eksportert av {app}
+Importerte lenker: %1
+Filen ble ikke gjenkjent
+Biblioteket er eksportert
+Eksporten mislyktes
+Kunne ikke endre automatisk start
+
+Arkivert i %1
+Flyttet til %1
+Lenke kopiert
+Fane pauset · minne frigjort
+Pausede faner: %1
+Faner arkivert i en ny mappe: %1
+Faner fra %1
+Område %1
+Ingen arkiverte faner er åpne for pause
+Fant ingen faner
+Ingen aktiv fane
+Ingen nettleser åpen
+Åpne en nettleser for å arkivere siden
+Kunne ikke lese fanen i %1
+
+Søk i arkivert og faner, eller skriv en adresse
+Søk eller skriv en adresse
+Åpne %1
+Søk etter «%1» på nettet
+åpne
+naviger
+lukk
+Festet
+Arkivert
+Handling
+Åpne hele panelet
+Skjul panelet (%1)
+Tilbake
+Frem
+Last inn på nytt
+Åpne Nedlastinger
+Kopier lenke
+
+Nytt område
+Ny mappe
+Ny undermappe
+Ny fane
+Endre navn
+Farge
+Annen farge …
+Symbol
+Slett område
+Slett mappe (lenkene havner i papirkurven)
+Åpne alle lenker
+Ingen mappe
+Flytt til
+Flytt opp
+Flytt ned
+Åpne
+Legg til i favoritter
+Fjern fra favoritter
+Arkiver i området
+Arkiver og pause
+Arkivert og pauset
+Lukk fane
+Åpne igjen
+Forkast
+Pauset
+
+Papirkurv
+Lukk papirkurven
+Flytt til papirkurven
+Tøm
+Slettede objekter blir her i 30 dager.
+Tomt område
+Dra en lenke hit eller trykk på %1 med en side åpen.
+Se de åpne fanene dine her
+macOS spør om tillatelse én gang per nettleser.
+Slå på
+Personlig
+Importert
+Flere fargevalg …
+Pause åpne arkiverte faner
+Valg for gjeldende fane
+Innstillinger for Lett minne …
+
+Dette nettstedet er et unntak: tømmes eller pauses aldri.
+Fjern fra unntak
+Denne siden
+Pause aldri
+Pause aldri dette nettstedet
+Automatikken er satt på pause på dette nettstedet
+Automatikken er slått på for dette nettstedet
+Automatisk på dette nettstedet
+Bare sparing, ingen pause
+Spar uten å pause
+Slått av i Innstillinger › Lett minne.
+Pauser etter %1 i bakgrunnen
+Laster på nytt etter %1 i bakgrunnen
+Pause eller last på nytt etter
+Standard
+Slått av
+Tilpasset …
+Bruk
+Velg mellom 10 sekunder og 35 791 minutter. Bruk Slått av for å deaktivere.
+Når tiden er inne
+Pause
+Gjelder for
+Dette nettstedet
+Bare denne fanen
+Pause nå
+Last på nytt nå
+Frigjør minne nå
+Gjenopprett objekter
+Lukket · åpnes med et klikk i panelet
+Lett minne for denne fanen
+Åpne en side i nettleseren for å justere sparingen.
+
+Slå på «{eventos}» i nettleserens innstillinger for å tømme medier og beskytte skjemaer.
+Brukes bare på denne fanen.
+Innstillingen brukes på dette nettstedet.
+Utsatt: uten «{eventos}» kan jeg ikke kontrollere medier og skjemaer.
+Utsatt: %1.
+felt eller ramme i bruk
+mulig endring som ikke er arkivert
+medier spilles av
+Pauset kl. %1.
+Lastet på nytt kl. %1.
+Oppdaget: %1.
+Du kan miste endringer eller avbryte avspillingen. Fortsette?
+Fortsett
+Avbryt
+Objektene er gjenopprettet.
+Bruk Gjenopprett objekter for å få dem tilbake.
+Bilder: %1 · videoer: %2 · eksterne rammer: %3
+Nettverksbegrensning er delvis eller ikke tilgjengelig på dette nettstedet.
+
+{app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
+Installasjon av {app}
+{app} krever macOS 14 eller nyere.
+{app} %1 installeres i %2.
+Det opprettes også en lokal signatur bare for denne Macen, slik at den ikke glemmer tillatelsene ved oppdateringer.
+Trykk på Retur for å fortsette, eller lukk vinduet for å avbryte.
+Lokal signatur klar
+Appen er signert
+{app} er installert i %1
+Gamle tillatelser er slettet. Macen spør på nytt.
+Tillatelsene er beholdt
+Ferdig. {app} er åpnet og ber om tillatelsene én om gangen.
+Ferdig. {app} er oppdatert.
+Kunne ikke signere appen.
+Ingen skrivetilgang til %1.
+Avinstaller {app}
+Skriv 1 og trykk på Retur for også å slette arkiverte faner og innstillinger. Trykk bare på Retur for å beholde dem.
+Appen er flyttet til papirkurven
+Arkiverte faner og innstillinger er beholdt
+Arkiverte faner og innstillinger er flyttet til papirkurven
+Ferdig.

@@ -58,8 +58,10 @@ struct Favicon: View {
                 Image(nsImage: image).resizable().interpolation(.high).aspectRatio(contentMode: .fit)
             } else {
                 let letter = parts?.host.replacingOccurrences(of: "www.", with: "").prefix(1).uppercased() ?? "•"
+                // Soma fixa das letras do site: a cor é a mesma a cada abertura (hashValue muda).
+                let tom = (parts?.host ?? "").unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) % 360 }
                 RoundedRectangle(cornerRadius: size * 0.25, style: .continuous)
-                    .fill(Color(hue: Double(abs(letter.hashValue % 360)) / 360, saturation: 0.45, brightness: 0.8))
+                    .fill(Color(hue: Double(tom) / 360, saturation: 0.45, brightness: 0.8))
                     .overlay(Text(letter).font(.system(size: size * 0.6, weight: .bold)).foregroundStyle(.white))
             }
         }

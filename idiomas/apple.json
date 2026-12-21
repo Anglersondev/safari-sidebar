@@ -1,18 +1,282 @@
 {
+ "ar": {
+  "acessibilidade": "تسهيلات الاستخدام",
+  "automacao": "التحكم التلقائي",
+  "avancado": "متقدم",
+  "desenvolvedor": "المطور",
+  "eventos": "السماح بـ JavaScript من أحداث Apple",
+  "recursos": "إظهار الميزات لمطوري الويب"
+ },
+ "ca": {
+  "acessibilidade": "Accessibilitat",
+  "automacao": "Automatització",
+  "avancado": "Avançat",
+  "desenvolvedor": "Desenvolupament",
+  "eventos": "Permet el JavaScript als esdeveniments d’Apple",
+  "recursos": "Mostra les funcions de desenvolupament web"
+ },
+ "cs": {
+  "acessibilidade": "Zpřístupnění",
+  "automacao": "Automatizace",
+  "avancado": "Pokročilé",
+  "desenvolvedor": "Vývoj",
+  "eventos": "Povolit spouštění JavaScriptu z událostí Apple",
+  "recursos": "Zobrazovat funkce pro webové vývojáře"
+ },
+ "da": {
+  "acessibilidade": "Tilgængelighed",
+  "automacao": "Automatisering",
+  "avancado": "Avanceret",
+  "desenvolvedor": "Udvikler",
+  "eventos": "Tillad JavaScript fra Apple Events",
+  "recursos": "Vis funktioner til webudviklere"
+ },
+ "de": {
+  "acessibilidade": "Bedienungshilfen",
+  "automacao": "Automation",
+  "avancado": "Erweitert",
+  "desenvolvedor": "Entwickler",
+  "eventos": "JavaScript von Apple Events erlauben",
+  "recursos": "Funktionen für Web-Entwickler anzeigen"
+ },
+ "el": {
+  "acessibilidade": "Προσβασιμότητα",
+  "automacao": "Αυτοματοποίηση",
+  "avancado": "Προηγμένα",
+  "desenvolvedor": "Δημιουργός",
+  "eventos": "Να επιτρέπεται η JavaScript από γεγονότα Apple",
+  "recursos": "Εμφάνιση δυνατοτήτων για δημιουργούς ιστοσελίδων"
+ },
  "en": {
   "acessibilidade": "Accessibility",
   "automacao": "Automation",
   "avancado": "Advanced",
   "desenvolvedor": "Developer",
-  "eventos": null,
-  "recursos": null
+  "eventos": "Allow JavaScript from Apple Events",
+  "recursos": "Show features for web developers"
+ },
+ "es": {
+  "acessibilidade": "Accesibilidad",
+  "automacao": "Automatización",
+  "avancado": "Avanzado",
+  "desenvolvedor": "Desarrollador",
+  "eventos": "Permitir JavaScript en Eventos Apple",
+  "recursos": "Mostrar funciones para desarrolladores web"
+ },
+ "fi": {
+  "acessibilidade": "Käyttöapu",
+  "automacao": "Automaatio",
+  "avancado": "Lisävalinnat",
+  "desenvolvedor": "Kehittäjä",
+  "eventos": "Salli JavaScript Apple Eventeistä",
+  "recursos": "Näytä verkkokehittäjille tarkoitetut ominaisuudet"
+ },
+ "fr": {
+  "acessibilidade": "Accessibilité",
+  "automacao": "Automatisation",
+  "avancado": "Avancés",
+  "desenvolvedor": "Développeur",
+  "eventos": "Autoriser JavaScript à partir des évènements Apple",
+  "recursos": "Afficher les fonctionnalités pour les développeurs web"
+ },
+ "he": {
+  "acessibilidade": "נגישות",
+  "automacao": "פעולות אוטומטיות",
+  "avancado": "מתקדם",
+  "desenvolvedor": "מפתחים",
+  "eventos": "אישור שימוש ב-JavaScript מאירועי Apple",
+  "recursos": "הצגת מאפיינים עבור מפתחי רשת"
+ },
+ "hi": {
+  "acessibilidade": "ऐक्सेसिबिलिटी",
+  "automacao": "ऑटोमेशन",
+  "avancado": "एडवांस",
+  "desenvolvedor": "डेवलपर",
+  "eventos": "Apple इवेंट से JavaScript को अनुमति दें",
+  "recursos": "वेब डेवलपर के लिए फ़ीचर दिखाएँ"
+ },
+ "hr": {
+  "acessibilidade": "Pristupačnost",
+  "automacao": "Automatizacija",
+  "avancado": "Napredno",
+  "desenvolvedor": "Developer",
+  "eventos": "Dozvoli JavaScript iz Apple događaja",
+  "recursos": "Prikaži značajke za web developere"
+ },
+ "hu": {
+  "acessibilidade": "Kisegítő lehetőségek",
+  "automacao": "Automatizálás",
+  "avancado": "Haladó",
+  "desenvolvedor": "Fejlesztő",
+  "eventos": "A JavaScript engedélyezése az Apple-eseményekből",
+  "recursos": "Webfejlesztői funkciók megjelenítése"
+ },
+ "id": {
+  "acessibilidade": "Aksesibilitas",
+  "automacao": "Automasi",
+  "avancado": "Lanjutan",
+  "desenvolvedor": "Pengembang",
+  "eventos": "Izinkan JavaScript dari Kejadian Apple",
+  "recursos": "Tampilkan fitur untuk pengembang web"
+ },
+ "it": {
+  "acessibilidade": "Accessibilità",
+  "automacao": "Automazione",
+  "avancado": "Avanzate",
+  "desenvolvedor": "Sviluppo",
+  "eventos": "Consenti JavaScript da Apple Event",
+  "recursos": "Mostra funzionalità per lo sviluppo web"
+ },
+ "ja": {
+  "acessibilidade": "アクセシビリティ",
+  "automacao": "オートメーション",
+  "avancado": "詳細",
+  "desenvolvedor": "デベロッパ",
+  "eventos": "Apple EventからのJavaScriptを許可",
+  "recursos": "ウェブデベロッパ用の機能を表示"
+ },
+ "ko": {
+  "acessibilidade": "손쉬운 사용",
+  "automacao": "자동화",
+  "avancado": "고급",
+  "desenvolvedor": "개발자",
+  "eventos": "Apple 이벤트에서 JavaScript 허용",
+  "recursos": "웹 개발자를 위한 기능 보기"
+ },
+ "ms": {
+  "acessibilidade": "Kebolehcapaian",
+  "automacao": "Automasi",
+  "avancado": "Lanjutan",
+  "desenvolvedor": "Pembangun",
+  "eventos": "Benarkan JavaScript daripada Peristiwa Apple",
+  "recursos": "Tunjukkan ciri untuk pembangun web"
+ },
+ "nb": {
+  "acessibilidade": "Tilgjengelighet",
+  "automacao": "Automatisering",
+  "avancado": "Avansert",
+  "desenvolvedor": "Utvikler",
+  "eventos": "Tillat JavaScript fra Apple Events",
+  "recursos": "Vis funksjoner for nettutviklere"
+ },
+ "nl": {
+  "acessibilidade": "Toegankelijkheid",
+  "automacao": "Automatisering",
+  "avancado": "Geavanceerd",
+  "desenvolvedor": "Ontwikkelaar",
+  "eventos": "Sta JavaScript toe vanuit Apple Events",
+  "recursos": "Toon functies voor webontwikkelaars"
+ },
+ "pl": {
+  "acessibilidade": "Dostępność",
+  "automacao": "Automatyzacja",
+  "avancado": "Zaawansowane",
+  "desenvolvedor": "Deweloper",
+  "eventos": "Pozwalaj na JavaScript ze zdarzeń Apple",
+  "recursos": "Pokaż funkcje dla deweloperów www"
  },
  "pt-BR": {
   "acessibilidade": "Acessibilidade",
   "automacao": "Automação",
   "avancado": "Avançado",
   "desenvolvedor": "Desenvolvimento",
-  "eventos": null,
-  "recursos": null
+  "eventos": "Permitir JavaScript de Eventos Apple",
+  "recursos": "Mostrar recursos para desenvolvedores da web"
+ },
+ "pt-PT": {
+  "acessibilidade": "Acessibilidade",
+  "automacao": "Automatização",
+  "avancado": "Avançadas",
+  "desenvolvedor": "Programação",
+  "eventos": "Permitir JavaScript a partir de eventos Apple",
+  "recursos": "Mostrar funcionalidades para programação web"
+ },
+ "ro": {
+  "acessibilidade": "Accesibilitate",
+  "automacao": "Automatizare",
+  "avancado": "Avansat",
+  "desenvolvedor": "Dezvoltator",
+  "eventos": "Permiteți JavaScript din Apple Events",
+  "recursos": "Afișați funcționalitățile pentru dezvoltatorii web"
+ },
+ "ru": {
+  "acessibilidade": "Универсальный доступ",
+  "automacao": "Автоматизация",
+  "avancado": "Дополнения",
+  "desenvolvedor": "Разработчик",
+  "eventos": "Разрешить событиям Apple Events выполнять JavaScript",
+  "recursos": "Показывать функции для веб‑разработчиков"
+ },
+ "sk": {
+  "acessibilidade": "Prístupnosť",
+  "automacao": "Automatizácia",
+  "avancado": "Rozšírené",
+  "desenvolvedor": "Vývojár",
+  "eventos": "Povoliť JavaScript z udalostí Apple",
+  "recursos": "Zobraziť funkcie pre webových vývojárov"
+ },
+ "sl": {
+  "acessibilidade": "Dostopnost",
+  "automacao": "Avtomatizacija",
+  "avancado": "Napredno",
+  "desenvolvedor": "Razvijalec",
+  "eventos": "Dovoli JavaScript iz dogodkov Apple",
+  "recursos": "Prikaži funkcije za spletne razvijalce"
+ },
+ "sv": {
+  "acessibilidade": "Hjälpmedel",
+  "automacao": "Automatisering",
+  "avancado": "Avancerat",
+  "desenvolvedor": "Utvecklare",
+  "eventos": "Tillåt JavaScript från Apple-händelser",
+  "recursos": "Visa funktioner för webbutvecklare"
+ },
+ "th": {
+  "acessibilidade": "การช่วยการเข้าถึง",
+  "automacao": "การทำงานอัตโนมัติ",
+  "avancado": "ขั้นสูง",
+  "desenvolvedor": "นักพัฒนา",
+  "eventos": "อนุญาต JavaScript จากเหตุการณ์ Apple",
+  "recursos": "แสดงคุณสมบัติสำหรับนักพัฒนาเว็บ"
+ },
+ "tr": {
+  "acessibilidade": "Erişilebilirlik",
+  "automacao": "Otomasyon",
+  "avancado": "İleri Düzey",
+  "desenvolvedor": "Geliştirici",
+  "eventos": "Apple Olayları’ndan JavaScript’e izin ver",
+  "recursos": "Web geliştiriciler için özellikleri göster"
+ },
+ "uk": {
+  "acessibilidade": "Доступність",
+  "automacao": "Автоматизація",
+  "avancado": "Експертні",
+  "desenvolvedor": "Розробник",
+  "eventos": "Дозволити JavaScript із подій Apple",
+  "recursos": "Показувати функції для веброзробників"
+ },
+ "vi": {
+  "acessibilidade": "Trợ năng",
+  "automacao": "Tự động hóa",
+  "avancado": "Nâng cao",
+  "desenvolvedor": "Nhà phát triển",
+  "eventos": "Cho phép JavaScript từ Sự kiện Apple",
+  "recursos": "Hiển thị các tính năng cho nhà phát triển web"
+ },
+ "zh-Hans": {
+  "acessibilidade": "无障碍",
+  "automacao": "自动化",
+  "avancado": "高级",
+  "desenvolvedor": "开发者",
+  "eventos": "允许Apple事件中的JavaScript",
+  "recursos": "显示网页开发者功能"
+ },
+ "zh-Hant": {
+  "acessibilidade": "輔助使用",
+  "automacao": "自動化",
+  "avancado": "進階",
+  "desenvolvedor": "開發者",
+  "eventos": "允許來自Apple Event的JavaScript",
+  "recursos": "顯示網頁開發者功能"
  }
 }

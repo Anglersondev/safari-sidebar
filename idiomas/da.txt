@@ -1,0 +1,309 @@
+Generelt
+Indholdsoversigt
+Udseende
+Let hukommelse
+Genveje
+Tilladelser
+Indstillinger til {app}
+Til
+Fra
+Start
+Åbn, når Mac starter
+{app} er klar ved siden af browseren.
+Vis browserens åbne faner
+Spejler fanerne i bjælken. Når du lukker i {app}, lukkes der i browseren.
+
+Dine data
+Ingen telemetri. Alt bliver på denne Mac.
+Arkiverede faner og indstillinger
+Vis i Finder
+Bibliotek
+Importer…
+Eksporter…
+Sprog
+Automatisk (sprog på Mac)
+
+Sådan ser bjælken ud
+Tilstand
+Altid åben
+Åbner, når markøren er over
+Fast skjult ned
+Fast skjult ned åbner ikke med musen: kun med knappen nederst eller %1.
+Hvornår den vises
+Når markøren rører kanten
+Kun med genvejen
+Altid synlig
+Placering
+Fastgjort til browseren
+Ved skærmkanten
+Side
+Venstre
+Højre
+Størrelse på åben bjælke
+Bredde
+
+Browser
+Dæk Safaris lodrette faner
+Følger bredden på Safaris faner via Tilgængelighed.
+Uden Tilgængelighed skal du selv indstille bredden.
+Bredde på Safaris faner
+Skab plads ved at flytte vinduet
+Browservinduet rykker til side, så intet ligger under.
+Vis i fuld skærm
+Fra: skjules i al fuld skærm. Til: skjules kun ved video.
+
+Baggrund
+Materiale
+Glas viser det, der ligger bagved. Ensfarvet er en jævn farve.
+Glas
+Ensfarvet
+Baggrundsfarve
+Vælg en færdig eller en vilkårlig farve.
+Speciel
+Farveintensitet
+Områdets farve
+Accent
+Farver
+Standardfarver
+Gendan
+
+System
+Grafit
+Midnatsblå
+Kaffe
+Skov
+Sand
+Tåge
+Blå
+Lilla
+Lyserød
+Koral
+Rav
+Grøn
+Aqua
+
+Spar på hukommelsen
+Spar på alle websteder uden at sætte på pause
+Rydder det, som faner i baggrunden ikke bruger.
+Sparestyrke
+Lav
+Mellem
+Høj
+Rydder medier efter 45 s.
+Efter 10 s også responsive billeder og videoer uden lyd.
+Efter 5 s; kan afbryde svar, forbindelser og arkivering.
+Sæt faner på pause
+Sæt på pause i baggrunden efter
+Lukker fanen i browseren og beholder den i bjælken, så den kan åbnes samme sted.
+Sæt på pause efter
+Aldrig
+Beskyt medier, der afspilles
+Sætter ikke på pause, mens lyd eller video afspilles.
+Beskyt formularer
+Sætter ikke på pause ved en ændret formular eller et felt i brug.
+Indstillinger pr. websted: %1.
+
+Rør aldrig (undtagelser)
+Ryddes eller sættes aldrig på pause. God til musik, video og opkald.
+Altid høj besparelse (tunge websteder)
+Får den stærkeste besparelse i baggrunden.
+Tilføj websted, f.eks. netflix.com
+Tilføj
+Tilføj webstedet, der er åbent nu: %1
+Fjern %1
+Webstedet blev ikke genkendt. Skriv det sådan: netflix.com
+Findes allerede på listen.
+
+Tastaturgenveje
+Vis eller skjul bjælken ned
+Kommandopanel
+Arkiver den aktuelle fane
+Kopier det aktuelle link
+Arkiver alle faner
+Panelet Let hukommelse
+Sæt fanen på pause nu
+Åbn fastgjort emne (bjælken aktiv)
+
+Tilladt: %1 af 3. Alt bliver på denne Mac.
+Styre %1
+Spejler, skifter, lukker og arkiverer faner.
+Tilladt
+Tillad
+Åbn Indstillinger
+Slå %1 til under {app} i {automacao}.
+Åbn %1 for at tillade det.
+Måler Safaris faner, så den smalle bjælke passer præcist.
+Hvis {app} allerede er slået til der, så slå den fra og til igen.
+Så Let hukommelse kan spare inde på siderne.
+Test
+Slå “{recursos}” til under {avancado} i Safaris indstillinger.
+Slå derefter “{eventos}” til under {desenvolvedor}.
+Åbn et websted, og klik på Test.
+Slå “{eventos}” til i menuen Oversigt › Udvikler.
+Stadig slået fra i %1.
+Åbn et websted i %1, og test igen.
+Tillad først styring af %1.
+Bed om alle, der mangler
+
+{app} vises ved siden af din browser. %1 viser og skjuler den.
+Vis indholdsoversigt
+Importer sikkerhedskopi…
+Eksporter bibliotek…
+Indstillinger…
+Tilladelser…
+Slut
+Vælg en .ssb-kopi eller en JSON-fil eksporteret af {app}
+Importerede links: %1
+Arkivet blev ikke genkendt
+Biblioteket er eksporteret
+Eksport mislykkedes
+Automatisk start kunne ikke ændres
+
+Arkiveret i %1
+Flyttet til %1
+Link kopieret
+Fane på pause · hukommelse frigivet
+Faner på pause: %1
+Faner arkiveret i en ny mappe: %1
+Faner fra %1
+Område %1
+Ingen arkiverede faner er åbne til pause
+Ingen faner fundet
+Ingen aktiv fane
+Ingen browser åben
+Åbn en browser for at arkivere siden
+Fanen i %1 kunne ikke læses
+
+Søg i arkiverede emner og faner, eller skriv en adresse
+Søg eller skriv en adresse
+Åbn %1
+Søg efter “%1” på internettet
+åbn
+naviger
+luk
+Fastgjort
+Arkiveret
+Handling
+Åbn hele bjælken
+Skjul bjælken (%1)
+Tilbage
+Frem
+Genindlæs
+Åbn Overførsler
+Kopier link
+
+Nyt område
+Ny mappe
+Ny undermappe
+Ny fane
+Omdøb
+Farve
+Anden farve…
+Symbol
+Slet område
+Slet mappe (links lægges i papirkurven)
+Åbn alle links
+Ingen mappe
+Flyt til
+Flyt op
+Flyt ned
+Åbn
+Føj til favoritter
+Fjern fra favoritter
+Arkiver i område
+Arkiver og sæt på pause
+Arkiveret og på pause
+Luk fane
+Åbn igen
+Kassér
+På pause
+
+Papirkurv
+Luk papirkurv
+Flyt til papirkurv
+Tøm
+Slettede emner bliver her i 30 dage.
+Tomt område
+Træk et link hertil, eller tryk på %1 med en side åben.
+Se dine åbne faner her
+macOS beder om tilladelse én gang pr. browser.
+Slå til
+Personligt
+Importeret
+Flere farvemuligheder…
+Sæt åbne arkiverede faner på pause
+Muligheder for den aktuelle fane
+Indstillinger til Let hukommelse…
+
+Dette websted er en undtagelse: ryddes eller sættes aldrig på pause.
+Fjern fra undtagelser
+Denne side
+Sæt aldrig på pause
+Sæt aldrig dette websted på pause
+Automatik sat på pause på dette websted
+Automatik slået til på dette websted
+Automatisk på dette websted
+Kun besparelse, ingen pause
+Spar uden pause
+Slået fra i Indstillinger › Let hukommelse.
+Sætter på pause efter %1 i baggrunden
+Genindlæser efter %1 i baggrunden
+Sæt på pause eller genindlæs efter
+Standard
+Slået fra
+Speciel…
+Anvend
+Vælg mellem 10 sekunder og 35.791 minutter. Brug Slået fra for at deaktivere.
+Når tiden er inde
+Sæt på pause
+Gælder for
+Dette websted
+Kun denne fane
+Sæt på pause nu
+Genindlæs nu
+Frigiv hukommelse nu
+Gendan emner
+Lukket · åbner med et klik i bjælken
+Let hukommelse for denne fane
+Åbn en side i browseren for at justere besparelsen.
+
+Slå “{eventos}” til i browserens indstillinger for at rydde medier og beskytte formularer.
+Kun anvendt på denne fane.
+Indstillingen er anvendt på dette websted.
+Udsat: uden “{eventos}” kan medier og formularer ikke kontrolleres.
+Udsat: %1.
+felt eller ramme i brug
+mulig ændring, der ikke er arkiveret
+medier afspilles
+Sat på pause kl. %1.
+Genindlæst kl. %1.
+Fundet: %1.
+Du kan miste ændringer eller afbryde afspilningen. Fortsæt?
+Fortsæt
+Annuller
+Emnerne er gendannet.
+Brug Gendan emner for at få dem tilbage.
+Billeder: %1 · videoer: %2 · eksterne rammer: %3
+Netværksbegrænsning er kun delvis eller slet ikke tilgængelig på dette websted.
+
+{app} læser browserens åbne faner for at vise dem, arkivere den aktuelle side og skifte fane. Intet forlader din Mac.
+Installation af {app}
+{app} kræver macOS 14 eller nyere.
+{app} %1 installeres i %2.
+Der oprettes også en lokal signatur kun til denne Mac, så den ikke glemmer tilladelserne ved opdateringer.
+Tryk på Retur for at fortsætte, eller luk vinduet for at annullere.
+Lokal signatur er klar
+Appen er signeret
+{app} er installeret i %1
+Gamle tilladelser er ryddet. Mac spørger igen.
+Tilladelser er bevaret
+Færdig. {app} er åbnet og beder om tilladelserne én ad gangen.
+Færdig. {app} er opdateret.
+Appen kunne ikke signeres.
+Ingen skrivetilladelse til %1.
+Afinstaller {app}
+Skriv 1, og tryk på Retur for også at slette arkiverede faner og indstillinger. Tryk kun på Retur for at beholde dem.
+Appen er flyttet til papirkurven
+Arkiverede faner og indstillinger er bevaret
+Arkiverede faner og indstillinger er flyttet til papirkurven
+Færdig.

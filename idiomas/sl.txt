@@ -1,0 +1,309 @@
+Splošno
+Stranska vrstica
+Videz
+Lahki pomnilnik
+Bližnjice
+Dovoljenja
+Nastavitve {app}
+Vklopljeno
+Izklopljeno
+Zagon
+Odpri ob zagonu Maca
+{app} je pripravljena ob brskalniku.
+Prikaži odprte zavihke brskalnika
+Zrcali zavihke v vrstici. Zapiranje v {app} jih zapre tudi v brskalniku.
+
+Vaši podatki
+Brez telemetrije. Vse ostane na tem Macu.
+Shranjeni zavihki in nastavitve
+Prikaži v Finderju
+Knjižnica
+Uvozi …
+Izvozi …
+Jezik
+Samodejno (jezik Maca)
+
+Videz vrstice
+Način
+Vedno odprta
+Odpre se ob prehodu miške
+Trajno strnjena
+Trajno strnjena se z miško ne odpre: samo s spodnjim gumbom ali %1.
+Kdaj prikazati
+Ko se kazalec dotakne roba
+Samo z bližnjico
+Vedno vidna
+Položaj
+Ob brskalniku
+Na robu zaslona
+Stran
+Levo
+Desno
+Velikost odprte vrstice
+Širina
+
+Brskalnik
+Prekrij navpične zavihke Safarija
+Sledi širini zavihkov Safarija prek Dostopnosti.
+Brez Dostopnosti širino nastavite ročno.
+Širina zavihkov Safarija
+Naredi prostor s premikom okna
+Okno brskalnika se umakne in nič ne ostane spodaj.
+Prikaži v celozaslonskem načinu
+Izklopljeno: skrije se v vsakem celozaslonskem načinu. Vklopljeno: skrije se samo pri videu.
+
+Ozadje
+Material
+Steklo prepušča, kar je zadaj. Enobarvno je polna barva.
+Steklo
+Enobarvno
+Barva ozadja
+Izberite pripravljeno ali poljubno barvo.
+Po meri
+Intenzivnost barve
+Barva prostora
+Poudarek
+Barve
+Privzete barve
+Povrni
+
+Sistemska
+Grafitna
+Polnočno modra
+Kavna
+Gozdna
+Peščena
+Meglena
+Modra
+Lila
+Rožnata
+Koralna
+Jantarna
+Zelena
+Vodna
+
+Varčevanje s pomnilnikom
+Varčuj na vseh mestih, brez zaustavitve
+Počisti, česar zavihki v ozadju ne uporabljajo.
+Moč varčevanja
+Nizka
+Srednja
+Visoka
+Počisti medije po 45 s.
+Po 10 s tudi odzivne slike in utišane videoposnetke.
+Po 5 s; lahko prekine odgovore, povezave in shranjevanje.
+Zaustavitev zavihkov
+Zaustavi v ozadju po
+Zapre zavihek v brskalniku in ga obdrži v vrstici za ponovno odpiranje na istem mestu.
+Zaustavi po
+Nikoli
+Zaščiti medije med predvajanjem
+Ne zaustavi, dokler se predvaja zvok ali video.
+Zaščiti obrazce
+Ne zaustavi pri urejenem obrazcu ali polju v uporabi.
+Nastavitve za mesto: %1.
+
+Nikoli se ne dotakni (izjeme)
+Nikoli niso počiščena ali zaustavljena. Primerno za glasbo, video in klice.
+Vedno visoko varčevanje (zahtevna mesta)
+V ozadju dobijo najmočnejše varčevanje.
+Dodaj mesto, npr. netflix.com
+Dodaj
+Dodaj trenutno odprto mesto: %1
+Odstrani %1
+Mesto ni prepoznano. Zapišite ga tako: netflix.com
+Je že na seznamu.
+
+Bližnjice na tipkovnici
+Prikaži ali strni vrstico
+Plošča z ukazi
+Shrani trenutni zavihek
+Kopiraj trenutno povezavo
+Shrani vse zavihke
+Plošča Lahki pomnilnik
+Zaustavi zavihek zdaj
+Odpri pripeto postavko (vrstica aktivna)
+
+Dovoljeno: %1 od 3. Vse ostane na tem Macu.
+Upravljanje: %1
+Zrcali, preklaplja, zapira in shranjuje zavihke.
+Dovoljeno
+Dovoli
+Odpri Nastavitve
+V razdelku {automacao} vklopite %1 pod {app}.
+Če želite dovoliti, odprite %1.
+Izmeri zavihke Safarija, da se ozka vrstica natančno prilega.
+Če je {app} tam že vklopljena, jo izklopite in znova vklopite.
+Da lahko Lahki pomnilnik varčuje znotraj strani.
+Preizkusi
+V nastavitvah Safarija pod {avancado} označite »{recursos}«.
+Nato pod {desenvolvedor} označite »{eventos}«.
+Odprite spletno mesto in kliknite Preizkusi.
+V meniju Pogled › Razvijalec označite »{eventos}«.
+Še vedno izklopljeno: %1.
+Odprite spletno mesto (%1) in preizkusite znova.
+Najprej dovolite upravljanje: %1.
+Zahtevaj vsa manjkajoča
+
+{app} se prikaže ob brskalniku. %1 jo prikaže in skrije.
+Prikaži stransko vrstico
+Uvozi varnostno kopijo …
+Izvozi knjižnico …
+Nastavitve …
+Dovoljenja …
+Končaj
+Izberite kopijo .ssb ali JSON, ki ga je izvozila {app}
+Uvožene povezave: %1
+Datoteka ni prepoznana
+Knjižnica izvožena
+Izvoz ni uspel
+Samodejnega zagona ni bilo mogoče spremeniti
+
+Shranjeno v: %1
+Premaknjeno v: %1
+Povezava kopirana
+Zavihek zaustavljen · pomnilnik sproščen
+Zaustavljeni zavihki: %1
+Zavihki, shranjeni v novo mapo: %1
+Zavihki od %1
+Prostor %1
+Ni odprtih shranjenih zavihkov za zaustavitev
+Ni najdenih zavihkov
+Ni aktivnega zavihka
+Ni odprtega brskalnika
+Če želite shraniti stran, odprite brskalnik
+Zavihka ni bilo mogoče prebrati: %1
+
+Iščite med shranjenim in zavihki ali vnesite naslov
+Išči ali vnesi naslov
+Odpri %1
+Išči »%1« na spletu
+odpri
+premik
+zapri
+Pripeto
+Shranjeno
+Dejanje
+Odpri celotno vrstico
+Skrij vrstico (%1)
+Nazaj
+Naprej
+Znova naloži
+Odpri Prenose
+Kopiraj povezavo
+
+Nov prostor
+Nova mapa
+Nova podmapa
+Nov zavihek
+Preimenuj
+Barva
+Druga barva …
+Ikona
+Izbriši prostor
+Izbriši mapo (povezave gredo v koš)
+Odpri vse povezave
+Brez mape
+Premakni v
+Premakni gor
+Premakni dol
+Odpri
+Dodaj med priljubljene
+Odstrani iz priljubljenih
+Shrani v prostor
+Shrani in zaustavi
+Shranjeno in zaustavljeno
+Zapri zavihek
+Znova odpri
+Zavrzi
+Zaustavljeno
+
+Koš
+Zapri koš
+Premakni v koš
+Izprazni
+Izbrisane postavke ostanejo tukaj 30 dni.
+Prazen prostor
+Povlecite povezavo sem ali pritisnite %1 pri odprti strani.
+Tukaj vidite odprte zavihke
+macOS za dovoljenje vpraša enkrat za vsak brskalnik.
+Vklopi
+Osebno
+Uvoženo
+Več možnosti barv …
+Zaustavi odprte shranjene zavihke
+Možnosti trenutnega zavihka
+Nastavitve Lahkega pomnilnika …
+
+To mesto je izjema: ni počiščeno ali zaustavljeno.
+Odstrani iz izjem
+Ta stran
+Nikoli ne zaustavi
+Nikoli ne zaustavi tega mesta
+Samodejnost na tem mestu je začasno ustavljena
+Samodejnost na tem mestu je vklopljena
+Samodejno na tem mestu
+Samo varčevanje, brez zaustavitve
+Varčevanje brez zaustavitve
+Izklopljeno v Nastavitve › Lahki pomnilnik.
+Zaustavi po %1 v ozadju
+Znova naloži po %1 v ozadju
+Zaustavi ali znova naloži po
+Privzeto
+Izklopljeno
+Po meri …
+Uporabi
+Izberite med 10 sekundami in 35.791 minutami. Za izklop uporabite Izklopljeno.
+Ko pride čas
+Zaustavi
+Velja za
+To mesto
+Samo ta zavihek
+Zaustavi zdaj
+Znova naloži zdaj
+Sprosti pomnilnik zdaj
+Povrni postavke
+Zaprto · odpre se s klikom v vrstici
+Lahki pomnilnik za ta zavihek
+V brskalniku odprite stran, da prilagodite njeno varčevanje.
+
+Za čiščenje medijev in zaščito obrazcev v nastavitvah brskalnika vklopite »{eventos}«.
+Uporabljeno samo za ta zavihek.
+Nastavitev uporabljena za to mesto.
+Odloženo: brez »{eventos}« medijev in obrazcev ni mogoče preveriti.
+Odloženo: %1.
+polje ali okvir v uporabi
+morebitna neshranjena sprememba
+mediji se predvajajo
+Zaustavljeno ob %1.
+Znova naloženo ob %1.
+Zaznano: %1.
+Lahko izgubite spremembe ali prekinete predvajanje. Želite nadaljevati?
+Nadaljuj
+Prekliči
+Postavke so povrnjene.
+Nazaj jih dobite z ukazom Povrni postavke.
+Slike: %1 · videoposnetki: %2 · zunanji okvirji: %3
+Omejevanje omrežja je na tem mestu delno ali ni na voljo.
+
+{app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
+Namestitev {app}
+{app} zahteva macOS 14 ali novejši.
+{app} %1 bo nameščena v %2.
+Ustvari se tudi lokalni podpis samo za ta Mac, da ob posodobitvah ne pozabi dovoljenj.
+Za nadaljevanje pritisnite Enter, za preklic zaprite to okno.
+Lokalni podpis je pripravljen
+Aplikacija je podpisana
+{app} nameščena v %1
+Stara dovoljenja so izbrisana. Mac bo znova vprašal.
+Dovoljenja so ohranjena
+Končano. {app} je odprta in bo dovoljenja zahtevala enega za drugim.
+Končano. {app} je posodobljena.
+Aplikacije ni bilo mogoče podpisati.
+Ni dovoljenja za pisanje v %1.
+Odstrani {app}
+Če želite izbrisati tudi shranjene zavihke in nastavitve, vnesite 1 in Enter. Če jih želite obdržati, pritisnite samo Enter.
+Aplikacija premaknjena v Koš
+Shranjeni zavihki in nastavitve so ohranjeni
+Shranjeni zavihki in nastavitve premaknjeni v Koš
+Končano.

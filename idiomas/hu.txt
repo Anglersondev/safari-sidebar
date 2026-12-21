@@ -1,0 +1,309 @@
+Általános
+Oldalsáv
+Megjelenés
+Könnyű memória
+Gyorsbillentyűk
+Engedélyek
+{app} beállításai
+Be
+Ki
+Indítás
+Megnyitás a Mac indításakor
+A(z) {app} készen áll a böngésző mellett.
+A böngésző megnyitott lapjainak megjelenítése
+Tükrözi a lapokat a sávban. Az itt bezárt lap a böngészőben is bezárul ({app}).
+
+Az Ön adatai
+Nincs telemetria. Minden ezen a Macen marad.
+Mentett lapok és beállítások
+Megjelenítés a Finderben
+Könyvtár
+Importálás…
+Exportálás…
+Nyelv
+Automatikus (a Mac nyelve)
+
+A sáv megjelenése
+Mód
+Mindig nyitva
+Rámutatásra nyílik
+Rögzítve összecsukva
+Rögzítve összecsukva egérrel nem nyílik: csak az alsó gombbal vagy ezzel: %1.
+Mikor jelenjen meg
+Amikor a mutató eléri a szélt
+Csak billentyűparanccsal
+Mindig látható
+Elhelyezés
+A böngészőhöz rögzítve
+A képernyő szélén
+Oldal
+Bal
+Jobb
+A nyitott sáv mérete
+Szélesség
+
+Böngésző
+A Safari függőleges lapjainak eltakarása
+A Kisegítő lehetőségek révén követi a Safari lapjainak szélességét.
+Kisegítő lehetőségek nélkül állítsa be kézzel a szélességet.
+A Safari lapjainak szélessége
+Helykészítés az ablak eltolásával
+A böngészőablak félrehúzódik, így semmi sem marad alatta.
+Megjelenítés teljes képernyőn
+Ki: minden teljes képernyőnél elrejtőzik. Be: csak videónál rejtőzik el.
+
+Háttér
+Anyag
+Az üveg átengedi a hátteret. Az egyszínű egyenletes szín.
+Üveg
+Egyszínű
+Háttérszín
+Válasszon kész vagy tetszőleges színt.
+Egyéni
+Szín erőssége
+A tér színe
+Kiemelés
+Színek
+Alapértelmezett színek
+Visszaállítás
+
+Rendszer
+Grafit
+Éjkék
+Kávé
+Erdő
+Homok
+Köd
+Kék
+Lila
+Rózsaszín
+Korall
+Borostyán
+Zöld
+Víz
+
+Memóriatakarékosság
+Takarékosság minden webhelyen, felfüggesztés nélkül
+Törli, amit a háttérben lévő lapok nem használnak.
+Takarékosság mértéke
+Alacsony
+Közepes
+Magas
+45 mp után törli a médiát.
+10 mp után a reszponzív képeket és a némított videókat is.
+5 mp után; megszakíthat válaszokat, kapcsolatokat és mentéseket.
+Lapok felfüggesztése
+Felfüggesztés a háttérben ennyi idő után
+Bezárja a lapot a böngészőben, és a sávban tartja, hogy ugyanott nyíljon meg újra.
+Felfüggesztés ennyi idő után
+Soha
+Lejátszott média védelme
+Nem függeszt fel, amíg hang vagy videó szól.
+Űrlapok védelme
+Nem függeszt fel szerkesztett űrlapnál vagy használt mezőnél.
+Webhelyenkénti beállítások: %1.
+
+Soha ne nyúljon hozzá (kivételek)
+Soha nem törli vagy függeszti fel őket. Zenéhez, videóhoz és hívásokhoz jó.
+Mindig magas takarékosság (nehéz webhelyek)
+A háttérben a legerősebb takarékosságot kapják.
+Webhely hozzáadása, pl. netflix.com
+Hozzáadás
+A most megnyitott webhely hozzáadása: %1
+%1 eltávolítása
+Ismeretlen webhely. Írja így: netflix.com
+Már szerepel a listán.
+
+Billentyűparancsok
+Sáv megjelenítése vagy összecsukása
+Parancspanel
+Aktuális lap mentése
+Aktuális link másolása
+Összes lap mentése
+Könnyű memória panel
+Lap felfüggesztése most
+Rögzített elem megnyitása (aktív sáv)
+
+Engedélyezve: %1 / 3. Minden ezen a Macen marad.
+%1 vezérlése
+Tükrözi, váltja, bezárja és menti a lapokat.
+Engedélyezve
+Engedélyezés
+Beállítások megnyitása
+Itt: {automacao}, kapcsolja be a(z) %1 elemet a(z) {app} alatt.
+Az engedélyezéshez nyissa meg: %1.
+Megméri a Safari lapjait, hogy a keskeny sáv pontosan illeszkedjen.
+Ha a(z) {app} már be van kapcsolva ott, kapcsolja ki, majd újra be.
+Hogy a Könnyű memória az oldalakon belül is takarékoskodhasson.
+Tesztelés
+A Safari beállításaiban, itt: {avancado}, jelölje be: „{recursos}”.
+Ezután itt: {desenvolvedor}, jelölje be: „{eventos}”.
+Nyisson meg egy webhelyet, és kattintson a Tesztelés gombra.
+A Nézet › Fejlesztő menüben jelölje be: „{eventos}”.
+Még ki van kapcsolva: %1.
+Nyisson meg egy webhelyet (%1), és tesztelje újra.
+Előbb engedélyezze a vezérlést: %1.
+Az összes hiányzó kérése
+
+A(z) {app} a böngésző mellett jelenik meg. Megjelenítés és elrejtés: %1.
+Oldalsáv megjelenítése
+Biztonsági mentés importálása…
+Könyvtár exportálása…
+Beállítások…
+Engedélyek…
+Kilépés
+Válasszon .ssb mentést vagy a(z) {app} által exportált JSON-fájlt
+Importált linkek: %1
+A fájl nem ismerhető fel
+Könyvtár exportálva
+Az exportálás nem sikerült
+Az automatikus indítás nem módosítható
+
+Mentve ide: %1
+Áthelyezve ide: %1
+Link másolva
+Lap felfüggesztve · memória felszabadítva
+Felfüggesztett lapok: %1
+Új mappába mentett lapok: %1
+Lapok: %1
+%1. tér
+Nincs felfüggeszthető megnyitott mentett lap
+Nem találhatók lapok
+Nincs aktív lap
+Nincs megnyitott böngésző
+Az oldal mentéséhez nyisson meg egy böngészőt
+A lap nem olvasható: %1
+
+Keressen a mentettek és lapok közt, vagy írjon be címet
+Keresés vagy cím beírása
+%1 megnyitása
+„%1” keresése a weben
+megnyitás
+navigálás
+bezárás
+Rögzítve
+Mentve
+Művelet
+Teljes sáv megnyitása
+Sáv elrejtése (%1)
+Vissza
+Előre
+Újratöltés
+Letöltések megnyitása
+Link másolása
+
+Új tér
+Új mappa
+Új almappa
+Új lap
+Átnevezés
+Szín
+Más szín…
+Ikon
+Tér törlése
+Mappa törlése (a linkek a kukába kerülnek)
+Összes link megnyitása
+Nincs mappa
+Áthelyezés ide
+Fel
+Le
+Megnyitás
+Hozzáadás a kedvencekhez
+Eltávolítás a kedvencekből
+Mentés a térbe
+Mentés és felfüggesztés
+Mentve és felfüggesztve
+Lap bezárása
+Újranyitás
+Elvetés
+Felfüggesztve
+
+Kuka
+Kuka bezárása
+Áthelyezés a kukába
+Ürítés
+A törölt elemek 30 napig maradnak itt.
+Üres tér
+Húzzon ide egy linket, vagy nyomja meg ezt: %1, ha egy oldal nyitva van.
+Itt láthatja a megnyitott lapokat
+A macOS böngészőnként egyszer kér engedélyt.
+Bekapcsolás
+Személyes
+Importált
+További színbeállítások…
+Megnyitott mentett lapok felfüggesztése
+Az aktuális lap beállításai
+Könnyű memória beállításai…
+
+Ez a webhely kivétel: soha nem törli vagy függeszti fel.
+Eltávolítás a kivételek közül
+Ez az oldal
+Soha ne függessze fel
+Soha ne függessze fel ezt a webhelyet
+Az automatika szünetel ezen a webhelyen
+Az automatika bekapcsolva ezen a webhelyen
+Automatikus ezen a webhelyen
+Csak takarékosság, felfüggesztés nélkül
+Takarékosság felfüggesztés nélkül
+Kikapcsolva: Beállítások › Könnyű memória.
+Felfüggeszti %1 után a háttérben
+Újratölti %1 után a háttérben
+Felfüggesztés vagy újratöltés ennyi idő után
+Alapértelmezett
+Kikapcsolva
+Egyéni…
+Alkalmazás
+Válasszon 10 másodperc és 35 791 perc között. A letiltáshoz válassza a Kikapcsolva lehetőséget.
+Ha eljön az idő
+Felfüggesztés
+Érvényes
+Erre a webhelyre
+Csak erre a lapra
+Felfüggesztés most
+Újratöltés most
+Memória felszabadítása most
+Elemek visszaállítása
+Bezárva · kattintásra megnyílik a sávban
+Könnyű memória ehhez a laphoz
+Nyisson meg egy oldalt a böngészőben a takarékosság beállításához.
+
+A média törléséhez és az űrlapok védelméhez kapcsolja be a böngésző beállításaiban: „{eventos}”.
+Csak erre a lapra alkalmazva.
+Beállítás alkalmazva erre a webhelyre.
+Elhalasztva: „{eventos}” nélkül nem ellenőrizhető a média és az űrlap.
+Elhalasztva: %1.
+használatban lévő mező vagy keret
+lehetséges nem mentett módosítás
+lejátszott média
+Felfüggesztve: %1.
+Újratöltve: %1.
+Észlelve: %1.
+Elveszhetnek módosítások, vagy megszakadhat a lejátszás. Folytatja?
+Folytatás
+Mégsem
+Elemek visszaállítva.
+Az Elemek visszaállítása paranccsal hozhatja vissza őket.
+Képek: %1 · videók: %2 · külső keretek: %3
+A hálózat korlátozása ezen a webhelyen részleges vagy nem érhető el.
+
+A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
+{app} telepítő
+A(z) {app} futtatásához macOS 14 vagy újabb szükséges.
+{app} %1 telepítése ide: %2.
+Egy helyi, csak ehhez a Machez tartozó aláírás is készül, hogy frissítéskor ne vesszenek el az engedélyek.
+A folytatáshoz nyomja meg az Entert, a megszakításhoz zárja be ezt az ablakot.
+Helyi aláírás kész
+Alkalmazás aláírva
+{app} telepítve ide: %1
+A régi engedélyek törölve. A Mac újra kérni fogja őket.
+Engedélyek megtartva
+Kész. A(z) {app} megnyílt, és egyenként kéri az engedélyeket.
+Kész. {app} frissítve.
+Az alkalmazás aláírása nem sikerült.
+Nincs írási engedély ehhez: %1.
+{app} eltávolítása
+A mentett lapok és beállítások törléséhez írja be: 1, majd Enter. A megtartásukhoz csak Entert nyomjon.
+Alkalmazás áthelyezve a Kukába
+Mentett lapok és beállítások megtartva
+Mentett lapok és beállítások áthelyezve a Kukába
+Kész.

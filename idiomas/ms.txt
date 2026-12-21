@@ -1,0 +1,309 @@
+Umum
+Bar sisi
+Penampilan
+Memori Ringan
+Pintasan
+Keizinan
+Seting {app}
+Aktif
+Tidak aktif
+Permulaan
+Buka apabila Mac dihidupkan
+{app} sedia di sebelah pelayar.
+Tunjukkan tab pelayar yang terbuka
+Mencerminkan tab dalam bar. Menutup dalam {app} juga menutup dalam pelayar.
+
+Data anda
+Tiada telemetri. Semuanya kekal pada Mac ini.
+Tab disimpan dan seting
+Tunjukkan dalam Finder
+Pustaka
+Import…
+Eksport…
+Bahasa
+Automatik (bahasa Mac)
+
+Rupa bar
+Mod
+Sentiasa terbuka
+Terbuka apabila dituding
+Kekal dikuncupkan
+Kekal dikuncupkan tidak terbuka dengan tetikus: hanya dengan butang bawah atau %1.
+Bila ditunjukkan
+Apabila penuding menyentuh tepi
+Hanya dengan pintasan
+Sentiasa kelihatan
+Kedudukan
+Melekat pada pelayar
+Di tepi skrin
+Sisi
+Kiri
+Kanan
+Saiz bar terbuka
+Lebar
+
+Pelayar
+Tutup tab menegak Safari
+Mengikut lebar tab Safari melalui Kebolehcapaian.
+Tanpa Kebolehcapaian, laraskan lebar secara manual.
+Lebar tab Safari
+Beri ruang dengan menganjakkan tetingkap
+Tetingkap pelayar beranjak supaya tiada apa-apa tertutup.
+Tunjukkan dalam skrin penuh
+Tidak aktif: tersembunyi dalam semua skrin penuh. Aktif: tersembunyi untuk video sahaja.
+
+Latar belakang
+Bahan
+Kaca menampakkan apa yang di belakang. Pejal ialah warna rata.
+Kaca
+Pejal
+Warna latar belakang
+Pilih warna sedia ada atau sebarang warna.
+Tersuai
+Keamatan warna
+Warna ruang
+Aksen
+Warna
+Warna lalai
+Pulihkan
+
+Sistem
+Grafit
+Biru malam
+Kopi
+Hutan
+Pasir
+Kabus
+Biru
+Ungu muda
+Merah jambu
+Karang
+Ambar
+Hijau
+Air
+
+Penjimatan memori
+Jimat pada semua laman, tanpa menggantung
+Mengosongkan apa yang tidak digunakan oleh tab latar belakang.
+Tahap penjimatan
+Rendah
+Sederhana
+Tinggi
+Mengosongkan media selepas 45 s.
+Selepas 10 s, termasuk imej responsif dan video disenyapkan.
+Selepas 5 s, boleh mengganggu balasan, sambungan dan simpanan.
+Gantung tab
+Gantung di latar belakang selepas
+Menutup tab dalam pelayar dan menyimpannya dalam bar untuk dibuka semula pada kedudukan yang sama.
+Gantung selepas
+Jangan sekali-kali
+Lindungi media yang dimainkan
+Tidak menggantung semasa audio atau video dimainkan.
+Lindungi borang
+Tidak menggantung jika borang diedit atau medan sedang digunakan.
+Seting setiap laman: %1.
+
+Jangan sentuh (pengecualian)
+Tidak pernah dikosongkan atau digantung. Sesuai untuk muzik, video dan panggilan.
+Sentiasa jimat Tinggi (laman berat)
+Mendapat penjimatan terkuat di latar belakang.
+Tambah laman, cth. netflix.com
+Tambah
+Tambah laman yang terbuka sekarang: %1
+Keluarkan %1
+Laman tidak dikenali. Tulis begini: netflix.com
+Sudah ada dalam senarai.
+
+Pintasan papan kekunci
+Tunjukkan atau kuncupkan bar
+Panel perintah
+Simpan tab semasa
+Salin pautan semasa
+Simpan semua tab
+Panel Memori Ringan
+Gantung tab sekarang
+Buka item dipin (bar aktif)
+
+Dibenarkan: %1 daripada 3. Semuanya kekal pada Mac ini.
+Kawal %1
+Mencerminkan, menukar, menutup dan menyimpan tab.
+Dibenarkan
+Benarkan
+Buka Seting
+Dalam {automacao}, aktifkan %1 di bawah {app}.
+Buka %1 untuk membenarkannya.
+Mengukur tab Safari supaya bar nipis padan dengan tepat.
+Jika {app} sudah aktif di sana, nyahaktifkan dan aktifkan semula.
+Supaya Memori Ringan dapat menjimat di dalam halaman.
+Uji
+Dalam seting Safari, di {avancado}, tandai “{recursos}”.
+Kemudian, di {desenvolvedor}, tandai “{eventos}”.
+Buka laman dan klik Uji.
+Dalam menu Paparan › Pembangun, tandai “{eventos}”.
+Masih tidak aktif dalam %1.
+Buka laman dalam %1 dan uji semula.
+Benarkan kawalan %1 dahulu.
+Minta semua yang belum ada
+
+{app} muncul di sebelah pelayar. %1 menunjukkan dan menyembunyikannya.
+Tunjukkan bar sisi
+Import sandaran…
+Eksport pustaka…
+Seting…
+Keizinan…
+Keluar
+Pilih sandaran .ssb atau JSON yang dieksport oleh {app}
+Pautan diimport: %1
+Fail tidak dikenali
+Pustaka dieksport
+Gagal mengeksport
+Permulaan automatik tidak dapat diubah
+
+Disimpan ke %1
+Dialihkan ke %1
+Pautan disalin
+Tab digantung · memori dibebaskan
+Tab digantung: %1
+Tab disimpan dalam folder baharu: %1
+Tab dari %1
+Ruang %1
+Tiada tab disimpan yang terbuka untuk digantung
+Tiada tab ditemui
+Tiada tab aktif
+Tiada pelayar terbuka
+Buka pelayar untuk menyimpan halaman
+Tidak dapat membaca tab %1
+
+Cari simpanan dan tab, atau taip alamat
+Cari atau taip alamat
+Buka %1
+Cari “%1” di web
+buka
+navigasi
+tutup
+Dipin
+Disimpan
+Tindakan
+Buka bar penuh
+Sembunyikan bar (%1)
+Undur
+Maju
+Muat Semula
+Buka Muat Turun
+Salin pautan
+
+Ruang baharu
+Folder baharu
+Subfolder baharu
+Tab baharu
+Namakan semula
+Warna
+Warna lain…
+Ikon
+Padam ruang
+Padam folder (pautan masuk ke sampah)
+Buka semua pautan
+Tiada folder
+Alih ke
+Alih ke atas
+Alih ke bawah
+Buka
+Tambah ke kegemaran
+Keluarkan daripada kegemaran
+Simpan ke ruang
+Simpan dan gantung
+Disimpan dan digantung
+Tutup tab
+Buka semula
+Buang
+Digantung
+
+Sampah
+Tutup sampah
+Alih ke sampah
+Kosongkan
+Item yang dipadam kekal di sini selama 30 hari.
+Ruang kosong
+Seret pautan ke sini atau tekan %1 semasa halaman terbuka.
+Lihat tab terbuka di sini
+macOS meminta keizinan sekali untuk setiap pelayar.
+Aktifkan
+Peribadi
+Diimport
+Lagi pilihan warna…
+Gantung tab disimpan yang terbuka
+Pilihan tab semasa
+Seting Memori Ringan…
+
+Laman ini ialah pengecualian: tidak dikosongkan atau digantung.
+Keluarkan daripada pengecualian
+Halaman ini
+Jangan gantung
+Jangan gantung laman ini
+Automatik dijeda pada laman ini
+Automatik diaktifkan pada laman ini
+Automatik pada laman ini
+Jimat sahaja, tanpa menggantung
+Jimat tanpa menggantung
+Tidak aktif dalam Seting › Memori Ringan.
+Digantung selepas %1 di latar belakang
+Dimuat semula selepas %1 di latar belakang
+Gantung atau muat semula selepas
+Lalai
+Tidak aktif
+Tersuai…
+Gunakan
+Pilih antara 10 saat dan 35,791 minit. Untuk menyahaktifkan, guna Tidak aktif.
+Apabila tiba masanya
+Gantung
+Berkenaan
+Laman ini
+Tab ini sahaja
+Gantung sekarang
+Muat semula sekarang
+Bebaskan memori sekarang
+Pulihkan item
+Ditutup · terbuka dengan klik dalam bar
+Memori Ringan untuk tab ini
+Buka halaman dalam pelayar untuk melaraskan penjimatannya.
+
+Untuk mengosongkan media dan melindungi borang, aktifkan “{eventos}” dalam seting pelayar.
+Digunakan pada tab ini sahaja.
+Keutamaan digunakan pada laman ini.
+Ditangguhkan: tanpa “{eventos}”, media dan borang tidak dapat disemak.
+Ditangguhkan: %1.
+medan atau bingkai sedang digunakan
+kemungkinan perubahan belum disimpan
+media sedang dimainkan
+Digantung pada %1.
+Dimuat semula pada %1.
+Dikesan: %1.
+Anda mungkin kehilangan perubahan atau mengganggu main balik. Teruskan?
+Teruskan
+Batal
+Item dipulihkan.
+Gunakan Pulihkan item untuk mengembalikannya.
+Imej: %1 · video: %2 · bingkai luaran: %3
+Pengehadan rangkaian hanya sebahagian atau tidak tersedia pada laman ini.
+
+{app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
+Pemasang {app}
+{app} memerlukan macOS 14 atau lebih baharu.
+{app} %1 akan dipasang dalam %2.
+Tandatangan setempat khusus untuk Mac ini juga dicipta supaya keizinan tidak dilupakan pada setiap kemas kini.
+Tekan Enter untuk meneruskan, atau tutup tetingkap ini untuk membatalkan.
+Tandatangan setempat sedia
+App ditandatangani
+{app} dipasang dalam %1
+Keizinan lama dipadam. Mac akan bertanya semula.
+Keizinan dikekalkan
+Selesai. {app} telah dibuka dan akan meminta keizinan satu demi satu.
+Selesai. {app} dikemas kini.
+App tidak dapat ditandatangani.
+Tiada keizinan menulis ke %1.
+Nyahpasang {app}
+Untuk memadam juga tab disimpan dan seting, taip 1 dan Enter. Untuk mengekalkannya, tekan Enter sahaja.
+App dialihkan ke Sampah
+Tab disimpan dan seting dikekalkan
+Tab disimpan dan seting dialihkan ke Sampah
+Selesai.

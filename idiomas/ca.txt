@@ -1,0 +1,309 @@
+General
+Barra lateral
+Aparença
+Memòria Lleugera
+Dreceres
+Permisos
+Configuració de {app}
+Activat
+Desactivat
+Inici
+Obrir en engegar el Mac
+{app} queda a punt al costat del navegador.
+Mostrar les pestanyes obertes del navegador
+Reflecteix les pestanyes a la barra. Tancar a {app} tanca al navegador.
+
+Les teves dades
+Sense telemetria. Tot es queda en aquest Mac.
+Pestanyes desades i configuració
+Mostrar al Finder
+Biblioteca
+Importar…
+Exportar…
+Idioma
+Automàtic (idioma del Mac)
+
+Com es veu la barra
+Mode
+Sempre oberta
+S’obre en passar-hi el ratolí
+Fixa i replegada
+Fixa i replegada no s’obre amb el ratolí: només amb el botó de baix o %1.
+Quan s’ha de mostrar
+Quan el ratolí toca la vora
+Només amb la drecera
+Sempre visible
+Posició
+Enganxada al navegador
+A la vora de la pantalla
+Costat
+Esquerra
+Dreta
+Mida de la barra oberta
+Amplada
+
+Navegador
+Tapar les pestanyes verticals del Safari
+Segueix l’amplada de les pestanyes del Safari mitjançant Accessibilitat.
+Sense Accessibilitat, ajusta l’amplada a mà.
+Amplada de les pestanyes del Safari
+Fer espai desplaçant la finestra
+La finestra del navegador s’aparta i no queda res a sota.
+Mostrar a pantalla completa
+Desactivat: s’amaga a qualsevol pantalla completa. Activat: només amb vídeo.
+
+Fons
+Material
+El vidre deixa veure el que hi ha darrere. Sòlid és un color llis.
+Vidre
+Sòlid
+Color de fons
+Tria’n un de predefinit o qualsevol color.
+Personalitzat
+Intensitat del color
+Color de l’espai
+Accent
+Colors
+Colors per defecte
+Restaurar
+
+Del sistema
+Grafit
+Blau nit
+Cafè
+Bosc
+Sorra
+Boira
+Blau
+Lila
+Rosa
+Corall
+Ambre
+Verd
+Aigua
+
+Estalvi de memòria
+Estalviar a tots els llocs, sense suspendre
+Neteja el que les pestanyes en segon pla no fan servir.
+Intensitat de l’estalvi
+Baix
+Mitjà
+Alt
+Neteja els continguts multimèdia al cap de 45 s.
+Al cap de 10 s, inclou imatges adaptables i vídeos sense so.
+Al cap de 5 s, pot interrompre respostes, connexions i desats.
+Suspendre pestanyes
+Suspendre en segon pla al cap de
+Tanca la pestanya al navegador i la deixa a la barra per reobrir-la a la mateixa posició.
+Suspendre al cap de
+Mai
+Protegir la reproducció multimèdia
+No suspèn mentre sona àudio o vídeo.
+Protegir els formularis
+No suspèn amb un formulari editat o un camp en ús.
+Configuració per lloc: %1.
+
+No tocar mai (excepcions)
+Mai no es netegen ni se suspenen. Ideal per a música, vídeo i trucades.
+Estalvi Alt sempre (llocs pesants)
+Reben l’estalvi més fort quan són en segon pla.
+Afegir un lloc, p. ex.: netflix.com
+Afegir
+Afegir el lloc obert ara: %1
+Eliminar %1
+No reconec aquest lloc. Escriu-lo així: netflix.com
+Ja és a la llista.
+
+Dreceres de teclat
+Mostrar o replegar la barra
+Tauler d’ordres
+Desar la pestanya actual
+Copiar l’enllaç actual
+Desar totes les pestanyes
+Tauler Memòria Lleugera
+Suspendre la pestanya ara
+Obrir un element fixat (barra activa)
+
+Permesos: %1 de 3. Tot es queda en aquest Mac.
+Controlar %1
+Reflecteix, canvia, tanca i desa les pestanyes.
+Permès
+Permetre
+Obrir Configuració
+A {automacao}, activa %1 dins de {app}.
+Obre %1 per permetre-ho.
+Mesura les pestanyes del Safari perquè la barra fina hi encaixi exactament.
+Si {app} ja hi surt activada, desactiva-la i torna-la a activar.
+Perquè Memòria Lleugera estalviï dins de les pàgines.
+Provar
+A la configuració del Safari, a {avancado}, marca “{recursos}”.
+Després, a {desenvolvedor}, marca “{eventos}”.
+Obre un lloc i fes clic a Provar.
+Al menú Visualització › Desenvolupador, marca “{eventos}”.
+Encara està desactivat a %1.
+Obre un lloc a %1 i torna-ho a provar.
+Permet primer el control de %1.
+Demanar tots els que falten
+
+{app} apareix al costat del navegador. %1 la mostra i l’amaga.
+Mostrar la barra lateral
+Importar una còpia de seguretat…
+Exportar la biblioteca…
+Configuració…
+Permisos…
+Sortir
+Tria una còpia .ssb o un JSON exportat per {app}
+Enllaços importats: %1
+Arxiu no reconegut
+Biblioteca exportada
+No s’ha pogut exportar
+No s’ha pogut canviar l’inici automàtic
+
+Desat a %1
+Mogut a %1
+Enllaç copiat
+Pestanya suspesa · memòria alliberada
+Pestanyes suspeses: %1
+Pestanyes desades en una carpeta nova: %1
+Pestanyes del %1
+Espai %1
+No hi ha pestanyes desades obertes per suspendre
+No s’ha trobat cap pestanya
+Cap pestanya activa
+Cap navegador obert
+Obre un navegador per desar la pàgina
+No s’ha pogut llegir la pestanya de %1
+
+Cerca desats i pestanyes, o escriu una adreça
+Cerca o escriu una adreça
+Obrir %1
+Cercar “%1” al web
+obrir
+navegar
+tancar
+Fixat
+Desat
+Acció
+Obrir la barra sencera
+Amagar la barra (%1)
+Enrere
+Endavant
+Recarregar
+Obrir Descàrregues
+Copiar l’enllaç
+
+Espai nou
+Carpeta nova
+Subcarpeta nova
+Pestanya nova
+Canviar el nom
+Color
+Un altre color…
+Icona
+Eliminar l’espai
+Eliminar la carpeta (els enllaços van a la paperera)
+Obrir tots els enllaços
+Sense carpeta
+Moure a
+Pujar
+Baixar
+Obrir
+Afegir als favorits
+Treure dels favorits
+Desar a l’espai
+Desar i suspendre
+Desada i suspesa
+Tancar la pestanya
+Reobrir
+Descartar
+Suspesa
+
+Paperera
+Tancar la paperera
+Moure a la paperera
+Buidar
+Els elements eliminats es queden aquí 30 dies.
+Espai buit
+Arrossega un enllaç aquí o prem %1 amb una pàgina oberta.
+Aquí veuràs les pestanyes obertes
+macOS demana permís un cop per navegador.
+Activar
+Personal
+Importat
+Més opcions de color…
+Suspendre les pestanyes desades obertes
+Opcions de la pestanya actual
+Configuració de Memòria Lleugera…
+
+Aquest lloc és una excepció: no es neteja ni se suspèn.
+Treure de les excepcions
+Aquesta pàgina
+No suspendre mai
+No suspendre mai aquest lloc
+Automàtic en pausa en aquest lloc
+Automàtic activat en aquest lloc
+Automàtic en aquest lloc
+Només estalvi, sense suspendre
+Estalvi sense suspendre
+Desactivat a Configuració › Memòria Lleugera.
+Suspèn al cap de %1 en segon pla
+Recarrega al cap de %1 en segon pla
+Suspendre o recarregar al cap de
+Per defecte
+Desactivat
+Personalitzat…
+Aplicar
+Tria entre 10 segons i 35.791 minuts. Per desactivar, fes servir Desactivat.
+Quan arribi el moment
+Suspendre
+S’aplica a
+Aquest lloc
+Només la pestanya
+Suspendre ara
+Recarregar ara
+Alliberar memòria ara
+Restaurar els elements
+Tancada · s’obre amb un clic a la barra
+Memòria Lleugera d’aquesta pestanya
+Obre una pàgina al navegador per ajustar-ne l’estalvi.
+
+Per netejar multimèdia i protegir formularis, activa “{eventos}” a la configuració del navegador.
+Aplicat només a aquesta pestanya.
+Preferència aplicada a aquest lloc.
+Ajornat: sense “{eventos}” no puc comprovar multimèdia ni formularis.
+Ajornat: %1.
+camp o marc en ús
+possible edició sense desar
+multimèdia en reproducció
+Suspesa a les %1.
+Recarregada a les %1.
+Detectat: %1.
+Pots perdre canvis o interrompre la reproducció. Vols continuar?
+Continuar
+Cancel·lar
+Elements restaurats.
+Fes servir Restaurar els elements per recuperar-los.
+Imatges: %1 · vídeos: %2 · marcs externs: %3
+La limitació de xarxa és parcial o no està disponible en aquest lloc.
+
+{app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
+Instal·lador de {app}
+{app} necessita el macOS 14 o posterior.
+S’instal·larà {app} %1 a %2.
+També es crea una signatura local, només d’aquest Mac, perquè no oblidi els permisos a cada actualització.
+Prem Retorn per continuar o tanca aquesta finestra per cancel·lar.
+Signatura local a punt
+App signada
+{app} instal·lada a %1
+S’han esborrat els permisos antics. El Mac els tornarà a demanar.
+Permisos conservats
+Fet. {app} s’ha obert i demanarà els permisos, d’un en un.
+Fet. {app} actualitzada.
+No s’ha pogut signar l’app.
+Sense permís per escriure a %1.
+Desinstal·lar {app}
+Per eliminar també les pestanyes desades i la configuració, escriu 1 i Retorn. Per conservar-les, prem només Retorn.
+App moguda a la Paperera
+Pestanyes desades i configuració conservades
+Pestanyes desades i configuració mogudes a la Paperera
+Fet.

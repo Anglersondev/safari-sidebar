@@ -1,0 +1,309 @@
+Umum
+Bar samping
+Tampilan
+Memori Ringan
+Pintasan
+Izin
+Pengaturan {app}
+Aktif
+Nonaktif
+Memulai
+Buka saat Mac dinyalakan
+{app} langsung siap di samping browser.
+Tampilkan tab browser yang terbuka
+Mencerminkan tab di bar. Menutup di {app} juga menutup di browser.
+
+Data Anda
+Tanpa telemetri. Semua tetap di Mac ini.
+Tab tersimpan dan pengaturan
+Tampilkan di Finder
+Perpustakaan
+Impor…
+Ekspor…
+Bahasa
+Otomatis (bahasa Mac)
+
+Tampilan bar
+Mode
+Selalu terbuka
+Terbuka saat disorot
+Tetap diciutkan
+Tetap diciutkan tidak terbuka dengan mouse: hanya dengan tombol bawah atau %1.
+Kapan ditampilkan
+Saat penunjuk menyentuh tepi
+Hanya dengan pintasan
+Selalu terlihat
+Posisi
+Menempel di browser
+Di tepi layar
+Sisi
+Kiri
+Kanan
+Ukuran bar terbuka
+Lebar
+
+Browser
+Tutupi tab vertikal Safari
+Mengikuti lebar tab Safari melalui Aksesibilitas.
+Tanpa Aksesibilitas, atur lebarnya secara manual.
+Lebar tab Safari
+Beri ruang dengan menggeser jendela
+Jendela browser bergeser sehingga tidak ada yang tertutup.
+Tampilkan di layar penuh
+Nonaktif: tersembunyi di semua layar penuh. Aktif: tersembunyi hanya untuk video.
+
+Latar belakang
+Bahan
+Kaca menampakkan yang di belakang. Solid adalah warna rata.
+Kaca
+Solid
+Warna latar belakang
+Pilih warna siap pakai atau warna apa pun.
+Khusus
+Intensitas warna
+Warna ruang
+Aksen
+Warna
+Warna default
+Pulihkan
+
+Sistem
+Grafit
+Biru malam
+Kopi
+Hutan
+Pasir
+Kabut
+Biru
+Lila
+Merah muda
+Koral
+Amber
+Hijau
+Air
+
+Hemat memori
+Hemat di semua situs, tanpa menangguhkan
+Membersihkan yang tidak dipakai tab di latar belakang.
+Tingkat penghematan
+Rendah
+Sedang
+Tinggi
+Membersihkan media setelah 45 dtk.
+Setelah 10 dtk, termasuk gambar responsif dan video tanpa suara.
+Setelah 5 dtk, dapat mengganggu balasan, koneksi, dan penyimpanan.
+Tangguhkan tab
+Tangguhkan di latar belakang setelah
+Menutup tab di browser dan menyimpannya di bar untuk dibuka lagi di posisi yang sama.
+Tangguhkan setelah
+Jangan pernah
+Lindungi media yang diputar
+Tidak menangguhkan saat audio atau video diputar.
+Lindungi formulir
+Tidak menangguhkan jika formulir diedit atau bidang sedang dipakai.
+Pengaturan per situs: %1.
+
+Jangan pernah sentuh (pengecualian)
+Tidak pernah dibersihkan atau ditangguhkan. Cocok untuk musik, video, dan panggilan.
+Selalu hemat Tinggi (situs berat)
+Mendapat penghematan terkuat saat di latar belakang.
+Tambah situs, mis. netflix.com
+Tambah
+Tambah situs yang sedang terbuka: %1
+Hapus %1
+Situs tidak dikenali. Tulis seperti ini: netflix.com
+Sudah ada di daftar.
+
+Pintasan papan ketik
+Tampilkan atau ciutkan bar
+Panel perintah
+Simpan tab saat ini
+Salin tautan saat ini
+Simpan semua tab
+Panel Memori Ringan
+Tangguhkan tab sekarang
+Buka item yang disematkan (bar aktif)
+
+Diizinkan: %1 dari 3. Semua tetap di Mac ini.
+Kontrol %1
+Mencerminkan, mengganti, menutup, dan menyimpan tab.
+Diizinkan
+Izinkan
+Buka Pengaturan
+Di {automacao}, aktifkan %1 di bawah {app}.
+Buka %1 untuk mengizinkan.
+Mengukur tab Safari agar bar tipis pas.
+Jika {app} sudah aktif di sana, nonaktifkan lalu aktifkan lagi.
+Agar Memori Ringan dapat menghemat di dalam halaman.
+Uji
+Di pengaturan Safari, pada {avancado}, centang “{recursos}”.
+Lalu, pada {desenvolvedor}, centang “{eventos}”.
+Buka sebuah situs dan klik Uji.
+Di menu Lihat › Pengembang, centang “{eventos}”.
+Masih nonaktif di %1.
+Buka situs di %1 dan uji lagi.
+Izinkan kontrol %1 terlebih dahulu.
+Minta semua yang belum ada
+
+{app} muncul di samping browser. %1 menampilkan dan menyembunyikannya.
+Tampilkan bar samping
+Impor cadangan…
+Ekspor perpustakaan…
+Pengaturan…
+Izin…
+Keluar
+Pilih cadangan .ssb atau JSON yang diekspor oleh {app}
+Tautan diimpor: %1
+File tidak dikenali
+Perpustakaan diekspor
+Gagal mengekspor
+Mulai otomatis tidak dapat diubah
+
+Disimpan ke %1
+Dipindahkan ke %1
+Tautan disalin
+Tab ditangguhkan · memori dibebaskan
+Tab ditangguhkan: %1
+Tab disimpan di folder baru: %1
+Tab dari %1
+Ruang %1
+Tidak ada tab tersimpan yang terbuka untuk ditangguhkan
+Tidak ada tab ditemukan
+Tidak ada tab aktif
+Tidak ada browser terbuka
+Buka browser untuk menyimpan halaman
+Tidak dapat membaca tab %1
+
+Cari simpanan dan tab, atau ketik alamat
+Cari atau ketik alamat
+Buka %1
+Cari “%1” di web
+buka
+navigasi
+tutup
+Disematkan
+Disimpan
+Tindakan
+Buka bar penuh
+Sembunyikan bar (%1)
+Mundur
+Maju
+Muat Ulang
+Buka Unduhan
+Salin tautan
+
+Ruang baru
+Folder baru
+Subfolder baru
+Tab baru
+Ganti nama
+Warna
+Warna lain…
+Ikon
+Hapus ruang
+Hapus folder (tautan masuk ke sampah)
+Buka semua tautan
+Tanpa folder
+Pindahkan ke
+Naikkan
+Turunkan
+Buka
+Tambah ke favorit
+Hapus dari favorit
+Simpan ke ruang
+Simpan dan tangguhkan
+Disimpan dan ditangguhkan
+Tutup tab
+Buka lagi
+Buang
+Ditangguhkan
+
+Sampah
+Tutup sampah
+Pindahkan ke sampah
+Kosongkan
+Item yang dihapus tetap di sini selama 30 hari.
+Ruang kosong
+Seret tautan ke sini atau tekan %1 saat halaman terbuka.
+Lihat tab terbuka di sini
+macOS meminta izin sekali untuk setiap browser.
+Aktifkan
+Pribadi
+Diimpor
+Opsi warna lainnya…
+Tangguhkan tab tersimpan yang terbuka
+Opsi tab saat ini
+Pengaturan Memori Ringan…
+
+Situs ini dikecualikan: tidak dibersihkan atau ditangguhkan.
+Hapus dari pengecualian
+Halaman ini
+Jangan pernah tangguhkan
+Jangan pernah tangguhkan situs ini
+Otomatis dijeda di situs ini
+Otomatis diaktifkan di situs ini
+Otomatis di situs ini
+Hanya hemat, tanpa menangguhkan
+Hemat tanpa menangguhkan
+Nonaktif di Pengaturan › Memori Ringan.
+Ditangguhkan setelah %1 di latar belakang
+Dimuat ulang setelah %1 di latar belakang
+Tangguhkan atau muat ulang setelah
+Default
+Nonaktif
+Khusus…
+Terapkan
+Pilih antara 10 detik dan 35.791 menit. Untuk mematikan, gunakan Nonaktif.
+Saat waktunya tiba
+Tangguhkan
+Berlaku untuk
+Situs ini
+Hanya tab ini
+Tangguhkan sekarang
+Muat ulang sekarang
+Bebaskan memori sekarang
+Pulihkan item
+Ditutup · terbuka dengan klik di bar
+Memori Ringan untuk tab ini
+Buka halaman di browser untuk mengatur penghematannya.
+
+Untuk membersihkan media dan melindungi formulir, aktifkan “{eventos}” di pengaturan browser.
+Hanya diterapkan ke tab ini.
+Preferensi diterapkan ke situs ini.
+Ditunda: tanpa “{eventos}”, media dan formulir tidak dapat diperiksa.
+Ditunda: %1.
+bidang atau bingkai sedang dipakai
+kemungkinan perubahan belum disimpan
+media sedang diputar
+Ditangguhkan pukul %1.
+Dimuat ulang pukul %1.
+Terdeteksi: %1.
+Anda dapat kehilangan perubahan atau mengganggu pemutaran. Lanjutkan?
+Lanjutkan
+Batalkan
+Item dipulihkan.
+Gunakan Pulihkan item untuk mengembalikannya.
+Gambar: %1 · video: %2 · bingkai eksternal: %3
+Pembatasan jaringan hanya sebagian atau tidak tersedia di situs ini.
+
+{app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
+Penginstal {app}
+{app} memerlukan macOS 14 atau lebih baru.
+{app} %1 akan diinstal di %2.
+Tanda tangan lokal khusus Mac ini juga dibuat agar izin tidak terlupa setiap pembaruan.
+Tekan Enter untuk melanjutkan, atau tutup jendela ini untuk membatalkan.
+Tanda tangan lokal siap
+App ditandatangani
+{app} diinstal di %1
+Izin lama dihapus. Mac akan meminta lagi.
+Izin dipertahankan
+Selesai. {app} telah dibuka dan akan meminta izin satu per satu.
+Selesai. {app} diperbarui.
+App tidak dapat ditandatangani.
+Tidak ada izin menulis ke %1.
+Hapus Instalan {app}
+Untuk menghapus juga tab tersimpan dan pengaturan, ketik 1 lalu Enter. Untuk menyimpannya, cukup tekan Enter.
+App dipindahkan ke Sampah
+Tab tersimpan dan pengaturan dipertahankan
+Tab tersimpan dan pengaturan dipindahkan ke Sampah
+Selesai.

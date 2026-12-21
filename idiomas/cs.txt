@@ -1,0 +1,309 @@
+Obecné
+Boční panel
+Vzhled
+Lehká paměť
+Zkratky
+Oprávnění
+Nastavení {app}
+Zapnuto
+Vypnuto
+Spuštění
+Otevřít po spuštění Macu
+{app} je připravena vedle prohlížeče.
+Zobrazit otevřené panely prohlížeče
+Zrcadlí panely v liště. Zavřením v {app} se zavřou i v prohlížeči.
+
+Vaše data
+Žádná telemetrie. Vše zůstává na tomto Macu.
+Uložené panely a nastavení
+Zobrazit ve Finderu
+Knihovna
+Importovat…
+Exportovat…
+Jazyk
+Automaticky (jazyk Macu)
+
+Jak lišta vypadá
+Režim
+Vždy otevřená
+Otevře se po najetí myší
+Trvale sbalená
+Trvale sbalená se myší neotevře: jen dolním tlačítkem nebo %1.
+Kdy zobrazit
+Když se ukazatel dotkne okraje
+Jen zkratkou
+Vždy viditelná
+Umístění
+Připojená k prohlížeči
+U okraje obrazovky
+Strana
+Vlevo
+Vpravo
+Velikost otevřené lišty
+Šířka
+
+Prohlížeč
+Zakrýt svislé panely Safari
+Sleduje šířku panelů Safari pomocí Zpřístupnění.
+Bez Zpřístupnění nastavte šířku ručně.
+Šířka panelů Safari
+Udělat místo posunutím okna
+Okno prohlížeče uhne stranou a nic nezůstane pod lištou.
+Zobrazit na celé obrazovce
+Vypnuto: skryje se na každé celé obrazovce. Zapnuto: skryje se jen u videa.
+
+Pozadí
+Materiál
+Sklo propouští, co je za ním. Jednobarevné je plná barva.
+Sklo
+Jednobarevné
+Barva pozadí
+Vyberte hotovou nebo libovolnou barvu.
+Vlastní
+Intenzita barvy
+Barva prostoru
+Zvýraznění
+Barvy
+Výchozí barvy
+Obnovit
+
+Systémová
+Grafitová
+Půlnoční modrá
+Kávová
+Lesní
+Písková
+Mlžná
+Modrá
+Šeříková
+Růžová
+Korálová
+Jantarová
+Zelená
+Vodní
+
+Úspora paměti
+Šetřit na všech webech bez uspávání
+Vyčistí, co panely na pozadí nepoužívají.
+Síla úspory
+Nízká
+Střední
+Vysoká
+Vyčistí média po 45 s.
+Po 10 s i responzivní obrázky a ztlumená videa.
+Po 5 s; může přerušit odpovědi, připojení a ukládání.
+Uspávání panelů
+Uspat na pozadí po
+Zavře panel v prohlížeči a nechá ho v liště, aby šel znovu otevřít na stejném místě.
+Uspat po
+Nikdy
+Chránit přehrávaná média
+Neuspí, dokud hraje zvuk nebo video.
+Chránit formuláře
+Neuspí při upraveném formuláři nebo používaném poli.
+Nastavení pro web: %1.
+
+Nikdy se nedotýkat (výjimky)
+Nikdy se nečistí ani neuspávají. Vhodné pro hudbu, video a hovory.
+Vždy vysoká úspora (náročné weby)
+Na pozadí dostanou nejsilnější úsporu.
+Přidat web, např. netflix.com
+Přidat
+Přidat právě otevřený web: %1
+Odebrat %1
+Web nebyl rozpoznán. Napište ho takto: netflix.com
+Už je v seznamu.
+
+Klávesové zkratky
+Zobrazit nebo sbalit lištu
+Panel příkazů
+Uložit aktuální panel
+Kopírovat aktuální odkaz
+Uložit všechny panely
+Okno Lehká paměť
+Uspat panel hned
+Otevřít připnutou položku (lišta aktivní)
+
+Povoleno: %1 ze 3. Vše zůstává na tomto Macu.
+Ovládat %1
+Zrcadlí, přepíná, zavírá a ukládá panely.
+Povoleno
+Povolit
+Otevřít Nastavení
+V části {automacao} zapněte %1 pod {app}.
+Chcete-li to povolit, otevřete %1.
+Měří panely Safari, aby úzká lišta přesně seděla.
+Pokud je tam {app} už zapnutá, vypněte ji a znovu zapněte.
+Aby Lehká paměť mohla šetřit uvnitř stránek.
+Otestovat
+V nastavení Safari v části {avancado} zaškrtněte „{recursos}“.
+Potom v části {desenvolvedor} zaškrtněte „{eventos}“.
+Otevřete web a klikněte na Otestovat.
+V nabídce Zobrazení › Vývojář zaškrtněte „{eventos}“.
+Stále vypnuto: %1.
+Otevřete web (%1) a otestujte znovu.
+Nejdřív povolte ovládání: %1.
+Požádat o všechna chybějící
+
+{app} se zobrazuje vedle prohlížeče. %1 ji zobrazí a skryje.
+Zobrazit boční panel
+Importovat zálohu…
+Exportovat knihovnu…
+Nastavení…
+Oprávnění…
+Ukončit
+Vyberte zálohu .ssb nebo JSON exportovaný z {app}
+Importované odkazy: %1
+Soubor nebyl rozpoznán
+Knihovna exportována
+Export se nezdařil
+Automatické spouštění se nepodařilo změnit
+
+Uloženo do: %1
+Přesunuto do: %1
+Odkaz zkopírován
+Panel uspán · paměť uvolněna
+Uspané panely: %1
+Panely uložené do nové složky: %1
+Panely z %1
+Prostor %1
+Žádné otevřené uložené panely k uspání
+Žádné panely nenalezeny
+Žádný aktivní panel
+Žádný otevřený prohlížeč
+Chcete-li stránku uložit, otevřete prohlížeč
+Panel se nepodařilo přečíst: %1
+
+Hledejte uložené a panely nebo zadejte adresu
+Hledat nebo zadat adresu
+Otevřít %1
+Hledat „%1“ na webu
+otevřít
+procházet
+zavřít
+Připnuto
+Uloženo
+Akce
+Otevřít celou lištu
+Skrýt lištu (%1)
+Zpět
+Vpřed
+Znovu načíst
+Otevřít Stahování
+Kopírovat odkaz
+
+Nový prostor
+Nová složka
+Nová podsložka
+Nový panel
+Přejmenovat
+Barva
+Jiná barva…
+Ikona
+Smazat prostor
+Smazat složku (odkazy přejdou do koše)
+Otevřít všechny odkazy
+Bez složky
+Přesunout do
+Posunout nahoru
+Posunout dolů
+Otevřít
+Přidat k oblíbeným
+Odebrat z oblíbených
+Uložit do prostoru
+Uložit a uspat
+Uloženo a uspáno
+Zavřít panel
+Znovu otevřít
+Zahodit
+Uspáno
+
+Koš
+Zavřít koš
+Přesunout do koše
+Vyprázdnit
+Smazané položky tu zůstanou 30 dní.
+Prázdný prostor
+Přetáhněte sem odkaz nebo stiskněte %1 při otevřené stránce.
+Tady uvidíte otevřené panely
+macOS žádá o povolení jednou pro každý prohlížeč.
+Zapnout
+Osobní
+Importováno
+Další možnosti barev…
+Uspat otevřené uložené panely
+Volby aktuálního panelu
+Nastavení Lehké paměti…
+
+Tento web je výjimka: nečistí se ani neuspává.
+Odebrat z výjimek
+Tato stránka
+Nikdy neuspávat
+Nikdy neuspávat tento web
+Automatika je na tomto webu pozastavena
+Automatika je na tomto webu zapnuta
+Automaticky na tomto webu
+Jen úspora, bez uspávání
+Úspora bez uspávání
+Vypnuto v Nastavení › Lehká paměť.
+Uspí po %1 na pozadí
+Znovu načte po %1 na pozadí
+Uspat nebo znovu načíst po
+Výchozí
+Vypnuto
+Vlastní…
+Použít
+Zvolte 10 sekund až 35 791 minut. K vypnutí použijte Vypnuto.
+Až přijde čas
+Uspat
+Platí pro
+Tento web
+Jen tento panel
+Uspat hned
+Znovu načíst hned
+Uvolnit paměť hned
+Obnovit položky
+Zavřeno · otevře se kliknutím v liště
+Lehká paměť pro tento panel
+Otevřete v prohlížeči stránku a upravte její úsporu.
+
+Chcete-li čistit média a chránit formuláře, zapněte v nastavení prohlížeče „{eventos}“.
+Použito jen na tento panel.
+Předvolba použita na tento web.
+Odloženo: bez „{eventos}“ nelze zkontrolovat média a formuláře.
+Odloženo: %1.
+používané pole nebo rám
+možná neuložená úprava
+přehrávaná média
+Uspáno v %1.
+Znovu načteno v %1.
+Zjištěno: %1.
+Můžete přijít o změny nebo přerušit přehrávání. Pokračovat?
+Pokračovat
+Zrušit
+Položky obnoveny.
+Zpět je vrátíte volbou Obnovit položky.
+Obrázky: %1 · videa: %2 · externí rámy: %3
+Omezení sítě je na tomto webu částečné nebo nedostupné.
+
+{app} čte otevřené panely prohlížeče, aby je zobrazila, uložila aktuální stránku a přepínala panely. Nic neopouští váš Mac.
+Instalace {app}
+{app} vyžaduje macOS 14 nebo novější.
+{app} %1 se nainstaluje do %2.
+Vytvoří se také místní podpis jen pro tento Mac, aby při aktualizacích nezapomínal oprávnění.
+Pokračujte klávesou Enter, nebo zavřením okna instalaci zrušte.
+Místní podpis připraven
+Aplikace podepsána
+{app} nainstalována do %1
+Stará oprávnění byla smazána. Mac o ně požádá znovu.
+Oprávnění zachována
+Hotovo. {app} je otevřená a postupně požádá o oprávnění.
+Hotovo. {app} byla aktualizována.
+Aplikaci se nepodařilo podepsat.
+Chybí oprávnění k zápisu do %1.
+Odinstalovat {app}
+Chcete-li smazat i uložené panely a nastavení, napište 1 a stiskněte Enter. Pro zachování stiskněte jen Enter.
+Aplikace přesunuta do koše
+Uložené panely a nastavení zachovány
+Uložené panely a nastavení přesunuty do koše
+Hotovo.

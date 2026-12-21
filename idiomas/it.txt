@@ -1,0 +1,309 @@
+Generali
+Barra laterale
+Aspetto
+Memoria Leggera
+Scorciatoie
+Permessi
+Impostazioni di {app}
+Attivo
+Disattivato
+Avvio
+Apri all’avvio del Mac
+{app} è pronta accanto al browser.
+Mostra i pannelli aperti del browser
+Rispecchia i pannelli nella barra. Chiudere in {app} chiude nel browser.
+
+I tuoi dati
+Nessuna telemetria. Tutto resta su questo Mac.
+Pannelli salvati e impostazioni
+Mostra nel Finder
+Libreria
+Importa…
+Esporta…
+Lingua
+Automatica (lingua del Mac)
+
+Come appare la barra
+Modalità
+Sempre aperta
+Si apre al passaggio del mouse
+Fissa ridotta
+Fissa ridotta non si apre con il mouse: solo con il pulsante in basso o %1.
+Quando mostrarla
+Quando il mouse tocca il bordo
+Solo con la scorciatoia
+Sempre visibile
+Posizione
+Attaccata al browser
+Sul bordo dello schermo
+Lato
+Sinistra
+Destra
+Dimensione della barra aperta
+Larghezza
+
+Browser
+Copri i pannelli verticali di Safari
+Segue la larghezza dei pannelli di Safari tramite Accessibilità.
+Senza Accessibilità, regola la larghezza a mano.
+Larghezza dei pannelli di Safari
+Fai spazio spostando la finestra
+La finestra del browser si sposta e nulla resta coperto.
+Mostra a schermo intero
+Disattivato: si nasconde sempre a schermo intero. Attivo: solo con i video.
+
+Sfondo
+Materiale
+Il vetro lascia vedere cosa c’è dietro. Tinta unita è un colore pieno.
+Vetro
+Tinta unita
+Colore di sfondo
+Scegli un colore pronto o uno qualsiasi.
+Personalizzato
+Intensità del colore
+Colore dello spazio
+Accento
+Colori
+Colori predefiniti
+Ripristina
+
+Di sistema
+Grafite
+Blu notte
+Caffè
+Foresta
+Sabbia
+Nebbia
+Blu
+Lilla
+Rosa
+Corallo
+Ambra
+Verde
+Acqua
+
+Risparmio di memoria
+Risparmia su ogni sito, senza sospendere
+Pulisce ciò che i pannelli in background non stanno usando.
+Livello di risparmio
+Basso
+Medio
+Alto
+Pulisce i contenuti multimediali dopo 45 s.
+Dopo 10 s, include immagini adattive e video senza audio.
+Dopo 5 s, può interrompere risposte, connessioni e salvataggi.
+Sospendi pannelli
+Sospendi in background dopo
+Chiude il pannello nel browser e lo tiene nella barra per riaprirlo nello stesso punto.
+Sospendi dopo
+Mai
+Proteggi i contenuti in riproduzione
+Non sospende mentre suona audio o video.
+Proteggi i moduli
+Non sospende con un modulo modificato o un campo in uso.
+Impostazioni per sito: %1.
+
+Non toccare mai (eccezioni)
+Mai puliti né sospesi. Ideale per musica, video e chiamate.
+Risparmio Alto sempre (siti pesanti)
+Ricevono il risparmio più forte quando sono in background.
+Aggiungi sito, es.: netflix.com
+Aggiungi
+Aggiungi il sito aperto ora: %1
+Rimuovi %1
+Sito non riconosciuto. Scrivilo così: netflix.com
+È già nell’elenco.
+
+Scorciatoie da tastiera
+Mostra o riduci la barra
+Pannello comandi
+Salva il pannello attuale
+Copia il link attuale
+Salva tutti i pannelli
+Pannello Memoria Leggera
+Sospendi ora il pannello
+Apri elemento fissato (barra attiva)
+
+Concessi: %1 di 3. Tutto resta su questo Mac.
+Controllare %1
+Rispecchia, cambia, chiude e salva i pannelli.
+Concesso
+Consenti
+Apri Impostazioni
+In {automacao}, attiva %1 sotto {app}.
+Apri %1 per consentire.
+Misura i pannelli di Safari per far combaciare la barra sottile.
+Se {app} risulta già attiva lì, disattivala e riattivala.
+Per far risparmiare memoria dentro le pagine.
+Prova
+Nelle impostazioni di Safari, in {avancado}, seleziona “{recursos}”.
+Poi, in {desenvolvedor}, seleziona “{eventos}”.
+Apri un sito e fai clic su Prova.
+Nel menu Visualizza › Opzioni per sviluppatori, seleziona “{eventos}”.
+Ancora disattivato in %1.
+Apri un sito in %1 e riprova.
+Consenti prima il controllo di %1.
+Chiedi tutti quelli mancanti
+
+{app} appare accanto al browser. %1 la mostra e la nasconde.
+Mostra barra laterale
+Importa backup…
+Esporta libreria…
+Impostazioni…
+Permessi…
+Esci
+Scegli un backup .ssb o un JSON esportato da {app}
+Link importati: %1
+File non riconosciuto
+Libreria esportata
+Esportazione non riuscita
+Impossibile modificare l’avvio automatico
+
+Salvato in %1
+Spostato in %1
+Link copiato
+Pannello sospeso · memoria liberata
+Pannelli sospesi: %1
+Pannelli salvati in una nuova cartella: %1
+Pannelli del %1
+Spazio %1
+Nessun pannello salvato aperto da sospendere
+Nessun pannello trovato
+Nessun pannello attivo
+Nessun browser aperto
+Apri un browser per salvare la pagina
+Impossibile leggere il pannello di %1
+
+Cerca salvati e pannelli, o digita un indirizzo
+Cerca o digita un indirizzo
+Apri %1
+Cerca “%1” sul web
+apri
+naviga
+chiudi
+Fissato
+Salvato
+Azione
+Apri la barra intera
+Nascondi barra (%1)
+Indietro
+Avanti
+Ricarica
+Apri Download
+Copia link
+
+Nuovo spazio
+Nuova cartella
+Nuova sottocartella
+Nuovo pannello
+Rinomina
+Colore
+Altro colore…
+Icona
+Elimina spazio
+Elimina cartella (i link vanno nel cestino)
+Apri tutti i link
+Nessuna cartella
+Sposta in
+Sposta su
+Sposta giù
+Apri
+Aggiungi ai preferiti
+Rimuovi dai preferiti
+Salva nello spazio
+Salva e sospendi
+Salvato e sospeso
+Chiudi pannello
+Riapri
+Scarta
+Sospeso
+
+Cestino
+Chiudi cestino
+Sposta nel cestino
+Svuota
+Gli elementi eliminati restano qui per 30 giorni.
+Spazio vuoto
+Trascina qui un link o premi %1 con una pagina aperta.
+Qui vedi i pannelli aperti
+macOS chiede il permesso una volta per browser.
+Attiva
+Personale
+Importato
+Altre opzioni di colore…
+Sospendi i pannelli salvati aperti
+Opzioni del pannello attuale
+Impostazioni di Memoria Leggera…
+
+Questo sito è un’eccezione: non viene pulito né sospeso.
+Rimuovi dalle eccezioni
+Questa pagina
+Non sospendere mai
+Non sospendere mai questo sito
+Automatico in pausa su questo sito
+Automatico attivato su questo sito
+Automatico su questo sito
+Solo risparmio, senza sospendere
+Risparmio senza sospendere
+Disattivato in Impostazioni › Memoria Leggera.
+Sospende dopo %1 in background
+Ricarica dopo %1 in background
+Sospendi o ricarica dopo
+Predefinito
+Disattivato
+Personalizzato…
+Applica
+Scegli tra 10 secondi e 35.791 minuti. Per disattivare, usa Disattivato.
+Quando arriva il momento
+Sospendi
+Vale per
+Questo sito
+Solo questo pannello
+Sospendi ora
+Ricarica ora
+Libera memoria ora
+Ripristina elementi
+Chiuso · si apre con un clic nella barra
+Memoria Leggera di questo pannello
+Apri una pagina nel browser per regolarne il risparmio.
+
+Per pulire i contenuti multimediali e proteggere i moduli, attiva “{eventos}” nelle impostazioni del browser.
+Applicato solo a questo pannello.
+Preferenza applicata a questo sito.
+Rimandato: senza “{eventos}” non posso controllare contenuti e moduli.
+Rimandato: %1.
+campo o riquadro in uso
+possibile modifica non salvata
+contenuto in riproduzione
+Sospeso alle %1.
+Ricaricato alle %1.
+Rilevato: %1.
+Potresti perdere modifiche o interrompere la riproduzione. Continuare?
+Continua
+Annulla
+Elementi ripristinati.
+Usa Ripristina elementi per recuperarli.
+Immagini: %1 · video: %2 · riquadri esterni: %3
+Limitazione di rete parziale o non disponibile su questo sito.
+
+{app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
+Installazione di {app}
+{app} richiede macOS 14 o successivo.
+Installazione di {app} %1 in %2.
+Viene creata anche una firma locale, solo per questo Mac, così non dimentica i permessi a ogni aggiornamento.
+Premi Invio per continuare o chiudi questa finestra per annullare.
+Firma locale pronta
+App firmata
+{app} installata in %1
+I vecchi permessi sono stati cancellati. Il Mac li chiederà di nuovo.
+Permessi mantenuti
+Fatto. {app} è aperta e chiederà i permessi, uno alla volta.
+Fatto. {app} aggiornata.
+Impossibile firmare l’app.
+Nessun permesso di scrittura in %1.
+Disinstalla {app}
+Per eliminare anche i pannelli salvati e le impostazioni, digita 1 e Invio. Per tenerli, premi solo Invio.
+App spostata nel Cestino
+Pannelli salvati e impostazioni mantenuti
+Pannelli salvati e impostazioni spostati nel Cestino
+Fatto.

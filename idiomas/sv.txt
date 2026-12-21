@@ -1,0 +1,309 @@
+Allmänt
+Sidofält
+Utseende
+Lätt minne
+Kortkommandon
+Behörigheter
+Inställningar för {app}
+På
+Av
+Start
+Öppna när datorn startar
+{app} är redo bredvid webbläsaren.
+Visa öppna flikar i webbläsaren
+Speglar flikarna i fältet. Att stänga i {app} stänger i webbläsaren.
+
+Dina data
+Ingen telemetri. Allt stannar på den här datorn.
+Sparade flikar och inställningar
+Visa i Finder
+Bibliotek
+Importera…
+Exportera…
+Språk
+Automatiskt (datorns språk)
+
+Så ser fältet ut
+Läge
+Alltid öppet
+Öppnas när pekaren är över
+Fast ihopfällt
+Fast ihopfällt öppnas inte med musen: bara med knappen längst ned eller %1.
+När det ska visas
+När pekaren når kanten
+Bara med kortkommando
+Alltid synligt
+Placering
+Fäst vid webbläsaren
+Vid skärmkanten
+Sida
+Vänster
+Höger
+Storlek på öppet fält
+Bredd
+
+Webbläsare
+Täck Safaris vertikala flikar
+Följer bredden på Safaris flikar via Hjälpmedel.
+Utan Hjälpmedel ställer du in bredden själv.
+Bredd på Safaris flikar
+Skapa plats genom att flytta fönstret
+Webbläsarfönstret flyttas åt sidan så att inget hamnar under.
+Visa i helskärm
+Av: döljs i all helskärm. På: döljs bara för video.
+
+Bakgrund
+Material
+Glas visar det som finns bakom. Enfärgad är en jämn färg.
+Glas
+Enfärgad
+Bakgrundsfärg
+Välj en färdig eller valfri färg.
+Anpassad
+Färgintensitet
+Utrymmets färg
+Accent
+Färger
+Standardfärger
+Återställ
+
+System
+Grafit
+Midnattsblå
+Kaffe
+Skog
+Sand
+Dimma
+Blå
+Lila
+Rosa
+Korall
+Bärnsten
+Grön
+Aqua
+
+Minnesbesparing
+Spara på alla webbplatser utan att pausa
+Rensar det som bakgrundsflikar inte använder.
+Besparingsnivå
+Låg
+Medel
+Hög
+Rensar medier efter 45 s.
+Efter 10 s även responsiva bilder och videor utan ljud.
+Efter 5 s, kan avbryta svar, anslutningar och sparande.
+Pausa flikar
+Pausa i bakgrunden efter
+Stänger fliken i webbläsaren och behåller den i fältet så att den kan öppnas på samma ställe.
+Pausa efter
+Aldrig
+Skydda medier som spelas
+Pausar inte medan ljud eller video spelas.
+Skydda formulär
+Pausar inte vid ett ändrat formulär eller ett fält som används.
+Inställningar per webbplats: %1.
+
+Rör aldrig (undantag)
+Rensas eller pausas aldrig. Bra för musik, video och samtal.
+Alltid hög besparing (tunga webbplatser)
+Får den starkaste besparingen i bakgrunden.
+Lägg till webbplats, t.ex. netflix.com
+Lägg till
+Lägg till webbplatsen som är öppen: %1
+Ta bort %1
+Webbplatsen kändes inte igen. Skriv så här: netflix.com
+Finns redan i listan.
+
+Kortkommandon på tangentbordet
+Visa eller fäll ihop fältet
+Kommandopanel
+Spara aktuell flik
+Kopiera aktuell länk
+Spara alla flikar
+Panelen Lätt minne
+Pausa fliken nu
+Öppna fäst objekt (fältet aktivt)
+
+Tillåtna: %1 av 3. Allt stannar på den här datorn.
+Styra %1
+Speglar, byter, stänger och sparar flikar.
+Tillåten
+Tillåt
+Öppna Inställningar
+Slå på %1 under {app} i {automacao}.
+Öppna %1 för att tillåta.
+Mäter Safaris flikar så att det smala fältet passar exakt.
+Om {app} redan är på där, stäng av och slå på igen.
+Så att Lätt minne kan spara inuti sidorna.
+Testa
+I Safaris inställningar, under {avancado}, markera ”{recursos}”.
+Markera sedan ”{eventos}” under {desenvolvedor}.
+Öppna en webbplats och klicka på Testa.
+Markera ”{eventos}” i menyn Innehåll › Utvecklare.
+Fortfarande av i %1.
+Öppna en webbplats i %1 och testa igen.
+Tillåt först styrning av %1.
+Begär alla som saknas
+
+{app} visas bredvid webbläsaren. %1 visar och döljer.
+Visa sidofält
+Importera säkerhetskopia…
+Exportera bibliotek…
+Inställningar…
+Behörigheter…
+Avsluta
+Välj en .ssb-kopia eller en JSON-fil exporterad av {app}
+Importerade länkar: %1
+Filen kändes inte igen
+Biblioteket exporterat
+Exporten misslyckades
+Det gick inte att ändra automatisk start
+
+Sparat i %1
+Flyttat till %1
+Länk kopierad
+Flik pausad · minne frigjort
+Pausade flikar: %1
+Flikar sparade i en ny mapp: %1
+Flikar från %1
+Utrymme %1
+Inga sparade flikar öppna att pausa
+Inga flikar hittades
+Ingen aktiv flik
+Ingen webbläsare öppen
+Öppna en webbläsare för att spara sidan
+Det gick inte att läsa fliken i %1
+
+Sök bland sparat och flikar, eller skriv en adress
+Sök eller skriv en adress
+Öppna %1
+Sök efter ”%1” på webben
+öppna
+navigera
+stäng
+Fäst
+Sparat
+Åtgärd
+Öppna hela fältet
+Dölj fältet (%1)
+Bakåt
+Framåt
+Läs in igen
+Öppna Hämtade filer
+Kopiera länk
+
+Nytt utrymme
+Ny mapp
+Ny undermapp
+Ny flik
+Byt namn
+Färg
+Annan färg…
+Symbol
+Radera utrymme
+Radera mapp (länkarna hamnar i papperskorgen)
+Öppna alla länkar
+Ingen mapp
+Flytta till
+Flytta upp
+Flytta ned
+Öppna
+Lägg till i favoriter
+Ta bort från favoriter
+Spara i utrymmet
+Spara och pausa
+Sparad och pausad
+Stäng flik
+Öppna igen
+Släng
+Pausad
+
+Papperskorg
+Stäng papperskorgen
+Flytta till papperskorgen
+Töm
+Raderade objekt finns kvar här i 30 dagar.
+Tomt utrymme
+Dra en länk hit eller tryck på %1 med en sida öppen.
+Här ser du dina öppna flikar
+macOS ber om tillåtelse en gång per webbläsare.
+Slå på
+Personligt
+Importerat
+Fler färgalternativ…
+Pausa öppna sparade flikar
+Alternativ för aktuell flik
+Inställningar för Lätt minne…
+
+Den här webbplatsen är ett undantag: rensas eller pausas aldrig.
+Ta bort från undantag
+Den här sidan
+Pausa aldrig
+Pausa aldrig den här webbplatsen
+Automatiken är pausad på den här webbplatsen
+Automatiken är på för den här webbplatsen
+Automatiskt på den här webbplatsen
+Bara besparing, ingen paus
+Spara utan att pausa
+Avstängt i Inställningar › Lätt minne.
+Pausar efter %1 i bakgrunden
+Läser in igen efter %1 i bakgrunden
+Pausa eller läs in igen efter
+Standard
+Avstängt
+Anpassad…
+Använd
+Välj mellan 10 sekunder och 35 791 minuter. Använd Avstängt för att inaktivera.
+När det är dags
+Pausa
+Gäller för
+Webbplatsen
+Bara denna flik
+Pausa nu
+Läs in igen nu
+Frigör minne nu
+Återställ objekt
+Stängd · öppnas med ett klick i fältet
+Lätt minne för den här fliken
+Öppna en sida i webbläsaren för att justera besparingen.
+
+Slå på ”{eventos}” i webbläsarens inställningar för att rensa medier och skydda formulär.
+Används bara på den här fliken.
+Inställningen används på den här webbplatsen.
+Uppskjutet: utan ”{eventos}” kan jag inte kontrollera medier och formulär.
+Uppskjutet: %1.
+fält eller ram används
+möjlig osparad ändring
+medier spelas
+Pausad kl. %1.
+Inläst igen kl. %1.
+Upptäckt: %1.
+Du kan förlora ändringar eller avbryta uppspelningen. Fortsätta?
+Fortsätt
+Avbryt
+Objekten har återställts.
+Använd Återställ objekt för att få tillbaka dem.
+Bilder: %1 · videor: %2 · externa ramar: %3
+Nätverksbegränsning är delvis eller inte tillgänglig på den här webbplatsen.
+
+{app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
+Installation av {app}
+{app} kräver macOS 14 eller senare.
+{app} %1 installeras i %2.
+En lokal signatur, bara för den här datorn, skapas också så att behörigheterna inte glöms vid uppdateringar.
+Tryck på Retur för att fortsätta eller stäng fönstret för att avbryta.
+Lokal signatur klar
+Appen signerad
+{app} installerad i %1
+Gamla behörigheter har rensats. Datorn frågar igen.
+Behörigheterna behölls
+Klart. {app} har öppnats och ber om behörigheterna en i taget.
+Klart. {app} har uppdaterats.
+Det gick inte att signera appen.
+Ingen skrivbehörighet till %1.
+Avinstallera {app}
+Skriv 1 och Retur för att även radera sparade flikar och inställningar. Tryck bara på Retur för att behålla dem.
+Appen har flyttats till papperskorgen
+Sparade flikar och inställningar behölls
+Sparade flikar och inställningar har flyttats till papperskorgen
+Klart.

@@ -1,0 +1,309 @@
+Algemeen
+Navigatiekolom
+Weergave
+Licht Geheugen
+Sneltoetsen
+Toestemmingen
+Instellingen van {app}
+Aan
+Uit
+Opstarten
+Openen bij opstarten van de Mac
+{app} staat klaar naast je browser.
+Toon geopende browsertabbladen
+Spiegelt tabbladen in de balk. Sluiten in {app} sluit in de browser.
+
+Je gegevens
+Geen telemetrie. Alles blijft op deze Mac.
+Bewaarde tabbladen en instellingen
+Toon in Finder
+Bibliotheek
+Importeer…
+Exporteer…
+Taal
+Automatisch (taal van de Mac)
+
+Hoe de balk eruitziet
+Modus
+Altijd open
+Opent bij aanwijzen
+Vast ingeklapt
+Vast ingeklapt opent niet met de muis: alleen met de knop onderaan of %1.
+Wanneer tonen
+Als de aanwijzer de rand raakt
+Alleen met de sneltoets
+Altijd zichtbaar
+Positie
+Vast aan de browser
+Aan de schermrand
+Kant
+Links
+Rechts
+Grootte van de open balk
+Breedte
+
+Browser
+Bedek de verticale tabbladen van Safari
+Volgt de breedte van de Safari-tabbladen via Toegankelijkheid.
+Zonder Toegankelijkheid stel je de breedte zelf in.
+Breedte van de Safari-tabbladen
+Maak ruimte door het venster te verschuiven
+Het browservenster schuift opzij, zodat er niets onder valt.
+Toon in schermvullende weergave
+Uit: verborgen bij elke schermvullende weergave. Aan: alleen verborgen bij video.
+
+Achtergrond
+Materiaal
+Glas laat zien wat erachter zit. Effen is één dekkende kleur.
+Glas
+Effen
+Achtergrondkleur
+Kies een voorinstelling of een willekeurige kleur.
+Aangepast
+Kleurintensiteit
+Kleur van de ruimte
+Accent
+Kleuren
+Standaardkleuren
+Herstel
+
+Systeem
+Grafiet
+Nachtblauw
+Koffie
+Bos
+Zand
+Mist
+Blauw
+Lila
+Roze
+Koraal
+Amber
+Groen
+Aqua
+
+Geheugen besparen
+Bespaar op elke site, zonder te pauzeren
+Wist wat achtergrondtabbladen niet gebruiken.
+Mate van besparing
+Laag
+Gemiddeld
+Hoog
+Wist media na 45 s.
+Na 10 s ook responsieve afbeeldingen en gedempte video’s.
+Na 5 s; kan antwoorden, verbindingen en bewaaracties onderbreken.
+Tabbladen pauzeren
+Pauzeer op de achtergrond na
+Sluit het tabblad in de browser en houdt het in de balk om op dezelfde plek te heropenen.
+Pauzeer na
+Nooit
+Bescherm afspelende media
+Pauzeert niet zolang er geluid of video speelt.
+Bescherm formulieren
+Pauzeert niet bij een bewerkt formulier of een veld in gebruik.
+Instellingen per site: %1.
+
+Nooit aanraken (uitzonderingen)
+Worden nooit gewist of gepauzeerd. Handig voor muziek, video en gesprekken.
+Altijd hoge besparing (zware sites)
+Krijgen op de achtergrond de sterkste besparing.
+Voeg site toe, bijv. netflix.com
+Voeg toe
+Voeg de nu geopende site toe: %1
+Verwijder %1
+Site niet herkend. Schrijf het zo: netflix.com
+Staat al in de lijst.
+
+Toetscombinaties
+Toon of klap de balk in
+Opdrachtenpaneel
+Bewaar huidige tabblad
+Kopieer huidige link
+Bewaar alle tabbladen
+Paneel Licht Geheugen
+Pauzeer het tabblad nu
+Open vastgezet onderdeel (balk actief)
+
+Toegestaan: %1 van 3. Alles blijft op deze Mac.
+%1 bedienen
+Spiegelt, wisselt, sluit en bewaart tabbladen.
+Toegestaan
+Sta toe
+Open Instellingen
+Zet bij {automacao} %1 aan onder {app}.
+Open %1 om dit toe te staan.
+Meet de Safari-tabbladen zodat de smalle balk precies past.
+Staat {app} daar al aan, zet het dan uit en weer aan.
+Zodat Licht Geheugen binnen pagina’s kan besparen.
+Test
+Vink in de Safari-instellingen bij {avancado} ‘{recursos}’ aan.
+Vink daarna bij {desenvolvedor} ‘{eventos}’ aan.
+Open een site en klik op Test.
+Vink in het menu Weergave › Ontwikkelaar ‘{eventos}’ aan.
+Staat nog uit in %1.
+Open een site in %1 en test opnieuw.
+Sta eerst het bedienen van %1 toe.
+Vraag alles wat ontbreekt
+
+{app} verschijnt naast je browser. %1 toont en verbergt de balk.
+Toon navigatiekolom
+Importeer reservekopie…
+Exporteer bibliotheek…
+Instellingen…
+Toestemmingen…
+Stop
+Kies een .ssb-reservekopie of een JSON geëxporteerd door {app}
+Geïmporteerde links: %1
+Bestand niet herkend
+Bibliotheek geëxporteerd
+Exporteren mislukt
+Automatisch opstarten kon niet worden gewijzigd
+
+Bewaard in %1
+Verplaatst naar %1
+Link gekopieerd
+Tabblad gepauzeerd · geheugen vrijgemaakt
+Gepauzeerde tabbladen: %1
+Tabbladen bewaard in een nieuwe map: %1
+Tabbladen van %1
+Ruimte %1
+Geen bewaarde tabbladen open om te pauzeren
+Geen tabbladen gevonden
+Geen actief tabblad
+Geen browser geopend
+Open een browser om de pagina te bewaren
+Kon het tabblad van %1 niet lezen
+
+Zoek in bewaard en tabbladen, of typ een adres
+Zoek of typ een adres
+Open %1
+Zoek op het web naar ‘%1’
+open
+navigeer
+sluit
+Vastgezet
+Bewaard
+Actie
+Open de hele balk
+Verberg balk (%1)
+Vorige
+Volgende
+Laad opnieuw
+Open Downloads
+Kopieer link
+
+Nieuwe ruimte
+Nieuwe map
+Nieuwe submap
+Nieuw tabblad
+Wijzig naam
+Kleur
+Andere kleur…
+Symbool
+Verwijder ruimte
+Verwijder map (links gaan naar de prullenmand)
+Open alle links
+Geen map
+Verplaats naar
+Omhoog
+Omlaag
+Open
+Voeg toe aan favorieten
+Verwijder uit favorieten
+Bewaar in ruimte
+Bewaar en pauzeer
+Bewaard en gepauzeerd
+Sluit tabblad
+Heropen
+Gooi weg
+Gepauzeerd
+
+Prullenmand
+Sluit prullenmand
+Verplaats naar prullenmand
+Leeg
+Verwijderde onderdelen blijven hier 30 dagen.
+Lege ruimte
+Sleep een link hierheen of druk op %1 met een geopende pagina.
+Zie hier je geopende tabbladen
+macOS vraagt één keer per browser om toestemming.
+Zet aan
+Persoonlijk
+Geïmporteerd
+Meer kleuropties…
+Pauzeer geopende bewaarde tabbladen
+Opties voor het huidige tabblad
+Instellingen van Licht Geheugen…
+
+Deze site is een uitzondering: wordt nooit gewist of gepauzeerd.
+Verwijder uit uitzonderingen
+Deze pagina
+Pauzeer nooit
+Pauzeer deze site nooit
+Automatisch gepauzeerd op deze site
+Automatisch ingeschakeld op deze site
+Automatisch op deze site
+Alleen besparen, niet pauzeren
+Besparen zonder pauzeren
+Uitgeschakeld in Instellingen › Licht Geheugen.
+Pauzeert na %1 op de achtergrond
+Laadt opnieuw na %1 op de achtergrond
+Pauzeer of laad opnieuw na
+Standaard
+Uit
+Aangepast…
+Pas toe
+Kies tussen 10 seconden en 35.791 minuten. Gebruik Uit om uit te schakelen.
+Als het zover is
+Pauzeer
+Geldt voor
+Deze site
+Alleen dit tabblad
+Pauzeer nu
+Laad nu opnieuw
+Maak nu geheugen vrij
+Herstel onderdelen
+Gesloten · opent met een klik in de balk
+Licht Geheugen voor dit tabblad
+Open een pagina in de browser om de besparing aan te passen.
+
+Zet ‘{eventos}’ aan in de browserinstellingen om media te wissen en formulieren te beschermen.
+Alleen op dit tabblad toegepast.
+Voorkeur toegepast op deze site.
+Uitgesteld: zonder ‘{eventos}’ kan ik media en formulieren niet controleren.
+Uitgesteld: %1.
+veld of frame in gebruik
+mogelijk niet-bewaarde wijziging
+media wordt afgespeeld
+Gepauzeerd om %1.
+Opnieuw geladen om %1.
+Gedetecteerd: %1.
+Je kunt wijzigingen verliezen of het afspelen onderbreken. Doorgaan?
+Ga door
+Annuleer
+Onderdelen hersteld.
+Gebruik Herstel onderdelen om ze terug te halen.
+Afbeeldingen: %1 · video’s: %2 · externe frames: %3
+Netwerkbeperking is gedeeltelijk of niet beschikbaar op deze site.
+
+{app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
+Installatie van {app}
+{app} vereist macOS 14 of nieuwer.
+{app} %1 wordt geïnstalleerd in %2.
+Er wordt ook een lokale handtekening gemaakt, alleen voor deze Mac, zodat de toestemmingen na updates behouden blijven.
+Druk op Enter om door te gaan, of sluit dit venster om te annuleren.
+Lokale handtekening gereed
+App ondertekend
+{app} geïnstalleerd in %1
+Oude toestemmingen zijn gewist. De Mac vraagt er opnieuw om.
+Toestemmingen behouden
+Klaar. {app} is geopend en vraagt één voor één om de toestemmingen.
+Klaar. {app} is bijgewerkt.
+De app kon niet worden ondertekend.
+Geen schrijfrechten voor %1.
+Verwijder {app}
+Typ 1 en Enter om ook bewaarde tabbladen en instellingen te verwijderen. Druk alleen op Enter om ze te behouden.
+App naar de prullenmand verplaatst
+Bewaarde tabbladen en instellingen behouden
+Bewaarde tabbladen en instellingen naar de prullenmand verplaatst
+Klaar.

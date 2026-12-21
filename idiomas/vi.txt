@@ -1,0 +1,309 @@
+Chung
+Thanh bên
+Giao diện
+Bộ nhớ nhẹ
+Phím tắt
+Quyền
+Cài đặt {app}
+Bật
+Tắt
+Khởi động
+Mở khi bật máy Mac
+{app} sẵn sàng bên cạnh trình duyệt.
+Hiển thị các tab đang mở của trình duyệt
+Phản chiếu các tab trên thanh. Đóng trong {app} cũng đóng trong trình duyệt.
+
+Dữ liệu của bạn
+Không thu thập dữ liệu. Mọi thứ ở lại trên máy Mac này.
+Tab đã lưu và cài đặt
+Hiển thị trong Finder
+Thư viện
+Nhập…
+Xuất…
+Ngôn ngữ
+Tự động (ngôn ngữ của máy Mac)
+
+Kiểu hiển thị của thanh
+Chế độ
+Luôn mở
+Mở khi di chuột qua
+Luôn thu gọn
+Luôn thu gọn không mở bằng chuột: chỉ mở bằng nút bên dưới hoặc %1.
+Khi nào hiển thị
+Khi con trỏ chạm vào cạnh
+Chỉ bằng phím tắt
+Luôn hiển thị
+Vị trí
+Gắn vào trình duyệt
+Ở cạnh màn hình
+Bên
+Trái
+Phải
+Kích cỡ thanh khi mở
+Chiều rộng
+
+Trình duyệt
+Che các tab dọc của Safari
+Theo chiều rộng tab của Safari thông qua Trợ năng.
+Không có Trợ năng, hãy tự chỉnh chiều rộng.
+Chiều rộng tab của Safari
+Tạo chỗ bằng cách đẩy cửa sổ
+Cửa sổ trình duyệt dịch sang bên để không bị che.
+Hiển thị ở toàn màn hình
+Tắt: ẩn ở mọi chế độ toàn màn hình. Bật: chỉ ẩn khi xem video.
+
+Nền
+Chất liệu
+Kính cho thấy phía sau. Đặc là một màu phẳng.
+Kính
+Đặc
+Màu nền
+Chọn màu có sẵn hoặc bất kỳ màu nào.
+Tùy chỉnh
+Cường độ màu
+Màu của không gian
+Màu nhấn
+Màu sắc
+Màu mặc định
+Khôi phục
+
+Hệ thống
+Than chì
+Xanh đêm
+Cà phê
+Rừng
+Cát
+Sương mù
+Xanh dương
+Tử đinh hương
+Hồng
+San hô
+Hổ phách
+Xanh lá
+Nước
+
+Tiết kiệm bộ nhớ
+Tiết kiệm trên mọi trang web, không tạm ngưng
+Dọn những gì các tab nền không dùng đến.
+Mức tiết kiệm
+Thấp
+Trung bình
+Cao
+Dọn phương tiện sau 45 giây.
+Sau 10 giây, gồm cả hình ảnh thích ứng và video tắt tiếng.
+Sau 5 giây, có thể làm gián đoạn phản hồi, kết nối và việc lưu.
+Tạm ngưng tab
+Tạm ngưng trong nền sau
+Đóng tab trong trình duyệt và giữ trên thanh để mở lại đúng vị trí cũ.
+Tạm ngưng sau
+Không bao giờ
+Bảo vệ phương tiện đang phát
+Không tạm ngưng khi đang phát âm thanh hoặc video.
+Bảo vệ biểu mẫu
+Không tạm ngưng khi biểu mẫu đã sửa hoặc trường đang dùng.
+Cài đặt theo trang web: %1.
+
+Không bao giờ động đến (ngoại lệ)
+Không bao giờ bị dọn hay tạm ngưng. Hợp với nhạc, video và cuộc gọi.
+Luôn tiết kiệm Cao (trang web nặng)
+Được tiết kiệm mạnh nhất khi ở trong nền.
+Thêm trang web, ví dụ: netflix.com
+Thêm
+Thêm trang web đang mở: %1
+Xóa %1
+Không nhận ra trang web. Hãy viết như sau: netflix.com
+Đã có trong danh sách.
+
+Phím tắt bàn phím
+Hiển thị hoặc thu gọn thanh
+Bảng lệnh
+Lưu tab hiện tại
+Sao chép liên kết hiện tại
+Lưu tất cả các tab
+Bảng Bộ nhớ nhẹ
+Tạm ngưng tab ngay
+Mở mục đã ghim (thanh đang hoạt động)
+
+Đã cho phép: %1/3. Mọi thứ ở lại trên máy Mac này.
+Điều khiển %1
+Phản chiếu, chuyển, đóng và lưu các tab.
+Đã cho phép
+Cho phép
+Mở Cài đặt
+Trong {automacao}, bật %1 bên dưới {app}.
+Mở %1 để cho phép.
+Đo các tab của Safari để thanh mỏng vừa khít.
+Nếu {app} đã bật ở đó, hãy tắt rồi bật lại.
+Để Bộ nhớ nhẹ có thể tiết kiệm bên trong các trang.
+Kiểm tra
+Trong cài đặt Safari, ở mục {avancado}, chọn “{recursos}”.
+Sau đó, ở mục {desenvolvedor}, chọn “{eventos}”.
+Mở một trang web và bấm Kiểm tra.
+Trong menu Xem › Nhà phát triển, chọn “{eventos}”.
+Vẫn đang tắt trong %1.
+Mở một trang web trong %1 và kiểm tra lại.
+Hãy cho phép điều khiển %1 trước.
+Yêu cầu tất cả các quyền còn thiếu
+
+{app} xuất hiện bên cạnh trình duyệt. %1 để hiện và ẩn.
+Hiển thị thanh bên
+Nhập bản sao lưu…
+Xuất thư viện…
+Cài đặt…
+Quyền…
+Thoát
+Chọn bản sao lưu .ssb hoặc tệp JSON do {app} xuất
+Liên kết đã nhập: %1
+Không nhận ra tệp
+Đã xuất thư viện
+Không thể xuất
+Không thể thay đổi tự khởi động
+
+Đã lưu vào %1
+Đã chuyển đến %1
+Đã sao chép liên kết
+Đã tạm ngưng tab · đã giải phóng bộ nhớ
+Tab đã tạm ngưng: %1
+Tab đã lưu vào thư mục mới: %1
+Tab ngày %1
+Không gian %1
+Không có tab đã lưu nào đang mở để tạm ngưng
+Không tìm thấy tab nào
+Không có tab nào đang hoạt động
+Không có trình duyệt nào đang mở
+Mở trình duyệt để lưu trang
+Không thể đọc tab của %1
+
+Tìm mục đã lưu và tab, hoặc nhập địa chỉ
+Tìm kiếm hoặc nhập địa chỉ
+Mở %1
+Tìm “%1” trên web
+mở
+di chuyển
+đóng
+Đã ghim
+Đã lưu
+Tác vụ
+Mở toàn bộ thanh
+Ẩn thanh (%1)
+Quay lại
+Tiến
+Tải lại
+Mở Tải về
+Sao chép liên kết
+
+Không gian mới
+Thư mục mới
+Thư mục con mới
+Tab mới
+Đổi tên
+Màu
+Màu khác…
+Biểu tượng
+Xóa không gian
+Xóa thư mục (liên kết vào thùng rác)
+Mở tất cả liên kết
+Không có thư mục
+Chuyển đến
+Lên trên
+Xuống dưới
+Mở
+Thêm vào mục ưa thích
+Xóa khỏi mục ưa thích
+Lưu vào không gian
+Lưu và tạm ngưng
+Đã lưu và tạm ngưng
+Đóng tab
+Mở lại
+Bỏ
+Đã tạm ngưng
+
+Thùng rác
+Đóng thùng rác
+Chuyển vào thùng rác
+Dọn sạch
+Các mục đã xóa ở lại đây 30 ngày.
+Không gian trống
+Kéo liên kết vào đây hoặc nhấn %1 khi đang mở một trang.
+Xem các tab đang mở tại đây
+macOS hỏi quyền một lần cho mỗi trình duyệt.
+Bật lên
+Cá nhân
+Đã nhập
+Tùy chọn màu khác…
+Tạm ngưng các tab đã lưu đang mở
+Tùy chọn cho tab hiện tại
+Cài đặt Bộ nhớ nhẹ…
+
+Trang web này là ngoại lệ: không bị dọn hay tạm ngưng.
+Xóa khỏi ngoại lệ
+Trang này
+Không bao giờ tạm ngưng
+Không bao giờ tạm ngưng trang web này
+Đã tạm dừng tự động trên trang web này
+Đã bật tự động trên trang web này
+Tự động trên trang web này
+Chỉ tiết kiệm, không tạm ngưng
+Tiết kiệm mà không tạm ngưng
+Đang tắt trong Cài đặt › Bộ nhớ nhẹ.
+Tạm ngưng sau %1 trong nền
+Tải lại sau %1 trong nền
+Tạm ngưng hoặc tải lại sau
+Mặc định
+Tắt
+Tùy chỉnh…
+Áp dụng
+Chọn từ 10 giây đến 35.791 phút. Để tắt, hãy dùng Tắt.
+Khi đến lúc
+Tạm ngưng
+Áp dụng cho
+Trang web này
+Chỉ tab này
+Tạm ngưng ngay
+Tải lại ngay
+Giải phóng bộ nhớ ngay
+Khôi phục các mục
+Đã đóng · mở bằng một lần bấm trên thanh
+Bộ nhớ nhẹ cho tab này
+Mở một trang trong trình duyệt để chỉnh mức tiết kiệm.
+
+Để dọn phương tiện và bảo vệ biểu mẫu, hãy bật “{eventos}” trong cài đặt trình duyệt.
+Chỉ áp dụng cho tab này.
+Đã áp dụng tùy chọn cho trang web này.
+Đã hoãn: không có “{eventos}” thì không thể kiểm tra phương tiện và biểu mẫu.
+Đã hoãn: %1.
+trường hoặc khung đang được dùng
+có thể có thay đổi chưa lưu
+phương tiện đang phát
+Đã tạm ngưng lúc %1.
+Đã tải lại lúc %1.
+Đã phát hiện: %1.
+Bạn có thể mất thay đổi hoặc làm gián đoạn phát lại. Tiếp tục?
+Tiếp tục
+Hủy
+Đã khôi phục các mục.
+Dùng Khôi phục các mục để lấy lại chúng.
+Hình ảnh: %1 · video: %2 · khung bên ngoài: %3
+Giới hạn mạng chỉ một phần hoặc không khả dụng trên trang web này.
+
+{app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
+Trình cài đặt {app}
+{app} cần macOS 14 trở lên.
+Sẽ cài đặt {app} %1 vào %2.
+Một chữ ký cục bộ chỉ dành cho máy Mac này cũng được tạo để không quên các quyền sau mỗi lần cập nhật.
+Nhấn Enter để tiếp tục hoặc đóng cửa sổ này để hủy.
+Chữ ký cục bộ đã sẵn sàng
+Đã ký ứng dụng
+Đã cài đặt {app} vào %1
+Đã xóa các quyền cũ. Máy Mac sẽ hỏi lại.
+Đã giữ các quyền
+Xong. {app} đã mở và sẽ hỏi từng quyền một.
+Xong. Đã cập nhật {app}.
+Không thể ký ứng dụng.
+Không có quyền ghi vào %1.
+Gỡ cài đặt {app}
+Để xóa cả tab đã lưu và cài đặt, gõ 1 rồi Enter. Để giữ lại, chỉ cần nhấn Enter.
+Đã chuyển ứng dụng vào Thùng rác
+Đã giữ tab đã lưu và cài đặt
+Đã chuyển tab đã lưu và cài đặt vào Thùng rác
+Xong.

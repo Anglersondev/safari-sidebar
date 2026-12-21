@@ -5,7 +5,9 @@ import SwiftUI
 func T(_ chave: String, _ valores: Any...) -> String {
     var s = Idioma.pacote.localizedString(forKey: chave, value: chave, table: nil)
     if s.contains("{app}") { s = s.replacingOccurrences(of: "{app}", with: Idioma.app) }
-    for (i, v) in valores.enumerated() { s = s.replacingOccurrences(of: "%\(i + 1)", with: "\(v)") }
+    // Em árabe e hebraico, isola cada valor para atalhos e endereços não saírem invertidos.
+    let (abre, fecha) = Idioma.direcao == .rightToLeft ? ("\u{2068}", "\u{2069}") : ("", "")
+    for (i, v) in valores.enumerated() { s = s.replacingOccurrences(of: "%\(i + 1)", with: "\(abre)\(v)\(fecha)") }
     return s
 }
 
@@ -41,7 +43,7 @@ enum Idioma {
 
     private static func resolver() -> String {
         // Inglês primeiro: é o que vale quando o idioma do Mac não está na lista.
-        let tem = Bundle.main.localizations.filter { $0 != "Base" }.sorted { a, _ in a == "en" }
+        let tem = Bundle.main.localizations.filter { $0 != "Base" }.sorted { a, b in a == "en" && b != "en" }
         if tem.contains(escolhido) { return escolhido }
         // Lê a preferência global: a do app pode ter ficado de uma escolha anterior.
         let doMac = UserDefaults.standard.persistentDomain(forName: UserDefaults.globalDomain)?["AppleLanguages"] as? [String]

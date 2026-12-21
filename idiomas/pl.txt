@@ -1,0 +1,309 @@
+Ogólne
+Pasek boczny
+Wygląd
+Lekka Pamięć
+Skróty
+Uprawnienia
+Ustawienia {app}
+Włączone
+Wyłączone
+Start
+Otwórz przy starcie Maca
+{app} jest gotowa obok przeglądarki.
+Pokazuj otwarte karty przeglądarki
+Odzwierciedla karty na pasku. Zamknięcie w {app} zamyka je w przeglądarce.
+
+Twoje dane
+Bez telemetrii. Wszystko zostaje na tym Macu.
+Zachowane karty i ustawienia
+Pokaż w Finderze
+Biblioteka
+Importuj…
+Eksportuj…
+Język
+Automatycznie (język Maca)
+
+Wygląd paska
+Tryb
+Zawsze otwarty
+Otwiera się po najechaniu
+Stale zwinięty
+Stale zwinięty nie otwiera się myszą: tylko dolnym przyciskiem lub %1.
+Kiedy pokazywać
+Gdy wskaźnik dotknie krawędzi
+Tylko skrótem
+Zawsze widoczny
+Położenie
+Przy przeglądarce
+Przy krawędzi ekranu
+Strona
+Lewa
+Prawa
+Rozmiar otwartego paska
+Szerokość
+
+Przeglądarka
+Zakrywaj pionowe karty Safari
+Dopasowuje się do szerokości kart Safari dzięki Dostępności.
+Bez Dostępności ustaw szerokość ręcznie.
+Szerokość kart Safari
+Zrób miejsce, przesuwając okno
+Okno przeglądarki odsuwa się na bok i nic nie zostaje pod spodem.
+Pokazuj na pełnym ekranie
+Wyłączone: ukryty na każdym pełnym ekranie. Włączone: ukryty tylko przy wideo.
+
+Tło
+Materiał
+Szkło przepuszcza to, co z tyłu. Jednolity to gładki kolor.
+Szkło
+Jednolity
+Kolor tła
+Wybierz gotowy lub dowolny kolor.
+Własny
+Intensywność koloru
+Kolor przestrzeni
+Akcent
+Kolory
+Kolory domyślne
+Przywróć
+
+Systemowy
+Grafit
+Granat
+Kawa
+Las
+Piasek
+Mgła
+Niebieski
+Liliowy
+Różowy
+Koralowy
+Bursztynowy
+Zielony
+Morski
+
+Oszczędzanie pamięci
+Oszczędzaj w każdej witrynie, bez usypiania
+Czyści to, czego karty w tle nie używają.
+Siła oszczędzania
+Niska
+Średnia
+Wysoka
+Czyści multimedia po 45 s.
+Po 10 s także obrazy responsywne i wyciszone wideo.
+Po 5 s; może przerwać odpowiedzi, połączenia i zapisy.
+Usypianie kart
+Uśpij w tle po
+Zamyka kartę w przeglądarce i zostawia ją na pasku, aby otworzyć ją w tym samym miejscu.
+Uśpij po
+Nigdy
+Chroń odtwarzane multimedia
+Nie usypia, gdy gra dźwięk lub wideo.
+Chroń formularze
+Nie usypia, gdy formularz jest edytowany lub pole jest używane.
+Ustawienia witryny: %1.
+
+Nigdy nie ruszaj (wyjątki)
+Nigdy nie są czyszczone ani usypiane. Dobre dla muzyki, wideo i rozmów.
+Zawsze wysokie oszczędzanie (ciężkie witryny)
+W tle otrzymują najsilniejsze oszczędzanie.
+Dodaj witrynę, np. netflix.com
+Dodaj
+Dodaj otwartą teraz witrynę: %1
+Usuń %1
+Nie rozpoznano witryny. Wpisz tak: netflix.com
+Jest już na liście.
+
+Skróty klawiszowe
+Pokaż lub zwiń pasek
+Panel poleceń
+Zachowaj bieżącą kartę
+Kopiuj bieżące łącze
+Zachowaj wszystkie karty
+Panel Lekkiej Pamięci
+Uśpij kartę teraz
+Otwórz przypięty element (pasek aktywny)
+
+Przyznane: %1 z 3. Wszystko zostaje na tym Macu.
+Sterowanie: %1
+Odzwierciedla, przełącza, zamyka i zachowuje karty.
+Przyznane
+Pozwól
+Otwórz Ustawienia
+W sekcji {automacao} włącz %1 pod {app}.
+Otwórz %1, aby zezwolić.
+Mierzy karty Safari, aby wąski pasek dokładnie pasował.
+Jeśli {app} jest tam już włączona, wyłącz ją i włącz ponownie.
+Aby Lekka Pamięć mogła oszczędzać wewnątrz stron.
+Testuj
+W ustawieniach Safari, w sekcji {avancado}, zaznacz „{recursos}”.
+Następnie w sekcji {desenvolvedor} zaznacz „{eventos}”.
+Otwórz witrynę i kliknij Testuj.
+W menu Widok › Programista zaznacz „{eventos}”.
+Nadal wyłączone: %1.
+Otwórz witrynę (%1) i przetestuj ponownie.
+Najpierw zezwól na sterowanie: %1.
+Poproś o wszystkie brakujące
+
+{app} pojawia się obok przeglądarki. %1 pokazuje ją i ukrywa.
+Pokaż pasek boczny
+Importuj kopię zapasową…
+Eksportuj bibliotekę…
+Ustawienia…
+Uprawnienia…
+Zakończ
+Wybierz kopię .ssb lub plik JSON wyeksportowany przez {app}
+Zaimportowane łącza: %1
+Nie rozpoznano pliku
+Wyeksportowano bibliotekę
+Eksport nie powiódł się
+Nie udało się zmienić automatycznego startu
+
+Zachowano w: %1
+Przeniesiono do: %1
+Skopiowano łącze
+Karta uśpiona · pamięć zwolniona
+Uśpione karty: %1
+Karty zachowane w nowym folderze: %1
+Karty z %1
+Przestrzeń %1
+Brak otwartych zachowanych kart do uśpienia
+Nie znaleziono kart
+Brak aktywnej karty
+Brak otwartej przeglądarki
+Otwórz przeglądarkę, aby zachować stronę
+Nie udało się odczytać karty: %1
+
+Szukaj w zachowanych i kartach lub wpisz adres
+Szukaj lub wpisz adres
+Otwórz %1
+Szukaj „%1” w sieci
+otwórz
+przechodź
+zamknij
+Przypięte
+Zachowane
+Czynność
+Otwórz cały pasek
+Ukryj pasek (%1)
+Wstecz
+Dalej
+Odśwież
+Otwórz Pobrane
+Kopiuj łącze
+
+Nowa przestrzeń
+Nowy folder
+Nowy podfolder
+Nowa karta
+Zmień nazwę
+Kolor
+Inny kolor…
+Ikona
+Usuń przestrzeń
+Usuń folder (łącza trafią do kosza)
+Otwórz wszystkie łącza
+Bez folderu
+Przenieś do
+Przesuń w górę
+Przesuń w dół
+Otwórz
+Dodaj do ulubionych
+Usuń z ulubionych
+Zachowaj w przestrzeni
+Zachowaj i uśpij
+Zachowano i uśpiono
+Zamknij kartę
+Otwórz ponownie
+Odrzuć
+Uśpiona
+
+Kosz
+Zamknij kosz
+Przenieś do kosza
+Opróżnij
+Usunięte rzeczy pozostają tu przez 30 dni.
+Pusta przestrzeń
+Przeciągnij tu łącze lub naciśnij %1 przy otwartej stronie.
+Tu zobaczysz otwarte karty
+macOS prosi o zgodę raz dla każdej przeglądarki.
+Włącz
+Osobiste
+Zaimportowane
+Więcej opcji kolorów…
+Uśpij otwarte zachowane karty
+Opcje bieżącej karty
+Ustawienia Lekkiej Pamięci…
+
+Ta witryna jest wyjątkiem: nie jest czyszczona ani usypiana.
+Usuń z wyjątków
+Ta strona
+Nigdy nie usypiaj
+Nigdy nie usypiaj tej witryny
+Automatyka wstrzymana w tej witrynie
+Automatyka włączona w tej witrynie
+Automatycznie w tej witrynie
+Tylko oszczędzanie, bez usypiania
+Oszczędzanie bez usypiania
+Wyłączone w: Ustawienia › Lekka Pamięć.
+Usypia po %1 w tle
+Odświeża po %1 w tle
+Uśpij lub odśwież po
+Domyślnie
+Wyłączone
+Własny czas…
+Zastosuj
+Wybierz od 10 sekund do 35 791 minut. Aby wyłączyć, użyj opcji Wyłączone.
+Gdy nadejdzie czas
+Uśpij
+Dotyczy
+Tej witryny
+Tylko tej karty
+Uśpij teraz
+Odśwież teraz
+Zwolnij pamięć teraz
+Przywróć elementy
+Zamknięta · otwiera się kliknięciem na pasku
+Lekka Pamięć tej karty
+Otwórz stronę w przeglądarce, aby dostosować jej oszczędzanie.
+
+Aby czyścić multimedia i chronić formularze, włącz „{eventos}” w ustawieniach przeglądarki.
+Zastosowano tylko do tej karty.
+Zastosowano do tej witryny.
+Odłożono: bez „{eventos}” nie można sprawdzić multimediów i formularzy.
+Odłożono: %1.
+pole lub ramka w użyciu
+możliwa niezachowana zmiana
+odtwarzane multimedia
+Uśpiono o %1.
+Odświeżono o %1.
+Wykryto: %1.
+Możesz utracić zmiany lub przerwać odtwarzanie. Kontynuować?
+Kontynuuj
+Anuluj
+Przywrócono elementy.
+Użyj opcji Przywróć elementy, aby je odzyskać.
+Obrazy: %1 · wideo: %2 · ramki zewnętrzne: %3
+Ograniczanie sieci jest w tej witrynie częściowe lub niedostępne.
+
+{app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
+Instalator {app}
+{app} wymaga systemu macOS 14 lub nowszego.
+{app} %1 zostanie zainstalowana w %2.
+Powstanie też podpis lokalny, tylko dla tego Maca, aby nie zapominał uprawnień po aktualizacji.
+Naciśnij Enter, aby kontynuować, lub zamknij to okno, aby anulować.
+Podpis lokalny gotowy
+Aplikacja podpisana
+{app} zainstalowana w %1
+Stare uprawnienia usunięto. Mac poprosi o nie ponownie.
+Uprawnienia zachowane
+Gotowe. {app} jest otwarta i poprosi o uprawnienia po kolei.
+Gotowe. {app} została zaktualizowana.
+Nie udało się podpisać aplikacji.
+Brak uprawnień do zapisu w %1.
+Odinstaluj {app}
+Aby usunąć też zachowane karty i ustawienia, wpisz 1 i naciśnij Enter. Aby je zostawić, naciśnij tylko Enter.
+Aplikację przeniesiono do Kosza
+Zachowane karty i ustawienia pozostały
+Zachowane karty i ustawienia przeniesiono do Kosza
+Gotowe.
