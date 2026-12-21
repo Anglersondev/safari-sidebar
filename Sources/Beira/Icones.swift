@@ -148,7 +148,8 @@ final class IconesModelo: ObservableObject {
     private var prontos: [Icones.Grupo: [String]] = [:]
     private var nomes: [String: String]?, palavras: [String: [String]] = [:]
 
-    init() { grupo = Prefs.iconesRecentes.isEmpty ? .pessoas : .recentes }
+    // Com poucos recentes o painel pareceria vazio: abre logo na primeira categoria.
+    init() { grupo = Prefs.iconesRecentes.count < 16 ? .pessoas : .recentes }
 
     func itens(_ g: Icones.Grupo) -> [String] {
         switch g {

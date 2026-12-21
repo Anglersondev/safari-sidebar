@@ -953,7 +953,7 @@ final class SidebarController {
 
     /// Edição inline precisa da sua janela como janela-chave: a barra ou a lista aberta ao lado dela.
     func focusForTyping() {
-        (FavoritosAoLado.shared.janela ?? panel).makeKey()
+        (FavoritosAoLado.shared.janela ?? panel)?.makeKey()
     }
 
     /// Onde encostar o mouse para a barra voltar: a borda da janela e, com as abas verticais
