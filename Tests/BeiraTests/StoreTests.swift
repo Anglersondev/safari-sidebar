@@ -4,6 +4,9 @@ import Testing
 
 @MainActor
 struct StoreTests {
+    /// Nunca grava na biblioteca nem na Memória Leve de verdade: os singletons usam esta pasta.
+    init() { setenv("BEIRA_DATA_DIR", NSTemporaryDirectory() + "beira-testes", 1) }
+
     func tempStore() -> Store {
         Store(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
     }
@@ -75,6 +78,9 @@ struct StoreTests {
 
 @MainActor
 struct MemoriaTests {
+    /// Nunca grava na biblioteca nem na Memória Leve de verdade: os singletons usam esta pasta.
+    init() { setenv("BEIRA_DATA_DIR", NSTemporaryDirectory() + "beira-testes", 1) }
+
     @Test func regrasDoScript() {
         let ml = MemoriaLeve.shared
         ml.config = MemoriaConfig()
@@ -82,7 +88,7 @@ struct MemoriaTests {
         #expect(!ml.excecao("notyoutube.com"))
         #expect(ml.nivel("https://chatgpt.com/c/1") == 2)        // intensivo
         #expect(ml.nivel("https://g1.globo.com") == 0)
-        #expect(ml.tempo("https://g1.globo.com") == 1800)          // padrão
+        #expect(ml.tempo("https://g1.globo.com") == 0)             // padrão do script: não suspende
         ml.ajustar("https://g1.globo.com/a") { $0.tempo = 60 }     // este site
         #expect(ml.tempo("https://g1.globo.com/b") == 60)
         ml.escolher("https://g1.globo.com/a", aba: true)
@@ -140,5 +146,20 @@ struct MemoriaTests {
         let f = SidebarController.barrinha(janela: janela, faixa: 53, barra: 52)
         #expect(f.minX == 0 && f.width == 53)
         #expect(f.maxY == 1409 - 52 && f.minY > 0)
+    }
+
+    @Test func sitesFaceisDeAdicionar() {
+        #expect(MemoriaLeve.dominios("https://www.Netflix.com/browse?x=1") == ["netflix.com"])
+        #expect(MemoriaLeve.dominios("web.whatsapp.com, figma.com\nfigma.com notion.so/x") == ["web.whatsapp.com", "figma.com", "notion.so"])
+        #expect(MemoriaLeve.dominios("netflix").isEmpty && MemoriaLeve.dominios("  ").isEmpty)
+    }
+
+    @Test func padraoSemSuspenderComoNoScript() throws {
+        let antiga = #"{"padrao":1800,"excecoes":[],"intensivos":[],"sites":{},"abas":{},"alvoAba":[]}"#
+        let c = try JSONDecoder().decode(MemoriaConfig.self, from: Data(antiga.utf8))
+        #expect(c.padrao == 0 && c.nivelPadrao == 0 && c.revisao == 2)
+        let escolhida = #"{"padrao":600,"revisao":2,"nivelPadrao":1}"#
+        let d = try JSONDecoder().decode(MemoriaConfig.self, from: Data(escolhida.utf8))
+        #expect(d.padrao == 600 && d.nivelPadrao == 1)
     }
 }

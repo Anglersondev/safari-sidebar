@@ -203,7 +203,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 480, height: 620)
+        .frame(width: 480, height: 700)
         .onChange(of: side) { SidebarController.shared.relayout() }
         .onChange(of: width) { SidebarController.shared.relayout() }
         .onChange(of: cobrirAbas) { SidebarController.shared.relayout() }
@@ -222,25 +222,88 @@ struct SettingsView: View {
 struct MemoriaSettings: View {
     @ObservedObject var ml = MemoriaLeve.shared
 
-    private func lista(_ kp: ReferenceWritableKeyPath<MemoriaLeve, [String]>) -> Binding<String> {
-        Binding(get: { ml[keyPath: kp].joined(separator: ", ") },
-                set: { ml[keyPath: kp] = $0.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } })
+    var body: some View {
+        Group {
+            Section("Memória Leve") {
+                Toggle("Economizar memória em todo site, sem suspender", isOn: $ml.config.limpeza)
+                if ml.config.limpeza {
+                    Picker("Força da economia", selection: $ml.config.nivelPadrao) {
+                        Text("Baixo").tag(0); Text("Médio").tag(1); Text("Alto").tag(2)
+                    }.pickerStyle(.segmented)
+                    Text(MemoriaLeve.ajudaNivel[ml.config.nivelPadrao] + " Vale para as abas em segundo plano.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Picker("Suspender abas em segundo plano após", selection: $ml.config.padrao) {
+                    Text("Nunca").tag(0)
+                    ForEach(MemoriaLeve.tempos, id: \.self) { n in Text(n < 60 ? "\(n) s" : "\(n / 60) min").tag(n) }
+                }
+                Toggle("Não suspender com mídia tocando", isOn: $ml.config.protegerMidia)
+                Toggle("Não suspender com formulário editado ou campo em uso", isOn: $ml.config.protegerEdicao)
+                Text("Suspender fecha a aba no navegador (libera a memória de verdade) e a deixa na barra para reabrir na mesma posição. Ajustes por site: \(HotKeys.memoriaPainel.label).")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            ListaDeSites(titulo: "Nunca mexer (exceções)",
+                         dica: "Esses sites nunca são limpos nem suspensos. Bom para música, vídeo e chamadas.",
+                         sites: $ml.config.excecoes)
+            ListaDeSites(titulo: "Economia Alta sempre (sites pesados)",
+                         dica: "Esses sites recebem a economia mais forte quando ficam em segundo plano.",
+                         sites: $ml.config.intensivos)
+        }
+    }
+}
+
+/// Lista de sites com adicionar e remover: aceita endereço completo, colar vários de uma vez
+/// e tem atalho para o site aberto agora.
+struct ListaDeSites: View {
+    let titulo: String
+    let dica: String
+    @Binding var sites: [String]
+    @Local private var novo = ""
+    @Local private var aviso = ""
+
+    private var siteAtual: String? {
+        guard let t = AppState.shared.liveTabs.first(where: { $0.active }) else { return nil }
+        return MemoriaLeve.dominios(t.url).first
     }
 
     var body: some View {
-        Section("Memória Leve") {
-            Picker("Suspender abas em segundo plano após", selection: $ml.config.padrao) {
-                Text("Nunca").tag(0)
-                ForEach(MemoriaLeve.tempos, id: \.self) { n in Text(n < 60 ? "\(n) s" : "\(n / 60) min").tag(n) }
+        Section {
+            ForEach(sites, id: \.self) { s in
+                HStack(spacing: 9) {
+                    Favicon(url: "https://\(s)", size: 16).frame(width: 18)
+                    Text(s)
+                    Spacer()
+                    Button { withAnimation(.easeOut(duration: 0.15)) { sites.removeAll { $0 == s } } } label: {
+                        Image(systemName: "minus.circle.fill").font(.system(size: 15)).foregroundStyle(.red.opacity(0.85))
+                    }
+                    .buttonStyle(.plain).help("Remover \(s)")
+                }
             }
-            Toggle("Economia sem suspender (níveis Baixo, Médio e Alto)", isOn: $ml.config.limpeza)
-            Toggle("Não suspender com mídia tocando", isOn: $ml.config.protegerMidia)
-            Toggle("Não suspender com formulário editado ou campo em uso", isOn: $ml.config.protegerEdicao)
-            TextField("Nunca suspender (exceções)", text: lista(\.excecoes), axis: .vertical)
-            TextField("Sites intensivos (economia Alta)", text: lista(\.intensivos), axis: .vertical)
-            Text("Suspender fecha a aba no navegador (libera a memória de verdade) e a deixa na barra para reabrir na mesma posição. Ajustes por site: \(HotKeys.memoriaPainel.label).")
-                .font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Image(systemName: "plus.circle.fill").font(.system(size: 15)).foregroundStyle(.green.opacity(0.85))
+                TextField("", text: $novo, prompt: Text("Adicionar site, ex.: netflix.com"))
+                    .labelsHidden().textFieldStyle(.plain).onSubmit(adicionar)
+                Button("Adicionar", action: adicionar).disabled(novo.trimmingCharacters(in: .whitespaces).isEmpty)
+            }
+            if let atual = siteAtual, !sites.contains(atual) {
+                Button("Adicionar o site aberto agora: \(atual)") { withAnimation(.easeOut(duration: 0.15)) { sites.append(atual) } }
+                    .buttonStyle(.link)
+            }
+            if !aviso.isEmpty { Text(aviso).font(.caption).foregroundStyle(.orange) }
+        } header: {
+            Text(titulo)
+        } footer: {
+            Text(dica).font(.caption).foregroundStyle(.secondary)
         }
+    }
+
+    private func adicionar() {
+        let lista = MemoriaLeve.dominios(novo)
+        guard !lista.isEmpty else { aviso = "Não reconheci um site. Escreva assim: netflix.com"; return }
+        let novos = lista.filter { !sites.contains($0) }
+        aviso = novos.isEmpty ? "Já está na lista." : ""
+        withAnimation(.easeOut(duration: 0.15)) { sites.append(contentsOf: novos) }
+        novo = ""
     }
 }
 

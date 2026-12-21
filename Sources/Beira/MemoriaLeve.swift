@@ -16,9 +16,12 @@ struct RegraSite: Codable, Equatable {
 }
 
 struct MemoriaConfig: Codable, Equatable {
-    /// Tempo padrão em segundo plano até suspender. O script vem desligado (0); na Beira a suspensão
-    /// guarda a aba na barra, então o padrão é 30 min. Ajustável nos Ajustes.
-    var padrao = 1800
+    /// Tempo padrão em segundo plano até suspender. Igual ao script: desligado (0), só economiza.
+    var padrao = 0
+    /// Economia sem suspender em todo site: 0 Baixo, 1 Médio, 2 Alto. Os sites pesados usam Alto.
+    var nivelPadrao = 0
+    /// 2: padrão do script (sem suspender). Configurações antigas vinham com 30 min.
+    var revisao = 2
     var excecoes = ["youtube.com", "youtu.be", "spotify.com", "meet.google.com", "zoom.us", "teams.microsoft.com", "discord.com"]
     var intensivos = ["adsmanager.facebook.com", "chatgpt.com", "publish.mlabs.io"]
     var sites: [String: RegraSite] = [:] // por host
@@ -35,6 +38,13 @@ struct MemoriaConfig: Codable, Equatable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let p = MemoriaConfig()
         padrao = try c.decodeIfPresent(Int.self, forKey: .padrao) ?? p.padrao
+        nivelPadrao = min(2, max(0, try c.decodeIfPresent(Int.self, forKey: .nivelPadrao) ?? 0))
+        revisao = try c.decodeIfPresent(Int.self, forKey: .revisao) ?? 1
+        if revisao < 2 {
+            // Pedido do usuário: economia em todo site, sem suspender, como no script.
+            if padrao == 1800 { padrao = 0 }
+            revisao = 2
+        }
         excecoes = try c.decodeIfPresent([String].self, forKey: .excecoes) ?? p.excecoes
         intensivos = try c.decodeIfPresent([String].self, forKey: .intensivos) ?? p.intensivos
         sites = try c.decodeIfPresent([String: RegraSite].self, forKey: .sites) ?? [:]
@@ -94,7 +104,7 @@ final class MemoriaLeve: ObservableObject {
     }
     func nivel(_ url: String) -> Int {
         let h = Self.host(url)
-        return aba(url)?.nivel ?? site(h).nivel ?? (config.intensivos.contains { Self.pertence(h, $0) } ? 2 : 0)
+        return aba(url)?.nivel ?? site(h).nivel ?? (config.intensivos.contains { Self.pertence(h, $0) } ? 2 : config.nivelPadrao)
     }
     func modo(_ url: String) -> Modo { aba(url)?.modo ?? site(Self.host(url)).modo ?? .susp }
     func pausado(_ url: String) -> Bool { site(Self.host(url)).pausa }
@@ -138,6 +148,23 @@ final class MemoriaLeve: ObservableObject {
         var r = config.sites[h] ?? RegraSite(); r.pausa.toggle(); config.sites[h] = r
         status = r.pausa ? "Automação pausada neste site." : "Automação ativada neste site."
         reaplicar(url, restaurar: r.pausa)
+    }
+
+    /// Aceita o que a pessoa colar: endereço completo, "www.site.com", vários separados por vírgula,
+    /// espaço ou linha. Devolve só os domínios válidos, sem "www." e sem repetir.
+    nonisolated static func dominios(_ texto: String) -> [String] {
+        var saida: [String] = []
+        for parte in texto.lowercased().split(whereSeparator: { ",; \n\t".contains($0) }) {
+            var s = String(parte).trimmingCharacters(in: .whitespaces)
+            if s.contains("://"), let h = URL(string: s)?.host { s = h }
+            if let barra = s.firstIndex(where: { "/?#:".contains($0) }) { s = String(s[..<barra]) }
+            if s.hasPrefix("www.") { s.removeFirst(4) }
+            while s.hasPrefix(".") { s.removeFirst() }
+            while s.hasSuffix(".") { s.removeLast() }
+            let ok = s.contains(".") && s.allSatisfy { $0.isLetter || $0.isNumber || $0 == "." || $0 == "-" }
+            if ok && !saida.contains(s) { saida.append(s) }
+        }
+        return saida
     }
 
     func adicionarExcecao(_ url: String) {
