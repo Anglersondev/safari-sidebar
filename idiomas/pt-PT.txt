@@ -44,8 +44,8 @@ Largura
 
 Navegador
 Tapar os separadores verticais do Safari
-Acompanha a largura dos separadores do Safari pela Acessibilidade.
-Sem a Acessibilidade, acerte a largura à mão.
+Acompanha sozinha a largura dos separadores do Safari.
+Sem a permissão, acerte a largura à mão.
 Largura dos separadores do Safari
 Abrir espaço empurrando a janela
 A janela do navegador desvia-se e nada fica por baixo.
@@ -131,19 +131,12 @@ Permitida
 Permitir
 Abrir Definições
 Em {automacao}, ligue o %1 dentro da {app}.
-Abra o %1 para permitir.
 Mede os separadores do Safari para a barra fina ficar na medida certa.
-Se a {app} já aparece ligada lá, desligue e volte a ligar.
 Para a Memória Leve poupar dentro das páginas.
-Testar
 Nas definições do Safari, em {avancado}, assinale “{recursos}”.
 Depois, em {desenvolvedor}, assinale “{eventos}”.
-Abra um site e clique em Testar.
 No menu Ver › Programador, assinale “{eventos}”.
-Ainda está desligado no %1.
-Abra um site no %1 e teste de novo.
 Permita primeiro o controlo do %1.
-Pedir todas as que faltam
 
 A {app} aparece ao lado do seu navegador. %1 mostra e esconde.
 Mostrar barra lateral
@@ -286,24 +279,38 @@ Use Restaurar itens para os trazer de volta.
 Imagens: %1 · vídeos: %2 · molduras externas: %3
 Limitação de rede parcial ou indisponível neste site.
 
-A {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
-Instalador da {app}
-A {app} precisa do macOS 14 ou posterior.
-Vou instalar a {app} %1 em %2.
-Também é criada uma assinatura local, só deste Mac, para não esquecer as permissões em cada atualização.
-Prima Enter para continuar ou feche esta janela para cancelar.
+Configuração guiada
+Bem-vindo à {app}
+Os seus separadores organizados numa barra leve, ao lado do navegador.
+Instalar
+A instalar…
+Tentar de novo
+A {app} vai para Aplicações. Também é criada uma assinatura local, só deste Mac, para não esquecer as permissões.
+Passo %1 de %2
+Opcional
+Agora não
+À espera da sua permissão…
+O Mac vai mostrar um aviso. Clique em “%1”.
+Depois, ligue a {app} em {acessibilidade}.
+Vale só para o %1, não para as outras aplicações.
+Este acesso termina amanhã. Para o manter, abra {acessibilidade}, clique no ⓘ da {app} e escolha “{sempre}” no %1.
+Abra um site no %1 para confirmar.
+Abrir as definições do %1
+Fica ao lado da janela o tempo todo.
+Uma faixa fina com os ícones. Abre quando o rato passa por cima.
+Só a faixa fina. Abre pelo botão ou por %1.
+Pode mudar tudo depois nas Definições.
+Tudo pronto
+Para permitir o que falta, abra Definições › Permissões.
+Começar a usar
+Desinstalar
+A app vai para o Lixo e as permissões são apagadas.
+Apagar também os separadores guardados e as definições
 Assinatura local pronta
 App assinada
 {app} instalada em %1
-As permissões antigas foram apagadas. O Mac vai pedir de novo.
-Permissões mantidas
-Pronto. A {app} abriu e vai pedir as permissões, uma de cada vez.
-Pronto. {app} atualizada.
 Não foi possível assinar a app.
 Sem permissão para escrever em %1.
 Desinstalar a {app}
-Para apagar também os separadores guardados e as definições, escreva 1 e Enter. Para manter, prima só Enter.
-App movida para o Lixo
-Separadores guardados e definições mantidos
-Separadores guardados e definições movidos para o Lixo
-Pronto.
+
+A {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.

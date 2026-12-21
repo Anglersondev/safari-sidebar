@@ -30,8 +30,6 @@ enum AbaAjustes: String, CaseIterable, Identifiable {
 final class AjustesModelo: ObservableObject {
     static let shared = AjustesModelo()
     @Published var aba: AbaAjustes = .geral
-    /// Ligado pelo instalador e na primeira vez: a aba Permissões pede tudo em sequência.
-    @Published var pedirTudo = false
 }
 
 @MainActor
@@ -65,12 +63,6 @@ final class SettingsWindow {
         NSApp.activate(ignoringOtherApps: true)
         window?.title = T("Ajustes da {app}")
         window?.makeKeyAndOrderFront(nil)
-    }
-
-    func configurar() {
-        UserDefaults.standard.set(true, forKey: "configurado")
-        AjustesModelo.shared.pedirTudo = true
-        show(.permissoes)
     }
 }
 
@@ -248,10 +240,7 @@ struct AbaGeral: View {
         Secao(T("Idioma")) {
             Linha("globe", T("Idioma"), direita: {
                 Picker(T("Idioma"), selection: Binding(get: { Idioma.escolhido }, set: { Idioma.escolher($0) })) {
-                    Text("English").tag(Idioma.principal)
-                    Text(T("Automático (idioma do Mac)")).tag(Idioma.automatico)
-                    Divider()
-                    ForEach(Idioma.disponiveis.filter { $0.codigo != Idioma.principal }, id: \.codigo) { Text($0.nome).tag($0.codigo) }
+                    OpcoesDeIdioma()
                 }.labelsHidden().fixedSize()
             })
         }
@@ -263,6 +252,8 @@ struct AbaGeral: View {
             Linha("square.and.arrow.down", T("Biblioteca"), direita: {
                 HStack { Button(T("Importar…")) { state.importBackup() }; Button(T("Exportar…")) { state.exportLibrary() } }
             })
+            Separador()
+            Linha("trash", T("Desinstalar a {app}"), direita: { Button(T("Desinstalar")) { Instalador.desinstalar() } })
         }
     }
 }
@@ -278,7 +269,8 @@ struct AbaBarra: View {
     @AppStorage("autoEsconder") private var autoEsconder = true
     @AppStorage("fixaOculta") private var fixaOculta = false
     @AppStorage("mostrarEmTelaCheia") private var mostrarEmTelaCheia = false
-    @Local private var acesso = Acesso.permitido
+    @ObservedObject private var permissoes = Permissoes.shared
+    private var acesso: Bool { permissoes.acesso }
 
     var body: some View {
         Secao(T("Como a barra fica")) {
@@ -318,7 +310,7 @@ struct AbaBarra: View {
         Secao(T("Navegador")) {
             if placement == .attached && side == .left {
                 Linha("rectangle.lefthalf.inset.filled", T("Tampar as abas verticais do Safari"),
-                      acesso ? T("Acompanha a largura das abas do Safari pela Acessibilidade.") : T("Sem a Acessibilidade, acerte a largura à mão."), direita: {
+                      acesso ? T("Acompanha sozinha a largura das abas do Safari.") : T("Sem a permissão, acerte a largura à mão."), direita: {
                     Pilula(nome: T("Tampar as abas verticais do Safari"), ligado: $cobrirAbas)
                 }, baixo: {
                     if cobrirAbas && !acesso {
@@ -347,9 +339,7 @@ struct AbaBarra: View {
         .onChange(of: trigger) { _, v in
             if v == .always { SidebarController.shared.show() } else { SidebarController.shared.hide() }
         }
-        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in
-            if acesso != Acesso.permitido { acesso = Acesso.permitido; SidebarController.shared.relayout() }
-        }
+        .task { while !Task.isCancelled { await permissoes.atualizar(); try? await Task.sleep(for: .seconds(1)) } }
     }
 }
 
@@ -533,108 +523,24 @@ struct AbaAtalhos: View {
 }
 
 struct AbaPermissoes: View {
-    @ObservedObject private var ml = MemoriaLeve.shared
-    @ObservedObject private var modelo = AjustesModelo.shared
-    @Local private var acesso = Acesso.permitido
-    @Local private var automacao: Automacao.Estado = .naoPerguntada
-    @Local private var js: BrowserBridge.EstadoJS?
-    @Local private var ocupado = false
-
-    private var navegador: Browser { BrowserBridge.preferred ?? .safari }
-    private var nome: String { navegador.app?.localizedName ?? (navegador == .safari ? "Safari" : "navegador") }
-    private var jsOk: Bool { js == .ok || (js == nil && ml.jsPermitido[navegador] == true) }
-    private var liberadas: Int { [automacao == .permitida, acesso, jsOk].filter { $0 }.count }
+    @ObservedObject private var p = Permissoes.shared
 
     var body: some View {
-        Secao(T("Permissões"), rodape: T("Liberadas: %1 de 3. Tudo fica só neste Mac.", liberadas)) {
-            Linha("safari", T("Controlar o %1", nome), T("Espelha, troca, fecha e salva as abas."), direita: {
-                if automacao == .permitida { Selo(ok: true, texto: T("Liberada")) } else {
-                    Button(automacao == .negada ? T("Abrir Ajustes") : T("Permitir")) {
-                        if automacao == .negada { Acesso.abrirAjustes("Privacy_Automation") } else { Task { await pedirAutomacao() } }
-                    }.disabled(ocupado)
-                }
-            }, baixo: {
-                if automacao == .negada { aviso(T("Em {automacao}, ligue o %1 dentro da {app}.", nome)) }
-                if automacao == .navegadorFechado { aviso(T("Abra o %1 para liberar.", nome)) }
-            })
+        Secao(T("Permissões"), rodape: T("Liberadas: %1 de 3. Tudo fica só neste Mac.", p.liberadas)) {
+            linha("safari", T("Controlar o %1", p.nome), T("Espelha, troca, fecha e salva as abas."), p.automacao == .permitida, .navegador)
             Separador()
-            Linha("accessibility", T("{acessibilidade}"), T("Mede as abas do Safari para a barrinha ficar na medida certa."), direita: {
-                if acesso { Selo(ok: true, texto: T("Liberada")) } else {
-                    Button(T("Permitir")) { Acesso.pedir(); Acesso.abrirAjustes("Privacy_Accessibility") }
-                }
-            }, baixo: {
-                if !acesso { aviso(T("Se a {app} já aparece ligada lá, desligue e ligue de novo.")) }
-            })
+            linha("ruler", T("Largura das abas do Safari"), T("Mede as abas do Safari para a barrinha ficar na medida certa."), p.acesso, .acesso)
             Separador()
-            Linha("curlybraces", T("{eventos}"), T("Para a Memória Leve economizar dentro das páginas."), direita: {
-                if jsOk { Selo(ok: true, texto: T("Liberada")) } else {
-                    Button(T("Testar")) { Task { await testarJS() } }.disabled(ocupado)
-                }
-            }, baixo: {
-                if !jsOk {
-                    Text(navegador.isSafari
-                         ? ["1. " + T("Nos ajustes do Safari, em {avancado}, marque “{recursos}”."), "2. " + T("Depois, em {desenvolvedor}, marque “{eventos}”."), "3. " + T("Abra um site e clique em Testar.")].joined(separator: "\n")
-                         : T("No menu Visualizar › Desenvolvedor, marque “{eventos}”.") + " " + T("Abra um site e clique em Testar."))
-                        .font(.system(size: 12)).foregroundStyle(.secondary).padding(.top, 4)
-                    switch js {
-                    case .desligado: aviso(T("Ainda está desligado no %1.", nome))
-                    case .semSite: aviso(T("Abra um site no %1 e teste de novo.", nome))
-                    case .semAutomacao: aviso(T("Libere primeiro o controle do %1.", nome))
-                    default: EmptyView()
-                    }
-                }
-            })
+            linha("curlybraces", T("Memória Leve"), T("Para a Memória Leve economizar dentro das páginas."), p.jsOk, .javascript)
         }
-        .onAppear { atualizar(); iniciarSePedido() }
-        .onChange(of: modelo.pedirTudo) { iniciarSePedido() }
-        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in atualizar() }
-        if liberadas < 3 {
-            Button(T("Pedir todas as que faltam")) { Task { await pedirTudo() } }.controlSize(.large).disabled(ocupado)
-        }
+        .task { while !Task.isCancelled { await p.atualizar(); try? await Task.sleep(for: .seconds(1)) } }
+        Button(T("Configuração guiada")) { Assistente.shared.mostrar(.navegador) }.controlSize(.large)
     }
 
-    private func aviso(_ t: String) -> some View { Text(t).font(.caption).foregroundStyle(.orange) }
-
-    private func atualizar() {
-        guard !BrowserBridge.snapshotMode else { return }
-        if acesso != Acesso.permitido { acesso = Acesso.permitido; SidebarController.shared.relayout() }
-        guard !ocupado else { return }
-        let b = navegador
-        Task {
-            let e = await Task.detached { Automacao.estado(b, perguntar: false) }.value
-            if e != automacao { automacao = e }
-        }
-    }
-
-    private func iniciarSePedido() {
-        guard modelo.pedirTudo else { return }
-        modelo.pedirTudo = false
-        Task { await pedirTudo() }
-    }
-
-    /// Uma de cada vez, para os avisos do Mac não se empilharem.
-    private func pedirTudo() async {
-        guard !ocupado else { return }
-        await pedirAutomacao()
-        if automacao == .permitida { await testarJS() }
-        if !Acesso.permitido { Acesso.pedir() }
-    }
-
-    private func pedirAutomacao() async {
-        ocupado = true; defer { ocupado = false }
-        let b = navegador
-        if !b.isRunning, let u = NSWorkspace.shared.urlForApplication(withBundleIdentifier: b.rawValue) {
-            let c = NSWorkspace.OpenConfiguration(); c.activates = false
-            _ = try? await NSWorkspace.shared.openApplication(at: u, configuration: c)
-        }
-        automacao = await Task.detached { Automacao.estado(b, perguntar: true) }.value
-    }
-
-    private func testarJS() async {
-        ocupado = true; defer { ocupado = false }
-        let b = navegador
-        let r = await BrowserBridge.testarJS(b)
-        js = r
-        if r == .ok { ml.jsPermitido[b] = true } else if r == .desligado { ml.jsPermitido[b] = false }
+    /// O botão abre a configuração guiada direto no passo daquela permissão.
+    private func linha(_ icone: String, _ titulo: String, _ texto: String, _ ok: Bool, _ passo: AssistenteModelo.Passo) -> some View {
+        Linha(icone, titulo, texto, direita: {
+            if ok { Selo(ok: true, texto: T("Liberada")) } else { Button(T("Permitir")) { Assistente.shared.mostrar(passo, so: true) } }
+        })
     }
 }

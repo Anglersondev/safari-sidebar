@@ -44,8 +44,8 @@ Leveys
 
 Selain
 Peitä Safarin pystysuorat välilehdet
-Seuraa Safarin välilehtien leveyttä käyttöapujen kautta.
-Ilman käyttöapuja säädä leveys käsin.
+Seuraa Safarin välilehtien leveyttä itsestään.
+Ilman käyttöoikeutta säädä leveys käsin.
 Safarin välilehtien leveys
 Tee tilaa siirtämällä ikkunaa
 Selainikkuna siirtyy sivuun, eikä mitään jää alle.
@@ -131,19 +131,12 @@ Sallittu
 Salli
 Avaa asetukset
 Laita %1 päälle kohdan {app} alla ({automacao}).
-Avaa %1, niin voit sallia sen.
 Mittaa Safarin välilehdet, jotta kapea palkki sopii tarkasti.
-Jos {app} on siellä jo päällä, laita se pois ja takaisin päälle.
 Jotta Kevyt muisti voi säästää sivujen sisällä.
-Testaa
 Valitse Safarin asetuksissa kohdassa {avancado} ”{recursos}”.
 Valitse sitten kohdassa {desenvolvedor} ”{eventos}”.
-Avaa sivusto ja klikkaa Testaa.
 Valitse valikosta Näytä › Kehittäjä ”{eventos}”.
-Yhä pois päältä: %1.
-Avaa sivusto (%1) ja testaa uudelleen.
 Salli ensin ohjaus: %1.
-Pyydä kaikki puuttuvat
 
 {app} näkyy selaimen vieressä. %1 näyttää ja piilottaa sen.
 Näytä sivupalkki
@@ -286,24 +279,38 @@ Tuo kohteet takaisin valitsemalla Palauta kohteet.
 Kuvia: %1 · videoita: %2 · ulkoisia kehyksiä: %3
 Verkon rajoitus toimii osittain tai ei ole käytettävissä tällä sivustolla.
 
-{app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
-{app}: asennus
-{app} vaatii macOS 14:n tai uudemman.
-{app} %1 asennetaan kohteeseen %2.
-Lisäksi luodaan vain tälle Macille paikallinen allekirjoitus, jotta käyttöoikeudet säilyvät päivityksissä.
-Jatka painamalla rivinvaihtoa tai kumoa sulkemalla tämä ikkuna.
+Ohjattu käyttöönotto
+Tervetuloa, tämä on {app}
+Välilehtesi järjestyksessä kevyessä palkissa selaimen vieressä.
+Asenna
+Asennetaan…
+Yritä uudelleen
+{app} sijoitetaan Ohjelmat-kansioon. Lisäksi luodaan vain tälle Macille paikallinen allekirjoitus, jotta käyttöoikeudet säilyvät.
+Vaihe %1/%2
+Valinnainen
+Ei nyt
+Odotetaan lupaasi…
+Mac näyttää ilmoituksen. Klikkaa ”%1”.
+Laita sitten {app} päälle kohdassa {acessibilidade}.
+Tämä koskee vain yhtä appia (%1), ei muita.
+Lupa päättyy huomenna. Säilytä se avaamalla {acessibilidade}, klikkaamalla ⓘ kohdassa {app} ja valitsemalla ”{sempre}” (%1).
+Avaa sivusto (%1), jotta tämä voidaan tarkistaa.
+Avaa asetukset (%1)
+Aina ikkunan vieressä.
+Kapea kuvakerivi. Avautuu, kun viet hiiren sen päälle.
+Vain kapea rivi. Avautuu painikkeella tai komennolla %1.
+Voit muuttaa kaikkea myöhemmin asetuksissa.
+Kaikki valmista
+Salli puuttuvat kohdassa Asetukset › Käyttöoikeudet.
+Aloita
+Poista asennus
+Appi siirretään roskakoriin ja sen käyttöoikeudet poistetaan.
+Poista myös tallennetut välilehdet ja asetukset
 Paikallinen allekirjoitus valmis
 Appi allekirjoitettu
 {app} asennettu: %1
-Vanhat käyttöoikeudet poistettiin. Mac kysyy ne uudelleen.
-Käyttöoikeudet säilytettiin
-Valmis. {app} on auki ja pyytää käyttöoikeudet yksi kerrallaan.
-Valmis. {app} on päivitetty.
 Appia ei voitu allekirjoittaa.
 Ei kirjoitusoikeutta: %1.
 Poista {app}
-Poista myös tallennetut välilehdet ja asetukset kirjoittamalla 1 ja painamalla rivinvaihtoa. Säilytä ne painamalla vain rivinvaihtoa.
-Appi siirretty roskakoriin
-Tallennetut välilehdet ja asetukset säilytettiin
-Tallennetut välilehdet ja asetukset siirretty roskakoriin
-Valmis.
+
+{app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.

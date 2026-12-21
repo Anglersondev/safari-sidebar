@@ -44,8 +44,8 @@ Breedte
 
 Browser
 Bedek de verticale tabbladen van Safari
-Volgt de breedte van de Safari-tabbladen via Toegankelijkheid.
-Zonder Toegankelijkheid stel je de breedte zelf in.
+Volgt vanzelf de breedte van de Safari-tabbladen.
+Zonder de toestemming stel je de breedte zelf in.
 Breedte van de Safari-tabbladen
 Maak ruimte door het venster te verschuiven
 Het browservenster schuift opzij, zodat er niets onder valt.
@@ -131,19 +131,12 @@ Toegestaan
 Sta toe
 Open Instellingen
 Zet bij {automacao} %1 aan onder {app}.
-Open %1 om dit toe te staan.
 Meet de Safari-tabbladen zodat de smalle balk precies past.
-Staat {app} daar al aan, zet het dan uit en weer aan.
 Zodat Licht Geheugen binnen pagina’s kan besparen.
-Test
 Vink in de Safari-instellingen bij {avancado} ‘{recursos}’ aan.
 Vink daarna bij {desenvolvedor} ‘{eventos}’ aan.
-Open een site en klik op Test.
 Vink in het menu Weergave › Ontwikkelaar ‘{eventos}’ aan.
-Staat nog uit in %1.
-Open een site in %1 en test opnieuw.
 Sta eerst het bedienen van %1 toe.
-Vraag alles wat ontbreekt
 
 {app} verschijnt naast je browser. %1 toont en verbergt de balk.
 Toon navigatiekolom
@@ -286,24 +279,38 @@ Gebruik Herstel onderdelen om ze terug te halen.
 Afbeeldingen: %1 · video’s: %2 · externe frames: %3
 Netwerkbeperking is gedeeltelijk of niet beschikbaar op deze site.
 
-{app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
-Installatie van {app}
-{app} vereist macOS 14 of nieuwer.
-{app} %1 wordt geïnstalleerd in %2.
-Er wordt ook een lokale handtekening gemaakt, alleen voor deze Mac, zodat de toestemmingen na updates behouden blijven.
-Druk op Enter om door te gaan, of sluit dit venster om te annuleren.
+Begeleide configuratie
+Welkom bij {app}
+Je tabbladen, geordend in een lichte balk naast je browser.
+Installeer
+Installeren…
+Probeer opnieuw
+{app} komt in Programma’s. Er wordt ook een lokale handtekening gemaakt, alleen voor deze Mac, zodat de toestemmingen behouden blijven.
+Stap %1 van %2
+Optioneel
+Niet nu
+Wachten op je toestemming…
+Je Mac toont een melding. Klik op ‘%1’.
+Zet daarna {app} aan bij {acessibilidade}.
+Dit geldt alleen voor %1, niet voor je andere apps.
+Deze toegang verloopt morgen. Om die te houden, open je {acessibilidade}, klik je op ⓘ naast {app} en kies je ‘{sempre}’ voor %1.
+Open een site in %1 zodat dit kan worden gecontroleerd.
+Open instellingen van %1
+Blijft altijd naast het venster.
+Een smalle strook met symbolen. Opent als je er met de muis overheen gaat.
+Alleen de smalle strook. Opent met de knop of %1.
+Je kunt alles later wijzigen in Instellingen.
+Alles klaar
+Open Instellingen › Toestemmingen om toe te staan wat nog ontbreekt.
+Aan de slag
+Verwijder
+De app gaat naar de prullenmand en de toestemmingen worden gewist.
+Verwijder ook bewaarde tabbladen en instellingen
 Lokale handtekening gereed
 App ondertekend
 {app} geïnstalleerd in %1
-Oude toestemmingen zijn gewist. De Mac vraagt er opnieuw om.
-Toestemmingen behouden
-Klaar. {app} is geopend en vraagt één voor één om de toestemmingen.
-Klaar. {app} is bijgewerkt.
 De app kon niet worden ondertekend.
 Geen schrijfrechten voor %1.
 Verwijder {app}
-Typ 1 en Enter om ook bewaarde tabbladen en instellingen te verwijderen. Druk alleen op Enter om ze te behouden.
-App naar de prullenmand verplaatst
-Bewaarde tabbladen en instellingen behouden
-Bewaarde tabbladen en instellingen naar de prullenmand verplaatst
-Klaar.
+
+{app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.

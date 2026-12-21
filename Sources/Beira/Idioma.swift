@@ -4,15 +4,15 @@ import SwiftUI
 /// As traduções ficam em idiomas/*.txt e viram <idioma>.lproj no build.
 func T(_ chave: String, _ valores: Any...) -> String {
     var s = Idioma.pacote.localizedString(forKey: chave, value: chave, table: nil)
+    // Em árabe e hebraico, isola cada nome e valor para a frase não sair com a ordem trocada.
+    let (abre, fecha) = Idioma.direcao == .rightToLeft ? ("\u{2068}", "\u{2069}") : ("", "")
     if s.contains("{") {
-        s = s.replacingOccurrences(of: "{app}", with: Idioma.app)
+        s = s.replacingOccurrences(of: "{app}", with: abre + Idioma.app + fecha)
         // Itens do Safari e dos Ajustes do Mac: com o nome que aparece neste Mac, seja qual for o idioma da Beira.
-        for n in ["eventos", "recursos", "avancado", "desenvolvedor", "automacao", "acessibilidade"] where s.contains("{\(n)}") {
-            s = s.replacingOccurrences(of: "{\(n)}", with: Idioma.pacoteDoMac.localizedString(forKey: n, value: n, table: "Apple"))
+        for n in ["eventos", "recursos", "avancado", "desenvolvedor", "automacao", "acessibilidade", "sempre"] where s.contains("{\(n)}") {
+            s = s.replacingOccurrences(of: "{\(n)}", with: abre + Idioma.doMac(n) + fecha)
         }
     }
-    // Em árabe e hebraico, isola cada valor para atalhos e endereços não saírem invertidos.
-    let (abre, fecha) = Idioma.direcao == .rightToLeft ? ("\u{2068}", "\u{2069}") : ("", "")
     for (i, v) in valores.enumerated() { s = s.replacingOccurrences(of: "%\(i + 1)", with: "\(abre)\(v)\(fecha)") }
     return s
 }
@@ -35,7 +35,11 @@ enum Idioma {
 
     private(set) nonisolated(unsafe) static var codigo = resolver()
     private(set) nonisolated(unsafe) static var pacote = abrir(codigo)
-    static let pacoteDoMac = abrir(idiomaDoMac())
+    private static let pacoteDoMac = abrir(idiomaDoMac())
+    /// Como o macOS chama um botão ou item, no idioma do Mac (idiomas/apple.json).
+    static func doMac(_ n: String) -> String {
+        pacoteDoMac.localizedString(forKey: n == "acessibilidade" ? Acesso.nomeNoMac : n, value: n, table: "Apple")
+    }
 
     static var locale: Locale { Locale(identifier: codigo) }
     static var direcao: LayoutDirection {

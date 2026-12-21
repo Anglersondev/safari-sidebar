@@ -8,7 +8,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 | Binário | 80,8 MB | 1,3 MB |
 | Dependências | Sentry, PostHog, Sparkle, MLX, transformers, CloudKit | nenhuma |
 | Telemetria | sim | **nenhuma** |
-| Permissão de Acessibilidade | obrigatória | não precisa |
+| Permissão de Acessibilidade | obrigatória | opcional, só para o navegador |
 
 ## Recursos
 
@@ -30,10 +30,11 @@ Dados: `~/Library/Application Support/Beira/library.json`.
 
 ## Instalar
 
-- Dois cliques em `instalador/Install Beira.command` (compila a partir do código) ou no mesmo arquivo dentro de `build/Beira-Installer.dmg` (gerado por `./empacotar.sh`, já com o app pronto).
-- O instalador cria uma vez a assinatura local "Beira local" (num chaveiro próprio em `~/Library/Application Support/Beira/assinatura`), assina o app, instala em `/Applications` e abre os Ajustes na aba **Permissões**, que pede uma por uma as que faltam: controlar o navegador, Acessibilidade e JavaScript dos Eventos Apple.
-- Com a assinatura local, o Mac reconhece cada versão nova como o mesmo app e mantém as permissões. `./build.sh` também usa essa assinatura quando ela existe.
-- `instalador/Uninstall Beira.command` manda o app para a Lixeira, apaga as permissões e pergunta se apaga as abas salvas.
+- `./empacotar.sh` gera `build/Beira-Installer.dmg` com um item só: **Install Beira**. Dois cliques abrem a janela de instalação, sem Terminal.
+- É o próprio app: aberto fora de Aplicativos (ou sem a assinatura local), ele se instala com `instalar.sh`, que vai dentro dele. O script cria uma vez a assinatura "Beira local" (num chaveiro próprio em `~/Library/Application Support/Beira/assinatura`), assina e copia para Aplicativos. Com ela o Mac reconhece cada versão nova como o mesmo app e mantém as permissões. `./build.sh` também usa essa assinatura quando ela existe.
+- Depois vem a configuração guiada (`Assistente.swift`), um passo por tela, que se confere e avança sozinha: controlar o navegador, medir as abas (opcional), JavaScript dos Eventos Apple (opcional) e como a barra fica. Dá para abrir de novo em Ajustes › Permissões.
+- A medida das abas usa a permissão que o macOS chama de Acessibilidade (até o 26), Controle do Dispositivo e Acesso a Dados (27.0 a 27.2) ou Ignorar Proteção do Sistema e dos Apps (27.3 em diante). Do 27.3 em diante a Beira pede só o navegador, nunca o Mac inteiro.
+- Desinstalar: Ajustes › Geral › Desinstalar. O app vai para a Lixeira, as permissões são apagadas e as abas salvas só vão junto se a pessoa marcar.
 
 ## Compilar
 
@@ -41,7 +42,7 @@ Só precisa das Command Line Tools (não precisa do Xcode):
 
 ```bash
 ./build.sh            # gera build/Beira.app
-swift test            # 6 testes da biblioteca, importador e leitor de abas
+swift test            # testes da biblioteca, importador, leitor de abas, barra e configuração guiada
 ```
 
 `BEIRA_DATA_DIR=/tmp/x .build/release/Beira --snapshot docs/screenshots` renderiza as capturas em `docs/screenshots/`.

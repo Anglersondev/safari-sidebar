@@ -44,8 +44,8 @@ Szerokość
 
 Przeglądarka
 Zakrywaj pionowe karty Safari
-Dopasowuje się do szerokości kart Safari dzięki Dostępności.
-Bez Dostępności ustaw szerokość ręcznie.
+Samoczynnie dopasowuje się do szerokości kart Safari.
+Bez uprawnienia ustaw szerokość ręcznie.
 Szerokość kart Safari
 Zrób miejsce, przesuwając okno
 Okno przeglądarki odsuwa się na bok i nic nie zostaje pod spodem.
@@ -131,19 +131,12 @@ Przyznane
 Pozwól
 Otwórz Ustawienia
 W sekcji {automacao} włącz %1 pod {app}.
-Otwórz %1, aby zezwolić.
 Mierzy karty Safari, aby wąski pasek dokładnie pasował.
-Jeśli {app} jest tam już włączona, wyłącz ją i włącz ponownie.
 Aby Lekka Pamięć mogła oszczędzać wewnątrz stron.
-Testuj
 W ustawieniach Safari, w sekcji {avancado}, zaznacz „{recursos}”.
 Następnie w sekcji {desenvolvedor} zaznacz „{eventos}”.
-Otwórz witrynę i kliknij Testuj.
 W menu Widok › Programista zaznacz „{eventos}”.
-Nadal wyłączone: %1.
-Otwórz witrynę (%1) i przetestuj ponownie.
 Najpierw zezwól na sterowanie: %1.
-Poproś o wszystkie brakujące
 
 {app} pojawia się obok przeglądarki. %1 pokazuje ją i ukrywa.
 Pokaż pasek boczny
@@ -286,24 +279,38 @@ Użyj opcji Przywróć elementy, aby je odzyskać.
 Obrazy: %1 · wideo: %2 · ramki zewnętrzne: %3
 Ograniczanie sieci jest w tej witrynie częściowe lub niedostępne.
 
-{app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
-Instalator {app}
-{app} wymaga systemu macOS 14 lub nowszego.
-{app} %1 zostanie zainstalowana w %2.
-Powstanie też podpis lokalny, tylko dla tego Maca, aby nie zapominał uprawnień po aktualizacji.
-Naciśnij Enter, aby kontynuować, lub zamknij to okno, aby anulować.
+Konfiguracja krok po kroku
+Witaj w {app}
+Twoje karty uporządkowane w lekkim pasku obok przeglądarki.
+Zainstaluj
+Instalowanie…
+Spróbuj ponownie
+{app} trafi do Aplikacji. Powstanie też podpis lokalny, tylko dla tego Maca, aby nie zapominał uprawnień.
+Krok %1 z %2
+Opcjonalnie
+Nie teraz
+Oczekiwanie na Twoją zgodę…
+Mac wyświetli komunikat. Kliknij „%1”.
+Następnie włącz {app} w sekcji {acessibilidade}.
+Dotyczy to tylko %1, a nie innych aplikacji.
+Ten dostęp wygaśnie jutro. Aby go zachować, otwórz {acessibilidade}, kliknij ⓘ obok {app} i wybierz „{sempre}” dla %1.
+Otwórz witrynę (%1), aby można było to sprawdzić.
+Otwórz ustawienia %1
+Zawsze obok okna.
+Wąski pasek z ikonami. Otwiera się po najechaniu myszą.
+Tylko wąski pasek. Otwiera się przyciskiem lub %1.
+Wszystko możesz później zmienić w Ustawieniach.
+Wszystko gotowe
+Aby zezwolić na resztę, otwórz Ustawienia › Uprawnienia.
+Zaczynamy
+Odinstaluj
+Aplikacja trafi do Kosza, a jej uprawnienia zostaną usunięte.
+Usuń też zachowane karty i ustawienia
 Podpis lokalny gotowy
 Aplikacja podpisana
 {app} zainstalowana w %1
-Stare uprawnienia usunięto. Mac poprosi o nie ponownie.
-Uprawnienia zachowane
-Gotowe. {app} jest otwarta i poprosi o uprawnienia po kolei.
-Gotowe. {app} została zaktualizowana.
 Nie udało się podpisać aplikacji.
 Brak uprawnień do zapisu w %1.
 Odinstaluj {app}
-Aby usunąć też zachowane karty i ustawienia, wpisz 1 i naciśnij Enter. Aby je zostawić, naciśnij tylko Enter.
-Aplikację przeniesiono do Kosza
-Zachowane karty i ustawienia pozostały
-Zachowane karty i ustawienia przeniesiono do Kosza
-Gotowe.
+
+{app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.

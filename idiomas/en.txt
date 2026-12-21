@@ -44,8 +44,8 @@ Width
 
 Browser
 Cover Safari’s vertical tabs
-Follows the width of Safari’s tabs through Accessibility.
-Without Accessibility, set the width by hand.
+Follows the width of Safari’s tabs on its own.
+Without the permission, set the width by hand.
 Width of Safari’s tabs
 Make room by pushing the window
 The browser window moves aside so nothing is hidden underneath.
@@ -131,19 +131,12 @@ Allowed
 Allow
 Open Settings
 In {automacao}, turn on %1 under {app}.
-Open %1 to allow it.
 Measures Safari’s tabs so the slim bar fits exactly.
-If {app} is already on there, turn it off and on again.
 Lets Light Memory save memory inside pages.
-Test
 In Safari’s settings, under {avancado}, check “{recursos}”.
 Then, under {desenvolvedor}, check “{eventos}”.
-Open a site and click Test.
 In the View › Developer menu, check “{eventos}”.
-Still off in %1.
-Open a site in %1 and test again.
 Allow control of %1 first.
-Ask for all that are missing
 
 {app} appears next to your browser. %1 shows and hides it.
 Show sidebar
@@ -286,24 +279,38 @@ Use Restore items to bring them back.
 Images: %1 · videos: %2 · external frames: %3
 Network limiting is partial or unavailable on this site.
 
-{app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
-{app} Installer
-{app} needs macOS 14 or later.
-About to install {app} %1 in %2.
-A local signature, only for this Mac, is also created so it won’t forget the permissions after each update.
-Press Enter to continue, or close this window to cancel.
+Guided Setup
+Welcome to {app}
+Your tabs, organized in a light bar next to your browser.
+Install
+Installing…
+Try Again
+{app} goes into Applications. A local signature, only for this Mac, is also created so it won’t forget the permissions.
+Step %1 of %2
+Optional
+Not Now
+Waiting for you to allow it…
+Your Mac will show an alert. Click “%1”.
+Then turn on {app} in {acessibilidade}.
+This covers only %1, not your other apps.
+This access expires tomorrow. To keep it, open {acessibilidade}, click ⓘ next to {app} and choose “{sempre}” for %1.
+Open a website in %1 so this can be checked.
+Open %1 Settings
+Stays next to the window all the time.
+A slim strip of icons. Opens when you hover over it.
+Just the slim strip. Opens with its button or %1.
+You can change all of this later in Settings.
+All Set
+To allow what’s missing, open Settings › Permissions.
+Get Started
+Uninstall
+The app goes to the Trash and its permissions are erased.
+Also delete saved tabs and settings
 Local signature ready
 App signed
 {app} installed in %1
-Old permissions were cleared. The Mac will ask again.
-Permissions kept
-Done. {app} is open and will ask for the permissions, one at a time.
-Done. {app} updated.
 Couldn’t sign the app.
 No permission to write to %1.
 Uninstall {app}
-To also delete saved tabs and settings, type 1 and Enter. To keep them, just press Enter.
-App moved to the Trash
-Saved tabs and settings kept
-Saved tabs and settings moved to the Trash
-Done.
+
+{app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.

@@ -44,8 +44,8 @@ Larghezza
 
 Browser
 Copri i pannelli verticali di Safari
-Segue la larghezza dei pannelli di Safari tramite Accessibilità.
-Senza Accessibilità, regola la larghezza a mano.
+Segue da sola la larghezza dei pannelli di Safari.
+Senza il permesso, regola la larghezza a mano.
 Larghezza dei pannelli di Safari
 Fai spazio spostando la finestra
 La finestra del browser si sposta e nulla resta coperto.
@@ -131,19 +131,12 @@ Concesso
 Consenti
 Apri Impostazioni
 In {automacao}, attiva %1 sotto {app}.
-Apri %1 per consentire.
 Misura i pannelli di Safari per far combaciare la barra sottile.
-Se {app} risulta già attiva lì, disattivala e riattivala.
 Per far risparmiare memoria dentro le pagine.
-Prova
 Nelle impostazioni di Safari, in {avancado}, seleziona “{recursos}”.
 Poi, in {desenvolvedor}, seleziona “{eventos}”.
-Apri un sito e fai clic su Prova.
 Nel menu Visualizza › Opzioni per sviluppatori, seleziona “{eventos}”.
-Ancora disattivato in %1.
-Apri un sito in %1 e riprova.
 Consenti prima il controllo di %1.
-Chiedi tutti quelli mancanti
 
 {app} appare accanto al browser. %1 la mostra e la nasconde.
 Mostra barra laterale
@@ -286,24 +279,38 @@ Usa Ripristina elementi per recuperarli.
 Immagini: %1 · video: %2 · riquadri esterni: %3
 Limitazione di rete parziale o non disponibile su questo sito.
 
-{app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
-Installazione di {app}
-{app} richiede macOS 14 o successivo.
-Installazione di {app} %1 in %2.
-Viene creata anche una firma locale, solo per questo Mac, così non dimentica i permessi a ogni aggiornamento.
-Premi Invio per continuare o chiudi questa finestra per annullare.
+Configurazione guidata
+Benvenuto in {app}
+I tuoi pannelli, organizzati in una barra leggera accanto al browser.
+Installa
+Installazione…
+Riprova
+{app} va in Applicazioni. Viene creata anche una firma locale, solo per questo Mac, così non dimentica i permessi.
+Passo %1 di %2
+Facoltativo
+Non ora
+In attesa del tuo permesso…
+Il Mac mostrerà un avviso. Fai clic su “%1”.
+Poi attiva {app} in {acessibilidade}.
+Vale solo per %1, non per le altre app.
+Questo accesso scade domani. Per mantenerlo, apri {acessibilidade}, fai clic su ⓘ accanto a {app} e scegli “{sempre}” per %1.
+Apri un sito in %1 per la verifica.
+Apri le impostazioni di %1
+Resta sempre accanto alla finestra.
+Una striscia sottile di icone. Si apre quando ci passi sopra con il mouse.
+Solo la striscia sottile. Si apre con il pulsante o %1.
+Potrai cambiare tutto più tardi in Impostazioni.
+Tutto pronto
+Per consentire ciò che manca, apri Impostazioni › Permessi.
+Inizia
+Disinstalla
+L’app va nel Cestino e i suoi permessi vengono cancellati.
+Elimina anche i pannelli salvati e le impostazioni
 Firma locale pronta
 App firmata
 {app} installata in %1
-I vecchi permessi sono stati cancellati. Il Mac li chiederà di nuovo.
-Permessi mantenuti
-Fatto. {app} è aperta e chiederà i permessi, uno alla volta.
-Fatto. {app} aggiornata.
 Impossibile firmare l’app.
 Nessun permesso di scrittura in %1.
 Disinstalla {app}
-Per eliminare anche i pannelli salvati e le impostazioni, digita 1 e Invio. Per tenerli, premi solo Invio.
-App spostata nel Cestino
-Pannelli salvati e impostazioni mantenuti
-Pannelli salvati e impostazioni spostati nel Cestino
-Fatto.
+
+{app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.

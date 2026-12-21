@@ -175,6 +175,21 @@ struct MemoriaTests {
     }
 
     /// O painel recolhido tem que encolher até a faixa do Safari, sem sobrar fundo preto ao lado.
+    @Test @MainActor func configuracaoGuiadaAvanca() {
+        let a = Assistente.shared, m = AssistenteModelo.shared
+        defer { m.passo = .instalar; a.aoLiberarNavegador = nil }
+        var ligou = 0
+        a.aoLiberarNavegador = { ligou += 1 }
+        m.passo = .navegador
+        a.avancar()
+        #expect(m.passo == .acesso && ligou == 1)     // a barra liga logo depois do primeiro passo
+        m.pedindo = true; m.liberou = true
+        a.avancar()
+        #expect(m.passo == .javascript && !m.pedindo && !m.liberou && ligou == 1)
+        a.avancar(); a.avancar()
+        #expect(m.passo == .pronto)
+    }
+
     @Test @MainActor func painelRecolhidoEncolhe() {
         _ = NSApplication.shared
         let state = AppState.shared

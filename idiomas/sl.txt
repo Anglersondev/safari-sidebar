@@ -44,8 +44,8 @@ Velikost odprte vrstice
 
 Brskalnik
 Prekrij navpične zavihke Safarija
-Sledi širini zavihkov Safarija prek Dostopnosti.
-Brez Dostopnosti širino nastavite ročno.
+Sama sledi širini zavihkov Safarija.
+Brez dovoljenja širino nastavite ročno.
 Širina zavihkov Safarija
 Naredi prostor s premikom okna
 Okno brskalnika se umakne in nič ne ostane spodaj.
@@ -131,19 +131,12 @@ Dovoljeno
 Dovoli
 Odpri Nastavitve
 V razdelku {automacao} vklopite %1 pod {app}.
-Če želite dovoliti, odprite %1.
 Izmeri zavihke Safarija, da se ozka vrstica natančno prilega.
-Če je {app} tam že vklopljena, jo izklopite in znova vklopite.
 Da lahko Lahki pomnilnik varčuje znotraj strani.
-Preizkusi
 V nastavitvah Safarija pod {avancado} označite »{recursos}«.
 Nato pod {desenvolvedor} označite »{eventos}«.
-Odprite spletno mesto in kliknite Preizkusi.
 V meniju Pogled › Razvijalec označite »{eventos}«.
-Še vedno izklopljeno: %1.
-Odprite spletno mesto (%1) in preizkusite znova.
 Najprej dovolite upravljanje: %1.
-Zahtevaj vsa manjkajoča
 
 {app} se prikaže ob brskalniku. %1 jo prikaže in skrije.
 Prikaži stransko vrstico
@@ -286,24 +279,38 @@ Nazaj jih dobite z ukazom Povrni postavke.
 Slike: %1 · videoposnetki: %2 · zunanji okvirji: %3
 Omejevanje omrežja je na tem mestu delno ali ni na voljo.
 
-{app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
-Namestitev {app}
-{app} zahteva macOS 14 ali novejši.
-{app} %1 bo nameščena v %2.
-Ustvari se tudi lokalni podpis samo za ta Mac, da ob posodobitvah ne pozabi dovoljenj.
-Za nadaljevanje pritisnite Enter, za preklic zaprite to okno.
+Vodena nastavitev
+Pozdravlja vas {app}
+Vaši zavihki, urejeni v lahki vrstici ob brskalniku.
+Namesti
+Nameščanje …
+Poskusi znova
+{app} se shrani med Aplikacije. Ustvari se tudi lokalni podpis samo za ta Mac, da ne pozabi dovoljenj.
+Korak %1 od %2
+Izbirno
+Ne zdaj
+Čakanje na vaše dovoljenje …
+Mac bo prikazal opozorilo. Kliknite »%1«.
+Nato vklopite {app} v razdelku {acessibilidade}.
+Velja samo za %1, ne za druge aplikacije.
+Ta dostop poteče jutri. Če ga želite obdržati, odprite {acessibilidade}, kliknite ⓘ ob {app} in za %1 izberite »{sempre}«.
+Odprite spletno mesto (%1), da se to lahko preveri.
+Odpri nastavitve za %1
+Vedno je ob oknu.
+Ozek trak z ikonami. Odpre se, ko greste z miško čezenj.
+Samo ozek trak. Odpre se z gumbom ali %1.
+Vse lahko pozneje spremenite v Nastavitvah.
+Vse je pripravljeno
+Če želite dovoliti, kar manjka, odprite Nastavitve › Dovoljenja.
+Začni
+Odstrani
+Aplikacija se premakne v Koš, njena dovoljenja pa se izbrišejo.
+Izbriši tudi shranjene zavihke in nastavitve
 Lokalni podpis je pripravljen
 Aplikacija je podpisana
 {app} nameščena v %1
-Stara dovoljenja so izbrisana. Mac bo znova vprašal.
-Dovoljenja so ohranjena
-Končano. {app} je odprta in bo dovoljenja zahtevala enega za drugim.
-Končano. {app} je posodobljena.
 Aplikacije ni bilo mogoče podpisati.
 Ni dovoljenja za pisanje v %1.
 Odstrani {app}
-Če želite izbrisati tudi shranjene zavihke in nastavitve, vnesite 1 in Enter. Če jih želite obdržati, pritisnite samo Enter.
-Aplikacija premaknjena v Koš
-Shranjeni zavihki in nastavitve so ohranjeni
-Shranjeni zavihki in nastavitve premaknjeni v Koš
-Končano.
+
+{app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.

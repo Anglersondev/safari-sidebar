@@ -13,11 +13,12 @@ strip -x "$APP/Contents/MacOS/Beira"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [[ -f Resources/AppIcon.icns ]] || swift scripts/make-icon.swift Resources
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"
+cp instalador/instalar.sh "$APP/Contents/Resources/"
 python3 idiomas/conferir.py
 python3 idiomas/gerar.py "$APP/Contents/Resources"
 # Com a assinatura local do instalador (se já existir), o Mac mantém as permissões entre versões.
 if [[ -z "${BEIRA_SEM_ASSINAR:-}" && -f "$HOME/Library/Application Support/Beira/assinatura/beira-assinatura.keychain-db" ]]; then
-  "instalador/Install Beira.command" --so-assinar "$APP"
+  instalador/instalar.sh --so-assinar "$APP"
 else
   codesign --force --sign - --options runtime --entitlements Resources/Beira.entitlements "$APP"
 fi

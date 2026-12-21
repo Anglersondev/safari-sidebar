@@ -44,8 +44,8 @@ Lebar
 
 Pelayar
 Tutup tab menegak Safari
-Mengikut lebar tab Safari melalui Kebolehcapaian.
-Tanpa Kebolehcapaian, laraskan lebar secara manual.
+Mengikut lebar tab Safari dengan sendirinya.
+Tanpa keizinan, laraskan lebar secara manual.
 Lebar tab Safari
 Beri ruang dengan menganjakkan tetingkap
 Tetingkap pelayar beranjak supaya tiada apa-apa tertutup.
@@ -131,19 +131,12 @@ Dibenarkan
 Benarkan
 Buka Seting
 Dalam {automacao}, aktifkan %1 di bawah {app}.
-Buka %1 untuk membenarkannya.
 Mengukur tab Safari supaya bar nipis padan dengan tepat.
-Jika {app} sudah aktif di sana, nyahaktifkan dan aktifkan semula.
 Supaya Memori Ringan dapat menjimat di dalam halaman.
-Uji
 Dalam seting Safari, di {avancado}, tandai “{recursos}”.
 Kemudian, di {desenvolvedor}, tandai “{eventos}”.
-Buka laman dan klik Uji.
 Dalam menu Paparan › Pembangun, tandai “{eventos}”.
-Masih tidak aktif dalam %1.
-Buka laman dalam %1 dan uji semula.
 Benarkan kawalan %1 dahulu.
-Minta semua yang belum ada
 
 {app} muncul di sebelah pelayar. %1 menunjukkan dan menyembunyikannya.
 Tunjukkan bar sisi
@@ -286,24 +279,38 @@ Gunakan Pulihkan item untuk mengembalikannya.
 Imej: %1 · video: %2 · bingkai luaran: %3
 Pengehadan rangkaian hanya sebahagian atau tidak tersedia pada laman ini.
 
-{app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
-Pemasang {app}
-{app} memerlukan macOS 14 atau lebih baharu.
-{app} %1 akan dipasang dalam %2.
-Tandatangan setempat khusus untuk Mac ini juga dicipta supaya keizinan tidak dilupakan pada setiap kemas kini.
-Tekan Enter untuk meneruskan, atau tutup tetingkap ini untuk membatalkan.
+Persediaan Berpandu
+Selamat Datang ke {app}
+Tab anda, tersusun dalam bar ringan di sebelah pelayar.
+Pasang
+Memasang…
+Cuba Lagi
+{app} diletakkan dalam Aplikasi. Tandatangan setempat khusus untuk Mac ini juga dicipta supaya keizinan tidak dilupakan.
+Langkah %1 daripada %2
+Pilihan
+Bukan Sekarang
+Menunggu keizinan anda…
+Mac akan memaparkan makluman. Klik “%1”.
+Kemudian aktifkan {app} dalam {acessibilidade}.
+Ini hanya untuk %1, bukan app anda yang lain.
+Akses ini tamat esok. Untuk mengekalkannya, buka {acessibilidade}, klik ⓘ di sebelah {app} dan pilih “{sempre}” untuk %1.
+Buka laman dalam %1 supaya boleh disemak.
+Buka Seting %1
+Sentiasa berada di sebelah tetingkap.
+Jalur nipis berisi ikon. Terbuka apabila tetikus melaluinya.
+Jalur nipis sahaja. Terbuka dengan butangnya atau %1.
+Semuanya boleh diubah kemudian dalam Seting.
+Semuanya Sedia
+Untuk membenarkan yang belum, buka Seting › Keizinan.
+Mula
+Nyahpasang
+App dialihkan ke Sampah dan keizinannya dipadamkan.
+Padamkan juga tab disimpan dan seting
 Tandatangan setempat sedia
 App ditandatangani
 {app} dipasang dalam %1
-Keizinan lama dipadam. Mac akan bertanya semula.
-Keizinan dikekalkan
-Selesai. {app} telah dibuka dan akan meminta keizinan satu demi satu.
-Selesai. {app} dikemas kini.
 App tidak dapat ditandatangani.
 Tiada keizinan menulis ke %1.
 Nyahpasang {app}
-Untuk memadam juga tab disimpan dan seting, taip 1 dan Enter. Untuk mengekalkannya, tekan Enter sahaja.
-App dialihkan ke Sampah
-Tab disimpan dan seting dikekalkan
-Tab disimpan dan seting dialihkan ke Sampah
-Selesai.
+
+{app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.

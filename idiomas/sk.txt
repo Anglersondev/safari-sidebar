@@ -44,8 +44,8 @@ Veľkosť otvorenej lišty
 
 Prehliadač
 Zakryť zvislé taby Safari
-Sleduje šírku tabov Safari cez Prístupnosť.
-Bez Prístupnosti nastavte šírku ručne.
+Sama sleduje šírku tabov Safari.
+Bez povolenia nastavte šírku ručne.
 Šírka tabov Safari
 Urobiť miesto posunutím okna
 Okno prehliadača sa posunie nabok a nič nezostane pod lištou.
@@ -131,19 +131,12 @@ Povolené
 Povoliť
 Otvoriť Nastavenia
 V časti {automacao} zapnite %1 pod {app}.
-Ak to chcete povoliť, otvorte %1.
 Meria taby Safari, aby úzka lišta presne sedela.
-Ak je tam {app} už zapnutá, vypnite ju a znova zapnite.
 Aby Ľahká pamäť mohla šetriť vnútri stránok.
-Otestovať
 V nastaveniach Safari v časti {avancado} označte „{recursos}“.
 Potom v časti {desenvolvedor} označte „{eventos}“.
-Otvorte stránku a kliknite na Otestovať.
 V menu Zobraziť › Vývojár označte „{eventos}“.
-Stále vypnuté: %1.
-Otvorte stránku (%1) a otestujte znova.
 Najprv povoľte ovládanie: %1.
-Požiadať o všetky chýbajúce
 
 {app} sa zobrazuje vedľa prehliadača. %1 ju zobrazí a skryje.
 Zobraziť bočný panel
@@ -286,24 +279,38 @@ Späť ich vrátite voľbou Obnoviť položky.
 Obrázky: %1 · videá: %2 · externé rámy: %3
 Obmedzenie siete je na tejto stránke čiastočné alebo nedostupné.
 
-{app} číta otvorené taby prehliadača, aby ich zobrazila, uložila aktuálnu stránku a prepínala taby. Nič neopúšťa váš Mac.
-Inštalácia {app}
-{app} vyžaduje macOS 14 alebo novší.
-{app} %1 sa nainštaluje do %2.
-Vytvorí sa aj lokálny podpis iba pre tento Mac, aby pri aktualizáciách nezabúdal povolenia.
-Pokračujte klávesom Enter alebo zatvorením okna inštaláciu zrušte.
+Sprievodca nastavením
+Víta vás {app}
+Vaše taby, usporiadané v ľahkej lište vedľa prehliadača.
+Inštalovať
+Inštaluje sa…
+Skúsiť znova
+{app} sa uloží do Aplikácií. Vytvorí sa aj lokálny podpis iba pre tento Mac, aby nezabúdal povolenia.
+Krok %1 z %2
+Voliteľné
+Teraz nie
+Čaká sa na vaše povolenie…
+Mac zobrazí upozornenie. Kliknite na „%1“.
+Potom zapnite {app} v časti {acessibilidade}.
+Platí to iba pre %1, nie pre ostatné aplikácie.
+Tento prístup zajtra vyprší. Ak ho chcete zachovať, otvorte {acessibilidade}, kliknite na ⓘ pri {app} a pre %1 vyberte „{sempre}“.
+Otvorte stránku (%1), aby sa to dalo overiť.
+Otvoriť nastavenia %1
+Je stále vedľa okna.
+Úzky prúžok s ikonami. Otvorí sa po prejdení myšou.
+Iba úzky prúžok. Otvorí sa tlačidlom alebo %1.
+Všetko môžete neskôr zmeniť v Nastaveniach.
+Všetko je pripravené
+Ak chcete povoliť, čo chýba, otvorte Nastavenia › Povolenia.
+Začať
+Odinštalovať
+Aplikácia sa presunie do koša a jej povolenia sa vymažú.
+Vymazať aj uložené taby a nastavenia
 Lokálny podpis pripravený
 Aplikácia podpísaná
 {app} nainštalovaná do %1
-Staré povolenia boli vymazané. Mac o ne požiada znova.
-Povolenia zachované
-Hotovo. {app} je otvorená a postupne požiada o povolenia.
-Hotovo. {app} bola aktualizovaná.
 Aplikáciu sa nepodarilo podpísať.
 Chýba povolenie na zápis do %1.
 Odinštalovať {app}
-Ak chcete vymazať aj uložené taby a nastavenia, napíšte 1 a stlačte Enter. Na zachovanie stlačte iba Enter.
-Aplikácia presunutá do koša
-Uložené taby a nastavenia zachované
-Uložené taby a nastavenia presunuté do koša
-Hotovo.
+
+{app} číta otvorené taby prehliadača, aby ich zobrazila, uložila aktuálnu stránku a prepínala taby. Nič neopúšťa váš Mac.

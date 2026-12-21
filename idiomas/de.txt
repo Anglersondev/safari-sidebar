@@ -44,8 +44,8 @@ Breite
 
 Browser
 Vertikale Safari-Tabs verdecken
-Folgt der Breite der Safari-Tabs über die Bedienungshilfen.
-Ohne Bedienungshilfen die Breite von Hand einstellen.
+Folgt der Breite der Safari-Tabs von selbst.
+Ohne die Berechtigung die Breite von Hand einstellen.
 Breite der Safari-Tabs
 Platz schaffen und Fenster verschieben
 Das Browserfenster rückt zur Seite, nichts wird verdeckt.
@@ -131,19 +131,12 @@ Erlaubt
 Erlauben
 Einstellungen öffnen
 Aktiviere unter {automacao} %1 bei {app}.
-Öffne %1, um es zu erlauben.
 Misst die Safari-Tabs, damit die schmale Leiste genau passt.
-Falls {app} dort schon aktiv ist, schalte es aus und wieder ein.
 Damit Leichter Speicher in den Seiten sparen kann.
-Testen
 Aktiviere in den Safari-Einstellungen unter „{avancado}“ die Option „{recursos}“.
 Aktiviere danach unter „{desenvolvedor}“ die Option „{eventos}“.
-Öffne eine Website und klicke auf „Testen“.
 Aktiviere im Menü „Darstellung“ › „Entwickler“ die Option „{eventos}“.
-In %1 noch ausgeschaltet.
-Öffne eine Website in %1 und teste erneut.
 Erlaube zuerst die Steuerung von %1.
-Alle fehlenden anfordern
 
 {app} erscheint neben deinem Browser. %1 blendet sie ein und aus.
 Seitenleiste anzeigen
@@ -286,24 +279,38 @@ Mit „Inhalte wiederherstellen“ holst du sie zurück.
 Bilder: %1 · Videos: %2 · externe Rahmen: %3
 Netzwerkbegrenzung auf dieser Website teilweise oder nicht verfügbar.
 
-{app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
-{app}-Installation
-{app} benötigt macOS 14 oder neuer.
-{app} %1 wird in %2 installiert.
-Außerdem wird eine lokale Signatur nur für diesen Mac erstellt, damit er die Berechtigungen nach Updates nicht vergisst.
-Drücke die Eingabetaste, um fortzufahren, oder schließe dieses Fenster, um abzubrechen.
+Geführte Einrichtung
+Willkommen bei {app}
+Deine Tabs, geordnet in einer leichten Leiste neben dem Browser.
+Installieren
+Wird installiert …
+Erneut versuchen
+{app} kommt in den Ordner „Programme“. Außerdem wird eine lokale Signatur nur für diesen Mac erstellt, damit er die Berechtigungen nicht vergisst.
+Schritt %1 von %2
+Optional
+Nicht jetzt
+Warten auf deine Erlaubnis …
+Dein Mac zeigt gleich einen Hinweis. Klicke auf „%1“.
+Aktiviere danach {app} unter {acessibilidade}.
+Das gilt nur für %1, nicht für deine anderen Apps.
+Dieser Zugriff läuft morgen ab. Um ihn zu behalten, öffne {acessibilidade}, klicke bei {app} auf ⓘ und wähle für %1 „{sempre}“.
+Öffne eine Website in %1, damit es geprüft werden kann.
+%1-Einstellungen öffnen
+Bleibt immer neben dem Fenster.
+Ein schmaler Streifen mit Symbolen. Öffnet sich, wenn du mit der Maus darüberfährst.
+Nur der schmale Streifen. Öffnet sich mit der Taste oder %1.
+Du kannst alles später in den Einstellungen ändern.
+Alles bereit
+Um Fehlendes zu erlauben, öffne Einstellungen › Berechtigungen.
+Los geht’s
+Deinstallieren
+Die App kommt in den Papierkorb und ihre Berechtigungen werden gelöscht.
+Auch gesicherte Tabs und Einstellungen löschen
 Lokale Signatur bereit
 App signiert
 {app} in %1 installiert
-Alte Berechtigungen wurden gelöscht. Der Mac fragt erneut.
-Berechtigungen beibehalten
-Fertig. {app} ist geöffnet und fragt nacheinander nach den Berechtigungen.
-Fertig. {app} wurde aktualisiert.
 Die App konnte nicht signiert werden.
 Keine Schreibberechtigung für %1.
 {app} deinstallieren
-Um auch gesicherte Tabs und Einstellungen zu löschen, gib 1 ein und drücke die Eingabetaste. Zum Behalten nur die Eingabetaste drücken.
-App in den Papierkorb bewegt
-Gesicherte Tabs und Einstellungen beibehalten
-Gesicherte Tabs und Einstellungen in den Papierkorb bewegt
-Fertig.
+
+{app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.

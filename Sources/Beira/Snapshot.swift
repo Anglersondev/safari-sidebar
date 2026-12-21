@@ -56,6 +56,12 @@ enum Snapshot {
             render(AjustesView().environmentObject(AppState.shared), size: SettingsWindow.tamanho,
                    to: "\(dir)/ajustes-\(aba.rawValue).png", appearance: .darkAqua)
         }
+        let m = AssistenteModelo.shared
+        for (nome, passo, liberou) in [("instalar", AssistenteModelo.Passo.instalar, false), ("navegador", .navegador, false), ("acesso", .acesso, false),
+                                       ("acesso-sempre", .acesso, true), ("javascript", .javascript, false), ("barra", .barra, false), ("pronto", .pronto, false)] {
+            m.passo = passo; m.liberou = liberou; m.pedindo = liberou
+            render(AssistenteView(), size: Assistente.tamanho, to: "\(dir)/guia-\(nome).png", appearance: .darkAqua)
+        }
         print("snapshots em \(dir)")
     }
 

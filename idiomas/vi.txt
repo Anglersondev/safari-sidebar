@@ -44,8 +44,8 @@ Chiều rộng
 
 Trình duyệt
 Che các tab dọc của Safari
-Theo chiều rộng tab của Safari thông qua Trợ năng.
-Không có Trợ năng, hãy tự chỉnh chiều rộng.
+Tự theo chiều rộng tab của Safari.
+Không có quyền này, hãy tự chỉnh chiều rộng.
 Chiều rộng tab của Safari
 Tạo chỗ bằng cách đẩy cửa sổ
 Cửa sổ trình duyệt dịch sang bên để không bị che.
@@ -131,19 +131,12 @@ Phản chiếu, chuyển, đóng và lưu các tab.
 Cho phép
 Mở Cài đặt
 Trong {automacao}, bật %1 bên dưới {app}.
-Mở %1 để cho phép.
 Đo các tab của Safari để thanh mỏng vừa khít.
-Nếu {app} đã bật ở đó, hãy tắt rồi bật lại.
 Để Bộ nhớ nhẹ có thể tiết kiệm bên trong các trang.
-Kiểm tra
 Trong cài đặt Safari, ở mục {avancado}, chọn “{recursos}”.
 Sau đó, ở mục {desenvolvedor}, chọn “{eventos}”.
-Mở một trang web và bấm Kiểm tra.
 Trong menu Xem › Nhà phát triển, chọn “{eventos}”.
-Vẫn đang tắt trong %1.
-Mở một trang web trong %1 và kiểm tra lại.
 Hãy cho phép điều khiển %1 trước.
-Yêu cầu tất cả các quyền còn thiếu
 
 {app} xuất hiện bên cạnh trình duyệt. %1 để hiện và ẩn.
 Hiển thị thanh bên
@@ -286,24 +279,38 @@ Dùng Khôi phục các mục để lấy lại chúng.
 Hình ảnh: %1 · video: %2 · khung bên ngoài: %3
 Giới hạn mạng chỉ một phần hoặc không khả dụng trên trang web này.
 
-{app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
-Trình cài đặt {app}
-{app} cần macOS 14 trở lên.
-Sẽ cài đặt {app} %1 vào %2.
-Một chữ ký cục bộ chỉ dành cho máy Mac này cũng được tạo để không quên các quyền sau mỗi lần cập nhật.
-Nhấn Enter để tiếp tục hoặc đóng cửa sổ này để hủy.
+Thiết lập có hướng dẫn
+Chào mừng đến với {app}
+Các tab của bạn, gọn gàng trong một thanh nhẹ cạnh trình duyệt.
+Cài đặt
+Đang cài đặt…
+Thử lại
+{app} được đưa vào thư mục Ứng dụng. Một chữ ký cục bộ chỉ dành cho máy Mac này cũng được tạo để không quên các quyền.
+Bước %1/%2
+Tùy chọn
+Để sau
+Đang chờ bạn cho phép…
+Máy Mac sẽ hiện một cảnh báo. Bấm “%1”.
+Sau đó, bật {app} trong {acessibilidade}.
+Chỉ áp dụng cho %1, không áp dụng cho các ứng dụng khác.
+Quyền này hết hạn vào ngày mai. Để giữ lại, mở {acessibilidade}, bấm ⓘ bên cạnh {app} rồi chọn “{sempre}” cho %1.
+Mở một trang web trong %1 để kiểm tra.
+Mở cài đặt của %1
+Luôn nằm cạnh cửa sổ.
+Một dải mỏng gồm các biểu tượng. Mở ra khi đưa chuột lên.
+Chỉ có dải mỏng. Mở bằng nút hoặc %1.
+Bạn có thể thay đổi tất cả sau trong Cài đặt.
+Đã sẵn sàng
+Để cho phép phần còn thiếu, mở Cài đặt › Quyền.
+Bắt đầu
+Gỡ cài đặt
+Ứng dụng được chuyển vào Thùng rác và các quyền của nó bị xóa.
+Xóa cả tab đã lưu và cài đặt
 Chữ ký cục bộ đã sẵn sàng
 Đã ký ứng dụng
 Đã cài đặt {app} vào %1
-Đã xóa các quyền cũ. Máy Mac sẽ hỏi lại.
-Đã giữ các quyền
-Xong. {app} đã mở và sẽ hỏi từng quyền một.
-Xong. Đã cập nhật {app}.
 Không thể ký ứng dụng.
 Không có quyền ghi vào %1.
 Gỡ cài đặt {app}
-Để xóa cả tab đã lưu và cài đặt, gõ 1 rồi Enter. Để giữ lại, chỉ cần nhấn Enter.
-Đã chuyển ứng dụng vào Thùng rác
-Đã giữ tab đã lưu và cài đặt
-Đã chuyển tab đã lưu và cài đặt vào Thùng rác
-Xong.
+
+{app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.

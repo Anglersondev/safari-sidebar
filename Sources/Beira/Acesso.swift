@@ -1,17 +1,39 @@
 import AppKit
 import ApplicationServices
 
-/// Permissão de Acessibilidade, a mesma que o app original pede. Com ela a Beira lê a janela
-/// do navegador por dentro: onde a página começa, a largura real das abas verticais do Safari
-/// e a altura da barra de ferramentas. Sem ela, usa as medidas dos Ajustes.
+/// Permissão para ler a janela do navegador por dentro: onde a página começa, a largura real das
+/// abas verticais do Safari e a altura da barra de ferramentas. Sem ela, usa as medidas dos Ajustes.
+/// O nome nos Ajustes do Sistema depende do macOS (ver `nomeNoMac`). A partir do 27.3 ela é dada app
+/// por app, e a Beira pede só o navegador, nunca o Mac inteiro.
 enum Acesso {
-    static var permitido: Bool { AXIsProcessTrusted() }
+    static var porApp: Bool { if #available(macOS 27.3, *) { true } else { false } }
+    static var nomeNoMac: String {
+        if #available(macOS 27.3, *) { return "protecao" }
+        if #available(macOS 27, *) { return "dispositivo" }
+        return "acessibilidade"
+    }
 
-    /// Mostra o pedido do sistema e abre Ajustes do Sistema › Privacidade › Acessibilidade.
-    @MainActor static func pedir() {
-        let chave = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
-        if AXIsProcessTrustedWithOptions([chave: true] as CFDictionary) { return }
-        abrirAjustes("Privacy_Accessibility")
+    static func permitido(_ b: Browser) -> Bool { consultar(b, perguntar: false) }
+
+    private static func consultar(_ b: Browser, perguntar: Bool) -> Bool {
+        var o: [String: Any] = ["AXTrustedCheckOptionPrompt": perguntar]
+        if #available(macOS 27.3, *) { o[kAXTrustedCheckOptionTargetBundleIdentifier as String] = b.rawValue }
+        return AXIsProcessTrustedWithOptions(o as CFDictionary)
+    }
+
+    /// Mostra o aviso do Mac (é ele que leva aos Ajustes do Sistema).
+    @MainActor static func pedir(_ b: Browser) { _ = consultar(b, perguntar: true) }
+
+    /// Abre a janela de ajustes do navegador pelo item de menu ⌘, (usa a mesma permissão).
+    @discardableResult static func abrirPreferencias(pid: pid_t) -> Bool {
+        let app = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(app, 1)
+        guard let barra = elemento(app, kAXMenuBarAttribute), let menus = filhos(barra), menus.count > 1,
+              let menu = filhos(menus[1])?.first else { return false }   // 0 é o menu da maçã
+        for item in filhos(menu) ?? [] where texto(item, kAXMenuItemCmdCharAttribute) == "," {
+            return AXUIElementPerformAction(item, kAXPressAction as CFString) == .success
+        }
+        return false
     }
 
     @MainActor static func abrirAjustes(_ painel: String) {
@@ -31,7 +53,6 @@ enum Acesso {
     /// Lê a janela em foco do app. Não desce dentro da página (só até achar a área web),
     /// com limite de elementos e de tempo para nunca travar.
     static func medir(pid: pid_t) -> Medida? {
-        guard permitido else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.3)
         guard let janela = elemento(app, kAXFocusedWindowAttribute) ?? elemento(app, kAXMainWindowAttribute),
@@ -53,14 +74,15 @@ enum Acesso {
                 }
                 continue
             }
-            var filhos: CFTypeRef?
-            if AXUIElementCopyAttributeValue(e, kAXChildrenAttribute as CFString, &filhos) == .success,
-               let lista = filhos as? [AXUIElement] {
-                fila.append(contentsOf: lista.prefix(400))
-            }
+            if let lista = filhos(e) { fila.append(contentsOf: lista.prefix(400)) }
         }
         guard let pagina = melhor, !pagina.isNull else { return nil }
         return Medida(janela: jf, faixa: max(0, pagina.minX - jf.minX), barra: max(0, pagina.minY - jf.minY))
+    }
+
+    private static func filhos(_ e: AXUIElement) -> [AXUIElement]? {
+        var v: CFTypeRef?
+        return AXUIElementCopyAttributeValue(e, kAXChildrenAttribute as CFString, &v) == .success ? v as? [AXUIElement] : nil
     }
 
     private static func elemento(_ e: AXUIElement, _ atributo: String) -> AXUIElement? {

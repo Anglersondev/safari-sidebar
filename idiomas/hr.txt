@@ -44,8 +44,8 @@ Veličina otvorene trake
 
 Preglednik
 Prekrij okomite kartice Safarija
-Prati širinu kartica Safarija putem Pristupačnosti.
-Bez Pristupačnosti širinu podesite ručno.
+Sama prati širinu kartica Safarija.
+Bez dozvole širinu podesite ručno.
 Širina kartica Safarija
 Napravi mjesta pomicanjem prozora
 Prozor preglednika pomiče se u stranu i ništa ne ostaje ispod.
@@ -131,19 +131,12 @@ Dopušteno
 Dopusti
 Otvori Postavke
 U odjeljku {automacao} uključite %1 pod {app}.
-Otvorite %1 da biste dopustili.
 Mjeri kartice Safarija kako bi uska traka točno odgovarala.
-Ako je {app} ondje već uključena, isključite je i ponovno uključite.
 Da Lagana memorija može štedjeti unutar stranica.
-Testiraj
 U postavkama Safarija, pod {avancado}, označite „{recursos}”.
 Zatim pod {desenvolvedor} označite „{eventos}”.
-Otvorite stranicu i kliknite Testiraj.
 U izborniku Prikaz › Razvojni programer označite „{eventos}”.
-Još je isključeno: %1.
-Otvorite stranicu (%1) i testirajte ponovno.
 Najprije dopustite upravljanje: %1.
-Zatraži sve koje nedostaju
 
 {app} se pojavljuje pored preglednika. %1 je prikazuje i skriva.
 Prikaži bočnu traku
@@ -286,24 +279,38 @@ Vratite ih opcijom Vrati stavke.
 Slike: %1 · videozapisi: %2 · vanjski okviri: %3
 Ograničavanje mreže djelomično je ili nedostupno na ovom web-mjestu.
 
-{app} čita otvorene kartice preglednika kako bi ih prikazala, spremila trenutačnu stranicu i mijenjala kartice. Ništa ne napušta vaš Mac.
-Instalacija: {app}
-{app} zahtijeva macOS 14 ili noviji.
-{app} %1 instalirat će se u %2.
-Izrađuje se i lokalni potpis, samo za ovaj Mac, kako pri ažuriranju ne bi zaboravio dozvole.
-Pritisnite Enter za nastavak ili zatvorite prozor za odustajanje.
+Vođeno podešavanje
+Dobro došli, ovo je {app}
+Vaše kartice, uređene u laganoj traci pokraj preglednika.
+Instaliraj
+Instaliranje…
+Pokušaj ponovno
+{app} ide u Aplikacije. Izrađuje se i lokalni potpis, samo za ovaj Mac, kako ne bi zaboravio dozvole.
+Korak %1 od %2
+Neobavezno
+Ne sada
+Čeka se vaša dozvola…
+Mac će prikazati upozorenje. Kliknite „%1”.
+Zatim uključite {app} u odjeljku {acessibilidade}.
+Vrijedi samo za %1, ne za ostale aplikacije.
+Ovaj pristup istječe sutra. Da ga zadržite, otvorite {acessibilidade}, kliknite ⓘ pokraj {app} i za %1 odaberite „{sempre}”.
+Otvorite stranicu (%1) kako bi se to provjerilo.
+Otvori postavke za %1
+Uvijek je pokraj prozora.
+Uska traka s ikonama. Otvara se kad mišem prijeđete preko nje.
+Samo uska traka. Otvara se tipkom ili %1.
+Sve možete kasnije promijeniti u Postavkama.
+Sve je spremno
+Da dopustite što nedostaje, otvorite Postavke › Dozvole.
+Započni
+Deinstaliraj
+Aplikacija ide u Smeće, a njezine se dozvole brišu.
+Izbriši i spremljene kartice i postavke
 Lokalni potpis spreman
 Aplikacija potpisana
 {app} instalirana u %1
-Stare dozvole su obrisane. Mac će ih ponovno zatražiti.
-Dozvole zadržane
-Gotovo. {app} je otvorena i tražit će dozvole jednu po jednu.
-Gotovo. {app} je ažurirana.
 Aplikacija se nije mogla potpisati.
 Nema dozvole za pisanje u %1.
 Deinstaliraj {app}
-Za brisanje i spremljenih kartica i postavki upišite 1 i Enter. Za zadržavanje pritisnite samo Enter.
-Aplikacija premještena u Smeće
-Spremljene kartice i postavke zadržane
-Spremljene kartice i postavke premještene u Smeće
-Gotovo.
+
+{app} čita otvorene kartice preglednika kako bi ih prikazala, spremila trenutačnu stranicu i mijenjala kartice. Ništa ne napušta vaš Mac.

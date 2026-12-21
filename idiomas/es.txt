@@ -44,8 +44,8 @@ Ancho
 
 Navegador
 Cubrir las pestañas verticales de Safari
-Sigue el ancho de las pestañas de Safari mediante Accesibilidad.
-Sin Accesibilidad, ajusta el ancho a mano.
+Sigue sola el ancho de las pestañas de Safari.
+Sin el permiso, ajusta el ancho a mano.
 Ancho de las pestañas de Safari
 Hacer espacio desplazando la ventana
 La ventana del navegador se aparta y nada queda debajo.
@@ -131,19 +131,12 @@ Permitido
 Permitir
 Abrir Ajustes
 En {automacao}, activa %1 dentro de {app}.
-Abre %1 para permitirlo.
 Mide las pestañas de Safari para que la barra fina encaje exactamente.
-Si {app} ya aparece activada allí, desactívala y actívala de nuevo.
 Para que Memoria Ligera ahorre dentro de las páginas.
-Probar
 En los ajustes de Safari, en {avancado}, marca “{recursos}”.
 Después, en {desenvolvedor}, marca “{eventos}”.
-Abre un sitio y haz clic en Probar.
 En el menú Ver › Desarrollador, marca “{eventos}”.
-Sigue desactivado en %1.
-Abre un sitio en %1 y prueba otra vez.
 Permite primero el control de %1.
-Pedir todos los que faltan
 
 {app} aparece junto a tu navegador. %1 la muestra y la oculta.
 Mostrar barra lateral
@@ -286,24 +279,38 @@ Usa Restaurar elementos para recuperarlos.
 Imágenes: %1 · vídeos: %2 · marcos externos: %3
 La limitación de red es parcial o no está disponible en este sitio.
 
-{app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
-Instalador de {app}
-{app} necesita macOS 14 o posterior.
-Se instalará {app} %1 en %2.
-También se crea una firma local, solo de este Mac, para que no olvide los permisos en cada actualización.
-Pulsa Intro para continuar o cierra esta ventana para cancelar.
+Configuración guiada
+Te damos la bienvenida a {app}
+Tus pestañas, organizadas en una barra ligera junto al navegador.
+Instalar
+Instalando…
+Reintentar
+{app} irá a Aplicaciones. También se crea una firma local, solo de este Mac, para que no olvide los permisos.
+Paso %1 de %2
+Opcional
+Ahora no
+Esperando tu permiso…
+El Mac mostrará un aviso. Haz clic en “%1”.
+Después, activa {app} en {acessibilidade}.
+Solo vale para %1, no para tus otras apps.
+Este permiso caduca mañana. Para mantenerlo, abre {acessibilidade}, haz clic en ⓘ junto a {app} y elige “{sempre}” para %1.
+Abre un sitio en %1 para comprobarlo.
+Abrir los ajustes de %1
+Siempre al lado de la ventana.
+Una tira fina con los iconos. Se abre al pasar el ratón por encima.
+Solo la tira fina. Se abre con el botón o con %1.
+Puedes cambiar todo esto después en Ajustes.
+Todo listo
+Para permitir lo que falta, abre Ajustes › Permisos.
+Empezar
+Desinstalar
+La app va a la Papelera y se borran sus permisos.
+Borrar también las pestañas guardadas y los ajustes
 Firma local lista
 App firmada
 {app} instalada en %1
-Se borraron los permisos antiguos. El Mac volverá a pedirlos.
-Permisos conservados
-Listo. {app} se abrió y pedirá los permisos, uno a uno.
-Listo. {app} actualizada.
 No se pudo firmar la app.
 Sin permiso para escribir en %1.
 Desinstalar {app}
-Para borrar también las pestañas guardadas y los ajustes, escribe 1 e Intro. Para conservarlos, pulsa solo Intro.
-App movida a la Papelera
-Pestañas guardadas y ajustes conservados
-Pestañas guardadas y ajustes movidos a la Papelera
-Listo.
+
+{app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.

@@ -295,7 +295,7 @@ final class SidebarController {
     private var confiavel = false
     private var confiavelEm = Date.distantPast
     private var acessoLiberado: Bool {
-        if Date().timeIntervalSince(confiavelEm) > 2 { confiavel = Acesso.permitido; confiavelEm = Date() }
+        if Date().timeIntervalSince(confiavelEm) > 2 { confiavel = Acesso.permitido(BrowserBridge.preferred ?? .safari); confiavelEm = Date() }
         return confiavel
     }
 

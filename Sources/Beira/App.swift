@@ -23,15 +23,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var trocaDeIdioma: AnyCancellable?
 
+    private var ligado = false
+
     func applicationDidFinishLaunching(_ note: Notification) {
         BrowserBridge.startWatching()
+        // Aberto do instalador: só mostra a janela de instalar, sem ligar a barra.
+        if Instalador.precisa { return Assistente.shared.mostrar(.instalar) }
+        // Primeira vez (ou vindo do instalador): a barra só liga depois do primeiro passo,
+        // para o aviso do Mac não aparecer antes da explicação.
+        if CommandLine.arguments.contains("--configurar") || !UserDefaults.standard.bool(forKey: "configurado") {
+            Assistente.shared.aoLiberarNavegador = { [weak self] in self?.ligar() }
+            Assistente.shared.mostrar(.navegador)
+        } else { ligar() }
+    }
+
+    private func ligar() {
+        guard !ligado else { return }
+        ligado = true
         Store.shared.dailyBackup()
         SidebarController.shared.setUp()
         MemoriaLeve.shared.start()
-        // Primeira vez (ou vindo do instalador): a configuração inicial com todas as permissões.
-        if CommandLine.arguments.contains("--configurar") || !UserDefaults.standard.bool(forKey: "configurado") {
-            SettingsWindow.shared.configurar()
-        }
 
         let hk = HotKeys.shared
         hk.register(HotKeys.toggleSidebar) { SidebarController.shared.toggle() }
@@ -50,13 +61,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             MainActor.assumeIsolated { self?.statusItem.menu = self?.buildMenu() }
         }
 
-        if !UserDefaults.standard.bool(forKey: "welcomed") {
-            UserDefaults.standard.set(true, forKey: "welcomed")
-            AppState.shared.show(T("A {app} aparece ao lado do seu navegador. %1 mostra e esconde.", HotKeys.toggleSidebar.label))
-        }
     }
 
-    func applicationWillTerminate(_ note: Notification) { Store.shared.saveNow() }
+    func applicationWillTerminate(_ note: Notification) { if ligado { Store.shared.saveNow() } }
 
     /// Links abertos pelo esquema beira://save?url=…&title=…
     func application(_ app: NSApplication, open urls: [URL]) {

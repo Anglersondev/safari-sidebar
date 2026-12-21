@@ -44,8 +44,8 @@ Lățime
 
 Browser
 Acoperă filele verticale din Safari
-Urmează lățimea filelor Safari prin Accesibilitate.
-Fără Accesibilitate, reglează lățimea manual.
+Urmează singură lățimea filelor Safari.
+Fără permisiune, reglează lățimea manual.
 Lățimea filelor Safari
 Fă loc mutând fereastra
 Fereastra browserului se dă la o parte și nimic nu rămâne dedesubt.
@@ -131,19 +131,12 @@ Permis
 Permite
 Deschide Configurări
 În {automacao}, activează %1 sub {app}.
-Deschide %1 pentru a permite.
 Măsoară filele Safari pentru ca bara subțire să se potrivească exact.
-Dacă {app} este deja activată acolo, dezactiveaz-o și activeaz-o din nou.
 Pentru ca Memorie Ușoară să economisească în pagini.
-Testează
 În configurările Safari, la {avancado}, bifează „{recursos}”.
 Apoi, la {desenvolvedor}, bifează „{eventos}”.
-Deschide un site și apasă Testează.
 În meniul Vizualizare › Dezvoltator, bifează „{eventos}”.
-Încă dezactivat în %1.
-Deschide un site în %1 și testează din nou.
 Permite mai întâi controlul pentru %1.
-Cere toate cele lipsă
 
 {app} apare lângă browser. %1 o afișează și o ascunde.
 Afișează bara laterală
@@ -286,24 +279,38 @@ Folosește Restaurează elementele pentru a le aduce înapoi.
 Imagini: %1 · videouri: %2 · cadre externe: %3
 Limitarea rețelei este parțială sau indisponibilă pe acest site.
 
-{app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
-Instalare {app}
-{app} necesită macOS 14 sau mai nou.
-Se instalează {app} %1 în %2.
-Se creează și o semnătură locală, doar pentru acest Mac, ca să nu uite permisiunile la fiecare actualizare.
-Apasă Enter pentru a continua sau închide această fereastră pentru a anula.
+Configurare ghidată
+Bun venit la {app}
+Filele tale, organizate într-o bară ușoară, lângă browser.
+Instalează
+Se instalează…
+Încearcă din nou
+{app} ajunge în Aplicații. Se creează și o semnătură locală, doar pentru acest Mac, ca să nu uite permisiunile.
+Pasul %1 din %2
+Opțional
+Nu acum
+Se așteaptă permisiunea ta…
+Mac-ul va afișa o alertă. Apasă pe „%1”.
+Apoi activează {app} în {acessibilidade}.
+Este valabil doar pentru %1, nu și pentru celelalte aplicații.
+Acest acces expiră mâine. Pentru a-l păstra, deschide {acessibilidade}, apasă pe ⓘ lângă {app} și alege „{sempre}” pentru %1.
+Deschide un site în %1 pentru verificare.
+Deschide configurările %1
+Rămâne mereu lângă fereastră.
+O bandă subțire cu iconițe. Se deschide când treci cu mausul peste ea.
+Doar banda subțire. Se deschide cu butonul sau cu %1.
+Poți schimba totul mai târziu în Configurări.
+Totul e gata
+Pentru a permite ce lipsește, deschide Configurări › Permisiuni.
+Începe
+Dezinstalează
+Aplicația ajunge în Coș, iar permisiunile ei sunt șterse.
+Șterge și filele salvate și configurările
 Semnătură locală pregătită
 Aplicație semnată
 {app} instalată în %1
-Permisiunile vechi au fost șterse. Mac-ul le va cere din nou.
-Permisiuni păstrate
-Gata. {app} s-a deschis și va cere permisiunile, pe rând.
-Gata. {app} a fost actualizată.
 Aplicația nu a putut fi semnată.
 Fără permisiune de scriere în %1.
 Dezinstalează {app}
-Pentru a șterge și filele salvate și configurările, scrie 1 și Enter. Pentru a le păstra, apasă doar Enter.
-Aplicație mutată în Coș
-File salvate și configurări păstrate
-File salvate și configurări mutate în Coș
-Gata.
+
+{app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.

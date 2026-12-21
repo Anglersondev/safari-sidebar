@@ -44,8 +44,8 @@ Largura
 
 Navegador
 Tampar as abas verticais do Safari
-Acompanha a largura das abas do Safari pela Acessibilidade.
-Sem a Acessibilidade, acerte a largura à mão.
+Acompanha sozinha a largura das abas do Safari.
+Sem a permissão, acerte a largura à mão.
 Largura das abas do Safari
 Abrir espaço empurrando a janela
 A janela do navegador anda para o lado e nada fica por baixo.
@@ -131,19 +131,12 @@ Liberada
 Permitir
 Abrir Ajustes
 Em {automacao}, ligue o %1 dentro da {app}.
-Abra o %1 para liberar.
 Mede as abas do Safari para a barrinha ficar na medida certa.
-Se a {app} já aparece ligada lá, desligue e ligue de novo.
 Para a Memória Leve economizar dentro das páginas.
-Testar
 Nos ajustes do Safari, em {avancado}, marque “{recursos}”.
 Depois, em {desenvolvedor}, marque “{eventos}”.
-Abra um site e clique em Testar.
 No menu Visualizar › Desenvolvedor, marque “{eventos}”.
-Ainda está desligado no %1.
-Abra um site no %1 e teste de novo.
 Libere primeiro o controle do %1.
-Pedir todas as que faltam
 
 A {app} aparece ao lado do seu navegador. %1 mostra e esconde.
 Mostrar barra lateral
@@ -286,24 +279,38 @@ Use Restaurar itens para trazer os itens de volta.
 Imagens: %1 · vídeos: %2 · quadros externos: %3
 Limitação de rede parcial ou indisponível neste site.
 
-A {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
-Instalador da {app}
-A {app} precisa do macOS 14 ou mais novo.
-Vou instalar a {app} %1 em %2.
-Também crio uma assinatura local, só deste Mac, para ele não esquecer as permissões a cada atualização.
-Aperte Enter para continuar, ou feche esta janela para cancelar.
+Configuração guiada
+Bem-vindo à {app}
+Suas abas organizadas numa barra leve, ao lado do navegador.
+Instalar
+Instalando…
+Tentar de novo
+Vou colocar a {app} em Aplicativos e criar uma assinatura local, só deste Mac, para ele não esquecer as permissões.
+Passo %1 de %2
+Opcional
+Agora não
+Esperando você permitir…
+O Mac vai mostrar um aviso. Clique em “%1”.
+Depois, ligue a {app} em {acessibilidade}.
+Vale só para o %1, não para os outros apps.
+Essa liberação vence amanhã. Para valer sempre, abra {acessibilidade}, clique no ⓘ da {app} e escolha “{sempre}” no %1.
+Abra um site no %1 para eu conferir.
+Abrir os ajustes do %1
+Fica ao lado da janela o tempo todo.
+Uma faixa fina com os ícones. Abre quando o mouse passa por cima.
+Só a faixa fina. Abre pelo botão ou por %1.
+Dá para mudar tudo depois nos Ajustes.
+Tudo pronto
+Para liberar o que faltou, abra Ajustes › Permissões.
+Começar a usar
+Desinstalar
+O app vai para a Lixeira e as permissões são apagadas.
+Apagar também as abas salvas e os ajustes
 Assinatura local pronta
 App assinado
 {app} instalada em %1
-As permissões antigas foram apagadas. O Mac vai pedir de novo.
-Permissões mantidas
-Pronto. A {app} abriu e vai pedir as permissões, uma de cada vez.
-Pronto. {app} atualizada.
 Não consegui assinar o app.
 Sem permissão para escrever em %1.
 Desinstalar a {app}
-Para apagar também as abas salvas e os ajustes, digite 1 e Enter. Para manter, aperte só Enter.
-App movido para a Lixeira
-Abas salvas e ajustes mantidos
-Abas salvas e ajustes movidos para a Lixeira
-Pronto.
+
+A {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.

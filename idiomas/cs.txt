@@ -44,8 +44,8 @@ Velikost otevřené lišty
 
 Prohlížeč
 Zakrýt svislé panely Safari
-Sleduje šířku panelů Safari pomocí Zpřístupnění.
-Bez Zpřístupnění nastavte šířku ručně.
+Sama sleduje šířku panelů Safari.
+Bez oprávnění nastavte šířku ručně.
 Šířka panelů Safari
 Udělat místo posunutím okna
 Okno prohlížeče uhne stranou a nic nezůstane pod lištou.
@@ -131,19 +131,12 @@ Povoleno
 Povolit
 Otevřít Nastavení
 V části {automacao} zapněte %1 pod {app}.
-Chcete-li to povolit, otevřete %1.
 Měří panely Safari, aby úzká lišta přesně seděla.
-Pokud je tam {app} už zapnutá, vypněte ji a znovu zapněte.
 Aby Lehká paměť mohla šetřit uvnitř stránek.
-Otestovat
 V nastavení Safari v části {avancado} zaškrtněte „{recursos}“.
 Potom v části {desenvolvedor} zaškrtněte „{eventos}“.
-Otevřete web a klikněte na Otestovat.
 V nabídce Zobrazení › Vývojář zaškrtněte „{eventos}“.
-Stále vypnuto: %1.
-Otevřete web (%1) a otestujte znovu.
 Nejdřív povolte ovládání: %1.
-Požádat o všechna chybějící
 
 {app} se zobrazuje vedle prohlížeče. %1 ji zobrazí a skryje.
 Zobrazit boční panel
@@ -286,24 +279,38 @@ Zpět je vrátíte volbou Obnovit položky.
 Obrázky: %1 · videa: %2 · externí rámy: %3
 Omezení sítě je na tomto webu částečné nebo nedostupné.
 
-{app} čte otevřené panely prohlížeče, aby je zobrazila, uložila aktuální stránku a přepínala panely. Nic neopouští váš Mac.
-Instalace {app}
-{app} vyžaduje macOS 14 nebo novější.
-{app} %1 se nainstaluje do %2.
-Vytvoří se také místní podpis jen pro tento Mac, aby při aktualizacích nezapomínal oprávnění.
-Pokračujte klávesou Enter, nebo zavřením okna instalaci zrušte.
+Průvodce nastavením
+Vítá vás {app}
+Vaše panely, uspořádané v lehké liště vedle prohlížeče.
+Nainstalovat
+Instaluje se…
+Zkusit znovu
+{app} se uloží do Aplikací. Vytvoří se také místní podpis jen pro tento Mac, aby nezapomínal oprávnění.
+Krok %1 z %2
+Volitelné
+Teď ne
+Čeká se na vaše povolení…
+Mac zobrazí upozornění. Klikněte na „%1“.
+Potom zapněte {app} v části {acessibilidade}.
+Platí to jen pro %1, ne pro ostatní aplikace.
+Tento přístup zítra vyprší. Chcete-li ho zachovat, otevřete {acessibilidade}, klikněte na ⓘ u {app} a pro %1 vyberte „{sempre}“.
+Otevřete web (%1), aby to šlo ověřit.
+Otevřít nastavení %1
+Je stále vedle okna.
+Úzký proužek s ikonami. Otevře se po najetí myší.
+Jen úzký proužek. Otevře se tlačítkem nebo %1.
+Vše můžete později změnit v Nastavení.
+Vše je připraveno
+Chcete-li povolit, co chybí, otevřete Nastavení › Oprávnění.
+Začít
+Odinstalovat
+Aplikace se přesune do koše a její oprávnění se smažou.
+Smazat i uložené panely a nastavení
 Místní podpis připraven
 Aplikace podepsána
 {app} nainstalována do %1
-Stará oprávnění byla smazána. Mac o ně požádá znovu.
-Oprávnění zachována
-Hotovo. {app} je otevřená a postupně požádá o oprávnění.
-Hotovo. {app} byla aktualizována.
 Aplikaci se nepodařilo podepsat.
 Chybí oprávnění k zápisu do %1.
 Odinstalovat {app}
-Chcete-li smazat i uložené panely a nastavení, napište 1 a stiskněte Enter. Pro zachování stiskněte jen Enter.
-Aplikace přesunuta do koše
-Uložené panely a nastavení zachovány
-Uložené panely a nastavení přesunuty do koše
-Hotovo.
+
+{app} čte otevřené panely prohlížeče, aby je zobrazila, uložila aktuální stránku a přepínala panely. Nic neopouští váš Mac.

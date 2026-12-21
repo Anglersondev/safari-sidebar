@@ -44,8 +44,8 @@ Szélesség
 
 Böngésző
 A Safari függőleges lapjainak eltakarása
-A Kisegítő lehetőségek révén követi a Safari lapjainak szélességét.
-Kisegítő lehetőségek nélkül állítsa be kézzel a szélességet.
+Magától követi a Safari lapjainak szélességét.
+Az engedély nélkül állítsa be kézzel a szélességet.
 A Safari lapjainak szélessége
 Helykészítés az ablak eltolásával
 A böngészőablak félrehúzódik, így semmi sem marad alatta.
@@ -131,19 +131,12 @@ Engedélyezve
 Engedélyezés
 Beállítások megnyitása
 Itt: {automacao}, kapcsolja be a(z) %1 elemet a(z) {app} alatt.
-Az engedélyezéshez nyissa meg: %1.
 Megméri a Safari lapjait, hogy a keskeny sáv pontosan illeszkedjen.
-Ha a(z) {app} már be van kapcsolva ott, kapcsolja ki, majd újra be.
 Hogy a Könnyű memória az oldalakon belül is takarékoskodhasson.
-Tesztelés
 A Safari beállításaiban, itt: {avancado}, jelölje be: „{recursos}”.
 Ezután itt: {desenvolvedor}, jelölje be: „{eventos}”.
-Nyisson meg egy webhelyet, és kattintson a Tesztelés gombra.
 A Nézet › Fejlesztő menüben jelölje be: „{eventos}”.
-Még ki van kapcsolva: %1.
-Nyisson meg egy webhelyet (%1), és tesztelje újra.
 Előbb engedélyezze a vezérlést: %1.
-Az összes hiányzó kérése
 
 A(z) {app} a böngésző mellett jelenik meg. Megjelenítés és elrejtés: %1.
 Oldalsáv megjelenítése
@@ -286,24 +279,38 @@ Az Elemek visszaállítása paranccsal hozhatja vissza őket.
 Képek: %1 · videók: %2 · külső keretek: %3
 A hálózat korlátozása ezen a webhelyen részleges vagy nem érhető el.
 
-A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
-{app} telepítő
-A(z) {app} futtatásához macOS 14 vagy újabb szükséges.
-{app} %1 telepítése ide: %2.
-Egy helyi, csak ehhez a Machez tartozó aláírás is készül, hogy frissítéskor ne vesszenek el az engedélyek.
-A folytatáshoz nyomja meg az Entert, a megszakításhoz zárja be ezt az ablakot.
+Beállítási útmutató
+Üdvözli Önt a(z) {app}
+Lapjai rendben, egy könnyű sávban a böngésző mellett.
+Telepítés
+Telepítés folyamatban…
+Újra
+A(z) {app} az Alkalmazások mappába kerül. Egy helyi, csak ehhez a Machez tartozó aláírás is készül, hogy ne vesszenek el az engedélyek.
+%1. lépés / %2
+Nem kötelező
+Most nem
+Várakozás az engedélyére…
+A Mac egy figyelmeztetést jelenít meg. Kattintson erre: „%1”.
+Ezután kapcsolja be a(z) {app} elemet itt: {acessibilidade}.
+Csak erre vonatkozik: %1, a többi appra nem.
+Ez a hozzáférés holnap lejár. A megtartásához nyissa meg: {acessibilidade}, kattintson az ⓘ gombra a(z) {app} mellett, és válassza ezt: „{sempre}” (%1).
+Nyisson meg egy webhelyet (%1) az ellenőrzéshez.
+%1 beállításainak megnyitása
+Mindig az ablak mellett van.
+Keskeny sáv ikonokkal. Kinyílik, ha fölé viszi az egeret.
+Csak a keskeny sáv. A gombbal vagy ezzel nyílik: %1.
+Később mindent módosíthat a Beállításokban.
+Minden kész
+A hiányzók engedélyezéséhez: Beállítások › Engedélyek.
+Kezdés
+Eltávolítás
+Az app a Kukába kerül, az engedélyei pedig törlődnek.
+A mentett lapok és beállítások törlése is
 Helyi aláírás kész
 Alkalmazás aláírva
 {app} telepítve ide: %1
-A régi engedélyek törölve. A Mac újra kérni fogja őket.
-Engedélyek megtartva
-Kész. A(z) {app} megnyílt, és egyenként kéri az engedélyeket.
-Kész. {app} frissítve.
 Az alkalmazás aláírása nem sikerült.
 Nincs írási engedély ehhez: %1.
 {app} eltávolítása
-A mentett lapok és beállítások törléséhez írja be: 1, majd Enter. A megtartásukhoz csak Entert nyomjon.
-Alkalmazás áthelyezve a Kukába
-Mentett lapok és beállítások megtartva
-Mentett lapok és beállítások áthelyezve a Kukába
-Kész.
+
+A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.

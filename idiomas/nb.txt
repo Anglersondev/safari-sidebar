@@ -44,8 +44,8 @@ Bredde
 
 Nettleser
 Dekk de vertikale fanene i Safari
-Følger bredden på Safari-fanene via Tilgjengelighet.
-Uten Tilgjengelighet må du stille inn bredden selv.
+Følger bredden på Safari-fanene av seg selv.
+Uten tillatelsen må du stille inn bredden selv.
 Bredde på Safari-fanene
 Lag plass ved å flytte vinduet
 Nettleservinduet flyttes til siden, så ingenting havner under.
@@ -131,19 +131,12 @@ Tillatt
 Tillat
 Åpne Innstillinger
 Slå på %1 under {app} i {automacao}.
-Åpne %1 for å tillate det.
 Måler Safari-fanene, så det smale panelet passer nøyaktig.
-Hvis {app} allerede er på der, slå av og på igjen.
 Slik at Lett minne kan spare inne på sidene.
-Test
 Slå på «{recursos}» under {avancado} i Safari-innstillingene.
 Slå deretter på «{eventos}» under {desenvolvedor}.
-Åpne et nettsted og klikk på Test.
 Slå på «{eventos}» i menyen Vis › Utvikler.
-Fortsatt av i %1.
-Åpne et nettsted i %1 og test igjen.
 Tillat først styring av %1.
-Be om alle som mangler
 
 {app} vises ved siden av nettleseren. %1 viser og skjuler.
 Vis sidepanel
@@ -286,24 +279,38 @@ Bruk Gjenopprett objekter for å få dem tilbake.
 Bilder: %1 · videoer: %2 · eksterne rammer: %3
 Nettverksbegrensning er delvis eller ikke tilgjengelig på dette nettstedet.
 
-{app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
-Installasjon av {app}
-{app} krever macOS 14 eller nyere.
-{app} %1 installeres i %2.
-Det opprettes også en lokal signatur bare for denne Macen, slik at den ikke glemmer tillatelsene ved oppdateringer.
-Trykk på Retur for å fortsette, eller lukk vinduet for å avbryte.
+Veiledet oppsett
+Velkommen til {app}
+Fanene dine, ordnet i et lett panel ved siden av nettleseren.
+Installer
+Installerer …
+Prøv igjen
+{app} legges i Programmer. Det opprettes også en lokal signatur bare for denne Macen, slik at den ikke glemmer tillatelsene.
+Trinn %1 av %2
+Valgfritt
+Ikke nå
+Venter på at du skal tillate det …
+Macen viser et varsel. Klikk på «%1».
+Slå deretter på {app} i {acessibilidade}.
+Dette gjelder bare %1, ikke de andre appene dine.
+Tilgangen utløper i morgen. Behold den ved å åpne {acessibilidade}, klikke på ⓘ ved siden av {app} og velge «{sempre}» for %1.
+Åpne et nettsted i %1, så det kan kontrolleres.
+Åpne innstillinger for %1
+Ligger alltid ved siden av vinduet.
+En smal stripe med symboler. Åpnes når du holder musen over den.
+Bare den smale stripen. Åpnes med knappen eller %1.
+Du kan endre alt senere i Innstillinger.
+Alt er klart
+Åpne Innstillinger › Tillatelser for å tillate det som mangler.
+Kom i gang
+Avinstaller
+Appen flyttes til papirkurven, og tillatelsene slettes.
+Slett også arkiverte faner og innstillinger
 Lokal signatur klar
 Appen er signert
 {app} er installert i %1
-Gamle tillatelser er slettet. Macen spør på nytt.
-Tillatelsene er beholdt
-Ferdig. {app} er åpnet og ber om tillatelsene én om gangen.
-Ferdig. {app} er oppdatert.
 Kunne ikke signere appen.
 Ingen skrivetilgang til %1.
 Avinstaller {app}
-Skriv 1 og trykk på Retur for også å slette arkiverte faner og innstillinger. Trykk bare på Retur for å beholde dem.
-Appen er flyttet til papirkurven
-Arkiverte faner og innstillinger er beholdt
-Arkiverte faner og innstillinger er flyttet til papirkurven
-Ferdig.
+
+{app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.

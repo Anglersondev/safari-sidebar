@@ -44,8 +44,8 @@ Genişlik
 
 Tarayıcı
 Safari’nin dikey sekmelerini ört
-Erişilebilirlik sayesinde Safari sekmelerinin genişliğini izler.
-Erişilebilirlik olmadan genişliği elle ayarlayın.
+Safari sekmelerinin genişliğini kendiliğinden izler.
+İzin olmadan genişliği elle ayarlayın.
 Safari sekmelerinin genişliği
 Pencereyi iterek yer aç
 Tarayıcı penceresi yana kayar, altında hiçbir şey kalmaz.
@@ -131,19 +131,12 @@ Sekmeleri yansıtır, değiştirir, kapatır ve kaydeder.
 İzin Ver
 Ayarları Aç
 {automacao} bölümünde {app} altında %1 seçeneğini açın.
-İzin vermek için %1 uygulamasını açın.
 İnce çubuk tam otursun diye Safari sekmelerini ölçer.
-{app} orada zaten açıksa kapatıp yeniden açın.
 Hafif Bellek’in sayfaların içinde tasarruf etmesi için.
-Sına
 Safari ayarlarında, {avancado} bölümünde “{recursos}” seçeneğini işaretleyin.
 Sonra {desenvolvedor} bölümünde “{eventos}” seçeneğini işaretleyin.
-Bir site açıp Sına’yı tıklayın.
 Görünüm › Geliştirici menüsünde “{eventos}” seçeneğini işaretleyin.
-Hâlâ kapalı: %1.
-Bir site açıp (%1) yeniden sınayın.
 Önce denetime izin verin: %1.
-Eksik olanların tümünü iste
 
 {app} tarayıcınızın yanında görünür. %1 gösterir ve gizler.
 Kenar çubuğunu göster
@@ -286,24 +279,38 @@ Geri getirmek için Öğeleri geri yükle’yi kullanın.
 Görüntüler: %1 · videolar: %2 · dış çerçeveler: %3
 Ağ sınırlaması bu sitede kısmi veya kullanılamıyor.
 
-{app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
-{app} Yükleyici
-{app}, macOS 14 veya daha yenisini gerektirir.
-{app} %1, %2 içine yüklenecek.
-Güncellemelerde izinlerin unutulmaması için yalnızca bu Mac’e özel yerel bir imza da oluşturulur.
-Devam etmek için Enter’a basın, vazgeçmek için bu pencereyi kapatın.
+Adım adım kurulum
+{app} uygulamasına hoş geldiniz
+Sekmeleriniz, tarayıcınızın yanında hafif bir çubukta düzenli.
+Yükle
+Yükleniyor…
+Yeniden Dene
+{app}, Uygulamalar klasörüne konur. İzinlerin unutulmaması için yalnızca bu Mac’e özel yerel bir imza da oluşturulur.
+Adım %1/%2
+İsteğe bağlı
+Şimdi Değil
+İzin vermeniz bekleniyor…
+Mac’iniz bir uyarı gösterecek. “%1” düğmesini tıklayın.
+Sonra {acessibilidade} bölümünde {app} uygulamasını açın.
+Yalnızca %1 için geçerlidir, diğer uygulamalarınız için değil.
+Bu erişim yarın sona erer. Korumak için {acessibilidade} bölümünü açın, {app} yanındaki ⓘ simgesini tıklayın ve %1 için “{sempre}” seçin.
+Denetlenebilmesi için bir site açın (%1).
+%1 Ayarlarını Aç
+Her zaman pencerenin yanında durur.
+Simgelerden oluşan ince bir şerit. Fareyle üzerine gelince açılır.
+Yalnızca ince şerit. Düğmesiyle veya %1 ile açılır.
+Hepsini daha sonra Ayarlar’da değiştirebilirsiniz.
+Her Şey Hazır
+Eksik izinleri vermek için Ayarlar › İzinler’i açın.
+Başla
+Kaldır
+Uygulama Çöp Sepeti’ne taşınır ve izinleri silinir.
+Kayıtlı sekmeleri ve ayarları da sil
 Yerel imza hazır
 Uygulama imzalandı
 {app} yüklendi: %1
-Eski izinler silindi. Mac yeniden soracak.
-İzinler korundu
-Bitti. {app} açıldı ve izinleri tek tek isteyecek.
-Bitti. {app} güncellendi.
 Uygulama imzalanamadı.
 Yazma izni yok: %1.
 {app} Kaldır
-Kayıtlı sekmeleri ve ayarları da silmek için 1 yazıp Enter’a basın. Korumak için yalnızca Enter’a basın.
-Uygulama Çöp Sepeti’ne taşındı
-Kayıtlı sekmeler ve ayarlar korundu
-Kayıtlı sekmeler ve ayarlar Çöp Sepeti’ne taşındı
-Bitti.
+
+{app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.

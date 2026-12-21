@@ -44,8 +44,8 @@ Largeur
 
 Navigateur
 Couvrir les onglets verticaux de Safari
-Suit la largeur des onglets de Safari grâce à l’accessibilité.
-Sans l’accessibilité, réglez la largeur à la main.
+Suit toute seule la largeur des onglets de Safari.
+Sans l’autorisation, réglez la largeur à la main.
 Largeur des onglets de Safari
 Faire de la place en poussant la fenêtre
 La fenêtre du navigateur se décale et rien n’est caché dessous.
@@ -131,19 +131,12 @@ Accordée
 Autoriser
 Ouvrir Réglages
 Dans {automacao}, activez %1 sous {app}.
-Ouvrez %1 pour l’autoriser.
 Mesure les onglets de Safari pour ajuster exactement la barre fine.
-Si {app} y est déjà activée, désactivez-la puis réactivez-la.
 Pour que Mémoire légère économise dans les pages.
-Tester
 Dans les réglages de Safari, sous {avancado}, cochez « {recursos} ».
 Puis, sous {desenvolvedor}, cochez « {eventos} ».
-Ouvrez un site et cliquez sur Tester.
 Dans le menu Afficher › Développeur, cochez « {eventos} ».
-Toujours désactivé dans %1.
-Ouvrez un site dans %1 et testez à nouveau.
 Autorisez d’abord le contrôle de %1.
-Demander toutes celles qui manquent
 
 {app} apparaît à côté de votre navigateur. %1 l’affiche et la masque.
 Afficher la barre latérale
@@ -286,24 +279,38 @@ Utilisez Restaurer les éléments pour les récupérer.
 Images : %1 · vidéos : %2 · cadres externes : %3
 Limitation réseau partielle ou indisponible sur ce site.
 
-{app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
-Installation de {app}
-{app} nécessite macOS 14 ou ultérieur.
-Installation de {app} %1 dans %2.
-Une signature locale, propre à ce Mac, est aussi créée pour qu’il n’oublie pas les autorisations à chaque mise à jour.
-Appuyez sur Entrée pour continuer, ou fermez cette fenêtre pour annuler.
+Configuration guidée
+Bienvenue dans {app}
+Vos onglets, organisés dans une barre légère à côté du navigateur.
+Installer
+Installation…
+Réessayer
+{app} sera placée dans Applications. Une signature locale, propre à ce Mac, est aussi créée pour qu’il n’oublie pas les autorisations.
+Étape %1 sur %2
+Facultatif
+Plus tard
+En attente de votre autorisation…
+Votre Mac va afficher une alerte. Cliquez sur « %1 ».
+Ensuite, activez {app} dans {acessibilidade}.
+Cela concerne seulement %1, pas vos autres apps.
+Cet accès expire demain. Pour le garder, ouvrez {acessibilidade}, cliquez sur ⓘ à côté de {app} et choisissez « {sempre} » pour %1.
+Ouvrez un site dans %1 pour la vérification.
+Ouvrir les réglages de %1
+Reste toujours à côté de la fenêtre.
+Une fine bande d’icônes. S’ouvre au survol.
+Seulement la bande fine. S’ouvre avec son bouton ou %1.
+Vous pourrez tout modifier plus tard dans Réglages.
+Tout est prêt
+Pour autoriser ce qui manque, ouvrez Réglages › Autorisations.
+Commencer
+Désinstaller
+L’app est placée dans la corbeille et ses autorisations sont effacées.
+Supprimer aussi les onglets enregistrés et les réglages
 Signature locale prête
 App signée
 {app} installée dans %1
-Les anciennes autorisations ont été effacées. Le Mac les redemandera.
-Autorisations conservées
-Terminé. {app} est ouverte et demandera les autorisations, une par une.
-Terminé. {app} mise à jour.
 Impossible de signer l’app.
 Pas d’autorisation d’écriture dans %1.
 Désinstaller {app}
-Pour supprimer aussi les onglets enregistrés et les réglages, tapez 1 puis Entrée. Pour les garder, appuyez seulement sur Entrée.
-App placée dans la corbeille
-Onglets enregistrés et réglages conservés
-Onglets enregistrés et réglages placés dans la corbeille
-Terminé.
+
+{app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.

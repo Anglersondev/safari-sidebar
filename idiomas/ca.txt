@@ -44,8 +44,8 @@ Amplada
 
 Navegador
 Tapar les pestanyes verticals del Safari
-Segueix l’amplada de les pestanyes del Safari mitjançant Accessibilitat.
-Sense Accessibilitat, ajusta l’amplada a mà.
+Segueix tota sola l’amplada de les pestanyes del Safari.
+Sense el permís, ajusta l’amplada a mà.
 Amplada de les pestanyes del Safari
 Fer espai desplaçant la finestra
 La finestra del navegador s’aparta i no queda res a sota.
@@ -131,19 +131,12 @@ Permès
 Permetre
 Obrir Configuració
 A {automacao}, activa %1 dins de {app}.
-Obre %1 per permetre-ho.
 Mesura les pestanyes del Safari perquè la barra fina hi encaixi exactament.
-Si {app} ja hi surt activada, desactiva-la i torna-la a activar.
 Perquè Memòria Lleugera estalviï dins de les pàgines.
-Provar
 A la configuració del Safari, a {avancado}, marca “{recursos}”.
 Després, a {desenvolvedor}, marca “{eventos}”.
-Obre un lloc i fes clic a Provar.
 Al menú Visualització › Desenvolupador, marca “{eventos}”.
-Encara està desactivat a %1.
-Obre un lloc a %1 i torna-ho a provar.
 Permet primer el control de %1.
-Demanar tots els que falten
 
 {app} apareix al costat del navegador. %1 la mostra i l’amaga.
 Mostrar la barra lateral
@@ -286,24 +279,38 @@ Fes servir Restaurar els elements per recuperar-los.
 Imatges: %1 · vídeos: %2 · marcs externs: %3
 La limitació de xarxa és parcial o no està disponible en aquest lloc.
 
-{app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
-Instal·lador de {app}
-{app} necessita el macOS 14 o posterior.
-S’instal·larà {app} %1 a %2.
-També es crea una signatura local, només d’aquest Mac, perquè no oblidi els permisos a cada actualització.
-Prem Retorn per continuar o tanca aquesta finestra per cancel·lar.
+Configuració guiada
+Et donem la benvinguda a {app}
+Les teves pestanyes, organitzades en una barra lleugera al costat del navegador.
+Instal·la
+S’està instal·lant…
+Torna-ho a provar
+{app} anirà a Aplicacions. També es crea una signatura local, només d’aquest Mac, perquè no oblidi els permisos.
+Pas %1 de %2
+Opcional
+Ara no
+S’està esperant el teu permís…
+El Mac mostrarà un avís. Fes clic a “%1”.
+Després, activa {app} a {acessibilidade}.
+Només val per a %1, no per a les altres apps.
+Aquest accés caduca demà. Per mantenir-lo, obre {acessibilidade}, fes clic a ⓘ al costat de {app} i tria “{sempre}” per a %1.
+Obre un lloc a %1 per comprovar-ho.
+Obre la configuració de %1
+Sempre al costat de la finestra.
+Una tira fina amb les icones. S’obre quan hi passes el ratolí.
+Només la tira fina. S’obre amb el botó o amb %1.
+Ho pots canviar tot més tard a Configuració.
+Tot a punt
+Per permetre el que falta, obre Configuració › Permisos.
+Comença
+Desinstal·la
+L’app va a la Paperera i se n’esborren els permisos.
+Elimina també les pestanyes desades i la configuració
 Signatura local a punt
 App signada
 {app} instal·lada a %1
-S’han esborrat els permisos antics. El Mac els tornarà a demanar.
-Permisos conservats
-Fet. {app} s’ha obert i demanarà els permisos, d’un en un.
-Fet. {app} actualitzada.
 No s’ha pogut signar l’app.
 Sense permís per escriure a %1.
 Desinstal·lar {app}
-Per eliminar també les pestanyes desades i la configuració, escriu 1 i Retorn. Per conservar-les, prem només Retorn.
-App moguda a la Paperera
-Pestanyes desades i configuració conservades
-Pestanyes desades i configuració mogudes a la Paperera
-Fet.
+
+{app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.

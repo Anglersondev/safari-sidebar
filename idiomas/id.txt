@@ -44,8 +44,8 @@ Lebar
 
 Browser
 Tutupi tab vertikal Safari
-Mengikuti lebar tab Safari melalui Aksesibilitas.
-Tanpa Aksesibilitas, atur lebarnya secara manual.
+Mengikuti lebar tab Safari dengan sendirinya.
+Tanpa izin, atur lebarnya secara manual.
 Lebar tab Safari
 Beri ruang dengan menggeser jendela
 Jendela browser bergeser sehingga tidak ada yang tertutup.
@@ -131,19 +131,12 @@ Diizinkan
 Izinkan
 Buka Pengaturan
 Di {automacao}, aktifkan %1 di bawah {app}.
-Buka %1 untuk mengizinkan.
 Mengukur tab Safari agar bar tipis pas.
-Jika {app} sudah aktif di sana, nonaktifkan lalu aktifkan lagi.
 Agar Memori Ringan dapat menghemat di dalam halaman.
-Uji
 Di pengaturan Safari, pada {avancado}, centang “{recursos}”.
 Lalu, pada {desenvolvedor}, centang “{eventos}”.
-Buka sebuah situs dan klik Uji.
 Di menu Lihat › Pengembang, centang “{eventos}”.
-Masih nonaktif di %1.
-Buka situs di %1 dan uji lagi.
 Izinkan kontrol %1 terlebih dahulu.
-Minta semua yang belum ada
 
 {app} muncul di samping browser. %1 menampilkan dan menyembunyikannya.
 Tampilkan bar samping
@@ -286,24 +279,38 @@ Gunakan Pulihkan item untuk mengembalikannya.
 Gambar: %1 · video: %2 · bingkai eksternal: %3
 Pembatasan jaringan hanya sebagian atau tidak tersedia di situs ini.
 
-{app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
-Penginstal {app}
-{app} memerlukan macOS 14 atau lebih baru.
-{app} %1 akan diinstal di %2.
-Tanda tangan lokal khusus Mac ini juga dibuat agar izin tidak terlupa setiap pembaruan.
-Tekan Enter untuk melanjutkan, atau tutup jendela ini untuk membatalkan.
+Pengaturan Terpandu
+Selamat Datang di {app}
+Tab Anda, tertata di bar ringan di samping browser.
+Instal
+Menginstal…
+Coba Lagi
+{app} disimpan di Aplikasi. Tanda tangan lokal khusus Mac ini juga dibuat agar izin tidak terlupa.
+Langkah %1 dari %2
+Opsional
+Jangan Sekarang
+Menunggu izin Anda…
+Mac akan menampilkan peringatan. Klik “%1”.
+Lalu aktifkan {app} di {acessibilidade}.
+Ini hanya berlaku untuk %1, bukan app lainnya.
+Akses ini berakhir besok. Untuk mempertahankannya, buka {acessibilidade}, klik ⓘ di samping {app}, lalu pilih “{sempre}” untuk %1.
+Buka situs di %1 agar dapat diperiksa.
+Buka Pengaturan %1
+Selalu berada di samping jendela.
+Strip tipis berisi ikon. Terbuka saat mouse melewatinya.
+Hanya strip tipis. Terbuka dengan tombolnya atau %1.
+Semuanya dapat diubah nanti di Pengaturan.
+Semua Siap
+Untuk mengizinkan yang belum, buka Pengaturan › Izin.
+Mulai
+Hapus Instalasi
+App dipindahkan ke Sampah dan izinnya dihapus.
+Hapus juga tab tersimpan dan pengaturan
 Tanda tangan lokal siap
 App ditandatangani
 {app} diinstal di %1
-Izin lama dihapus. Mac akan meminta lagi.
-Izin dipertahankan
-Selesai. {app} telah dibuka dan akan meminta izin satu per satu.
-Selesai. {app} diperbarui.
 App tidak dapat ditandatangani.
 Tidak ada izin menulis ke %1.
 Hapus Instalan {app}
-Untuk menghapus juga tab tersimpan dan pengaturan, ketik 1 lalu Enter. Untuk menyimpannya, cukup tekan Enter.
-App dipindahkan ke Sampah
-Tab tersimpan dan pengaturan dipertahankan
-Tab tersimpan dan pengaturan dipindahkan ke Sampah
-Selesai.
+
+{app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.

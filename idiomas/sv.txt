@@ -44,8 +44,8 @@ Bredd
 
 Webbläsare
 Täck Safaris vertikala flikar
-Följer bredden på Safaris flikar via Hjälpmedel.
-Utan Hjälpmedel ställer du in bredden själv.
+Följer bredden på Safaris flikar av sig självt.
+Utan behörigheten ställer du in bredden själv.
 Bredd på Safaris flikar
 Skapa plats genom att flytta fönstret
 Webbläsarfönstret flyttas åt sidan så att inget hamnar under.
@@ -131,19 +131,12 @@ Tillåten
 Tillåt
 Öppna Inställningar
 Slå på %1 under {app} i {automacao}.
-Öppna %1 för att tillåta.
 Mäter Safaris flikar så att det smala fältet passar exakt.
-Om {app} redan är på där, stäng av och slå på igen.
 Så att Lätt minne kan spara inuti sidorna.
-Testa
 I Safaris inställningar, under {avancado}, markera ”{recursos}”.
 Markera sedan ”{eventos}” under {desenvolvedor}.
-Öppna en webbplats och klicka på Testa.
 Markera ”{eventos}” i menyn Innehåll › Utvecklare.
-Fortfarande av i %1.
-Öppna en webbplats i %1 och testa igen.
 Tillåt först styrning av %1.
-Begär alla som saknas
 
 {app} visas bredvid webbläsaren. %1 visar och döljer.
 Visa sidofält
@@ -286,24 +279,38 @@ Använd Återställ objekt för att få tillbaka dem.
 Bilder: %1 · videor: %2 · externa ramar: %3
 Nätverksbegränsning är delvis eller inte tillgänglig på den här webbplatsen.
 
-{app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
-Installation av {app}
-{app} kräver macOS 14 eller senare.
-{app} %1 installeras i %2.
-En lokal signatur, bara för den här datorn, skapas också så att behörigheterna inte glöms vid uppdateringar.
-Tryck på Retur för att fortsätta eller stäng fönstret för att avbryta.
+Guidad inställning
+Välkommen till {app}
+Dina flikar, ordnade i ett lätt sidofält bredvid webbläsaren.
+Installera
+Installerar…
+Försök igen
+{app} läggs i Program. En lokal signatur, bara för den här datorn, skapas också så att behörigheterna inte glöms.
+Steg %1 av %2
+Valfritt
+Inte nu
+Väntar på att du ska tillåta…
+Datorn visar en varning. Klicka på ”%1”.
+Slå sedan på {app} i {acessibilidade}.
+Det gäller bara %1, inte dina andra appar.
+Åtkomsten går ut i morgon. Behåll den genom att öppna {acessibilidade}, klicka på ⓘ bredvid {app} och välja ”{sempre}” för %1.
+Öppna en webbplats i %1 så att det kan kontrolleras.
+Öppna inställningar för %1
+Ligger alltid bredvid fönstret.
+En smal remsa med symboler. Öppnas när du för musen över den.
+Bara den smala remsan. Öppnas med knappen eller %1.
+Du kan ändra allt senare i Inställningar.
+Allt är klart
+Öppna Inställningar › Behörigheter för att tillåta det som saknas.
+Kom igång
+Avinstallera
+Appen flyttas till papperskorgen och dess behörigheter raderas.
+Radera även sparade flikar och inställningar
 Lokal signatur klar
 Appen signerad
 {app} installerad i %1
-Gamla behörigheter har rensats. Datorn frågar igen.
-Behörigheterna behölls
-Klart. {app} har öppnats och ber om behörigheterna en i taget.
-Klart. {app} har uppdaterats.
 Det gick inte att signera appen.
 Ingen skrivbehörighet till %1.
 Avinstallera {app}
-Skriv 1 och Retur för att även radera sparade flikar och inställningar. Tryck bara på Retur för att behålla dem.
-Appen har flyttats till papperskorgen
-Sparade flikar och inställningar behölls
-Sparade flikar och inställningar har flyttats till papperskorgen
-Klart.
+
+{app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
