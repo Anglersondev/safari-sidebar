@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Beira recolhida: imita a faixa de abas verticais do Safari (mesma largura, cor, ícones e
+/// Barra recolhida: imita a faixa de abas verticais do Safari (mesma largura, cor, ícones e
 /// seleção redonda) e fica por cima dela. Passar o mouse abre a barra inteira.
 struct Barrinha: View {
     @EnvironmentObject var store: Store

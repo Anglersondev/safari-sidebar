@@ -9,7 +9,7 @@ Activado
 Desactivado
 Inicio
 Abrir al encender el Mac
-{app} queda lista junto al navegador.
+{app} queda listo junto al navegador.
 Mostrar las pestañas abiertas del navegador
 Refleja las pestañas en la barra. Cerrar en {app} cierra en el navegador.
 
@@ -138,7 +138,7 @@ Después, en {desenvolvedor}, marca “{eventos}”.
 En el menú Ver › Desarrollador, marca “{eventos}”.
 Permite primero el control de %1.
 
-{app} aparece junto a tu navegador. %1 la muestra y la oculta.
+{app} aparece junto a tu navegador. %1 lo muestra y lo oculta.
 Mostrar barra lateral
 Importar copia de seguridad…
 Exportar biblioteca…
@@ -308,7 +308,7 @@ La app va a la Papelera y se borran sus permisos.
 Borrar también las pestañas guardadas y los ajustes
 Firma local lista
 App firmada
-{app} instalada en %1
+{app} instalado en %1
 No se pudo firmar la app.
 Sin permiso para escribir en %1.
 Desinstalar {app}

@@ -4,14 +4,14 @@ Aparência
 Memória Leve
 Atalhos
 Permissões
-Ajustes da {app}
+Ajustes do {app}
 Ativado
 Desativado
 Início
 Abrir ao ligar o Mac
-A {app} já fica pronta ao lado do navegador.
+O {app} já fica pronto ao lado do navegador.
 Mostrar as abas abertas do navegador
-Espelha as abas na barra. Fechar na {app} fecha no navegador.
+Espelha as abas na barra. Fechar no {app} fecha no navegador.
 
 Seus dados
 Sem telemetria. Tudo fica neste Mac.
@@ -130,7 +130,7 @@ Espelha, troca, fecha e salva as abas.
 Liberada
 Permitir
 Abrir Ajustes
-Em {automacao}, ligue o %1 dentro da {app}.
+Em {automacao}, ligue o %1 dentro do {app}.
 Mede as abas do Safari para a barrinha ficar na medida certa.
 Para a Memória Leve economizar dentro das páginas.
 Nos ajustes do Safari, em {avancado}, marque “{recursos}”.
@@ -138,14 +138,14 @@ Depois, em {desenvolvedor}, marque “{eventos}”.
 No menu Visualizar › Desenvolvedor, marque “{eventos}”.
 Libere primeiro o controle do %1.
 
-A {app} aparece ao lado do seu navegador. %1 mostra e esconde.
+O {app} aparece ao lado do seu navegador. %1 mostra e esconde.
 Mostrar barra lateral
 Importar backup…
 Exportar biblioteca…
 Ajustes…
 Permissões…
 Sair
-Escolha um backup .ssb ou um JSON exportado pela {app}
+Escolha um backup .ssb ou um JSON exportado pelo {app}
 Links importados: %1
 Arquivo não reconhecido
 Biblioteca exportada
@@ -280,20 +280,20 @@ Imagens: %1 · vídeos: %2 · quadros externos: %3
 Limitação de rede parcial ou indisponível neste site.
 
 Configuração guiada
-Bem-vindo à {app}
+Bem-vindo ao {app}
 Suas abas organizadas numa barra leve, ao lado do navegador.
 Instalar
 Instalando…
 Tentar de novo
-Vou colocar a {app} em Aplicativos e criar uma assinatura local, só deste Mac, para ele não esquecer as permissões.
+Vou colocar o {app} em Aplicativos e criar uma assinatura local, só deste Mac, para ele não esquecer as permissões.
 Passo %1 de %2
 Opcional
 Agora não
 Esperando você permitir…
 O Mac vai mostrar um aviso. Clique em “%1”.
-Depois, ligue a {app} em {acessibilidade}.
+Depois, ligue o {app} em {acessibilidade}.
 Vale só para o %1, não para os outros apps.
-Essa liberação vence amanhã. Para valer sempre, abra {acessibilidade}, clique no ⓘ da {app} e escolha “{sempre}” no %1.
+Essa liberação vence amanhã. Para valer sempre, abra {acessibilidade}, clique no ⓘ do {app} e escolha “{sempre}” no %1.
 Abra um site no %1 para eu conferir.
 Abrir os ajustes do %1
 Fica ao lado da janela o tempo todo.
@@ -308,9 +308,9 @@ O app vai para a Lixeira e as permissões são apagadas.
 Apagar também as abas salvas e os ajustes
 Assinatura local pronta
 App assinado
-{app} instalada em %1
+{app} instalado em %1
 Não consegui assinar o app.
 Sem permissão para escrever em %1.
-Desinstalar a {app}
+Desinstalar o {app}
 
-A {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
+O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.

@@ -9,7 +9,7 @@ Zapnuto
 Vypnuto
 Spuštění
 Otevřít po spuštění Macu
-{app} je připravena vedle prohlížeče.
+{app} je připraven vedle prohlížeče.
 Zobrazit otevřené panely prohlížeče
 Zrcadlí panely v liště. Zavřením v {app} se zavřou i v prohlížeči.
 
@@ -138,7 +138,7 @@ Potom v části {desenvolvedor} zaškrtněte „{eventos}“.
 V nabídce Zobrazení › Vývojář zaškrtněte „{eventos}“.
 Nejdřív povolte ovládání: %1.
 
-{app} se zobrazuje vedle prohlížeče. %1 ji zobrazí a skryje.
+{app} se zobrazuje vedle prohlížeče. %1 ho zobrazí a skryje.
 Zobrazit boční panel
 Importovat zálohu…
 Exportovat knihovnu…
@@ -308,9 +308,9 @@ Aplikace se přesune do koše a její oprávnění se smažou.
 Smazat i uložené panely a nastavení
 Místní podpis připraven
 Aplikace podepsána
-{app} nainstalována do %1
+{app} nainstalován do %1
 Aplikaci se nepodařilo podepsat.
 Chybí oprávnění k zápisu do %1.
 Odinstalovat {app}
 
-{app} čte otevřené panely prohlížeče, aby je zobrazila, uložila aktuální stránku a přepínala panely. Nic neopouští váš Mac.
+{app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.

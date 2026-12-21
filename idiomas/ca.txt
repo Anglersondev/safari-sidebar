@@ -138,7 +138,7 @@ Després, a {desenvolvedor}, marca “{eventos}”.
 Al menú Visualització › Desenvolupador, marca “{eventos}”.
 Permet primer el control de %1.
 
-{app} apareix al costat del navegador. %1 la mostra i l’amaga.
+{app} apareix al costat del navegador. %1 el mostra i l’amaga.
 Mostrar la barra lateral
 Importar una còpia de seguretat…
 Exportar la biblioteca…
@@ -308,7 +308,7 @@ L’app va a la Paperera i se n’esborren els permisos.
 Elimina també les pestanyes desades i la configuració
 Signatura local a punt
 App signada
-{app} instal·lada a %1
+{app} instal·lat a %1
 No s’ha pogut signar l’app.
 Sense permís per escriure a %1.
 Desinstal·lar {app}

@@ -30,10 +30,10 @@ enum Instalador {
               SecCodeCopySigningInformation(codigo, SecCSFlags(rawValue: kSecCSSigningInformation), &info) == errSecSuccess,
               let certs = (info as? [String: Any])?[kSecCodeInfoCertificates as String] as? [SecCertificate], let c = certs.first
         else { return false }
-        return SecCertificateCopySubjectSummary(c) as String? == "Beira local"
+        return SecCertificateCopySubjectSummary(c) as String? == "Safari Sidebar local"
     }
 
-    /// Fecha a Beira aberta, assina, copia para Aplicativos e abre a nova. Avisa cada etapa.
+    /// Fecha o app aberto, assina, copia para Aplicativos e abre a nova. Avisa cada etapa.
     static func instalar(_ aviso: (Etapa) -> Void) async throws {
         if !teste { await fecharOutras() }
         guard let script = Bundle.main.path(forResource: "instalar", ofType: "sh") else { throw Falha.assinar }
@@ -54,7 +54,7 @@ enum Instalador {
         let c = NSWorkspace.OpenConfiguration()
         c.createsNewApplicationInstance = true
         c.arguments = configurar ? ["--configurar"] : []
-        let novo = URL(fileURLWithPath: destino + "/Beira.app")
+        let novo = URL(fileURLWithPath: destino + "/Safari Sidebar.app")
         do { _ = try await NSWorkspace.shared.openApplication(at: novo, configuration: c) }
         catch { NSWorkspace.shared.activateFileViewerSelecting([novo]); throw Falha.abrir }
         NSApp.terminate(nil)
@@ -73,7 +73,7 @@ enum Instalador {
     /// Pergunta, manda o app para a Lixeira e apaga as permissões. As abas salvas só vão se a pessoa marcar.
     static func desinstalar() {
         let a = NSAlert()
-        a.messageText = T("Desinstalar a {app}")
+        a.messageText = T("Desinstalar o {app}")
         a.informativeText = T("O app vai para a Lixeira e as permissões são apagadas.")
         a.showsSuppressionButton = true
         a.suppressionButton?.title = T("Apagar também as abas salvas e os ajustes")

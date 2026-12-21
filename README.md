@@ -1,8 +1,8 @@
-# Beira
+# Safari Sidebar
 
-Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as abas abertas do navegador, a um gesto de distância. Recriação clean-room guiada pelo mapeamento em [`docs/rea-blueprint.md`](docs/rea-blueprint.md).
+Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as abas abertas do navegador, a um gesto de distância. “Beira” é só o nome interno do projeto (pasta do código, módulo e identificador). Recriação clean-room guiada pelo mapeamento em [`docs/rea-blueprint.md`](docs/rea-blueprint.md).
 
-| | Referência mapeada | Beira |
+| | Referência mapeada | Safari Sidebar |
 |---|---|---|
 | Pacote | 95 MB | **1,4 MB** (universal) |
 | Binário | 80,8 MB | 1,3 MB |
@@ -24,16 +24,16 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - **Cores e aparência**: vidro ou sólido, cor de fundo pronta ou qualquer cor, intensidade sobre o vidro, cor de cada espaço e cor de destaque. Na engrenagem e em Ajustes; tudo fica salvo.
 - Lixeira de 30 dias, backup diário automático (10 últimos), importação do backup `.ssb` e exportação JSON.
 - Light/Dark automático, animações só de opacidade e deslocamento.
-- Esquema `beira://save?url=…&title=…` para salvar de atalhos ou scripts.
+- Esquema `safari-sidebar://save?url=…&title=…` para salvar de atalhos ou scripts.
 
-Dados: `~/Library/Application Support/Beira/library.json`.
+Dados: `~/Library/Application Support/Safari Sidebar/library.json`.
 
 ## Instalar
 
-- `./empacotar.sh` gera `build/Beira-Installer.dmg` com um item só: **Install Beira**. Dois cliques abrem a janela de instalação, sem Terminal.
-- É o próprio app: aberto fora de Aplicativos (ou sem a assinatura local), ele se instala com `instalar.sh`, que vai dentro dele. O script cria uma vez a assinatura "Beira local" (num chaveiro próprio em `~/Library/Application Support/Beira/assinatura`), assina e copia para Aplicativos. Com ela o Mac reconhece cada versão nova como o mesmo app e mantém as permissões. `./build.sh` também usa essa assinatura quando ela existe.
+- `./empacotar.sh` gera `build/Safari-Sidebar-Installer.dmg` com um item só: **Install Safari Sidebar**. Dois cliques abrem a janela de instalação, sem Terminal.
+- É o próprio app: aberto fora de Aplicativos (ou sem a assinatura local), ele se instala com `instalar.sh`, que vai dentro dele. O script cria uma vez a assinatura "Safari Sidebar local" (num chaveiro próprio em `~/Library/Application Support/Safari Sidebar/assinatura`), assina e copia para Aplicativos. Com ela o Mac reconhece cada versão nova como o mesmo app e mantém as permissões. `./build.sh` também usa essa assinatura quando ela existe.
 - Depois vem a configuração guiada (`Assistente.swift`), um passo por tela, que se confere e avança sozinha: controlar o navegador, medir as abas (opcional), JavaScript dos Eventos Apple (opcional) e como a barra fica. Dá para abrir de novo em Ajustes › Permissões.
-- A medida das abas usa a permissão que o macOS chama de Acessibilidade (até o 26), Controle do Dispositivo e Acesso a Dados (27.0 a 27.2) ou Ignorar Proteção do Sistema e dos Apps (27.3 em diante). Do 27.3 em diante a Beira pede só o navegador, nunca o Mac inteiro.
+- A medida das abas usa a permissão que o macOS chama de Acessibilidade (até o 26), Controle do Dispositivo e Acesso a Dados (27.0 a 27.2) ou Ignorar Proteção do Sistema e dos Apps (27.3 em diante). Do 27.3 em diante o app pede só o navegador, nunca o Mac inteiro.
 - Desinstalar: Ajustes › Geral › Desinstalar. O app vai para a Lixeira, as permissões são apagadas e as abas salvas só vão junto se a pessoa marcar.
 
 ## Compilar
@@ -41,7 +41,7 @@ Dados: `~/Library/Application Support/Beira/library.json`.
 Só precisa das Command Line Tools (não precisa do Xcode):
 
 ```bash
-./build.sh            # gera build/Beira.app
+./build.sh            # gera "build/Safari Sidebar.app"
 swift test            # testes da biblioteca, importador, leitor de abas, barra e configuração guiada
 ```
 

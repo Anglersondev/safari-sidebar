@@ -138,7 +138,7 @@ Apoi, la {desenvolvedor}, bifează „{eventos}”.
 În meniul Vizualizare › Dezvoltator, bifează „{eventos}”.
 Permite mai întâi controlul pentru %1.
 
-{app} apare lângă browser. %1 o afișează și o ascunde.
+{app} apare lângă browser. %1 îl afișează și îl ascunde.
 Afișează bara laterală
 Importă backup…
 Exportă biblioteca…
@@ -308,7 +308,7 @@ Aplicația ajunge în Coș, iar permisiunile ei sunt șterse.
 Șterge și filele salvate și configurările
 Semnătură locală pregătită
 Aplicație semnată
-{app} instalată în %1
+{app} instalat în %1
 Aplicația nu a putut fi semnată.
 Fără permisiune de scriere în %1.
 Dezinstalează {app}

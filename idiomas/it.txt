@@ -9,7 +9,7 @@ Attivo
 Disattivato
 Avvio
 Apri all’avvio del Mac
-{app} è pronta accanto al browser.
+{app} è pronto accanto al browser.
 Mostra i pannelli aperti del browser
 Rispecchia i pannelli nella barra. Chiudere in {app} chiude nel browser.
 
@@ -138,7 +138,7 @@ Poi, in {desenvolvedor}, seleziona “{eventos}”.
 Nel menu Visualizza › Opzioni per sviluppatori, seleziona “{eventos}”.
 Consenti prima il controllo di %1.
 
-{app} appare accanto al browser. %1 la mostra e la nasconde.
+{app} appare accanto al browser. %1 lo mostra e lo nasconde.
 Mostra barra laterale
 Importa backup…
 Esporta libreria…
@@ -308,7 +308,7 @@ L’app va nel Cestino e i suoi permessi vengono cancellati.
 Elimina anche i pannelli salvati e le impostazioni
 Firma locale pronta
 App firmata
-{app} installata in %1
+{app} installato in %1
 Impossibile firmare l’app.
 Nessun permesso di scrittura in %1.
 Disinstalla {app}

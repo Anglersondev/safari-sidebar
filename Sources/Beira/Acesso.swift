@@ -4,7 +4,7 @@ import ApplicationServices
 /// Permissão para ler a janela do navegador por dentro: onde a página começa, a largura real das
 /// abas verticais do Safari e a altura da barra de ferramentas. Sem ela, usa as medidas dos Ajustes.
 /// O nome nos Ajustes do Sistema depende do macOS (ver `nomeNoMac`). A partir do 27.3 ela é dada app
-/// por app, e a Beira pede só o navegador, nunca o Mac inteiro.
+/// por app, e o app pede só o navegador, nunca o Mac inteiro.
 enum Acesso {
     static var porApp: Bool { if #available(macOS 27.3, *) { true } else { false } }
     static var nomeNoMac: String {

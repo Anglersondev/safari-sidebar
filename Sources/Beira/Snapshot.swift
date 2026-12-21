@@ -13,7 +13,7 @@ enum Snapshot {
             store.save(title: "Google", url: "https://www.google.com", pinned: true)
             store.save(title: "Reddit", url: "https://www.reddit.com")
             store.save(title: "Element | build", url: "https://element.io")
-            store.save(title: "GitHub: Beira", url: "https://github.com")
+            store.save(title: "GitHub", url: "https://github.com")
             let active = store.library.activeSpaceID!
             store.setSpace(active, color: "#9D7BFF", symbol: "😴")
             store.renameSpace(active, to: T("Pessoal"))

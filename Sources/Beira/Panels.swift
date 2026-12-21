@@ -152,7 +152,7 @@ final class Tinta: NSView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }
 
-/// Aplica "Vidro" ou "Sólido" e a cor personalizada a todas as janelas da Beira.
+/// Aplica "Vidro" ou "Sólido" e a cor personalizada a todas as janelas do app.
 @MainActor
 enum Aparencia {
     private final class Caixa { weak var panel: NSPanel?; weak var tinta: Tinta? }
@@ -344,7 +344,7 @@ final class SidebarController {
     /// Largura da barra: se a faixa do Safari for mais larga, a barra cresce para tampar tudo.
     private func largura(_ c: Cobertura) -> CGFloat { max(CGFloat(Prefs.width), c.largura) }
 
-    /// Com abas verticais no Safari, a Beira recolhida vira a barrinha em vez de sumir.
+    /// Com abas verticais no Safari, a barra recolhida vira a barrinha em vez de sumir.
     private var usaBarrinha: Bool { Prefs.autoEsconder && cobertura.largura >= 20 }
 
     private func frameBarrinha(_ win: NSRect) -> NSRect {
@@ -686,7 +686,7 @@ final class SidebarController {
             makeRoom(for: win.frame)
         }
         if usaBarrinha {
-            // Recolhida, a Beira fica como a faixa do Safari; aberta, acompanha a janela.
+            // Recolhida, a barra fica como a faixa do Safari; aberta, acompanha a janela.
             if !visible { state.mini = true }
             present(at: attachedFrame(to: win.frame))
             return

@@ -9,7 +9,7 @@ Activé
 Désactivé
 Démarrage
 Ouvrir au démarrage du Mac
-{app} est prête à côté du navigateur.
+{app} est prêt à côté du navigateur.
 Afficher les onglets ouverts du navigateur
 Reflète les onglets dans la barre. Fermer dans {app} ferme dans le navigateur.
 
@@ -138,7 +138,7 @@ Puis, sous {desenvolvedor}, cochez « {eventos} ».
 Dans le menu Afficher › Développeur, cochez « {eventos} ».
 Autorisez d’abord le contrôle de %1.
 
-{app} apparaît à côté de votre navigateur. %1 l’affiche et la masque.
+{app} apparaît à côté de votre navigateur. %1 l’affiche et le masque.
 Afficher la barre latérale
 Importer une sauvegarde…
 Exporter la bibliothèque…
@@ -285,7 +285,7 @@ Vos onglets, organisés dans une barre légère à côté du navigateur.
 Installer
 Installation…
 Réessayer
-{app} sera placée dans Applications. Une signature locale, propre à ce Mac, est aussi créée pour qu’il n’oublie pas les autorisations.
+{app} sera placé dans Applications. Une signature locale, propre à ce Mac, est aussi créée pour qu’il n’oublie pas les autorisations.
 Étape %1 sur %2
 Facultatif
 Plus tard
@@ -308,7 +308,7 @@ L’app est placée dans la corbeille et ses autorisations sont effacées.
 Supprimer aussi les onglets enregistrés et les réglages
 Signature locale prête
 App signée
-{app} installée dans %1
+{app} installé dans %1
 Impossible de signer l’app.
 Pas d’autorisation d’écriture dans %1.
 Désinstaller {app}

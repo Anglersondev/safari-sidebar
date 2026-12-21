@@ -16,7 +16,7 @@ final class Store: ObservableObject {
     init(directory: URL? = nil) {
         let override = ProcessInfo.processInfo.environment["BEIRA_DATA_DIR"].map { URL(fileURLWithPath: $0) }
         let dir = directory ?? override ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Beira", isDirectory: true)
+            .appendingPathComponent("Safari Sidebar", isDirectory: true)
         self.directory = dir
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("library.json")
@@ -272,7 +272,7 @@ final class Store: ObservableObject {
         try Self.encoder.encode(library).write(to: url, options: .atomic)
     }
 
-    /// Importa um backup `.ssb` (formato 2) ou um JSON exportado pela própria Beira. Retorna links importados.
+    /// Importa um backup `.ssb` (formato 2) ou um JSON exportado pelo próprio app. Retorna links importados.
     func importFile(_ url: URL) throws -> Int {
         let data = try Data(contentsOf: url)
         if let lib = try? Self.decoder.decode(Library.self, from: data) {

@@ -290,7 +290,7 @@ final class AppState: ObservableObject {
     func importBackup() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.json, UTType(filenameExtension: "ssb") ?? .data]
-        panel.message = T("Escolha um backup .ssb ou um JSON exportado pela {app}")
+        panel.message = T("Escolha um backup .ssb ou um JSON exportado pelo {app}")
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { show(T("Links importados: %1", try store.importFile(url))) } catch { show(T("Arquivo não reconhecido")) }

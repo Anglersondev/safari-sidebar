@@ -4,14 +4,14 @@ Aspeto
 Memória Leve
 Atalhos
 Permissões
-Definições da {app}
+Definições do {app}
 Ativado
 Desativado
 Arranque
 Abrir ao ligar o Mac
-A {app} fica pronta ao lado do navegador.
+O {app} fica pronto ao lado do navegador.
 Mostrar os separadores abertos do navegador
-Espelha os separadores na barra. Fechar na {app} fecha no navegador.
+Espelha os separadores na barra. Fechar no {app} fecha no navegador.
 
 Os seus dados
 Sem telemetria. Tudo fica neste Mac.
@@ -130,7 +130,7 @@ Espelha, troca, fecha e guarda os separadores.
 Permitida
 Permitir
 Abrir Definições
-Em {automacao}, ligue o %1 dentro da {app}.
+Em {automacao}, ligue o %1 dentro do {app}.
 Mede os separadores do Safari para a barra fina ficar na medida certa.
 Para a Memória Leve poupar dentro das páginas.
 Nas definições do Safari, em {avancado}, assinale “{recursos}”.
@@ -138,14 +138,14 @@ Depois, em {desenvolvedor}, assinale “{eventos}”.
 No menu Ver › Programador, assinale “{eventos}”.
 Permita primeiro o controlo do %1.
 
-A {app} aparece ao lado do seu navegador. %1 mostra e esconde.
+O {app} aparece ao lado do seu navegador. %1 mostra e esconde.
 Mostrar barra lateral
 Importar cópia de segurança…
 Exportar biblioteca…
 Definições…
 Permissões…
 Sair
-Escolha uma cópia .ssb ou um JSON exportado pela {app}
+Escolha uma cópia .ssb ou um JSON exportado pelo {app}
 Ligações importadas: %1
 Ficheiro não reconhecido
 Biblioteca exportada
@@ -280,20 +280,20 @@ Imagens: %1 · vídeos: %2 · molduras externas: %3
 Limitação de rede parcial ou indisponível neste site.
 
 Configuração guiada
-Bem-vindo à {app}
+Bem-vindo ao {app}
 Os seus separadores organizados numa barra leve, ao lado do navegador.
 Instalar
 A instalar…
 Tentar de novo
-A {app} vai para Aplicações. Também é criada uma assinatura local, só deste Mac, para não esquecer as permissões.
+O {app} vai para Aplicações. Também é criada uma assinatura local, só deste Mac, para não esquecer as permissões.
 Passo %1 de %2
 Opcional
 Agora não
 À espera da sua permissão…
 O Mac vai mostrar um aviso. Clique em “%1”.
-Depois, ligue a {app} em {acessibilidade}.
+Depois, ligue o {app} em {acessibilidade}.
 Vale só para o %1, não para as outras aplicações.
-Este acesso termina amanhã. Para o manter, abra {acessibilidade}, clique no ⓘ da {app} e escolha “{sempre}” no %1.
+Este acesso termina amanhã. Para o manter, abra {acessibilidade}, clique no ⓘ do {app} e escolha “{sempre}” no %1.
 Abra um site no %1 para confirmar.
 Abrir as definições do %1
 Fica ao lado da janela o tempo todo.
@@ -308,9 +308,9 @@ A app vai para o Lixo e as permissões são apagadas.
 Apagar também os separadores guardados e as definições
 Assinatura local pronta
 App assinada
-{app} instalada em %1
+{app} instalado em %1
 Não foi possível assinar a app.
 Sem permissão para escrever em %1.
-Desinstalar a {app}
+Desinstalar o {app}
 
-A {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
+O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.

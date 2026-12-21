@@ -9,7 +9,7 @@ Zapnuté
 Vypnuté
 Spustenie
 Otvoriť po spustení Macu
-{app} je pripravená vedľa prehliadača.
+{app} je pripravený vedľa prehliadača.
 Zobraziť otvorené taby prehliadača
 Zrkadlí taby v lište. Zatvorením v {app} sa zatvoria aj v prehliadači.
 
@@ -138,7 +138,7 @@ Potom v časti {desenvolvedor} označte „{eventos}“.
 V menu Zobraziť › Vývojár označte „{eventos}“.
 Najprv povoľte ovládanie: %1.
 
-{app} sa zobrazuje vedľa prehliadača. %1 ju zobrazí a skryje.
+{app} sa zobrazuje vedľa prehliadača. %1 ho zobrazí a skryje.
 Zobraziť bočný panel
 Importovať zálohu…
 Exportovať knižnicu…
@@ -308,9 +308,9 @@ Aplikácia sa presunie do koša a jej povolenia sa vymažú.
 Vymazať aj uložené taby a nastavenia
 Lokálny podpis pripravený
 Aplikácia podpísaná
-{app} nainštalovaná do %1
+{app} nainštalovaný do %1
 Aplikáciu sa nepodarilo podpísať.
 Chýba povolenie na zápis do %1.
 Odinštalovať {app}
 
-{app} číta otvorené taby prehliadača, aby ich zobrazila, uložila aktuálnu stránku a prepínala taby. Nič neopúšťa váš Mac.
+{app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.

@@ -8,7 +8,7 @@ func T(_ chave: String, _ valores: Any...) -> String {
     let (abre, fecha) = Idioma.direcao == .rightToLeft ? ("\u{2068}", "\u{2069}") : ("", "")
     if s.contains("{") {
         s = s.replacingOccurrences(of: "{app}", with: abre + Idioma.app + fecha)
-        // Itens do Safari e dos Ajustes do Mac: com o nome que aparece neste Mac, seja qual for o idioma da Beira.
+        // Itens do Safari e dos Ajustes do Mac: com o nome que aparece neste Mac, seja qual for o idioma do app.
         for n in ["eventos", "recursos", "avancado", "desenvolvedor", "automacao", "acessibilidade", "sempre"] where s.contains("{\(n)}") {
             s = s.replacingOccurrences(of: "{\(n)}", with: abre + Idioma.doMac(n) + fecha)
         }
@@ -19,7 +19,7 @@ func T(_ chave: String, _ valores: Any...) -> String {
 
 enum Idioma {
     /// O nome do app aparece nos textos só por aqui (vem do Info.plist).
-    static let app = Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "Beira"
+    static let app = Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "Safari Sidebar"
 
     /// Idiomas que vieram no app, pelo nome que cada um dá a si mesmo.
     static let disponiveis: [(codigo: String, nome: String)] = Bundle.main.localizations

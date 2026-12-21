@@ -9,7 +9,7 @@ Włączone
 Wyłączone
 Start
 Otwórz przy starcie Maca
-{app} jest gotowa obok przeglądarki.
+{app} jest gotowy obok przeglądarki.
 Pokazuj otwarte karty przeglądarki
 Odzwierciedla karty na pasku. Zamknięcie w {app} zamyka je w przeglądarce.
 
@@ -138,7 +138,7 @@ Następnie w sekcji {desenvolvedor} zaznacz „{eventos}”.
 W menu Widok › Programista zaznacz „{eventos}”.
 Najpierw zezwól na sterowanie: %1.
 
-{app} pojawia się obok przeglądarki. %1 pokazuje ją i ukrywa.
+{app} pojawia się obok przeglądarki. %1 pokazuje go i ukrywa.
 Pokaż pasek boczny
 Importuj kopię zapasową…
 Eksportuj bibliotekę…
@@ -308,7 +308,7 @@ Aplikacja trafi do Kosza, a jej uprawnienia zostaną usunięte.
 Usuń też zachowane karty i ustawienia
 Podpis lokalny gotowy
 Aplikacja podpisana
-{app} zainstalowana w %1
+{app} zainstalowany w %1
 Nie udało się podpisać aplikacji.
 Brak uprawnień do zapisu w %1.
 Odinstaluj {app}

@@ -9,7 +9,7 @@ Uključeno
 Isključeno
 Pokretanje
 Otvori pri pokretanju Maca
-{app} je spremna pored preglednika.
+{app} je spreman pored preglednika.
 Prikaži otvorene kartice preglednika
 Preslikava kartice u traku. Zatvaranje u {app} zatvara ih u pregledniku.
 
@@ -138,14 +138,14 @@ Zatim pod {desenvolvedor} označite „{eventos}”.
 U izborniku Prikaz › Razvojni programer označite „{eventos}”.
 Najprije dopustite upravljanje: %1.
 
-{app} se pojavljuje pored preglednika. %1 je prikazuje i skriva.
+{app} se pojavljuje pored preglednika. %1 ga prikazuje i skriva.
 Prikaži bočnu traku
 Uvezi sigurnosnu kopiju…
 Izvezi medijateku…
 Postavke…
 Dozvole…
 Zatvori aplikaciju
-Odaberite .ssb kopiju ili JSON koji je izvezla {app}
+Odaberite .ssb kopiju ili JSON koji je izvezao {app}
 Uvezene poveznice: %1
 Datoteka nije prepoznata
 Medijateka izvezena
@@ -308,9 +308,9 @@ Aplikacija ide u Smeće, a njezine se dozvole brišu.
 Izbriši i spremljene kartice i postavke
 Lokalni potpis spreman
 Aplikacija potpisana
-{app} instalirana u %1
+{app} instaliran u %1
 Aplikacija se nije mogla potpisati.
 Nema dozvole za pisanje u %1.
 Deinstaliraj {app}
 
-{app} čita otvorene kartice preglednika kako bi ih prikazala, spremila trenutačnu stranicu i mijenjala kartice. Ništa ne napušta vaš Mac.
+{app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.

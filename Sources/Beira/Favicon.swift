@@ -8,7 +8,7 @@ final class FaviconCache {
     private var failed: Set<String> = []
     private var inflight: [String: Task<NSImage?, Never>] = [:]
     private let dir: URL = {
-        let d = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Beira/Favicons")
+        let d = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("Safari Sidebar/Favicons")
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d
     }()

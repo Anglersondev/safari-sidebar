@@ -9,7 +9,7 @@ Vklopljeno
 Izklopljeno
 Zagon
 Odpri ob zagonu Maca
-{app} je pripravljena ob brskalniku.
+{app} je pripravljen ob brskalniku.
 Prikaži odprte zavihke brskalnika
 Zrcali zavihke v vrstici. Zapiranje v {app} jih zapre tudi v brskalniku.
 
@@ -138,14 +138,14 @@ Nato pod {desenvolvedor} označite »{eventos}«.
 V meniju Pogled › Razvijalec označite »{eventos}«.
 Najprej dovolite upravljanje: %1.
 
-{app} se prikaže ob brskalniku. %1 jo prikaže in skrije.
+{app} se prikaže ob brskalniku. %1 ga prikaže in skrije.
 Prikaži stransko vrstico
 Uvozi varnostno kopijo …
 Izvozi knjižnico …
 Nastavitve …
 Dovoljenja …
 Končaj
-Izberite kopijo .ssb ali JSON, ki ga je izvozila {app}
+Izberite kopijo .ssb ali JSON, ki ga je izvozil {app}
 Uvožene povezave: %1
 Datoteka ni prepoznana
 Knjižnica izvožena
@@ -308,7 +308,7 @@ Aplikacija se premakne v Koš, njena dovoljenja pa se izbrišejo.
 Izbriši tudi shranjene zavihke in nastavitve
 Lokalni podpis je pripravljen
 Aplikacija je podpisana
-{app} nameščena v %1
+{app} nameščen v %1
 Aplikacije ni bilo mogoče podpisati.
 Ni dovoljenja za pisanje v %1.
 Odstrani {app}

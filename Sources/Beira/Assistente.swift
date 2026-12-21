@@ -196,7 +196,7 @@ struct AssistenteView: View {
     private var navegador: some View {
         Explicacao(titulo: T("Controlar o %1", p.nome), texto: T("Espelha, troca, fecha e salva as abas.")) {
             if p.automacao == .negada {
-                Cartao(texto: T("Em {automacao}, ligue o %1 dentro da {app}.", p.nome)) { ItemDeLista(nome: p.nome) { Chave() } }
+                Cartao(texto: T("Em {automacao}, ligue o %1 dentro do {app}.", p.nome)) { ItemDeLista(nome: p.nome) { Chave() } }
             } else {
                 AvisoDoMac(botao: Idioma.doMac("permitir"))
                 Text(T("O Mac vai mostrar um aviso. Clique em “%1”.", Idioma.doMac("permitir")))
@@ -211,7 +211,7 @@ struct AssistenteView: View {
                     Cartao(numero: 1) { ItemDeLista(nome: Idioma.app) { Image(systemName: "info.circle").font(.system(size: 16)).toque() } }
                     Cartao(numero: 2) { ItemDeLista(nome: p.nome) { BotaoDoMac(texto: Idioma.doMac("sempre")).toque() } }
                 }
-                Text(T("Essa liberação vence amanhã. Para valer sempre, abra {acessibilidade}, clique no ⓘ da {app} e escolha “{sempre}” no %1.", p.nome))
+                Text(T("Essa liberação vence amanhã. Para valer sempre, abra {acessibilidade}, clique no ⓘ do {app} e escolha “{sempre}” no %1.", p.nome))
             } else if Acesso.porApp {
                 AvisoDoMac(botao: Idioma.doMac("ateAmanha"))
                 Text(T("O Mac vai mostrar um aviso. Clique em “%1”.", Idioma.doMac("ateAmanha")) + "\n" + T("Vale só para o %1, não para os outros apps.", p.nome))
@@ -220,7 +220,7 @@ struct AssistenteView: View {
                     Cartao(numero: 1) { AvisoDoMac(botao: Idioma.doMac("abrirAjustes")) }
                     Cartao(numero: 2) { ItemDeLista(nome: Idioma.app) { Chave() } }
                 }
-                Text(T("O Mac vai mostrar um aviso. Clique em “%1”.", Idioma.doMac("abrirAjustes")) + " " + T("Depois, ligue a {app} em {acessibilidade}."))
+                Text(T("O Mac vai mostrar um aviso. Clique em “%1”.", Idioma.doMac("abrirAjustes")) + " " + T("Depois, ligue o {app} em {acessibilidade}."))
             }
         }
     }
@@ -243,7 +243,7 @@ struct AssistenteView: View {
         VStack(spacing: 18) {
             Image(systemName: "checkmark.circle.fill").symbolRenderingMode(.palette).foregroundStyle(.white, .green).font(.system(size: 64))
             Text(T("Tudo pronto")).font(.system(size: 28, weight: .bold))
-            Text(T("A {app} aparece ao lado do seu navegador. %1 mostra e esconde.", HotKeys.toggleSidebar.label))
+            Text(T("O {app} aparece ao lado do seu navegador. %1 mostra e esconde.", HotKeys.toggleSidebar.label))
                 .font(.system(size: 14)).foregroundStyle(.secondary)
             VStack(spacing: 0) {
                 resumo("safari", T("Controlar o %1", p.nome), p.automacao == .permitida); Separador()
@@ -310,20 +310,20 @@ struct TelaInstalar: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 104, height: 104)
-            Text(T("Bem-vindo à {app}")).font(.system(size: 30, weight: .bold))
+            Text(T("Bem-vindo ao {app}")).font(.system(size: 30, weight: .bold))
             Text(T("Suas abas organizadas numa barra leve, ao lado do navegador.")).font(.system(size: 15)).foregroundStyle(.secondary)
             if m.instalando || !m.etapas.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     etapa(.assinatura, T("Assinatura local pronta"))
                     etapa(.assinado, T("App assinado"))
-                    etapa(.instalado, T("{app} instalada em %1", Instalador.destino))
+                    etapa(.instalado, T("{app} instalado em %1", Instalador.destino))
                 }
                 .font(.system(size: 13.5)).frame(height: 96)
             } else {
                 VStack(spacing: 14) {
                     Picker(T("Idioma"), selection: Binding(get: { Idioma.escolhido }, set: { Idioma.escolher($0) })) { OpcoesDeIdioma() }
                         .fixedSize()
-                    Text(T("Vou colocar a {app} em Aplicativos e criar uma assinatura local, só deste Mac, para ele não esquecer as permissões."))
+                    Text(T("Vou colocar o {app} em Aplicativos e criar uma assinatura local, só deste Mac, para ele não esquecer as permissões."))
                         .font(.system(size: 12)).foregroundStyle(.secondary).frame(maxWidth: 420)
                 }
                 .frame(height: 96)

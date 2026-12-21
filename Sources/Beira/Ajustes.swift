@@ -43,7 +43,7 @@ final class SettingsWindow {
         if window == nil {
             let w = NSWindow(contentRect: NSRect(origin: .zero, size: Self.tamanho),
                              styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: true)
-            w.title = T("Ajustes da {app}")
+            w.title = T("Ajustes do {app}")
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent = true
             w.isReleasedWhenClosed = false
@@ -61,7 +61,7 @@ final class SettingsWindow {
             window = w
         }
         NSApp.activate(ignoringOtherApps: true)
-        window?.title = T("Ajustes da {app}")
+        window?.title = T("Ajustes do {app}")
         window?.makeKeyAndOrderFront(nil)
     }
 }
@@ -229,11 +229,11 @@ struct AbaGeral: View {
 
     var body: some View {
         Secao(T("Início")) {
-            Linha("power", T("Abrir ao ligar o Mac"), T("A {app} já fica pronta ao lado do navegador."), direita: {
+            Linha("power", T("Abrir ao ligar o Mac"), T("O {app} já fica pronto ao lado do navegador."), direita: {
                 Pilula(nome: T("Abrir ao ligar o Mac"), ligado: Binding(get: { state.launchAtLogin }, set: { state.launchAtLogin = $0 }))
             })
             Separador()
-            Linha("square.on.square", T("Mostrar as abas abertas do navegador"), T("Espelha as abas na barra. Fechar na {app} fecha no navegador."), direita: {
+            Linha("square.on.square", T("Mostrar as abas abertas do navegador"), T("Espelha as abas na barra. Fechar no {app} fecha no navegador."), direita: {
                 Pilula(nome: T("Mostrar as abas abertas do navegador"), ligado: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             })
         }
@@ -253,7 +253,7 @@ struct AbaGeral: View {
                 HStack { Button(T("Importar…")) { state.importBackup() }; Button(T("Exportar…")) { state.exportLibrary() } }
             })
             Separador()
-            Linha("trash", T("Desinstalar a {app}"), direita: { Button(T("Desinstalar")) { Instalador.desinstalar() } })
+            Linha("trash", T("Desinstalar o {app}"), direita: { Button(T("Desinstalar")) { Instalador.desinstalar() } })
         }
     }
 }

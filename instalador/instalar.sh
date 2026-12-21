@@ -1,19 +1,20 @@
 #!/bin/zsh
-# Assina e instala a Beira. Quem chama é o próprio app (Instalador.swift) e o build.sh:
+# Assina e instala o app. Quem chama é o próprio app (Instalador.swift) e o build.sh:
 #   instalar.sh --so-assinar <app>                  assina um app no lugar
 #   instalar.sh <app de origem> <pasta de destino>  assina uma cópia e instala
 #
-# Cria, só na primeira vez, a assinatura local "Beira local" (fica na pasta de dados da Beira).
-# Com ela o Mac reconhece a Beira como o mesmo app a cada atualização e não esquece as permissões.
+# Cria, só na primeira vez, a assinatura local "Safari Sidebar local" (fica na pasta de dados do app).
+# Com ela o Mac reconhece o app como o mesmo app a cada atualização e não esquece as permissões.
 # Cada etapa imprime uma linha #etapa; o app mostra o texto dela no idioma da pessoa.
 # Sai com 2 se não conseguiu assinar e 3 se não pôde gravar no destino.
 # Para testes: BEIRA_ASSINATURA e BEIRA_TESTE=1 (não mexe nas permissões).
 set -euo pipefail
 
 ID="app.beira.sidebar"
-NOME="Beira local"
-PASTA="${BEIRA_ASSINATURA:-$HOME/Library/Application Support/Beira/assinatura}"
-CHAVEIRO="$PASTA/beira-assinatura.keychain-db"
+NOME="Safari Sidebar local"
+APP="Safari Sidebar.app"
+PASTA="${BEIRA_ASSINATURA:-$HOME/Library/Application Support/Safari Sidebar/assinatura}"
+CHAVEIRO="$PASTA/safari-sidebar.keychain-db"
 SENHA="$PASTA/senha"
 
 # Assinatura local: um certificado só deste Mac, num chaveiro próprio (não toca no chaveiro de login).
@@ -28,7 +29,7 @@ distinguished_name = dn
 x509_extensions = ext
 prompt = no
 [ dn ]
-CN = Beira local
+CN = Safari Sidebar local
 [ ext ]
 basicConstraints = critical,CA:false
 keyUsage = critical,digitalSignature
@@ -81,23 +82,23 @@ print "#assinatura"
 
 PREPARO=$(mktemp -d)
 trap 'rm -rf "$PREPARO"' EXIT
-ditto "$ORIGEM" "$PREPARO/Beira.app"
-assinar "$PREPARO/Beira.app" || exit 2
+ditto "$ORIGEM" "$PREPARO/$APP"
+assinar "$PREPARO/$APP" || exit 2
 print "#assinado"
 
 mkdir -p "$DESTINO" 2>/dev/null || exit 3
 [[ -w "$DESTINO" ]] || exit 3
 ANTES=""
-[[ -d "$DESTINO/Beira.app" ]] && ANTES=$(requisito "$DESTINO/Beira.app")
+[[ -d "$DESTINO/$APP" ]] && ANTES=$(requisito "$DESTINO/$APP")
 [[ -z "$ANTES" && -f "$PASTA/instalado" ]] && ANTES=$(<"$PASTA/instalado")
-rm -rf "$DESTINO/Beira.app" 2>/dev/null || exit 3
-ditto "$PREPARO/Beira.app" "$DESTINO/Beira.app" || exit 3
-AGORA=$(requisito "$DESTINO/Beira.app")
+rm -rf "$DESTINO/$APP" 2>/dev/null || exit 3
+ditto "$PREPARO/$APP" "$DESTINO/$APP" || exit 3
+AGORA=$(requisito "$DESTINO/$APP")
 print -r -- "$AGORA" > "$PASTA/instalado"
 print "#instalado"
 
 # Permissões antigas, presas a uma assinatura que não vale mais, só atrapalham: o Mac mostra
-# "ligado" e bloqueia. Apaga só as da Beira, e só quando a assinatura mudou.
+# "ligado" e bloqueia. Apaga só as deste app, e só quando a assinatura mudou.
 if [[ "$ANTES" != "$AGORA" ]]; then
   if [[ -z "${BEIRA_TESTE:-}" ]]; then
     tccutil reset Accessibility "$ID" >/dev/null 2>&1 || true

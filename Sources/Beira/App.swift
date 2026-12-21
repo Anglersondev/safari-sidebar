@@ -65,9 +65,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ note: Notification) { if ligado { Store.shared.saveNow() } }
 
-    /// Links abertos pelo esquema beira://save?url=…&title=…
+    /// Links abertos pelo esquema safari-sidebar://save?url=…&title=…
     func application(_ app: NSApplication, open urls: [URL]) {
-        for u in urls where u.scheme == "beira" {
+        for u in urls where u.scheme == "safari-sidebar" {
             let items = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems ?? []
             if let link = items.first(where: { $0.name == "url" })?.value {
                 Store.shared.save(title: items.first(where: { $0.name == "title" })?.value ?? link, url: link)
