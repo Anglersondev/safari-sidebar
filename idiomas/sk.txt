@@ -22,7 +22,7 @@ Bez ikony sa k nastaveniam dostanete opätovným otvorením aplikácie {app}.
 
 Obľúbené zo Safari
 S rovnakými priečinkami. Čo sa zmení v Safari, zmení sa aj tu.
-Použiť obľúbené zo Safari
+Importovať zo Safari…
 Pripojiť
 Odpojiť
 Aktualizovať
@@ -31,7 +31,7 @@ Použiť
 Obľúbené zo Safari sa nepodarilo prečítať
 Obľúbené v Safari sa zmenili
 Otvárať priečinky pri prejdení myšou
-Priečinok sa otvorí vedľa. Kliknutím sa otvorí pod riadkom.
+Priečinok sa otvorí vedľa aj bez kliknutia.
 Po kliknutí na obľúbenú položku
 Prejsť na už otvorený tab
 Vždy otvoriť nový tab
@@ -40,6 +40,10 @@ Nabudúce sa nepýtať
 V časti {acessoDisco} kliknite na + a vyberte {app}.
 Kliknite na „{escolherPastas}“ a vyberte priečinok Safari. Ak ho nevidno, stlačte ⇧⌘G a vložte už skopírovanú cestu.
 Prázdny priečinok
+Po kliknutí na priečinok
+Šípka priečinka ho vždy otvorí pod riadkom.
+Otvoriť pod riadkom
+Znova zobraziť všetko
 
 Priestory
 Každý priestor má svoje taby
@@ -238,7 +242,7 @@ Nový tab
 Premenovať
 Farba
 Iná farba…
-Ikona
+Farba a ikona…
 Vymazať priestor
 Vymazať priečinok (odkazy prejdú do koša)
 Otvoriť všetky odkazy
@@ -268,8 +272,8 @@ Zatvoriť kôš
 Presunúť do koša
 Vyprázdniť
 Vymazané položky tu zostanú 30 dní.
-Prázdny priestor
-Potiahnite sem odkaz alebo stlačte %1 pri otvorenej stránke.
+Pustite sem na odstránenie
+Odstrániť z priestoru
 Tu uvidíte otvorené taby
 macOS žiada o povolenie raz pre každý prehliadač.
 Zapnúť
@@ -386,6 +390,38 @@ Vybrať všetko
 Okno
 Minimalizovať
 Presunúť všetky do popredia
+
+Hotové motívy
+Farba priečinkov
+Text
+Písmo
+Zaoblené
+Pätkové
+Neproporcionálne
+Veľkosť textu
+Výška riadkov
+Malá
+Normálna
+Veľká
+Čo sa zobrazuje na paneli
+Panel s adresou
+Späť, dopredu a obnoviť
+Tlačidlo Stiahnuté
+Skryť odtiaľto
+Zmiznúť, keď sa okno pohybuje
+Keď okno pustíte, vráti sa bez chvenia na miesto.
+Hľadať ikonu
+Nenašla sa žiadna ikona
+Odtieň pleti
+Nedávne
+Smajlíky a ľudia
+Zvieratá a príroda
+Jedlo a nápoje
+Aktivity
+Cestovanie a miesta
+Predmety
+Symboly
+Vlajky
 
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

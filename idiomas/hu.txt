@@ -22,7 +22,7 @@ Az ikon nélkül a beállításokhoz nyissa meg újra a(z) {app} appot.
 
 A Safari kedvencei
 Ugyanazokkal a mappákkal. Ami a Safariban változik, itt is változik.
-A Safari kedvenceinek használata
+Importálás a Safariból…
 Csatlakoztatás
 Leválasztás
 Frissítés
@@ -31,7 +31,7 @@ Használat
 A Safari kedvencei nem olvashatók
 A Safari kedvencei megváltoztak
 Mappák megnyitása rámutatáskor
-A mappa oldalt nyílik meg. Kattintásra alatta nyílik meg.
+A mappa kattintás nélkül megnyílik oldalt.
 Kedvencre kattintáskor
 Ugrás a már megnyitott lapra
 Mindig új lap megnyitása
@@ -40,6 +40,10 @@ Ne kérdezze újra
 Itt: {acessoDisco}, kattintson a + gombra, és válassza ezt: {app}.
 Kattintson erre: „{escolherPastas}”, és válassza a Safari mappát. Ha nem látható, nyomja meg a ⇧⌘G billentyűket, és illessze be a már kimásolt útvonalat.
 Üres mappa
+Mappára kattintáskor
+A mappa nyila mindig alatta nyitja meg.
+Megnyitás alatta
+Minden megjelenítése újra
 
 Terek
 Minden térnek saját lapjai
@@ -238,7 +242,7 @@ Link másolása
 Átnevezés
 Szín
 Más szín…
-Ikon
+Szín és ikon…
 Tér törlése
 Mappa törlése (a linkek a kukába kerülnek)
 Összes link megnyitása
@@ -268,8 +272,8 @@ Kuka bezárása
 Áthelyezés a kukába
 Ürítés
 A törölt elemek 30 napig maradnak itt.
-Üres tér
-Húzzon ide egy linket, vagy nyomja meg ezt: %1, ha egy oldal nyitva van.
+Eltávolításhoz ejtse ide
+Eltávolítás a térből
 Itt láthatja a megnyitott lapokat
 A macOS böngészőnként egyszer kér engedélyt.
 Bekapcsolás
@@ -386,6 +390,38 @@ Beillesztés
 Ablak
 Kis méret
 Összes előtérbe hozása
+
+Kész témák
+Mappák színe
+Szöveg
+Betűtípus
+Lekerekített
+Talpas
+Rögzített szélességű
+Szövegméret
+Sorok magassága
+Kicsi
+Normál
+Nagy
+Mi látszik a sávon
+Címsor
+Vissza, előre és újratöltés
+Letöltések gomb
+Elrejtés innen
+Eltűnés, amíg az ablak mozog
+Remegés nélkül visszatér, amikor elengedi az ablakot.
+Ikon keresése
+Nincs találat
+Bőrszín
+Legutóbbiak
+Hangulatjelek és emberek
+Állatok és természet
+Étel és ital
+Tevékenységek
+Utazás és helyek
+Tárgyak
+Szimbólumok
+Zászlók
 
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

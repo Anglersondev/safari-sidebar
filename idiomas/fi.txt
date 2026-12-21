@@ -22,7 +22,7 @@ Ilman kuvaketta pääset asetuksiin avaamalla sovelluksen {app} uudelleen.
 
 Safarin suosikit
 Samoilla kansioilla. Safarissa tehdyt muutokset näkyvät myös täällä.
-Käytä Safarin suosikkeja
+Tuo Safarista…
 Yhdistä
 Katkaise yhteys
 Päivitä
@@ -31,7 +31,7 @@ Käytä
 Safarin suosikkeja ei voitu lukea
 Safarin suosikit ovat muuttuneet
 Avaa kansiot osoittamalla
-Kansio avautuu viereen. Klikkaamalla se avautuu alle.
+Kansio avautuu viereen ilman klikkausta.
 Kun suosikkia klikataan
 Siirry jo avoimeen välilehteen
 Avaa aina uusi välilehti
@@ -40,6 +40,10 @@ Avaa nykyisessä välilehdessä
 Klikkaa kohdassa {acessoDisco} + ja valitse {app}.
 Klikkaa ”{escolherPastas}” ja valitse Safari-kansio. Jos sitä ei näy, paina ⇧⌘G ja sijoita valmiiksi kopioitu polku.
 Tyhjä kansio
+Kun kansiota klikataan
+Kansion nuoli avaa sen aina alle.
+Avaa alle
+Näytä taas kaikki
 
 Tilat
 Jokaisella tilalla omat välilehdet
@@ -238,7 +242,7 @@ Uusi välilehti
 Nimeä uudelleen
 Väri
 Muu väri…
-Kuvake
+Väri ja kuvake…
 Poista tila
 Poista kansio (linkit siirtyvät roskakoriin)
 Avaa kaikki linkit
@@ -268,8 +272,8 @@ Sulje roskakori
 Siirrä roskakoriin
 Tyhjennä
 Poistetut kohteet säilyvät täällä 30 päivää.
-Tyhjä tila
-Vedä linkki tähän tai paina %1, kun sivu on auki.
+Poista pudottamalla tähän
+Poista tilasta
 Näe avoimet välilehdet täällä
 macOS pyytää luvan kerran selainta kohden.
 Ota käyttöön
@@ -386,6 +390,38 @@ Valitse kaikki
 Ikkuna
 Pienennä
 Tuo kaikki eteen
+
+Valmiit teemat
+Kansioiden väri
+Teksti
+Fontti
+Pyöristetty
+Päätteellinen
+Tasalevyinen
+Tekstin koko
+Rivien korkeus
+Tiivis
+Normaali
+Väljä
+Mitä palkissa näkyy
+Osoitepalkki
+Takaisin, eteenpäin ja lataa uudelleen
+Lataukset-painike
+Kätke täältä
+Katoa ikkunan liikkuessa
+Palaa paikalleen tärisemättä, kun päästät ikkunan irti.
+Etsi kuvaketta
+Kuvakkeita ei löytynyt
+Ihonväri
+Viimeisimmät
+Hymiöt ja ihmiset
+Eläimet ja luonto
+Ruoka ja juoma
+Aktiviteetit
+Matkat ja paikat
+Esineet
+Symbolit
+Liput
 
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

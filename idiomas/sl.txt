@@ -22,7 +22,7 @@ Brez ikone znova odprite {app}, da vidite nastavitve.
 
 Priljubljene iz Safarija
 Z istimi mapami. Kar se spremeni v Safariju, se spremeni tudi tukaj.
-Uporabi priljubljene iz Safarija
+Uvozi iz Safarija …
 Poveži
 Prekini povezavo
 Posodobi
@@ -31,7 +31,7 @@ Uporabi
 Priljubljenih iz Safarija ni bilo mogoče prebrati
 Priljubljene v Safariju so se spremenile
 Odpri mape ob prehodu z miško
-Mapa se odpre ob strani. S klikom se odpre spodaj.
+Mapa se odpre ob strani brez klika.
 Ob kliku na priljubljeno
 Pojdi na že odprt zavihek
 Vedno odpri nov zavihek
@@ -40,6 +40,10 @@ Ne sprašuj več
 V razdelku {acessoDisco} kliknite + in izberite {app}.
 Kliknite »{escolherPastas}« in izberite mapo Safari. Če je ne vidite, pritisnite ⇧⌘G in prilepite že kopirano pot.
 Prazna mapa
+Ob kliku na mapo
+Puščica mape jo vedno odpre spodaj.
+Odpri spodaj
+Znova pokaži vse
 
 Prostori
 Vsak prostor ima svoje zavihke
@@ -238,7 +242,7 @@ Nov zavihek
 Preimenuj
 Barva
 Druga barva …
-Ikona
+Barva in ikona …
 Izbriši prostor
 Izbriši mapo (povezave gredo v koš)
 Odpri vse povezave
@@ -268,8 +272,8 @@ Zapri koš
 Premakni v koš
 Izprazni
 Izbrisane postavke ostanejo tukaj 30 dni.
-Prazen prostor
-Povlecite povezavo sem ali pritisnite %1 pri odprti strani.
+Spustite tukaj za odstranitev
+Odstrani iz prostora
 Tukaj vidite odprte zavihke
 macOS za dovoljenje vpraša enkrat za vsak brskalnik.
 Vklopi
@@ -386,6 +390,38 @@ Izberi vse
 Okno
 Minimiraj
 Postavi vse v ospredje
+
+Pripravljene teme
+Barva map
+Besedilo
+Pisava
+Zaobljena
+S serifi
+Enakomerna širina
+Velikost besedila
+Višina vrstic
+Majhna
+Običajna
+Velika
+Kaj je prikazano v vrstici
+Naslovna vrstica
+Nazaj, naprej in znova naloži
+Gumb Prenosi
+Skrij od tu
+Izgini, ko se okno premika
+Ko okno spustite, se brez tresenja vrne na mesto.
+Išči ikono
+Ni najdenih ikon
+Odtenek kože
+Nedavno
+Smeški in ljudje
+Živali in narava
+Hrana in pijača
+Dejavnosti
+Potovanja in kraji
+Predmeti
+Simboli
+Zastave
 
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

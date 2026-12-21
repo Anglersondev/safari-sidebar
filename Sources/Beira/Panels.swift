@@ -833,20 +833,27 @@ final class SidebarController {
     private func pararElo() {
         elo?.invalidate(); elo = nil; guardada = nil
         margens = Margens()
+        guard sumida else { return }
+        sumida = false
+        if visible { NSAnimationContext.runAnimationGroup { $0.duration = 0.14; panel.animator().alphaValue = 1 } }
     }
 
     private var margens = Margens() { didSet { (panel.contentView as? Vidro)?.margens = state.mini ? margens : Margens() } }
+
+    /// Fora de vista enquanto a janela anda, se a pessoa preferir assim.
+    private var sumida = false
 
     @objc private func quadro(_ l: CADisplayLink) {
         guard visible, Prefs.placement == .attached, let n = attachedWindow, let win = Self.quadroDaJanela(n) else { return pararElo() }
         margens = margens.seguindo(de: janelaAtual ?? win, para: win)
         if win != janelaAtual {
             andouEm = CACurrentMediaTime()
+            if Prefs.sumirAoMover && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0 }
             if guardada == nil { guardada = (lerCobertura(), lerBarra()) }
             posicionar(win)
             // Passou para outro monitor: segue no ritmo dele.
             if let t = panel.screen, t !== telaDoElo { ligarElo() }
-        } else if CACurrentMediaTime() - andouEm > 0.4, NSEvent.pressedMouseButtons == 0 { pararElo() }
+        } else if CACurrentMediaTime() - andouEm > (sumida ? 0.12 : 0.4), NSEvent.pressedMouseButtons == 0 { pararElo() }
     }
 
     /// Posição de uma janela só, bem mais barata do que listar todas.
@@ -904,7 +911,7 @@ final class SidebarController {
         let zone = panel.frame.insetBy(dx: grudada ? -14 : -36, dy: grudada ? -14 : -36)
         let dentro = NSMouseInRect(p, zone, false)
         if dentro { peloAtalho = false }
-        if dentro || peloAtalho || sobreJanelaNossa(p) || state.editingID != nil || NSApp.modalWindow != nil || hasOpenMenu {
+        if dentro || peloAtalho || sobreJanelaNossa(p) || state.editingID != nil || state.aoLado?.editando == true || (NSColorPanel.sharedColorPanelExists && NSColorPanel.shared.isVisible) || NSApp.modalWindow != nil || hasOpenMenu {
             hideWork?.cancel(); hideWork = nil
         } else if hideWork == nil {
             let work = DispatchWorkItem { [weak self] in

@@ -22,7 +22,7 @@ Without the icon, open {app} again to get to the settings.
 
 Safari favorites
 With the same folders. Whatever changes in Safari changes here.
-Use your Safari favorites
+Import from Safari…
 Connect
 Disconnect
 Update
@@ -31,7 +31,7 @@ Use
 Couldn’t read your Safari favorites
 Your Safari favorites changed
 Open folders on hover
-The folder opens to the side. Click it to open it underneath.
+The folder opens to the side, no click needed.
 When clicking a favorite
 Go to the tab if it’s open
 Always open a new tab
@@ -40,6 +40,10 @@ Don’t ask again
 In {acessoDisco}, click + and choose {app}.
 Click “{escolherPastas}” and choose the Safari folder. If you don’t see it, press ⇧⌘G and paste the path, already copied.
 Empty folder
+When clicking a folder
+The folder’s arrow always opens it underneath.
+Open underneath
+Show all again
 
 Spaces
 Each space has its own tabs
@@ -238,7 +242,7 @@ New tab
 Rename
 Color
 Other color…
-Icon
+Color and icon…
 Delete space
 Delete folder (links go to the trash)
 Open all links
@@ -268,8 +272,8 @@ Close trash
 Move to trash
 Empty
 Deleted items stay here for 30 days.
-Empty space
-Drag a link here or press %1 with a page open.
+Drop here to remove
+Remove from space
 See your open tabs here
 macOS asks for permission once per browser.
 Turn on
@@ -386,6 +390,38 @@ Select All
 Window
 Minimize
 Bring All to Front
+
+Ready-made themes
+Folder color
+Text
+Font
+Rounded
+Serif
+Monospaced
+Text size
+Row height
+Compact
+Normal
+Roomy
+What shows on the bar
+Address bar
+Back, forward and reload
+Downloads button
+Hide from here
+Vanish while the window moves
+It comes back when you let go of the window, with no shaking.
+Search icons
+No icons found
+Skin tone
+Recent
+Smileys and people
+Animals and nature
+Food and drink
+Activities
+Travel and places
+Objects
+Symbols
+Flags
 
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

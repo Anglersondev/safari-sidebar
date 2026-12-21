@@ -22,7 +22,7 @@ Senza l’icona, riapri {app} per vedere le impostazioni.
 
 Preferiti di Safari
 Con le stesse cartelle. Ciò che cambia in Safari cambia anche qui.
-Usa i preferiti di Safari
+Importa da Safari…
 Collega
 Scollega
 Aggiorna
@@ -31,7 +31,7 @@ Usa
 Impossibile leggere i preferiti di Safari
 I preferiti di Safari sono cambiati
 Apri le cartelle al passaggio del mouse
-La cartella si apre a lato. Con un clic si apre sotto.
+La cartella si apre a lato, senza fare clic.
 Facendo clic su un preferito
 Vai al pannello già aperto
 Apri sempre un nuovo pannello
@@ -40,6 +40,10 @@ Non chiedere più
 In {acessoDisco}, fai clic su + e scegli {app}.
 Fai clic su “{escolherPastas}” e scegli la cartella Safari. Se non compare, premi ⇧⌘G e incolla il percorso, già copiato.
 Cartella vuota
+Facendo clic su una cartella
+La freccia della cartella la apre sempre sotto.
+Apri sotto
+Mostra di nuovo tutti
 
 Spazi
 Ogni spazio con i suoi pannelli
@@ -238,7 +242,7 @@ Nuovo pannello
 Rinomina
 Colore
 Altro colore…
-Icona
+Colore e icona…
 Elimina spazio
 Elimina cartella (i link vanno nel cestino)
 Apri tutti i link
@@ -268,8 +272,8 @@ Chiudi cestino
 Sposta nel cestino
 Svuota
 Gli elementi eliminati restano qui per 30 giorni.
-Spazio vuoto
-Trascina qui un link o premi %1 con una pagina aperta.
+Rilascia qui per togliere
+Togli dallo spazio
 Qui vedi i pannelli aperti
 macOS chiede il permesso una volta per browser.
 Attiva
@@ -386,6 +390,38 @@ Seleziona tutto
 Finestra
 Contrai
 Porta tutto in primo piano
+
+Temi pronti
+Colore delle cartelle
+Testo
+Font
+Arrotondato
+Con grazie
+Monospaziato
+Dimensione del testo
+Altezza delle righe
+Compatta
+Normale
+Ampia
+Cosa appare nella barra
+Barra degli indirizzi
+Indietro, avanti e ricarica
+Pulsante Download
+Nascondi da qui
+Scompari mentre la finestra si sposta
+Torna al suo posto quando rilasci la finestra, senza tremare.
+Cerca icona
+Nessuna icona trovata
+Tonalità della pelle
+Recenti
+Faccine e persone
+Animali e natura
+Cibo e bevande
+Attività
+Viaggi e luoghi
+Oggetti
+Simboli
+Bandiere
 
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

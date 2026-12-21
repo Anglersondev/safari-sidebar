@@ -22,7 +22,7 @@ Uten symbolet åpner du {app} på nytt for å se innstillingene.
 
 Favoritter fra Safari
 Med de samme mappene. Det som endres i Safari, endres også her.
-Bruk favorittene fra Safari
+Importer fra Safari …
 Koble til
 Koble fra
 Oppdater
@@ -31,7 +31,7 @@ Bruk
 Kunne ikke lese favorittene fra Safari
 Favorittene i Safari er endret
 Åpne mapper når musen er over dem
-Mappen åpnes ved siden av. Med et klikk åpnes den under.
+Mappen åpnes ved siden av uten klikk.
 Ved klikk på en favoritt
 Gå til den åpne fanen
 Åpne alltid en ny fane
@@ -40,6 +40,10 @@ Ikke spør igjen
 Klikk på + i {acessoDisco}, og velg {app}.
 Klikk på «{escolherPastas}» og velg Safari-mappen. Hvis den ikke vises, trykker du på ⇧⌘G og limer inn banen, som allerede er kopiert.
 Tom mappe
+Ved klikk på en mappe
+Pilen på mappen åpner den alltid under.
+Åpne under
+Vis alle igjen
 
 Områder
 Hvert område med sine egne faner
@@ -238,7 +242,7 @@ Ny fane
 Endre navn
 Farge
 Annen farge …
-Symbol
+Farge og symbol …
 Slett område
 Slett mappe (lenkene havner i papirkurven)
 Åpne alle lenker
@@ -268,8 +272,8 @@ Lukk papirkurven
 Flytt til papirkurven
 Tøm
 Slettede objekter blir her i 30 dager.
-Tomt område
-Dra en lenke hit eller trykk på %1 med en side åpen.
+Slipp her for å fjerne
+Fjern fra området
 Se de åpne fanene dine her
 macOS spør om tillatelse én gang per nettleser.
 Slå på
@@ -386,6 +390,38 @@ Marker alle
 Vindu
 Minimer
 Legg alle øverst
+
+Ferdige temaer
+Farge på mapper
+Tekst
+Skrift
+Avrundet
+Med seriffer
+Fast bredde
+Tekststørrelse
+Radhøyde
+Kompakt
+Normal
+Romslig
+Det som vises i linjen
+Adresselinje
+Tilbake, frem og last inn på nytt
+Nedlastinger-knapp
+Skjul herfra
+Forsvinn mens vinduet flytter seg
+Kommer tilbake uten å riste når du slipper vinduet.
+Søk etter symbol
+Fant ingen symboler
+Hudfarge
+Nylige
+Smilefjes og personer
+Dyr og natur
+Mat og drikke
+Aktiviteter
+Reise og steder
+Gjenstander
+Tegn
+Flagg
 
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

@@ -22,7 +22,7 @@ Bez ikony se k nastavení dostanete opětovným otevřením aplikace {app}.
 
 Oblíbené ze Safari
 Se stejnými složkami. Co se změní v Safari, změní se i zde.
-Použít oblíbené ze Safari
+Importovat ze Safari…
 Připojit
 Odpojit
 Aktualizovat
@@ -31,7 +31,7 @@ Použít
 Oblíbené ze Safari se nepodařilo přečíst
 Oblíbené v Safari se změnily
 Otevírat složky při najetí myší
-Složka se otevře vedle. Kliknutím se otevře pod řádkem.
+Složka se otevře vedle i bez kliknutí.
 Po kliknutí na oblíbenou položku
 Přejít na už otevřený panel
 Vždy otevřít nový panel
@@ -40,6 +40,10 @@ Příště se neptat
 V části {acessoDisco} klikněte na + a vyberte {app}.
 Klikněte na „{escolherPastas}“ a vyberte složku Safari. Pokud není vidět, stiskněte ⇧⌘G a vložte už zkopírovanou cestu.
 Prázdná složka
+Po kliknutí na složku
+Šipka složky ji vždy otevře pod řádkem.
+Otevřít pod řádkem
+Znovu zobrazit vše
 
 Prostory
 Každý prostor má své panely
@@ -238,7 +242,7 @@ Nový panel
 Přejmenovat
 Barva
 Jiná barva…
-Ikona
+Barva a ikona…
 Smazat prostor
 Smazat složku (odkazy přejdou do koše)
 Otevřít všechny odkazy
@@ -268,8 +272,8 @@ Zavřít koš
 Přesunout do koše
 Vyprázdnit
 Smazané položky tu zůstanou 30 dní.
-Prázdný prostor
-Přetáhněte sem odkaz nebo stiskněte %1 při otevřené stránce.
+Pusťte sem pro odebrání
+Odebrat z prostoru
 Tady uvidíte otevřené panely
 macOS žádá o povolení jednou pro každý prohlížeč.
 Zapnout
@@ -386,6 +390,38 @@ Vybrat vše
 Okno
 Minimalizovat
 Převést vše do popředí
+
+Hotové motivy
+Barva složek
+Text
+Písmo
+Zaoblené
+Patkové
+Neproporcionální
+Velikost textu
+Výška řádků
+Malá
+Normální
+Velká
+Co se zobrazuje na panelu
+Adresní řádek
+Zpět, vpřed a znovu načíst
+Tlačítko Stahování
+Skrýt odsud
+Zmizet, když se okno pohybuje
+Až okno pustíte, vrátí se bez chvění na místo.
+Hledat ikonu
+Žádná ikona nenalezena
+Odstín pleti
+Nedávné
+Smajlíci a lidé
+Zvířata a příroda
+Jídlo a pití
+Aktivity
+Cestování a místa
+Předměty
+Symboly
+Vlajky
 
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

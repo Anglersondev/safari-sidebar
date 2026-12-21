@@ -75,13 +75,17 @@ extension AppState {
         var ok = false
         for i in itens {
             switch i {
-            case .salvo(let id) where store.library.spaces.contains { $0.id == id }:
+            case .espaco(let id):
                 withAnimation(Theme.spring) { store.moverEspaco(id, noLugarDe: e.id) }
                 return true
             case .salvo(let id):
                 store.moveLink(id, toSpace: e.id); store.update(id) { $0.pinned = false }; ok = true
             case .site(let url):
                 if let t = liveTabs.first(where: { $0.url.urlKey == url.urlKey }) { levar(t, para: e.id); ok = true }
+            case .doSafari(let id):
+                guard let s = FavoritosDoSafari.shared.item(id), let u = s.url, let l = store.save(title: s.titulo, url: u) else { continue }
+                store.moveLink(l.id, toSpace: e.id); store.ocultar(id); ok = true
+            case .pasta: continue
             }
         }
         if ok { show(T("Movido para %1", e.name)) }

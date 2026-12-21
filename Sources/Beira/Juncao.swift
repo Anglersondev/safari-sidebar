@@ -30,12 +30,12 @@ private enum Ficha: Equatable {
 private func fichas(_ b: Library) -> [String: Ficha] {
     var r: [String: Ficha] = [:]
     for s in b.spaces {
-        var so = s; so.folders = []; so.links = []; so.parked = nil; so.favoritosFechados = nil
+        var so = s; so.folders = []; so.links = []; so.parked = nil; so.favoritosFechados = nil; so.fechado = nil
         r[s.id.uuidString] = .espaco(so)
         for f in s.folders { var f = f; f.collapsed = false; r[f.id.uuidString] = .pasta(f, s.id) }
         for l in s.links { var l = l; l.lastOpenedAt = nil; l.scrollY = nil; r[l.id.uuidString] = .site(l, s.id) }
     }
-    for (k, e) in b.pastasDoSafari ?? [:] where e.cor != nil || e.simbolo != nil {
+    for (k, e) in b.pastasDoSafari ?? [:] where e.cor != nil || e.simbolo != nil || e.oculto != nil {
         var e = e; e.aberta = nil; r["safari/" + k] = .enfeite(e)
     }
     return r
@@ -80,7 +80,7 @@ extension Copia {
         var espacos: [Space] = []
         for (k, v) in melhor {
             guard case .espaco(var s) = v.ficha, vivo(k) || ocupados.contains(s.id) else { continue }
-            s.parked = meus[s.id]?.parked; s.favoritosFechados = meus[s.id]?.favoritosFechados
+            s.parked = meus[s.id]?.parked; s.favoritosFechados = meus[s.id]?.favoritosFechados; s.fechado = meus[s.id]?.fechado
             espacos.append(s)
         }
         espacos.sort { ($0.ordem ?? 0, $0.id.uuidString) < ($1.ordem ?? 0, $1.id.uuidString) }

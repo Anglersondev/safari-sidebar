@@ -62,7 +62,7 @@ struct Barrinha: View {
             RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Color(hex: store.active.colorHex), lineWidth: 2)
                 .padding(2).opacity(alvo ? 1 : 0).animation(.easeOut(duration: 0.12), value: alvo).allowsHitTesting(false)
         }
-        .dropDestination(for: Solto.self) { itens, _ in mostrarFavoritos ? state.favoritar(itens) : state.salvar(itens) } isTargeted: { alvo = $0 }
+        .dropDestination(for: Solto.self) { itens, _ in mostrarFavoritos ? state.favoritar(itens) : state.guardar(itens) } isTargeted: { alvo = $0 }
     }
 
     private func icone(_ url: String, ativo: Bool) -> some View {
@@ -114,12 +114,16 @@ private struct PastaNaBarrinha: View {
 /// A barra inteira tem largura fixa para não se espremer enquanto o painel abre.
 struct RaizDaBarra: View {
     @EnvironmentObject var state: AppState
+    @AppStorage("fonte") private var fonte = ""
+    @AppStorage("tamanhoTexto") private var tamanhoTexto = 1.0
+    @AppStorage("linhas") private var linhas = AlturaDasLinhas.normal
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             // Recolhida há um tempo, a barra inteira sai da memória; volta quando o mouse chega.
             if !state.mini || state.montada {
                 SidebarView()
+                    .id("\(fonte) \(tamanhoTexto) \(linhas)")
                     .environment(\.layoutDirection, Idioma.direcao)
                     .frame(width: state.larguraCheia)
                     .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

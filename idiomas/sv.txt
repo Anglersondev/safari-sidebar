@@ -22,7 +22,7 @@ Utan symbolen öppnar du {app} igen för att se inställningarna.
 
 Favoriter från Safari
 Med samma mappar. Det som ändras i Safari ändras också här.
-Använd favoriterna från Safari
+Importera från Safari…
 Anslut
 Koppla från
 Uppdatera
@@ -31,7 +31,7 @@ Använd
 Det gick inte att läsa favoriterna från Safari
 Favoriterna i Safari har ändrats
 Öppna mappar när pekaren är över dem
-Mappen öppnas bredvid. Med ett klick öppnas den under.
+Mappen öppnas bredvid, utan klick.
 Vid klick på en favorit
 Gå till den öppna fliken
 Öppna alltid en ny flik
@@ -40,6 +40,10 @@ Fråga inte igen
 Klicka på + i {acessoDisco} och välj {app}.
 Klicka på ”{escolherPastas}” och välj mappen Safari. Om den inte syns trycker du på ⇧⌘G och klistrar in sökvägen, som redan är kopierad.
 Tom mapp
+Vid klick på en mapp
+Mappens pil öppnar den alltid under.
+Öppna under
+Visa alla igen
 
 Utrymmen
 Varje utrymme med egna flikar
@@ -238,7 +242,7 @@ Ny flik
 Byt namn
 Färg
 Annan färg…
-Symbol
+Färg och symbol…
 Radera utrymme
 Radera mapp (länkarna hamnar i papperskorgen)
 Öppna alla länkar
@@ -268,8 +272,8 @@ Stäng papperskorgen
 Flytta till papperskorgen
 Töm
 Raderade objekt finns kvar här i 30 dagar.
-Tomt utrymme
-Dra en länk hit eller tryck på %1 med en sida öppen.
+Släpp här för att ta bort
+Ta bort från utrymmet
 Här ser du dina öppna flikar
 macOS ber om tillåtelse en gång per webbläsare.
 Slå på
@@ -386,6 +390,38 @@ Markera alla
 Fönster
 Minimera
 Lägg alla överst
+
+Färdiga teman
+Mapparnas färg
+Text
+Typsnitt
+Rundat
+Med seriffer
+Fast bredd
+Textstorlek
+Radhöjd
+Kompakt
+Normal
+Rymlig
+Det som visas i fältet
+Adressfält
+Bakåt, framåt och läs in igen
+Knappen Hämtade filer
+Göm härifrån
+Försvinn medan fönstret flyttas
+Kommer tillbaka utan att skaka när du släpper fönstret.
+Sök symbol
+Inga symboler hittades
+Hudton
+Senaste
+Smileyer och personer
+Djur och natur
+Mat och dryck
+Aktiviteter
+Resor och platser
+Föremål
+Tecken
+Flaggor
 
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
 {app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.

@@ -4,7 +4,7 @@ struct Library: Codable, Equatable {
     var version = 1
     var spaces: [Space] = [Space(name: T("Pessoal"), colorHex: "#9D7BFF", symbol: "😴")]
     var activeSpaceID: UUID?
-    /// Cor, ícone e aberta/fechada das pastas que vêm do Safari.
+    /// Cor, ícone, aberta/fechada e o que a pessoa tirou dos favoritos que vêm do Safari.
     var pastasDoSafari: [String: Enfeite]?
 }
 
@@ -12,6 +12,8 @@ struct Enfeite: Codable, Equatable {
     var cor: String?
     var simbolo: String?
     var aberta: Bool?
+    /// Tirado dos favoritos daqui; no Safari continua como está.
+    var oculto: Bool?
 }
 
 struct Space: Codable, Identifiable, Equatable {
@@ -25,6 +27,8 @@ struct Space: Codable, Identifiable, Equatable {
     var parked: [Link]?
     /// Pasta de favoritos recolhida (nil = aberta).
     var favoritosFechados: Bool?
+    /// Sites salvos do espaço recolhidos sob o nome dele (nil = abertos).
+    var fechado: Bool?
     /// Lugar entre os espaços, igual em todos os Macs.
     var ordem: Int?
 }

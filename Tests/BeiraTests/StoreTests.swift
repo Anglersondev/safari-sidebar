@@ -72,7 +72,7 @@ struct StoreTests {
         #expect(e.unsavedTabs.map(\.url) == ["https://a.com/", "https://c.com"])
         #expect(s.pinned.map(\.title) == ["A"])
         // Solto na barrinha com os favoritos ocultos: vai para o espaço.
-        #expect(e.salvar([.site("https://d.com")]))
+        #expect(e.guardar([.site("https://d.com")]))
         #expect(s.links(in: nil).map(\.url).contains("https://d.com") && s.pinned.count == 1)
     }
 
@@ -95,14 +95,19 @@ struct StoreTests {
         #expect(l.spaces[0].favoritosFechados == nil)
     }
 
-    /// O que chega ao soltar: aba da barra ou página do Safari (URL), link da barra (id em texto).
+    /// O que chega ao soltar: aba da barra ou página do Safari (URL), texto, ou um item da própria barra.
     @Test func soltarNaPasta() async throws {
         func ler(_ p: NSItemProvider) async throws -> Solto {
             try await withCheckedThrowingContinuation { c in _ = p.loadTransferable(type: Solto.self) { c.resume(with: $0) } }
         }
         let id = UUID()
         #expect(try await ler(NSItemProvider(object: NSURL(string: "https://apple.com/mac")!)) == .site("https://apple.com/mac"))
-        #expect(try await ler(NSItemProvider(object: id.uuidString as NSString)) == .salvo(id))
+        // Um item da barra viaja como endereço (o do site, ou um só dela) e chega como o próprio item.
+        for (item, url) in [(Solto.salvo(id), "https://c.com"), (.doSafari("x"), "https://d.com/a?b=1#c"), (.pasta(.minha(id)), nil), (.pasta(.safari("y")), nil), (.espaco(id), nil)] {
+            let u = await AppState.shared.arrasto(item, url: url)
+            if let url { #expect(u.absoluteString == url) }
+            #expect(try await ler(NSItemProvider(object: u as NSURL)) == item)
+        }
         #expect(try await ler(NSItemProvider(object: "https://b.com" as NSString)) == .site("https://b.com"))
     }
 

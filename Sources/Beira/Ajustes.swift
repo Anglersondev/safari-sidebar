@@ -349,6 +349,7 @@ private struct AjustesDosFavoritos: View {
     @AppStorage("favoritosComo") private var como = FavoritosComo.icones
     @AppStorage("favoritosDoSafari") private var doSafari = false
     @AppStorage("pastaAoPassar") private var aoPassar = true
+    @AppStorage("pastaAoClicar") private var aoClicarNaPasta = PastaAoClicar.lado
     @AppStorage("abrirFavorito") private var abrir = AbrirFavorito.aberta
     @Local private var passos = false
 
@@ -387,7 +388,13 @@ private struct AjustesDosFavoritos: View {
                 .padding(.leading, 58).padding(.trailing, 14).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
             }
             Separador()
-            Linha("folder", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado. Com um clique, ela abre embaixo."), direita: {
+            Linha("folder", T("Ao clicar numa pasta"), T("A seta da pasta sempre abre embaixo."), direita: {
+                Picker(T("Ao clicar numa pasta"), selection: $aoClicarNaPasta) {
+                    ForEach(PastaAoClicar.allCases) { Text($0.nome).tag($0) }
+                }.labelsHidden().fixedSize()
+            })
+            Separador()
+            Linha("cursorarrow.rays", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado, sem clicar."), direita: {
                 Pilula(nome: T("Abrir pastas ao passar o mouse"), ligado: $aoPassar)
             })
             Separador()
@@ -474,6 +481,11 @@ struct AbaBarra: View {
     @AppStorage("autoEsconder") private var autoEsconder = true
     @AppStorage("fixaOculta") private var fixaOculta = false
     @AppStorage("mostrarEmTelaCheia") private var mostrarEmTelaCheia = false
+    @AppStorage("sumirAoMover") private var sumirAoMover = false
+    @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
+    @AppStorage("mostrarEndereco") private var mostrarEndereco = true
+    @AppStorage("mostrarSetas") private var mostrarSetas = true
+    @AppStorage("mostrarDownloads") private var mostrarDownloads = true
     @ObservedObject private var permissoes = Permissoes.shared
     private var acesso: Bool { permissoes.acesso }
 
@@ -485,6 +497,15 @@ struct AbaBarra: View {
                     Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder; fixaOculta = Prefs.fixaOculta
                 }))
             }
+        }
+        Secao(T("O que aparece na barra")) {
+            Linha("star", T("Favoritos"), direita: { Pilula(nome: T("Favoritos"), ligado: $mostrarFavoritos) })
+            Separador()
+            Linha("link", T("Barra de endereço"), direita: { Pilula(nome: T("Barra de endereço"), ligado: $mostrarEndereco) })
+            Separador()
+            Linha("arrow.left.arrow.right", T("Voltar, avançar e recarregar"), direita: { Pilula(nome: T("Voltar, avançar e recarregar"), ligado: $mostrarSetas) })
+            Separador()
+            Linha("square.and.arrow.down", T("Botão de Downloads"), direita: { Pilula(nome: T("Botão de Downloads"), ligado: $mostrarDownloads) })
         }
         Secao(T("Posição")) {
             if placement == .screenEdge {
@@ -532,6 +553,12 @@ struct AbaBarra: View {
                 })
                 Separador()
             }
+            if placement == .attached {
+                Linha("macwindow.on.rectangle", T("Sumir enquanto a janela anda"), T("Volta para o lugar quando você solta a janela, sem tremer."), direita: {
+                    Pilula(nome: T("Sumir enquanto a janela anda"), ligado: $sumirAoMover)
+                })
+                Separador()
+            }
             Linha("play.rectangle", T("Aparecer em tela cheia"), T("Desligado, some em qualquer tela cheia. Ligado, some só no vídeo."), direita: {
                 Pilula(nome: T("Aparecer em tela cheia"), ligado: $mostrarEmTelaCheia)
             })
@@ -555,9 +582,45 @@ struct AbaAparencia: View {
     @AppStorage("corFundo") private var corFundo = ""
     @AppStorage("intensidade") private var intensidade = 0.35
     @AppStorage("destaque") private var destaque = ""
+    @AppStorage("corPastas") private var corPastas = ""
+    @AppStorage("fonte") private var fonte = ""
+    @AppStorage("tamanhoTexto") private var tamanhoTexto = 1.0
+    @AppStorage("linhas") private var linhas = AlturaDasLinhas.normal
     @ObservedObject private var store = Store.shared
+    @Local private var fontes: [String] = []
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(T("Temas prontos")).font(.system(size: 19, weight: .semibold))
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: 10) {
+                ForEach(Tema.prontos) { CartaoDeTema(tema: $0) }
+            }
+        }
+        Secao(T("Texto")) {
+            Linha("textformat", T("Fonte"), direita: {
+                Picker(T("Fonte"), selection: $fonte) {
+                    Text(T("Do sistema")).tag("")
+                    Text(T("Arredondada")).tag("redonda"); Text(T("Com serifa")).tag("serifa"); Text(T("Monoespaçada")).tag("mono")
+                    Divider()
+                    ForEach(fontes, id: \.self) { Text($0).tag($0) }
+                }.labelsHidden().frame(maxWidth: 210).fixedSize()
+            })
+            Separador()
+            Linha("textformat.size", T("Tamanho do texto"), baixo: {
+                BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.3, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+            })
+            Separador()
+            Linha("arrow.up.and.down", T("Altura das linhas"), direita: {
+                Picker(T("Altura das linhas"), selection: $linhas) {
+                    ForEach(AlturaDasLinhas.allCases) { Text($0.nome).tag($0) }
+                }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            })
+        }
+        .onAppear {
+            // A fonte escolhida entra mesmo que tenha sido removida do Mac, para o menu não ficar vazio.
+            let l = NSFontManager.shared.availableFontFamilies.filter { !$0.hasPrefix(".") }
+            fontes = ["", "redonda", "serifa", "mono"].contains(fonte) || l.contains(fonte) ? l : [fonte] + l
+        }
         Secao(T("Fundo")) {
             Linha("drop", T("Material"), T("Vidro deixa ver o que está atrás. Sólido é uma cor lisa."), direita: {
                 Picker(T("Material"), selection: $fundo) {
@@ -588,10 +651,47 @@ struct AbaAparencia: View {
                 Amostras(nome: T("Destaque"), cores: [(T("Cor do espaço"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: $destaque, vazio: Color(hex: store.active.colorHex))
             })
             Separador()
+            Linha("folder", T("Cor das pastas"), direita: {
+                Amostras(nome: T("Cor das pastas"), cores: [(T("Padrão"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: $corPastas, vazio: Color(hex: Theme.azulDasPastas))
+            })
+            Separador()
             Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
-                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = "" }
+                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = ""; corPastas = "" }
             })
         }
+    }
+}
+
+/// Uma barra em miniatura, com o fundo e as cores do tema.
+private struct CartaoDeTema: View {
+    let tema: Tema
+    @EnvironmentObject private var state: AppState
+
+    var body: some View {
+        let sim = tema.emUso, padrao = tema.cor.isEmpty
+        let fundo = NSColor(hex: tema.cor) ?? .windowBackgroundColor, rgb = fundo.usingColorSpace(.sRGB) ?? .gray
+        let escuro = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent < 0.5
+        let traco: Color = padrao ? .primary : escuro ? .white : .black
+        let destaque = Color(hex: tema.destaque.isEmpty ? Store.shared.active.colorHex : tema.destaque)
+        Button { tema.usar() } label: {
+            VStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 5) {
+                        DesenhoDePasta(cor: Color(hex: tema.pastas.isEmpty ? Theme.azulDasPastas : tema.pastas), aberta: false, altura: 12)
+                        Capsule().fill(traco.opacity(0.55)).frame(height: 5)
+                    }
+                    RoundedRectangle(cornerRadius: 4, style: .continuous).fill(destaque).frame(height: 13)
+                    Capsule().fill(traco.opacity(0.25)).frame(height: 5).padding(.trailing, 18)
+                }
+                .padding(10).frame(maxWidth: .infinity).frame(height: 66)
+                .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(nsColor: fundo)))
+                .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Color.primary.opacity(0.14)))
+                .padding(3).overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 2).opacity(sim ? 1 : 0))
+                Text(T(tema.nome)).font(.system(size: 11.5, weight: sim ? .semibold : .regular)).lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(sim ? .primary : .secondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityLabel(T(tema.nome)).accessibilityAddTraits(sim ? .isSelected : [])
     }
 }
 

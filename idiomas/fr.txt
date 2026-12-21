@@ -22,7 +22,7 @@ Sans l’icône, rouvrez {app} pour accéder aux réglages.
 
 Favoris de Safari
 Avec les mêmes dossiers. Ce qui change dans Safari change ici.
-Utiliser les favoris de Safari
+Importer de Safari…
 Connecter
 Déconnecter
 Actualiser
@@ -31,7 +31,7 @@ Utiliser
 Impossible de lire les favoris de Safari
 Les favoris de Safari ont changé
 Ouvrir les dossiers au survol
-Le dossier s’ouvre à côté. D’un clic, il s’ouvre en dessous.
+Le dossier s’ouvre à côté, sans cliquer.
 Au clic sur un favori
 Aller à l’onglet déjà ouvert
 Toujours ouvrir un nouvel onglet
@@ -40,6 +40,10 @@ Ne plus demander
 Dans {acessoDisco}, cliquez sur + et choisissez {app}.
 Cliquez sur « {escolherPastas} » et choisissez le dossier Safari. S’il n’apparaît pas, appuyez sur ⇧⌘G et collez le chemin, déjà copié.
 Dossier vide
+Au clic sur un dossier
+La flèche du dossier l’ouvre toujours en dessous.
+Ouvrir en dessous
+Tout afficher à nouveau
 
 Espaces
 À chaque espace ses onglets
@@ -238,7 +242,7 @@ Nouvel onglet
 Renommer
 Couleur
 Autre couleur…
-Icône
+Couleur et icône…
 Supprimer l’espace
 Supprimer le dossier (les liens vont à la corbeille)
 Ouvrir tous les liens
@@ -268,8 +272,8 @@ Fermer la corbeille
 Placer dans la corbeille
 Vider
 Les éléments supprimés restent ici 30 jours.
-Espace vide
-Glissez un lien ici ou appuyez sur %1 avec une page ouverte.
+Déposer ici pour retirer
+Retirer de l’espace
 Voyez ici vos onglets ouverts
 macOS demande l’autorisation une fois par navigateur.
 Activer
@@ -386,6 +390,38 @@ Tout sélectionner
 Fenêtre
 Minimiser
 Tout ramener au premier plan
+
+Thèmes prêts à l’emploi
+Couleur des dossiers
+Texte
+Police
+Arrondie
+Avec empattement
+À chasse fixe
+Taille du texte
+Hauteur des lignes
+Compacte
+Normale
+Ample
+Ce qui apparaît dans la barre
+Barre d’adresse
+Précédent, suivant et recharger
+Bouton Téléchargements
+Masquer d’ici
+Disparaître quand la fenêtre bouge
+Elle revient à sa place quand vous relâchez la fenêtre, sans trembler.
+Rechercher une icône
+Aucune icône trouvée
+Couleur de peau
+Récents
+Visages et personnes
+Animaux et nature
+Nourriture et boissons
+Activités
+Voyages et lieux
+Objets
+Symboles
+Drapeaux
 
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

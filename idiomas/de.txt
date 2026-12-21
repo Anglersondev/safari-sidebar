@@ -22,7 +22,7 @@ Ohne das Symbol öffnest du {app} erneut, um die Einstellungen zu sehen.
 
 Favoriten aus Safari
 Mit denselben Ordnern. Was sich in Safari ändert, ändert sich auch hier.
-Favoriten aus Safari verwenden
+Aus Safari importieren …
 Verbinden
 Trennen
 Aktualisieren
@@ -31,7 +31,7 @@ Verwenden
 Favoriten aus Safari konnten nicht gelesen werden
 Die Favoriten in Safari wurden geändert
 Ordner beim Darüberfahren öffnen
-Der Ordner öffnet sich daneben. Mit einem Klick öffnet er sich darunter.
+Der Ordner öffnet sich daneben, ganz ohne Klick.
 Beim Klicken auf einen Favoriten
 Zum bereits offenen Tab wechseln
 Immer neuen Tab öffnen
@@ -40,6 +40,10 @@ Nicht mehr fragen
 Klicke unter „{acessoDisco}“ auf + und wähle {app}.
 Klicke auf „{escolherPastas}“ und wähle den Ordner „Safari“. Falls er fehlt, drücke ⇧⌘G und setze den bereits kopierten Pfad ein.
 Leerer Ordner
+Beim Klicken auf einen Ordner
+Der Pfeil des Ordners öffnet ihn immer darunter.
+Darunter öffnen
+Alle wieder anzeigen
 
 Bereiche
 Jeder Bereich mit eigenen Tabs
@@ -238,7 +242,7 @@ Neuer Tab
 Umbenennen
 Farbe
 Andere Farbe …
-Symbol
+Farbe und Symbol …
 Bereich löschen
 Ordner löschen (Links kommen in den Papierkorb)
 Alle Links öffnen
@@ -268,8 +272,8 @@ Papierkorb schließen
 In den Papierkorb
 Leeren
 Gelöschte Objekte bleiben 30 Tage hier.
-Leerer Bereich
-Ziehe einen Link hierher oder drücke %1 bei geöffneter Seite.
+Zum Entfernen hier ablegen
+Aus dem Bereich entfernen
 Hier siehst du deine offenen Tabs
 macOS fragt einmal pro Browser nach der Erlaubnis.
 Aktivieren
@@ -386,6 +390,38 @@ Alles auswählen
 Fenster
 Im Dock ablegen
 Alle nach vorne bringen
+
+Fertige Designs
+Farbe der Ordner
+Text
+Schrift
+Abgerundet
+Mit Serifen
+Feste Breite
+Textgröße
+Zeilenhöhe
+Kompakt
+Normal
+Geräumig
+Was in der Leiste erscheint
+Adressleiste
+Zurück, vorwärts und neu laden
+Downloads-Taste
+Hier ausblenden
+Ausblenden, während sich das Fenster bewegt
+Kommt ohne Zittern zurück, sobald du das Fenster loslässt.
+Symbol suchen
+Keine Symbole gefunden
+Hautton
+Zuletzt verwendet
+Smileys und Personen
+Tiere und Natur
+Essen und Trinken
+Aktivitäten
+Reisen und Orte
+Objekte
+Zeichen
+Flaggen
 
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

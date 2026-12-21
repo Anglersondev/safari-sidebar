@@ -1,15 +1,14 @@
 import CoreTransferable
 import SwiftUI
 
-/// O que pode ser solto numa pasta: um link da barra (vai pelo id) ou um site de qualquer lugar.
-enum Solto: Transferable, Equatable {
-    case salvo(UUID), site(String)
-
-    static func ler(_ s: String) -> Solto { UUID(uuidString: s).map(Solto.salvo) ?? .site(s) }
+/// O que anda pela barra com o mouse: algo guardado aqui, algo dos favoritos do Safari, ou um site de qualquer lugar.
+/// Na viagem é sempre só um endereço, que o Safari e os outros apps também entendem; a barra lembra de que item ele é.
+enum Solto: Transferable, Hashable {
+    case salvo(UUID), site(String), doSafari(String), pasta(PastaRef), espaco(UUID)
 
     static var transferRepresentation: some TransferRepresentation {
-        ProxyRepresentation(importing: { (u: URL) in Solto.site(u.absoluteString) })
-        ProxyRepresentation(importing: { (s: String) in Solto.ler(s) })
+        ProxyRepresentation(importing: { (u: URL) in await AppState.shared.oQueE(u.absoluteString) })
+        ProxyRepresentation(importing: { (s: String) in await AppState.shared.oQueE(s) })
     }
 }
 
@@ -59,8 +58,10 @@ struct PastaFavoritos: View {
         let links = itens.compactMap(\.link), botoes = hover || itens.isEmpty
         return HStack(spacing: 9) {
             if aoLado { EstrelaFavoritos(cor: cor) }
-            Text(T("Favoritos")).font(.system(size: aoLado ? 13.5 : 12.5, weight: .semibold)).lineLimit(1).layoutPriority(1)
+            Text(T("Favoritos")).font(.barra(aoLado ? 13.5 : 12.5, .semibold)).lineLimit(1).layoutPriority(1)
                 .foregroundStyle(aoLado ? .primary : .secondary)
+            // O aviso de que é preciso atualizar fica no menu; aqui, só um ponto.
+            if Prefs.favoritosDoSafari && safari.semAcesso { Circle().fill(.orange).frame(width: 6, height: 6).help(T("Os favoritos do Safari mudaram")) }
             Spacer(minLength: 0)
             // Menos ícones quando o título é comprido, para ele nunca ser cortado.
             ViewThatFits(in: .horizontal) {
@@ -109,8 +110,20 @@ struct PastaFavoritos: View {
             ForEach(FavoritosComo.allCases) { Label($0.nome, systemImage: $0.simbolo).tag($0) }
         }
         .pickerStyle(.inline).labelsHidden()
-        if Prefs.favoritosDoSafari { Button(T("Atualizar")) { Task { if await !safari.ler() { safari.conectar() } } } }
-        else { Button(T("Usar os favoritos do Safari")) { safari.conectar() } }
+        if Prefs.favoritosDoSafari {
+            Menu(T("Favoritos do Safari")) {
+                // O que está marcado aparece aqui; desmarcar não mexe no Safari.
+                ForEach(safari.itens, id: \.chave) { i in
+                    Toggle(isOn: Binding(get: { !store.oculto(i.chave) }, set: { v in withAnimation(Theme.spring) { store.ocultar(i.chave, !v) } })) {
+                        Label(i.titulo, systemImage: i.filhos == nil ? "globe" : "folder")
+                    }
+                }
+                Divider()
+                if store.temOcultos { Button(T("Mostrar todos de novo")) { withAnimation(Theme.spring) { store.mostrarOcultos() } } }
+                Button(T("Desconectar")) { safari.desconectar() }
+            }
+            Button(safari.semAcesso ? T("Os favoritos do Safari mudaram") + " · " + T("Atualizar") : T("Atualizar")) { Task { if await !safari.ler() { safari.conectar() } } }
+        } else { Button(T("Importar do Safari…")) { safari.conectar() } }
         Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
     }
 
@@ -122,62 +135,24 @@ struct PastaFavoritos: View {
     }
 }
 
-/// O miolo dos favoritos, igual na barra e na lista ao lado: os sites, as pastas e o convite para usar os do Safari.
+/// O miolo dos favoritos, igual na barra e na lista ao lado: os sites e as pastas.
 struct ConteudoDosFavoritos: View {
-    @ObservedObject private var safari = FavoritosDoSafari.shared
-    @AppStorage("favoritosDoSafari") private var doSafari = false
-    @AppStorage("conviteFavoritos") private var convite = true
     let itens: [ItemDePasta]
     let grade: Bool
     let maximo: CGFloat
     var noPainel = false
     var aoAbrir: () -> Void = {}
-    private static let linha: CGFloat = 34
-
     var body: some View {
-        let links = grade ? itens.compactMap(\.link) : [], resto = grade ? itens.filter { $0.link == nil } : itens
+        let linha = Theme.rowHeight - 4, links = grade ? itens.compactMap(\.link) : [], resto = grade ? itens.filter { $0.link == nil } : itens
         VStack(alignment: .leading, spacing: 4) {
-            if itens.isEmpty && !(convite && !doSafari) { FavoritosVazios() }
+            if itens.isEmpty { FavoritosVazios() }
             if !itens.isEmpty {
-                Rolavel(maximo: maximo, estimativa: CGFloat((links.count + 2) / 3) * 50 + CGFloat(resto.count) * (Self.linha + 2)) {
+                Rolavel(maximo: maximo, estimativa: CGFloat((links.count + 2) / 3) * 50 + CGFloat(resto.count) * (linha + 2)) {
                     if !links.isEmpty { FavoritesGrid(links: links).padding(.bottom, resto.isEmpty ? 0 : 4) }
-                    ListaDeItens(itens: resto, altura: Self.linha, noPainel: noPainel, aoAbrir: aoAbrir)
+                    ListaDeItens(itens: resto, altura: linha, noPainel: noPainel, aoAbrir: aoAbrir)
                 }
             }
-            if doSafari && safari.semAcesso {
-                AvisoDosFavoritos(icone: "arrow.clockwise", texto: T("Os favoritos do Safari mudaram"), botao: T("Atualizar"), acao: safari.conectar)
-            } else if !doSafari && convite {
-                AvisoDosFavoritos(icone: "safari", texto: T("Usar os favoritos do Safari"), acao: safari.conectar) { withAnimation(Theme.spring) { convite = false } }
-            }
         }
-    }
-}
-
-private struct AvisoDosFavoritos: View {
-    @Environment(\.colorScheme) private var cs
-    let icone: String, texto: String
-    var botao: String?
-    let acao: () -> Void
-    var dispensar: (() -> Void)?
-    @Local private var hover = false
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: icone).font(.system(size: 13)).frame(width: 18)
-            Text(texto).font(.system(size: 12.5)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            if let botao { Text(botao).font(.system(size: 11.5, weight: .semibold)).foregroundStyle(Color.accentColor).fixedSize() }
-            if let dispensar, hover {
-                Button(action: dispensar) { Image(systemName: "xmark").font(.system(size: 9, weight: .semibold)).frame(width: 18, height: 18) }
-                    .buttonStyle(.plain).help(T("Fechar"))
-            }
-        }
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, 9).padding(.vertical, 8)
-        .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0.6), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
-        .botao(true, acao)
-        .onHover { hover = $0 }
-        .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
     }
 }
 
@@ -204,7 +179,10 @@ private struct FavoritosVazios: View {
     }
 }
 
-enum AlvoAoLado: Equatable { case favoritos, pasta(PastaRef) }
+enum AlvoAoLado: Equatable {
+    case favoritos, pasta(PastaRef), icone(Enfeitado)
+    var editando: Bool { if case .icone = self { true } else { false } }
+}
 
 /// O que abre ao lado da barra: todos os favoritos ou uma pasta. Clicar num site abre e fecha a lista.
 struct PainelAoLado: View {
@@ -215,8 +193,13 @@ struct PainelAoLado: View {
     let alvo: AlvoAoLado
 
     var body: some View {
+        if case .icone(let e) = alvo { PainelDeIcone(alvo: e) } else { lista }
+    }
+
+    private var lista: some View {
         VStack(alignment: .leading, spacing: 6) {
             switch alvo {
+            case .icone: EmptyView()
             case .favoritos:
                 titulo(T("Favoritos")) { EstrelaFavoritos(cor: Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)) }
                 ConteudoDosFavoritos(itens: store.favoritos, grade: false, maximo: 460, noPainel: true) { FavoritosAoLado.shared.fechar() }
@@ -227,8 +210,8 @@ struct PainelAoLado: View {
                     if itens.isEmpty {
                         Text(T("Pasta vazia")).font(.system(size: 12)).foregroundStyle(.secondary).padding(.horizontal, 9).padding(.bottom, 6)
                     } else {
-                        Rolavel(maximo: 460, estimativa: CGFloat(itens.count) * 36) {
-                            ListaDeItens(itens: itens, altura: 34, noPainel: true) { FavoritosAoLado.shared.fechar() }
+                        Rolavel(maximo: 460, estimativa: CGFloat(itens.count) * (Theme.rowHeight - 2)) {
+                            ListaDeItens(itens: itens, altura: Theme.rowHeight - 4, noPainel: true) { FavoritosAoLado.shared.fechar() }
                         }
                     }
                 }
@@ -241,8 +224,11 @@ struct PainelAoLado: View {
     private func titulo(_ nome: String, @ViewBuilder _ icone: () -> some View) -> some View {
         HStack(spacing: 9) {
             icone()
-            Text(nome).font(.system(size: 13.5, weight: .semibold)).lineLimit(1)
+            Text(nome).font(.barra(13.5, .semibold)).lineLimit(1)
             Spacer(minLength: 0)
+            if case .pasta(let ref) = alvo {
+                IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(.pasta(ref)), FavoritosAoLado.shared.area) }
+            }
             if alvo == .favoritos { IconButton("plus", size: 11, help: T("Adicionar aos favoritos")) { state.favoritarAtual() } }
         }
         .padding(.horizontal, 7).frame(height: 30)
@@ -261,6 +247,8 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
     private var espera: DispatchWorkItem?
     private var vigia: Timer?
     private var fora = 0
+    /// Onde a lista de agora está presa, para trocá-la por outra no mesmo lugar.
+    private(set) var area = CGRect.zero
     var janela: NSWindow? { pop?.contentViewController?.view.window }
 
     /// Clique. `area`: a linha (ou o ícone da barrinha), medida a partir do alto da barra.
@@ -301,7 +289,7 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
         p.delegate = self
         let r = v.isFlipped ? area : NSRect(x: area.minX, y: v.bounds.height - area.maxY, width: area.width, height: area.height)
         p.show(relativeTo: r, of: v, preferredEdge: Prefs.side == .left ? .maxX : .minX)
-        pop = p; alvo = a
+        pop = p; alvo = a; self.area = area
         state.aoLado = a
         if peloMouse, let w = v.window { vigiar(w.convertToScreen(v.convert(r, to: nil))) }
         // Clique fora ou Esc fecha. O clique na própria linha fica com ela, senão fecharia e abriria de novo.
@@ -373,7 +361,7 @@ struct FavoritesGrid: View {
 
     var body: some View {
         let colunas = links.count <= 2 ? max(links.count, 1) : 3
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: colunas), spacing: 6) {
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: colunas), spacing: 6) {
             ForEach(Array(links.enumerated()), id: \.element.id) { i, link in
                 FavoriteTile(link: link, number: i + 1)
             }
@@ -442,12 +430,11 @@ struct FavoriteTile: View {
             .onHover { hover = $0 }
             .help("\(link.title)\n\(link.host)")
             .accessibilityElement().accessibilityLabel(link.title).accessibilityAddTraits(.isButton)
-            .onTapGesture {
+            .pegavel(item: { state.arrasto(link) }) {
                 pressed = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { pressed = false }
                 state.activate(link)
             }
-            .draggable(store.arrasto(link))
             // Soltar em cima de outro favorito: fica no lugar dele.
             .dropDestination(for: Solto.self) { itens, _ in state.favoritar(itens, noLugarDe: store.tem(link.id) ? link.id : nil) } isTargeted: { alvo = $0 }
             .contextMenu { LinkMenu(link: link) }

@@ -22,7 +22,7 @@ Tanpa ikon, buka {app} semula untuk melihat seting.
 
 Kegemaran Safari
 Dengan folder yang sama. Apa yang berubah dalam Safari turut berubah di sini.
-Guna kegemaran Safari
+Import daripada Safari…
 Sambung
 Putuskan
 Kemas kini
@@ -31,7 +31,7 @@ Guna
 Tidak dapat membaca kegemaran Safari
 Kegemaran Safari telah berubah
 Buka folder apabila tetikus di atasnya
-Folder dibuka di sisi. Dengan satu klik, folder dibuka di bawah.
+Folder dibuka di sisi tanpa klik.
 Apabila mengklik kegemaran
 Pergi ke tab yang sudah terbuka
 Sentiasa buka tab baharu
@@ -40,6 +40,10 @@ Jangan tanya lagi
 Dalam {acessoDisco}, klik + dan pilih {app}.
 Klik “{escolherPastas}” dan pilih folder Safari. Jika tidak kelihatan, tekan ⇧⌘G dan tampal laluan yang sudah disalin.
 Folder kosong
+Apabila mengklik folder
+Anak panah folder sentiasa membukanya di bawah.
+Buka di bawah
+Tunjukkan semua semula
 
 Ruang
 Setiap ruang dengan tabnya sendiri
@@ -238,7 +242,7 @@ Tab baharu
 Namakan semula
 Warna
 Warna lain…
-Ikon
+Warna dan ikon…
 Padam ruang
 Padam folder (pautan masuk ke sampah)
 Buka semua pautan
@@ -268,8 +272,8 @@ Tutup sampah
 Alih ke sampah
 Kosongkan
 Item yang dipadam kekal di sini selama 30 hari.
-Ruang kosong
-Seret pautan ke sini atau tekan %1 semasa halaman terbuka.
+Lepaskan di sini untuk mengeluarkan
+Keluarkan daripada ruang
 Lihat tab terbuka di sini
 macOS meminta keizinan sekali untuk setiap pelayar.
 Aktifkan
@@ -386,6 +390,38 @@ Pilih Semua
 Tetingkap
 Minimumkan
 Hantar Semua ke Depan Sekali
+
+Tema sedia ada
+Warna folder
+Teks
+Fon
+Bulat
+Berserif
+Lebar tetap
+Saiz teks
+Tinggi baris
+Rapat
+Biasa
+Luas
+Apa yang muncul pada bar
+Bar alamat
+Undur, maju dan muat semula
+Butang Muat Turun
+Sembunyikan dari sini
+Hilang semasa tetingkap bergerak
+Kembali ke tempatnya tanpa bergegar apabila anda melepaskan tetingkap.
+Cari ikon
+Tiada ikon ditemui
+Warna kulit
+Terkini
+Wajah dan orang
+Haiwan dan alam
+Makanan dan minuman
+Aktiviti
+Perjalanan dan tempat
+Objek
+Simbol
+Bendera
 
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

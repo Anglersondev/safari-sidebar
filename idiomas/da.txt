@@ -22,7 +22,7 @@ Uden symbolet kan du åbne {app} igen for at se indstillingerne.
 
 Favoritter fra Safari
 Med de samme mapper. Det, der ændres i Safari, ændres også her.
-Brug favoritterne fra Safari
+Importer fra Safari…
 Forbind
 Afbryd
 Opdater
@@ -31,7 +31,7 @@ Brug
 Favoritterne fra Safari kunne ikke læses
 Favoritterne i Safari er ændret
 Åbn mapper, når musen er over dem
-Mappen åbnes ved siden af. Med et klik åbnes den nedenunder.
+Mappen åbnes ved siden af uden klik.
 Ved klik på en favorit
 Gå til den åbne fane
 Åbn altid en ny fane
@@ -40,6 +40,10 @@ Spørg ikke igen
 Klik på + i {acessoDisco}, og vælg {app}.
 Klik på “{escolherPastas}”, og vælg mappen Safari. Hvis den ikke vises, skal du trykke på ⇧⌘G og indsætte stien, som allerede er kopieret.
 Tom mappe
+Ved klik på en mappe
+Mappens pil åbner den altid nedenunder.
+Åbn nedenunder
+Vis alle igen
 
 Områder
 Hvert område med sine egne faner
@@ -238,7 +242,7 @@ Ny fane
 Omdøb
 Farve
 Anden farve…
-Symbol
+Farve og symbol…
 Slet område
 Slet mappe (links lægges i papirkurven)
 Åbn alle links
@@ -268,8 +272,8 @@ Luk papirkurv
 Flyt til papirkurv
 Tøm
 Slettede emner bliver her i 30 dage.
-Tomt område
-Træk et link hertil, eller tryk på %1 med en side åben.
+Slip her for at fjerne
+Fjern fra området
 Se dine åbne faner her
 macOS beder om tilladelse én gang pr. browser.
 Slå til
@@ -386,6 +390,38 @@ Vælg alt
 Vindue
 Minimer
 Anbring alle forrest
+
+Færdige temaer
+Mappernes farve
+Tekst
+Skrift
+Afrundet
+Med seriffer
+Fast bredde
+Tekststørrelse
+Rækkehøjde
+Kompakt
+Normal
+Rummelig
+Det, der vises på linjen
+Adresselinje
+Tilbage, frem og genindlæs
+Overførsler-knap
+Skjul herfra
+Forsvind, mens vinduet flytter sig
+Kommer tilbage uden at ryste, når du slipper vinduet.
+Søg efter symbol
+Ingen symboler fundet
+Hudfarve
+Seneste
+Smileys og personer
+Dyr og natur
+Mad og drikke
+Aktiviteter
+Rejser og steder
+Genstande
+Tegn
+Flag
 
 {app} læser browserens åbne faner for at vise dem, arkivere den aktuelle side og skifte fane. Intet forlader din Mac.
 {app} opbevarer dine områder og arkiverede websteder i dit iCloud Drive.

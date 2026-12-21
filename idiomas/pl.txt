@@ -22,7 +22,7 @@ Bez ikony otwórz ponownie {app}, aby przejść do ustawień.
 
 Ulubione z Safari
 Z tymi samymi folderami. Zmiany w Safari pojawiają się też tutaj.
-Użyj ulubionych z Safari
+Importuj z Safari…
 Połącz
 Rozłącz
 Uaktualnij
@@ -31,7 +31,7 @@ Użyj
 Nie udało się odczytać ulubionych z Safari
 Ulubione w Safari się zmieniły
 Otwieraj foldery po najechaniu myszą
-Folder otwiera się obok. Po kliknięciu otwiera się pod spodem.
+Folder otwiera się obok bez klikania.
 Po kliknięciu ulubionej strony
 Przejdź do już otwartej karty
 Zawsze otwieraj nową kartę
@@ -40,6 +40,10 @@ Nie pytaj ponownie
 W sekcji {acessoDisco} kliknij + i wybierz {app}.
 Kliknij „{escolherPastas}” i wybierz folder Safari. Jeśli go nie widać, naciśnij ⇧⌘G i wklej skopiowaną już ścieżkę.
 Pusty folder
+Po kliknięciu folderu
+Strzałka folderu zawsze otwiera go pod spodem.
+Otwieraj pod spodem
+Pokaż znowu wszystkie
 
 Przestrzenie
 Każda przestrzeń ma swoje karty
@@ -238,7 +242,7 @@ Nowa karta
 Zmień nazwę
 Kolor
 Inny kolor…
-Ikona
+Kolor i ikona…
 Usuń przestrzeń
 Usuń folder (łącza trafią do kosza)
 Otwórz wszystkie łącza
@@ -268,8 +272,8 @@ Zamknij kosz
 Przenieś do kosza
 Opróżnij
 Usunięte rzeczy pozostają tu przez 30 dni.
-Pusta przestrzeń
-Przeciągnij tu łącze lub naciśnij %1 przy otwartej stronie.
+Upuść tutaj, aby usunąć
+Usuń z przestrzeni
 Tu zobaczysz otwarte karty
 macOS prosi o zgodę raz dla każdej przeglądarki.
 Włącz
@@ -386,6 +390,38 @@ Zaznacz wszystko
 Okno
 Minimalizuj okno
 Umieść wszystko na wierzchu
+
+Gotowe motywy
+Kolor folderów
+Tekst
+Czcionka
+Zaokrąglona
+Szeryfowa
+Stała szerokość
+Wielkość tekstu
+Wysokość wierszy
+Mała
+Normalna
+Duża
+Co widać na pasku
+Pasek adresu
+Wstecz, dalej i odśwież
+Przycisk Pobrane
+Ukryj stąd
+Znikaj, gdy okno się porusza
+Wraca bez drżenia, gdy puścisz okno.
+Szukaj ikony
+Nie znaleziono ikon
+Odcień skóry
+Ostatnie
+Buźki i osoby
+Zwierzęta i natura
+Jedzenie i napoje
+Aktywności
+Podróże i miejsca
+Przedmioty
+Symbole
+Flagi
 
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

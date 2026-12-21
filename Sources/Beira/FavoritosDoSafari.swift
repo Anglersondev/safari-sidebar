@@ -8,6 +8,9 @@ struct ItemDoSafari: Codable, Equatable {
     var url: String?
     var filhos: [ItemDoSafari]?
 
+    /// Como a biblioteca daqui se lembra dele. A de um site é a mesma do `link`.
+    var chave: String { filhos == nil ? UUID(uuidString: id)?.uuidString ?? id : id }
+
     /// O mesmo tipo das abas salvas, para usar as mesmas linhas da barra.
     var link: Link? {
         url.map { Link(id: UUID(uuidString: id) ?? UUID(), title: titulo, url: $0, pinned: true, createdAt: .distantPast) }
@@ -48,7 +51,7 @@ final class FavoritosDoSafari: ObservableObject {
 
     private func indexar() {
         var m: [String: ItemDoSafari] = [:]
-        func entrar(_ l: [ItemDoSafari]) { for i in l where i.filhos != nil { m[i.id] = i; entrar(i.filhos!) } }
+        func entrar(_ l: [ItemDoSafari]) { for i in l { m[i.chave] = i; entrar(i.filhos ?? []) } }
         entrar(itens)
         porID = m
     }

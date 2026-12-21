@@ -41,6 +41,16 @@ enum Prefs {
     @Ajuste("abasPorEspaco") static var abasPorEspaco = true
     /// Sincroniza a biblioteca pelo iCloud Drive da pessoa.
     @Ajuste("nuvem") static var nuvem = false
+    /// O que o clique numa pasta faz.
+    @Ajuste("pastaAoClicar") static var pastaAoClicar: PastaAoClicar = .lado
+    /// Partes da barra que a pessoa pode tirar.
+    @Ajuste("mostrarSetas") static var mostrarSetas = true
+    @Ajuste("mostrarEndereco") static var mostrarEndereco = true
+    @Ajuste("mostrarDownloads") static var mostrarDownloads = true
+    /// Some enquanto a janela do navegador anda e volta no lugar: nenhuma tremida, em troca de sair de vista.
+    @Ajuste("sumirAoMover") static var sumirAoMover = false
+    @Ajuste("iconesRecentes") static var iconesRecentes: [String] = []
+    @Ajuste("tomDePele") static var tomDePele = 0
     @Ajuste("abrirFavorito") static var abrirFavorito: AbrirFavorito = .aberta
     /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
     @Ajuste("buscador") static var buscador: Buscador = .google
@@ -67,6 +77,17 @@ enum Prefs {
     @Ajuste("corFundo") static var corFundo = ""          // hex; vazio = cor do sistema
     @Ajuste("intensidade") static var intensidade = 0.35  // força da cor sobre o vidro
     @Ajuste("destaque") static var destaque = ""          // hex; vazio = cor do espaço
+    @Ajuste("corPastas") static var corPastas = ""        // hex; vazio = azul
+    /// Letra da barra: vazio = do sistema; "redonda", "serifa", "mono" ou o nome de uma fonte do Mac.
+    @Ajuste("fonte") static var fonte = ""
+    @Ajuste("tamanhoTexto") static var tamanhoTexto = 1.0
+    @Ajuste("linhas") static var linhas: AlturaDasLinhas = .normal
+}
+
+enum PastaAoClicar: String, CaseIterable, Identifiable {
+    case lado, baixo
+    var id: String { rawValue }
+    var nome: String { switch self { case .lado: T("Abrir ao lado"); case .baixo: T("Abrir embaixo") } }
 }
 
 enum AbrirFavorito: String, CaseIterable, Identifiable {
@@ -131,6 +152,9 @@ final class AppState: ObservableObject {
     @Published var showMemoria = false
     /// O que está aberto ao lado da barra (ou da barrinha): os favoritos ou uma pasta.
     @Published var aoLado: AlvoAoLado?
+    /// Algo salvo ou favorito está sendo arrastado.
+    @Published var arrastando = false
+    private var arrastado: (url: String, item: Solto)?
     /// Barra recolhida na barrinha que imita a faixa de abas do Safari.
     @Published var mini = false
     /// Com a barrinha na tela, se a barra inteira continua pronta por baixo (mouse por perto, ou recolhida agora há pouco).
@@ -321,7 +345,10 @@ final class AppState: ObservableObject {
         guard let b = BrowserBridge.preferred else { return show(T("Abra um navegador para salvar a página")) }
         Task {
             guard let tab = await BrowserBridge.currentTab(b) else { return show(T("Não consegui ler a aba do %1", b.name)) }
-            if store.save(title: tab.title, url: tab.url) != nil { show(T("Salvo em %1", store.active.name)) }
+            if store.save(title: tab.title, url: tab.url) != nil {
+                if store.espacoFechado { withAnimation(Theme.spring) { store.alternarEspaco() } }
+                show(T("Salvo em %1", store.active.name))
+            }
         }
     }
 
@@ -344,13 +371,19 @@ final class AppState: ObservableObject {
         var ok = false
         withAnimation(Theme.spring) {
             for i in itens {
+                let site: (titulo: String, url: String)
                 switch i {
-                case .salvo(let id): store.favoritar(id, noLugarDe: alvo); ok = true
-                case .site(let url):
-                    guard let l = store.favoritar(title: titulo(de: url), url: url) else { continue }
-                    if let alvo { store.favoritar(l.id, noLugarDe: alvo) }
-                    ok = true
+                case .salvo(let id): store.favoritar(id, noLugarDe: alvo); ok = true; continue
+                case .site(let url): site = (titulo(de: url), url)
+                case .doSafari(let id):
+                    // Só para mudar de lugar: solto na própria lista, sem alvo, continua como estava.
+                    guard alvo != nil, let s = FavoritosDoSafari.shared.item(id), let u = s.url else { continue }
+                    site = (s.titulo, u)
+                case .pasta, .espaco: continue
                 }
+                guard let l = store.favoritar(title: site.titulo, url: site.url) else { continue }
+                if let alvo { store.favoritar(l.id, noLugarDe: alvo) }
+                ok = true
             }
         }
         // Só avisa quando entrou um novo; reordenar já se vê na hora.
@@ -358,13 +391,91 @@ final class AppState: ObservableObject {
         return ok
     }
 
-    /// Sites soltos no espaço, fora de qualquer pasta.
-    func salvar(_ itens: [Solto]) -> Bool {
-        var ok = false
-        for case .site(let url) in itens where store.save(title: titulo(de: url), url: url) != nil { ok = true }
-        if ok { show(T("Salvo em %1", store.active.name)) }
+    /// Soltos no nome do espaço ou entre os salvos: ficam guardados nele, no lugar de `alvo` ou no fim.
+    @discardableResult
+    func guardar(_ itens: [Solto], noLugarDe alvo: UUID? = nil) -> Bool {
+        var ok = false, novo = false
+        withAnimation(Theme.spring) {
+            for i in itens {
+                var id: UUID?
+                switch i {
+                case .salvo(let l):
+                    novo = novo || store.link(l)?.pinned == true
+                    if alvo == nil { store.guardar(l) }
+                    id = l
+                case .site(let url):
+                    guard let l = store.save(title: titulo(de: url), url: url) else { continue }
+                    for p in store.parked where p.url.urlKey == l.url.urlKey { store.unpark(p.id) }
+                    if l.pinned { if !Prefs.mostrarFavoritos { store.guardar(l.id) } } else { id = l.id }
+                    novo = true
+                case .doSafari(let s): guard trazer(site: s) else { continue }; novo = true
+                case .pasta(.minha(let f)): store.moverPasta(f, noLugarDe: nil)
+                case .pasta(.safari(let f)): store.trazer(pastaDoSafari: f); store.ocultar(f); novo = true
+                case .espaco: continue
+                }
+                if let id, let alvo { store.guardar(id, noLugarDe: alvo) }
+                ok = true
+            }
+            if ok && store.espacoFechado { store.alternarEspaco() }
+        }
+        if novo { show(T("Salvo em %1", store.active.name)) }
         return ok
     }
+
+    func novaPasta() {
+        withAnimation(Theme.spring) {
+            if store.espacoFechado { store.alternarEspaco() }
+            editingID = store.addFolder(name: T("Nova pasta")).id
+        }
+    }
+
+    /// Um site dos favoritos do Safari passa a ser daqui. No Safari, nada muda.
+    func trazer(site id: String, pasta: UUID? = nil) -> Bool {
+        guard let s = FavoritosDoSafari.shared.item(id), let u = s.url, store.save(title: s.titulo, url: u, folder: pasta) != nil else { return false }
+        store.ocultar(id)
+        return true
+    }
+
+    /// Soltos lá embaixo, entre as abas: deixam de ser salvos ou favoritos. Um site de fora abre numa aba.
+    func soltarNasAbas(_ itens: [Solto]) -> Bool {
+        var ok = false
+        withAnimation(Theme.spring) {
+            for i in itens {
+                switch i {
+                case .salvo(let id):
+                    guard let l = store.link(id) else { continue }
+                    if showTrash { store.trash(id) } else { store.soltar(id, aberta: !liveMatches(l).isEmpty) }
+                case .doSafari(let id), .pasta(.safari(let id)): store.ocultar(id)
+                case .site(let url):
+                    if !liveTabs.contains(where: { $0.url.urlKey == url.urlKey }) {
+                        guard let u = Store.normalize(url) else { continue }
+                        BrowserBridge.open(u)
+                    }
+                case .pasta(.minha), .espaco: continue
+                }
+                ok = true
+            }
+        }
+        return ok
+    }
+
+    /// Chamado quando o arrasto começa: a barra mostra onde soltar para tirar o item dali, e lembra qual é ele.
+    func arrasto(_ item: Solto, url: String? = nil) -> URL {
+        let u = url.flatMap(URL.init(string:)) ?? URL(string: "safari-sidebar://item/\(UUID().uuidString)")!
+        arrastado = (u.absoluteString, item)
+        // Depois de o retrato da linha estar pronto, para ele sair como ela era.
+        DispatchQueue.main.async { self.arrastando = self.arrastado != nil }
+        return u
+    }
+    func arrastoAcabou() {
+        arrastando = false
+        // Quem recebe lê o endereço um instante depois de o botão subir.
+        let u = arrastado?.url
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if !self.arrastando, self.arrastado?.url == u { self.arrastado = nil } }
+    }
+    /// O item que saiu daqui com esse endereço, ou um site de fora.
+    func oQueE(_ url: String) -> Solto { arrastado?.url == url ? arrastado!.item : .site(url) }
+    func arrasto(_ l: Link) -> URL { arrasto(store.tem(l.id) ? .salvo(l.id) : .doSafari(l.id.uuidString), url: l.url) }
 
     /// Nome de um site arrastado: o da aba aberta, se houver; senão o endereço curto.
     func titulo(de url: String) -> String {

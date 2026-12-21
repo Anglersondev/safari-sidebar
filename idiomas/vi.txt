@@ -22,7 +22,7 @@ Khi không có biểu tượng, hãy mở lại {app} để xem cài đặt.
 
 Mục ưa thích của Safari
 Với cùng các thư mục. Thay đổi trong Safari cũng thay đổi ở đây.
-Dùng mục ưa thích của Safari
+Nhập từ Safari…
 Kết nối
 Ngắt kết nối
 Cập nhật
@@ -31,7 +31,7 @@ Dùng
 Không thể đọc mục ưa thích của Safari
 Mục ưa thích của Safari đã thay đổi
 Mở thư mục khi di chuột qua
-Thư mục mở ở bên cạnh. Khi bấm, thư mục mở ở bên dưới.
+Thư mục mở ở bên cạnh mà không cần bấm.
 Khi bấm vào một mục ưa thích
 Đi tới tab đã mở
 Luôn mở tab mới
@@ -40,6 +40,10 @@ Không hỏi lại
 Trong {acessoDisco}, bấm + rồi chọn {app}.
 Bấm “{escolherPastas}” rồi chọn thư mục Safari. Nếu không thấy, hãy nhấn ⇧⌘G và dán đường dẫn đã được sao chép sẵn.
 Thư mục trống
+Khi bấm vào một thư mục
+Mũi tên của thư mục luôn mở ở bên dưới.
+Mở ở bên dưới
+Hiện lại tất cả
 
 Không gian
 Mỗi không gian có các tab riêng
@@ -238,7 +242,7 @@ Tab mới
 Đổi tên
 Màu
 Màu khác…
-Biểu tượng
+Màu và biểu tượng…
 Xóa không gian
 Xóa thư mục (liên kết vào thùng rác)
 Mở tất cả liên kết
@@ -268,8 +272,8 @@ Thùng rác
 Chuyển vào thùng rác
 Dọn sạch
 Các mục đã xóa ở lại đây 30 ngày.
-Không gian trống
-Kéo liên kết vào đây hoặc nhấn %1 khi đang mở một trang.
+Thả vào đây để gỡ
+Gỡ khỏi không gian
 Xem các tab đang mở tại đây
 macOS hỏi quyền một lần cho mỗi trình duyệt.
 Bật lên
@@ -386,6 +390,38 @@ Chọn tất cả
 Cửa sổ
 Thu nhỏ
 Đưa tất cả lên Phía trước
+
+Chủ đề có sẵn
+Màu thư mục
+Văn bản
+Phông chữ
+Bo tròn
+Có chân
+Đơn cách
+Cỡ chữ
+Chiều cao hàng
+Gọn
+Thường
+Rộng
+Những gì hiện trên thanh
+Thanh địa chỉ
+Quay lại, tiến và tải lại
+Nút Tải về
+Ẩn khỏi đây
+Biến mất khi cửa sổ di chuyển
+Trở lại đúng chỗ, không rung, khi bạn thả cửa sổ.
+Tìm biểu tượng
+Không tìm thấy biểu tượng
+Màu da
+Gần đây
+Mặt cười và con người
+Động vật và thiên nhiên
+Đồ ăn và thức uống
+Hoạt động
+Du lịch và địa điểm
+Đồ vật
+Ký hiệu
+Cờ
 
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

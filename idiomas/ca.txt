@@ -22,7 +22,7 @@ Sense la icona, torna a obrir {app} per veure els ajustos.
 
 Favorits del Safari
 Amb les mateixes carpetes. El que canviï al Safari canvia aquí.
-Utilitza els favorits del Safari
+Importar del Safari…
 Connecta
 Desconnecta
 Actualitza
@@ -31,7 +31,7 @@ Utilitza
 No s’han pogut llegir els favorits del Safari
 Els favorits del Safari han canviat
 Obre les carpetes en passar-hi el ratolí
-La carpeta s’obre al costat. Amb un clic, s’obre a sota.
+La carpeta s’obre al costat, sense fer clic.
 En fer clic en un favorit
 Ves a la pestanya ja oberta
 Obre sempre una pestanya nova
@@ -40,6 +40,10 @@ No ho tornis a preguntar
 A {acessoDisco}, fes clic a + i tria {app}.
 Fes clic a “{escolherPastas}” i tria la carpeta Safari. Si no apareix, prem ⇧⌘G i enganxa el camí, ja copiat.
 Carpeta buida
+En fer clic en una carpeta
+La fletxa de la carpeta sempre l’obre a sota.
+Obre a sota
+Torna a mostrar-ho tot
 
 Espais
 Cada espai amb les seves pestanyes
@@ -238,7 +242,7 @@ Pestanya nova
 Canviar el nom
 Color
 Un altre color…
-Icona
+Color i icona…
 Eliminar l’espai
 Eliminar la carpeta (els enllaços van a la paperera)
 Obrir tots els enllaços
@@ -268,8 +272,8 @@ Tancar la paperera
 Moure a la paperera
 Buidar
 Els elements eliminats es queden aquí 30 dies.
-Espai buit
-Arrossega un enllaç aquí o prem %1 amb una pàgina oberta.
+Deixa-ho anar aquí per treure-ho
+Treure de l’espai
 Aquí veuràs les pestanyes obertes
 macOS demana permís un cop per navegador.
 Activar
@@ -386,6 +390,38 @@ Selecciona‑ho tot
 Finestra
 Minimitza
 Porta‑ho tot a primer pla
+
+Temes preparats
+Color de les carpetes
+Text
+Tipus de lletra
+Arrodonida
+Amb serifa
+Monoespaiada
+Mida del text
+Alçada de les files
+Compacta
+Normal
+Àmplia
+Què apareix a la barra
+Barra d’adreces
+Enrere, endavant i recarregar
+Botó de Descàrregues
+Amaga d’aquí
+Desaparèixer mentre la finestra es mou
+Torna al seu lloc quan deixes anar la finestra, sense tremolar.
+Cerca una icona
+No s’ha trobat cap icona
+To de pell
+Recents
+Cares i persones
+Animals i natura
+Menjar i beguda
+Activitats
+Viatges i llocs
+Objectes
+Símbols
+Banderes
 
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

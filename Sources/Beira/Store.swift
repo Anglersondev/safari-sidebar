@@ -199,6 +199,24 @@ final class Store: ObservableObject {
         update(id) { $0.folderID = pasta; $0.pinned = false }
     }
 
+    /// Ocupa o lugar de outro site salvo, na pasta dele. Serve para reordenar, nos dois sentidos.
+    func guardar(_ id: UUID, noLugarDe alvo: UUID) {
+        guard id != alvo, let a = link(alvo), !a.pinned, link(id) != nil else { return }
+        var ids = links(in: a.folderID).map(\.id)
+        guard let lugar = ids.firstIndex(of: alvo) else { return }
+        guardar(id, pasta: a.folderID)
+        ids.removeAll { $0 == id }
+        ids.insert(id, at: min(lugar, ids.count))
+        for (n, i) in ids.enumerated() { update(i) { $0.order = n + 1 } }
+    }
+
+    /// Deixa de ser salvo ou favorito. Sem aba aberta, fica entre as suspensas, para nada sumir sem querer.
+    func soltar(_ id: UUID, aberta: Bool) {
+        guard let l = link(id) else { return }
+        for s in library.spaces.indices { library.spaces[s].links.removeAll { $0.id == id } }
+        if !aberta { park(title: l.title, url: l.url, scrollY: l.scrollY) }
+    }
+
     /// Move um link para outro espaço (fica sem pasta no destino).
     func moveLink(_ id: UUID, toSpace target: UUID) {
         guard let to = library.spaces.firstIndex(where: { $0.id == target }) else { return }
@@ -253,6 +271,9 @@ final class Store: ObservableObject {
         for (n, i) in ids.enumerated() { update(i) { $0.order = n + 1 } }
     }
 
+    var espacoFechado: Bool { active.fechado ?? false }
+    func alternarEspaco() { library.spaces[activeIndex].fechado = !espacoFechado }
+
     // MARK: Favoritos
 
     var favoritosFechados: Bool { active.favoritosFechados ?? false }
@@ -298,6 +319,23 @@ final class Store: ObservableObject {
         let i = activeIndex
         guard let f = library.spaces[i].folders.firstIndex(where: { $0.id == id }), !name.isEmpty else { return }
         library.spaces[i].folders[f].name = name
+    }
+
+    /// Ocupa o lugar de outra pasta, ao lado dela, ou vai para o fim do espaço. Uma pasta não entra dentro de si mesma.
+    func moverPasta(_ id: UUID, noLugarDe alvo: UUID?) {
+        let i = activeIndex, todas = library.spaces[i].folders
+        guard id != alvo, todas.contains(where: { $0.id == id }) else { return }
+        let pai = todas.first { $0.id == alvo }?.parentID
+        var acima = pai
+        while let p = acima { if p == id { return }; acima = todas.first { $0.id == p }?.parentID }
+        var ids = folders(parent: pai).map(\.id)
+        let lugar = alvo.flatMap(ids.firstIndex(of:)) ?? ids.count
+        ids.removeAll { $0 == id }
+        ids.insert(id, at: min(lugar, ids.count))
+        for (n, f) in ids.enumerated() {
+            guard let k = library.spaces[i].folders.firstIndex(where: { $0.id == f }) else { continue }
+            library.spaces[i].folders[k].parentID = pai; library.spaces[i].folders[k].order = n + 1
+        }
     }
 
     func toggleFolder(_ id: UUID) {

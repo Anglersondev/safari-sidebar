@@ -35,12 +35,31 @@ extension Store {
     func itens(_ p: PastaRef) -> [ItemDePasta] {
         switch p {
         case .minha(let id): return folders(parent: id).map { .pasta(.minha($0.id)) } + links(in: id).map(ItemDePasta.link)
-        case .safari(let id): return Self.itens(FavoritosDoSafari.shared.item(id)?.filhos ?? [])
+        case .safari(let id): return itens(FavoritosDoSafari.shared.item(id)?.filhos ?? [])
         }
     }
 
-    static func itens(_ l: [ItemDoSafari]) -> [ItemDePasta] {
-        l.compactMap { i in i.filhos != nil ? .pasta(.safari(i.id)) : i.link.map(ItemDePasta.link) }
+    private func itens(_ l: [ItemDoSafari]) -> [ItemDePasta] {
+        l.filter { !oculto($0.chave) }.compactMap { i in i.filhos != nil ? .pasta(.safari(i.id)) : i.link.map(ItemDePasta.link) }
+    }
+
+    // MARK: Tirar daqui o que é do Safari (lá, nada muda)
+
+    func oculto(_ id: String) -> Bool { library.pastasDoSafari?[id]?.oculto ?? false }
+    func ocultar(_ id: String, _ sim: Bool = true) { enfeitar(.safari(id)) { $0.oculto = sim ? true : nil } }
+    var temOcultos: Bool { library.pastasDoSafari?.values.contains { $0.oculto == true } ?? false }
+    func mostrarOcultos() { for (id, e) in library.pastasDoSafari ?? [:] where e.oculto == true { ocultar(id, false) } }
+
+    /// Copia uma pasta do Safari, com as de dentro, para o espaço aberto.
+    @discardableResult
+    func trazer(pastaDoSafari id: String, dentroDe pai: UUID? = nil) -> UUID? {
+        guard let p = FavoritosDoSafari.shared.item(id) else { return nil }
+        let f = addFolder(name: p.titulo, parent: pai), e = library.pastasDoSafari?[id]
+        enfeitar(.minha(f.id)) { $0.cor = e?.cor; $0.simbolo = e?.simbolo; $0.aberta = false }
+        for i in p.filhos ?? [] where !oculto(i.chave) {
+            if i.filhos != nil { trazer(pastaDoSafari: i.id, dentroDe: f.id) } else if let u = i.url { save(title: i.titulo, url: u, folder: f.id) }
+        }
+        return f.id
     }
 
     /// Tudo o que aparece em Favoritos: os guardados aqui e, depois, os do Safari que ainda não estão neles.
@@ -48,7 +67,7 @@ extension Store {
         let meus = pinned
         guard Prefs.favoritosDoSafari else { return meus.map(ItemDePasta.link) }
         let ja = Set(meus.map { $0.url.urlKey })
-        return meus.map(ItemDePasta.link) + Self.itens(FavoritosDoSafari.shared.itens.filter { i in i.url.map { !ja.contains($0.urlKey) } ?? true })
+        return meus.map(ItemDePasta.link) + itens(FavoritosDoSafari.shared.itens.filter { i in i.url.map { !ja.contains($0.urlKey) } ?? true })
     }
 
     func enfeitar(_ p: PastaRef, _ muda: (inout Enfeite) -> Void) {
@@ -69,36 +88,82 @@ extension Store {
     }
 
     func tem(_ id: UUID) -> Bool { link(id) != nil }
-    /// O que vai junto ao arrastar: o que é daqui vai pelo id; o do Safari, como um site.
-    func arrasto(_ l: Link) -> String { tem(l.id) ? l.id.uuidString : l.url }
 }
 
 struct IconeDePasta: View {
     let vista: PastaVista
     var aberta: Bool?
     var tamanho: CGFloat = 13
+    @AppStorage("corPastas") private var padrao = ""
 
     var body: some View {
-        if let s = vista.simbolo {
-            SpaceIcon(symbol: s, size: tamanho + 1, tint: tinta, filled: true)
+        if let s = vista.simbolo, SpaceIcon.isEmoji(s) {
+            SpaceIcon(symbol: s, size: tamanho + 1)
         } else {
-            Image(systemName: vista.cor == nil && !(aberta ?? vista.aberta) ? "folder" : "folder.fill")
-                .font(.system(size: tamanho)).foregroundStyle(tinta)
+            DesenhoDePasta(cor: Color(hex: vista.cor ?? (padrao.isEmpty ? Theme.azulDasPastas : padrao)), aberta: aberta ?? vista.aberta, altura: tamanho * 1.22, simbolo: vista.simbolo)
         }
     }
-    private var tinta: Color { vista.cor.map { Color(hex: $0) } ?? .secondary }
 }
 
-/// Cor e ícone, no botão direito de um espaço ou de uma pasta.
-struct MenuCorEIcone: View {
-    let cor: String?
-    var padrao = false   // pastas podem voltar ao desenho comum
-    let mudarCor: (String?) -> Void
-    let mudarIcone: (String?) -> Void
+/// Pasta colorida: o fundo com a aba, uma folha e a frente, que se inclina quando ela abre.
+struct DesenhoDePasta: View {
+    let cor: Color
+    let aberta: Bool
+    let altura: CGFloat
+    var simbolo: String?
 
     var body: some View {
+        let l = altura * 1.24, r = altura * 0.17
+        ZStack(alignment: .bottom) {
+            Fundo(raio: r).fill(cor).overlay { Fundo(raio: r).fill(.black.opacity(0.22)) }
+            RoundedRectangle(cornerRadius: r * 0.6, style: .continuous).fill(.white.opacity(0.92))
+                .frame(width: l * 0.8, height: altura * 0.62).offset(y: aberta ? -altura * 0.2 : -altura * 0.12)
+            RoundedRectangle(cornerRadius: r, style: .continuous).fill(cor)
+                .overlay { RoundedRectangle(cornerRadius: r, style: .continuous).fill(LinearGradient(colors: [.white.opacity(0.34), .white.opacity(0.04)], startPoint: .top, endPoint: .bottom)) }
+                .overlay { RoundedRectangle(cornerRadius: r, style: .continuous).strokeBorder(.white.opacity(0.28), lineWidth: 0.5) }
+                .overlay {
+                    if let simbolo { Image(systemName: SpaceIcon.cheio(simbolo)).font(.system(size: altura * 0.44, weight: .bold)).foregroundStyle(.white).shadow(color: .black.opacity(0.25), radius: 0.5, y: 0.5) }
+                }
+                .frame(width: l, height: altura * 0.7)
+                .scaleEffect(x: aberta ? 1.06 : 1, y: aberta ? 0.8 : 1, anchor: .bottom)
+        }
+        .frame(width: l, height: altura)
+    }
+
+    private struct Fundo: Shape {
+        let raio: CGFloat
+        func path(in q: CGRect) -> Path {
+            let aba = q.height * 0.16, meio = q.width * 0.44, rampa = q.height * 0.16
+            var p = Path()
+            p.move(to: CGPoint(x: q.minX, y: q.maxY - raio))
+            p.addLine(to: CGPoint(x: q.minX, y: q.minY + raio))
+            p.addQuadCurve(to: CGPoint(x: q.minX + raio, y: q.minY), control: CGPoint(x: q.minX, y: q.minY))
+            p.addLine(to: CGPoint(x: meio - rampa, y: q.minY))
+            p.addCurve(to: CGPoint(x: meio + rampa, y: q.minY + aba), control1: CGPoint(x: meio, y: q.minY), control2: CGPoint(x: meio, y: q.minY + aba))
+            p.addLine(to: CGPoint(x: q.maxX - raio, y: q.minY + aba))
+            p.addQuadCurve(to: CGPoint(x: q.maxX, y: q.minY + aba + raio), control: CGPoint(x: q.maxX, y: q.minY + aba))
+            p.addLine(to: CGPoint(x: q.maxX, y: q.maxY - raio))
+            p.addQuadCurve(to: CGPoint(x: q.maxX - raio, y: q.maxY), control: CGPoint(x: q.maxX, y: q.maxY))
+            p.addLine(to: CGPoint(x: q.minX + raio, y: q.maxY))
+            p.addQuadCurve(to: CGPoint(x: q.minX, y: q.maxY - raio), control: CGPoint(x: q.minX, y: q.maxY))
+            p.closeSubpath()
+            return p
+        }
+    }
+}
+
+/// Cor e ícone, no botão direito de um espaço ou de uma pasta: as cores ali mesmo, o resto no painel.
+struct MenuCorEIcone: View {
+    let alvo: Enfeitado
+    let cor: String?
+    /// A linha a que o painel se prende.
+    let area: CGRect
+    let mudarCor: (String?) -> Void
+
+    var body: some View {
+        Button(T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(alvo), area) }
         Menu(T("Cor")) {
-            if padrao { Button(T("Padrão")) { mudarCor(nil) }; Divider() }
+            if case .pasta = alvo { Button(T("Padrão")) { mudarCor(nil) }; Divider() }
             ForEach(Theme.palette, id: \.hex) { p in
                 Button { mudarCor(p.hex) } label: {
                     Label { Text(T(p.name)) } icon: { Image(nsImage: Self.bola(p.hex, marcada: cor == p.hex)) }
@@ -106,12 +171,6 @@ struct MenuCorEIcone: View {
             }
             Divider()
             Button(T("Outra cor…")) { SeletorCor.shared.abrir(cor ?? Theme.palette[0].hex) { mudarCor($0) } }
-        }
-        Menu(T("Ícone")) {
-            if padrao { Button(T("Padrão")) { mudarIcone(nil) }; Divider() }
-            ForEach(Theme.emojis, id: \.self) { e in Button(e) { mudarIcone(e) } }
-            Divider()
-            ForEach(Theme.symbols, id: \.self) { s in Button { mudarIcone(s) } label: { Label(s, systemImage: s) } }
         }
     }
 
@@ -128,12 +187,13 @@ struct MenuCorEIcone: View {
     }
 }
 
-/// Uma pasta e, aberta, o que tem nela. Passar o mouse mostra ao lado; clicar abre embaixo.
+/// Uma pasta e, aberta, o que tem nela. Clicar ou passar o mouse mostra ao lado; a seta abre embaixo.
 struct NoDePasta: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @ObservedObject private var safari = FavoritosDoSafari.shared
     @AppStorage("pastaAoPassar") private var aoPassar = true
+    @AppStorage("pastaAoClicar") private var aoClicar = PastaAoClicar.lado
     let ref: PastaRef
     var altura = Theme.rowHeight
     /// Já dentro da lista ao lado: ali as pastas só abrem embaixo.
@@ -160,36 +220,52 @@ struct NoDePasta: View {
     private var minha: UUID? { if case .minha(let id) = ref { id } else { nil } }
 
     private func linha(_ v: PastaVista) -> some View {
-        HStack(spacing: 10) {
+        // Dentro da lista que já está ao lado, ou com a pasta aberta embaixo, o clique só abre e fecha ali.
+        let embaixo = noPainel || aoClicar == .baixo || v.aberta
+        return HStack(spacing: 10) {
             IconeDePasta(vista: v).frame(width: 20)
             if let id = minha, state.editingID == id {
                 InlineRename(initial: v.nome) { store.renameFolder(id, to: $0) }
             } else {
-                Text(v.nome).font(.system(size: 13.5, weight: .medium)).lineLimit(1)
+                Text(v.nome).font(.barra(13.5, .medium)).lineLimit(1)
             }
-            Spacer(minLength: 0)
+            Spacer(minLength: 14)
+        }
+        .miolo(altura)
+        .pegavel(minha == nil || state.editingID != minha, item: { state.arrasto(.pasta(ref)) }) {
+            if embaixo { abrirEmbaixo(!v.aberta) } else { FavoritosAoLado.shared.alternar(.pasta(ref), area) }
+        }
+        .overlay(alignment: .trailing) {
             Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
                 .rotationEffect(.degrees(v.aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0))
+                .frame(width: 28, height: altura)
+                .botao { abrirEmbaixo(!v.aberta) }
+                .help(T("Abrir embaixo"))
         }
-        .surfaceRow(targeted: targeted || state.aoLado == .pasta(ref), height: altura)
-        .botao(minha == nil || state.editingID != minha) {
-            if !noPainel { FavoritosAoLado.shared.fechar() }
-            withAnimation(Theme.spring) { store.enfeitar(ref) { $0.aberta = !v.aberta } }
-        }
+        .surfaceRow(targeted: targeted || state.aoLado == .pasta(ref), height: altura, margem: 0)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
         .onHover { if !noPainel && (aoPassar || !$0) { FavoritosAoLado.shared.mouse($0 && !v.aberta, .pasta(ref), area) } }
         .dropDestination(for: Solto.self) { itens, _ in soltar(itens) } isTargeted: { targeted = $0 && minha != nil }
         .contextMenu {
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }
-            MenuCorEIcone(cor: v.cor, padrao: true, mudarCor: { c in store.enfeitar(ref) { $0.cor = c } }, mudarIcone: { s in store.enfeitar(ref) { $0.simbolo = s } })
+            MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: noPainel ? FavoritosAoLado.shared.area : area) { c in store.enfeitar(ref) { $0.cor = c } }
             if let id = minha {
                 Button(T("Renomear")) { state.editingID = id }
                 Button(T("Nova subpasta")) { let f = store.addFolder(name: T("Nova pasta"), parent: id); state.editingID = f.id }
                 Divider()
                 Button(T("Apagar pasta (links vão para a lixeira)"), role: .destructive) { store.deleteFolder(id) }
+            } else if case .safari(let id) = ref {
+                Button(T("Salvar no espaço")) { state.guardar([.pasta(ref)]) }
+                Divider()
+                Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(id) } }
             }
         }
-        .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func abrirEmbaixo(_ sim: Bool) {
+        if !noPainel { FavoritosAoLado.shared.fechar() }
+        withAnimation(Theme.spring) { store.enfeitar(ref) { $0.aberta = sim } }
     }
 
     private func soltar(_ itens: [Solto]) -> Bool {
@@ -199,6 +275,10 @@ struct NoDePasta: View {
             switch i {
             case .salvo(let l): store.guardar(l, pasta: id); ok = true
             case .site(let url): if store.save(title: state.titulo(de: url), url: url, folder: id) != nil { ok = true }
+            case .doSafari(let s): if state.trazer(site: s, pasta: id) { ok = true }
+            case .pasta(.minha(let f)): withAnimation(Theme.spring) { store.moverPasta(f, noLugarDe: id) }; ok = true
+            case .pasta(.safari(let f)): store.trazer(pastaDoSafari: f, dentroDe: id); store.ocultar(f); ok = true
+            case .espaco: continue
             }
         }
         return ok

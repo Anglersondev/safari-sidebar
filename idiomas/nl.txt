@@ -22,7 +22,7 @@ Open {app} zonder het symbool opnieuw om de instellingen te zien.
 
 Favorieten van Safari
 Met dezelfde mappen. Wat in Safari verandert, verandert ook hier.
-Gebruik de favorieten van Safari
+Importeer uit Safari…
 Verbind
 Verbreek
 Werk bij
@@ -31,7 +31,7 @@ Gebruik
 Kon de favorieten van Safari niet lezen
 De favorieten van Safari zijn gewijzigd
 Open mappen bij aanwijzen
-De map gaat ernaast open. Met een klik gaat de map eronder open.
+De map gaat ernaast open, zonder klikken.
 Bij klikken op een favoriet
 Ga naar het al geopende tabblad
 Open altijd een nieuw tabblad
@@ -40,6 +40,10 @@ Vraag dit niet meer
 Klik in {acessoDisco} op + en kies {app}.
 Klik op ‘{escolherPastas}’ en kies de map Safari. Zie je de map niet, druk dan op ⇧⌘G en plak het pad, dat al is gekopieerd.
 Lege map
+Bij klikken op een map
+De pijl van de map opent hem altijd eronder.
+Open eronder
+Toon alles weer
 
 Ruimtes
 Elke ruimte met eigen tabbladen
@@ -238,7 +242,7 @@ Nieuw tabblad
 Wijzig naam
 Kleur
 Andere kleur…
-Symbool
+Kleur en symbool…
 Verwijder ruimte
 Verwijder map (links gaan naar de prullenmand)
 Open alle links
@@ -268,8 +272,8 @@ Sluit prullenmand
 Verplaats naar prullenmand
 Leeg
 Verwijderde onderdelen blijven hier 30 dagen.
-Lege ruimte
-Sleep een link hierheen of druk op %1 met een geopende pagina.
+Zet hier neer om te verwijderen
+Verwijder uit ruimte
 Zie hier je geopende tabbladen
 macOS vraagt één keer per browser om toestemming.
 Zet aan
@@ -386,6 +390,38 @@ Selecteer alle
 Venster
 Minimaliseer
 Alles op voorgrond
+
+Kant-en-klare thema’s
+Kleur van mappen
+Tekst
+Lettertype
+Afgerond
+Met schreef
+Vaste breedte
+Tekstgrootte
+Rijhoogte
+Compact
+Normaal
+Ruim
+Wat er in de balk staat
+Adresbalk
+Vorige, volgende en laad opnieuw
+Downloads-knop
+Verberg hier
+Verdwijn terwijl het venster beweegt
+Komt zonder trillen terug zodra je het venster loslaat.
+Zoek symbool
+Geen symbolen gevonden
+Huidskleur
+Recent
+Smileys en mensen
+Dieren en natuur
+Eten en drinken
+Activiteiten
+Reizen en plaatsen
+Voorwerpen
+Tekens
+Vlaggen
 
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

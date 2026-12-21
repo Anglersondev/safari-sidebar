@@ -22,7 +22,7 @@ Sem o ícone, volte a abrir o {app} para ver as definições.
 
 Favoritos do Safari
 Com as mesmas pastas. O que mudar no Safari muda aqui.
-Usar os favoritos do Safari
+Importar do Safari…
 Ligar
 Desligar
 Atualizar
@@ -31,7 +31,7 @@ Usar
 Não foi possível ler os favoritos do Safari
 Os favoritos do Safari mudaram
 Abrir pastas ao passar o rato
-A pasta abre ao lado. Com um clique, abre por baixo.
+A pasta abre ao lado, sem clicar.
 Ao clicar num favorito
 Ir para o separador já aberto
 Abrir sempre um novo separador
@@ -40,6 +40,10 @@ Não voltar a perguntar
 Em {acessoDisco}, clique em + e escolha o {app}.
 Clique em “{escolherPastas}” e escolha a pasta Safari. Se não aparecer, prima ⇧⌘G e cole o caminho, já copiado.
 Pasta vazia
+Ao clicar numa pasta
+A seta da pasta abre sempre por baixo.
+Abrir por baixo
+Mostrar todos de novo
 
 Espaços
 Cada espaço com os seus separadores
@@ -238,7 +242,7 @@ Novo separador
 Mudar o nome
 Cor
 Outra cor…
-Ícone
+Cor e ícone…
 Apagar espaço
 Apagar pasta (as ligações vão para o lixo)
 Abrir todas as ligações
@@ -268,8 +272,8 @@ Fechar lixo
 Mover para o lixo
 Esvaziar
 Os itens apagados ficam aqui durante 30 dias.
-Espaço vazio
-Arraste uma ligação para aqui ou prima %1 com uma página aberta.
+Largue aqui para retirar
+Retirar do espaço
 Veja aqui os separadores abertos
 O macOS pede permissão uma vez por navegador.
 Ativar
@@ -386,6 +390,38 @@ Selecionar tudo
 Janela
 Minimizar
 Passar tudo para a frente
+
+Temas prontos
+Cor das pastas
+Texto
+Tipo de letra
+Arredondado
+Com serifa
+Monoespaçado
+Tamanho do texto
+Altura das linhas
+Compacta
+Normal
+Ampla
+O que aparece na barra
+Barra de endereço
+Recuar, avançar e recarregar
+Botão de Descargas
+Ocultar daqui
+Desaparecer enquanto a janela se move
+Volta ao lugar quando larga a janela, sem tremer.
+Procurar ícone
+Nenhum ícone encontrado
+Tom de pele
+Recentes
+Caras e pessoas
+Animais e natureza
+Comida e bebida
+Atividades
+Viagens e locais
+Objetos
+Símbolos
+Bandeiras
 
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

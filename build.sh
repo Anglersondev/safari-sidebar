@@ -12,7 +12,7 @@ cp "$BIN" "$APP/Contents/MacOS/Safari Sidebar"
 strip -x "$APP/Contents/MacOS/Safari Sidebar"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [[ -f Resources/AppIcon.icns ]] || swift scripts/make-icon.swift Resources
-cp Resources/AppIcon.icns "$APP/Contents/Resources/"
+cp Resources/AppIcon.icns Resources/emojis.txt "$APP/Contents/Resources/"
 cp instalador/instalar.sh "$APP/Contents/Resources/"
 python3 idiomas/conferir.py
 python3 idiomas/gerar.py "$APP/Contents/Resources"

@@ -22,7 +22,7 @@ Simge yokken ayarları görmek için {app} uygulamasını yeniden açın.
 
 Safari favorileri
 Aynı klasörlerle. Safari’de değişen burada da değişir.
-Safari favorilerini kullan
+Safari’den İçe Aktar…
 Bağlan
 Bağlantıyı kes
 Güncelle
@@ -31,7 +31,7 @@ Kullan
 Safari favorileri okunamadı
 Safari favorileri değişti
 Fareyle üzerine gelince klasörleri aç
-Klasör yanda açılır. Tıklayınca altta açılır.
+Klasör, tıklamadan yanda açılır.
 Bir favori tıklandığında
 Zaten açık olan sekmeye git
 Her zaman yeni sekme aç
@@ -40,6 +40,10 @@ Yeniden sorma
 {acessoDisco} bölümünde + düğmesini tıklayın ve {app} uygulamasını seçin.
 “{escolherPastas}” düğmesini tıklayın ve Safari klasörünü seçin. Görünmüyorsa ⇧⌘G tuşlarına basın ve kopyalanmış olan yolu yapıştırın.
 Boş klasör
+Bir klasör tıklandığında
+Klasörün oku onu her zaman altta açar.
+Altta aç
+Tümünü yeniden göster
 
 Alanlar
 Her alanın kendi sekmeleri
@@ -238,7 +242,7 @@ Yeni sekme
 Yeniden Adlandır
 Renk
 Başka renk…
-Simge
+Renk ve simge…
 Alanı sil
 Klasörü sil (bağlantılar çöpe gider)
 Tüm bağlantıları aç
@@ -268,8 +272,8 @@ Askıda
 Çöpe taşı
 Boşalt
 Silinen öğeler 30 gün burada kalır.
-Boş alan
-Buraya bir bağlantı sürükleyin veya sayfa açıkken %1 tuşlarına basın.
+Çıkarmak için buraya bırakın
+Alandan çıkar
 Açık sekmelerinizi burada görün
 macOS her tarayıcı için bir kez izin ister.
 Aç
@@ -386,6 +390,38 @@ Tümünü Seç
 Pencere
 Simge Durumuna Küçült
 Tümünü Öne Getir
+
+Hazır temalar
+Klasör rengi
+Metin
+Yazı tipi
+Yuvarlak hatlı
+Tırnaklı
+Eş aralıklı
+Metin boyutu
+Satır yüksekliği
+Dar
+Normal
+Geniş
+Çubukta neler görünsün
+Adres çubuğu
+Geri, ileri ve yeniden yükle
+İndirilenler düğmesi
+Buradan gizle
+Pencere hareket ederken kaybol
+Pencereyi bıraktığınızda titremeden yerine döner.
+Simge ara
+Simge bulunamadı
+Ten rengi
+Son kullanılanlar
+İfadeler ve insanlar
+Hayvanlar ve doğa
+Yiyecek ve içecek
+Etkinlikler
+Seyahat ve yerler
+Nesneler
+Semboller
+Bayraklar
 
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

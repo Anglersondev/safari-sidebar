@@ -22,7 +22,7 @@ Sin el icono, vuelve a abrir {app} para ver los ajustes.
 
 Favoritos de Safari
 Con las mismas carpetas. Lo que cambie en Safari cambia aquí.
-Usar los favoritos de Safari
+Importar de Safari…
 Conectar
 Desconectar
 Actualizar
@@ -31,7 +31,7 @@ Usar
 No se pudieron leer los favoritos de Safari
 Los favoritos de Safari cambiaron
 Abrir carpetas al pasar el ratón
-La carpeta se abre al lado. Con un clic, se abre debajo.
+La carpeta se abre al lado, sin hacer clic.
 Al hacer clic en un favorito
 Ir a la pestaña ya abierta
 Abrir siempre una pestaña nueva
@@ -40,6 +40,10 @@ No volver a preguntar
 En {acessoDisco}, haz clic en + y elige {app}.
 Haz clic en “{escolherPastas}” y elige la carpeta Safari. Si no aparece, pulsa ⇧⌘G y pega la ruta, ya copiada.
 Carpeta vacía
+Al hacer clic en una carpeta
+La flecha de la carpeta siempre la abre debajo.
+Abrir debajo
+Mostrar todos de nuevo
 
 Espacios
 Cada espacio con sus pestañas
@@ -238,7 +242,7 @@ Nueva pestaña
 Renombrar
 Color
 Otro color…
-Icono
+Color e icono…
 Eliminar espacio
 Eliminar carpeta (los enlaces van a la papelera)
 Abrir todos los enlaces
@@ -268,8 +272,8 @@ Cerrar papelera
 Mover a la papelera
 Vaciar
 Los elementos eliminados quedan aquí 30 días.
-Espacio vacío
-Arrastra un enlace aquí o pulsa %1 con una página abierta.
+Suelta aquí para quitar
+Quitar del espacio
 Mira aquí las pestañas abiertas
 macOS pide permiso una vez por navegador.
 Activar
@@ -386,6 +390,38 @@ Seleccionar todo
 Ventana
 Minimizar
 Traer todo al frente
+
+Temas listos
+Color de las carpetas
+Texto
+Tipo de letra
+Redondeada
+Con serifa
+Monoespaciada
+Tamaño del texto
+Altura de las filas
+Compacta
+Normal
+Amplia
+Qué aparece en la barra
+Barra de direcciones
+Atrás, adelante y recargar
+Botón de Descargas
+Ocultar de aquí
+Desaparecer mientras la ventana se mueve
+Vuelve a su sitio al soltar la ventana, sin temblar.
+Buscar icono
+No se encontró ningún icono
+Tono de piel
+Recientes
+Caras y personas
+Animales y naturaleza
+Comida y bebida
+Actividades
+Viajes y lugares
+Objetos
+Símbolos
+Banderas
 
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

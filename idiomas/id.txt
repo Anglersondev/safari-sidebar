@@ -22,7 +22,7 @@ Tanpa ikon, buka {app} lagi untuk melihat pengaturan.
 
 Favorit Safari
 Dengan folder yang sama. Perubahan di Safari juga berubah di sini.
-Gunakan favorit Safari
+Impor dari Safari…
 Hubungkan
 Putuskan
 Perbarui
@@ -31,7 +31,7 @@ Gunakan
 Tidak dapat membaca favorit Safari
 Favorit Safari berubah
 Buka folder saat mouse di atasnya
-Folder terbuka di samping. Dengan sekali klik, folder terbuka di bawahnya.
+Folder terbuka di samping tanpa klik.
 Saat mengeklik favorit
 Buka tab yang sudah terbuka
 Selalu buka tab baru
@@ -40,6 +40,10 @@ Jangan tanya lagi
 Di {acessoDisco}, klik + lalu pilih {app}.
 Klik “{escolherPastas}” lalu pilih folder Safari. Jika tidak terlihat, tekan ⇧⌘G lalu tempel jalur yang sudah disalin.
 Folder kosong
+Saat mengeklik folder
+Panah folder selalu membukanya di bawah.
+Buka di bawah
+Tampilkan semua lagi
 
 Ruang
 Setiap ruang dengan tabnya sendiri
@@ -238,7 +242,7 @@ Tab baru
 Ganti nama
 Warna
 Warna lain…
-Ikon
+Warna dan ikon…
 Hapus ruang
 Hapus folder (tautan masuk ke sampah)
 Buka semua tautan
@@ -268,8 +272,8 @@ Tutup sampah
 Pindahkan ke sampah
 Kosongkan
 Item yang dihapus tetap di sini selama 30 hari.
-Ruang kosong
-Seret tautan ke sini atau tekan %1 saat halaman terbuka.
+Lepaskan di sini untuk menghapus
+Hapus dari ruang
 Lihat tab terbuka di sini
 macOS meminta izin sekali untuk setiap browser.
 Aktifkan
@@ -386,6 +390,38 @@ Pilih Semua
 Jendela
 Minikan
 Pindahkan Semua ke Depan
+
+Tema siap pakai
+Warna folder
+Teks
+Font
+Membulat
+Berkait
+Lebar tetap
+Ukuran teks
+Tinggi baris
+Rapat
+Normal
+Lega
+Yang tampil di bilah
+Bilah alamat
+Mundur, maju, dan muat ulang
+Tombol Unduhan
+Sembunyikan dari sini
+Menghilang saat jendela bergerak
+Kembali ke tempatnya tanpa bergetar saat Anda melepas jendela.
+Cari ikon
+Ikon tidak ditemukan
+Warna kulit
+Terbaru
+Wajah dan orang
+Hewan dan alam
+Makanan dan minuman
+Aktivitas
+Perjalanan dan tempat
+Benda
+Simbol
+Bendera
 
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

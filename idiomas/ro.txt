@@ -22,7 +22,7 @@ Fără pictogramă, deschide din nou {app} pentru a vedea configurările.
 
 Favoritele din Safari
 Cu aceleași dosare. Ce se schimbă în Safari se schimbă și aici.
-Folosește favoritele din Safari
+Importă din Safari…
 Conectează
 Deconectează
 Actualizează
@@ -31,7 +31,7 @@ Folosește
 Favoritele din Safari nu au putut fi citite
 Favoritele din Safari s-au schimbat
 Deschide dosarele la trecerea cu mausul
-Dosarul se deschide alături. Cu un clic, se deschide dedesubt.
+Dosarul se deschide alături, fără clic.
 La clic pe un favorit
 Mergi la fila deja deschisă
 Deschide mereu o filă nouă
@@ -40,6 +40,10 @@ Nu mai întreba
 În {acessoDisco}, apasă pe + și alege {app}.
 Apasă pe „{escolherPastas}” și alege dosarul Safari. Dacă nu apare, apasă ⇧⌘G și lipește calea, deja copiată.
 Dosar gol
+La clic pe un dosar
+Săgeata dosarului îl deschide mereu dedesubt.
+Deschide dedesubt
+Arată-le din nou pe toate
 
 Spații
 Fiecare spațiu cu filele lui
@@ -238,7 +242,7 @@ Filă nouă
 Redenumește
 Culoare
 Altă culoare…
-Pictogramă
+Culoare și pictogramă…
 Șterge spațiul
 Șterge dosarul (linkurile ajung în coș)
 Deschide toate linkurile
@@ -268,8 +272,8 @@ Coș
 Mută în coș
 Golește
 Elementele șterse rămân aici 30 de zile.
-Spațiu gol
-Trage un link aici sau apasă %1 cu o pagină deschisă.
+Lasă aici pentru a elimina
+Elimină din spațiu
 Vezi aici filele deschise
 macOS cere permisiunea o singură dată pentru fiecare browser.
 Activează
@@ -386,6 +390,38 @@ Selectați tot
 Fereastră
 Minimizați
 Aduceți tot în față
+
+Teme gata făcute
+Culoarea dosarelor
+Text
+Font
+Rotunjit
+Cu serife
+Cu lățime fixă
+Mărimea textului
+Înălțimea rândurilor
+Mică
+Normală
+Mare
+Ce apare în bară
+Bara de adrese
+Înapoi, înainte și reîncarcă
+Buton Descărcări
+Ascunde de aici
+Dispare cât timp fereastra se mișcă
+Revine la loc, fără să tremure, când eliberezi fereastra.
+Caută o pictogramă
+Nicio pictogramă găsită
+Nuanța pielii
+Recente
+Fețe și persoane
+Animale și natură
+Mâncare și băutură
+Activități
+Călătorii și locuri
+Obiecte
+Simboluri
+Steaguri
 
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.
