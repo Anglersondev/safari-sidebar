@@ -227,6 +227,12 @@ final class SidebarController {
     private var collapsed = false
     private var followTimer: Timer?
     private var attachedWindow: Int?
+    /// Ligado só enquanto a janela do navegador anda: a barra vai junto a cada quadro da tela.
+    private var elo: CADisplayLink?
+    private weak var telaDoElo: NSScreen?
+    private var andouEm: CFTimeInterval = 0
+    /// Para onde a barra está deslizando, e até quando.
+    private var deslize: (alvo: NSRect, ate: CFTimeInterval) = (.zero, 0)
     /// Medida real da janela do navegador (Acessibilidade): faixa de abas e barra de ferramentas.
     private var medida: Acesso.Medida?
     private var medidaPid: pid_t = 0
@@ -248,7 +254,10 @@ final class SidebarController {
         }
         panel.onEscape = { [weak self] in if Prefs.placement == .screenEdge { self?.hide() } }
         panel.onKey = { [weak self] e in self?.handleKey(e) ?? false }
-        let handler: (NSEvent) -> Void = { [weak self] _ in self?.mouseMoved() }
+        let handler: (NSEvent) -> Void = { [weak self] e in
+            if e.type == .leftMouseDragged { self?.arrastou() }
+            self?.mouseMoved()
+        }
         if let g = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged], handler: handler) { monitors.append(g) }
         monitors.append(NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved]) { handler($0); return $0 } as Any)
         // Deslize horizontal com dois dedos troca de espaço.
@@ -324,7 +333,13 @@ final class SidebarController {
     /// Quanto da borda esquerda da janela a barra tampa (a faixa de abas verticais do Safari)
     /// e a altura da barra de ferramentas acima dela. Com Acessibilidade vem da medida real:
     /// acompanha quando a faixa muda de largura e some sozinha se as abas voltarem para cima.
-    private var cobertura: Cobertura {
+    private var cobertura: Cobertura { guardada?.cobertura ?? lerCobertura() }
+    private var barraAtual: CGFloat { guardada?.barra ?? lerBarra() }
+    /// Durante o arrasto as duas ficam guardadas entre uma conferida e outra (20 por segundo):
+    /// perguntar pelo navegador a cada quadro custava mais do que mover a barra.
+    private var guardada: (cobertura: Cobertura, barra: CGFloat)?
+
+    private func lerCobertura() -> Cobertura {
         let nada = Cobertura(largura: 0, barra: 0)
         guard Prefs.cobrirAbas, Prefs.side == .left,
               let b = BrowserBridge.preferred, b == .safari || b == .safariTP else { return nada }
@@ -335,7 +350,7 @@ final class SidebarController {
     }
 
     /// Altura da barra de ferramentas do navegador da frente (medida real quando houver).
-    private var barraAtual: CGFloat {
+    private func lerBarra() -> CGFloat {
         let b = BrowserBridge.preferred
         if let m = medida, medidaPid == b?.app?.processIdentifier { return m.barra }
         return b == .safari || b == .safariTP ? Self.barraFerramentas : 80
@@ -404,7 +419,9 @@ final class SidebarController {
     /// Mede a janela do navegador em segundo plano, no máximo uma vez por segundo.
     private func pedirMedida(urgente: Bool = false) {
         // Arrastando a borda das abas, ou a janela mudou de tamanho (ex.: vídeo em tela cheia): mede logo.
-        let intervalo = urgente ? 0.05 : NSEvent.pressedMouseButtons != 0 ? 0.12 : 0.9
+        // Só andando, sem mudar de tamanho, não há o que medir: não ocupa o navegador no meio do arrasto.
+        let andando = CACurrentMediaTime() - andouEm < 0.2
+        let intervalo = urgente ? 0.05 : NSEvent.pressedMouseButtons != 0 && !andando ? 0.12 : 0.9
         guard !medindo, Date().timeIntervalSince(medidaEm) > intervalo, acessoLiberado,
               let pid = BrowserBridge.preferred?.app?.processIdentifier else { return }
         medindo = true
@@ -548,7 +565,8 @@ final class SidebarController {
     private func present(at frame: NSRect) {
         if !state.mini && abs(state.larguraCheia - frame.width) > 0.5 { state.larguraCheia = frame.width }
         if state.mini && abs(state.larguraMini - frame.width) > 0.5 { state.larguraMini = frame.width }
-        panel.hasShadow = !state.mini && state.recorte == nil   // colada, a sombra marcaria a emenda
+        let sombra = !state.mini && state.recorte == nil   // colada, a sombra marcaria a emenda
+        if panel.hasShadow != sombra { panel.hasShadow = sombra }
         if !visible && state.mini {
             // A barrinha aparece no lugar da faixa do Safari, sem deslizar.
             visible = true
@@ -566,6 +584,7 @@ final class SidebarController {
             panel.setFrame(frame.offsetBy(dx: offset, dy: 0), display: false)
             panel.alphaValue = 0
             panel.orderFrontRegardless()
+            deslizar(ate: frame, 0.18)
             NSAnimationContext.runAnimationGroup { ctx in
                 ctx.duration = 0.18
                 ctx.timingFunction = CAMediaTimingFunction(name: .easeOut)
@@ -573,10 +592,19 @@ final class SidebarController {
                 panel.animator().alphaValue = 1
             }
             state.startPolling()
-        } else if panel.frame != frame {
+        } else if CACurrentMediaTime() < deslize.ate {
+            // Abrindo ou fechando: deixa terminar, a não ser que a janela tenha andado.
+            guard frame != deslize.alvo else { return }
+            deslize.ate = 0
+            NSAnimationContext.runAnimationGroup { $0.duration = 0; panel.animator().setFrame(frame, display: true) }
+        } else if panel.frame.size == frame.size {
+            if panel.frame.origin != frame.origin { panel.setFrameOrigin(frame.origin) }
+        } else {
             panel.setFrame(frame, display: true)
         }
     }
+
+    private func deslizar(ate f: NSRect, _ duracao: TimeInterval) { deslize = (f, CACurrentMediaTime() + duracao) }
 
     var frame: NSRect { panel.frame }
 
@@ -591,6 +619,7 @@ final class SidebarController {
         panel.hasShadow = true
         var f = frameBarrinha(win)
         f.size.width = largura(c)
+        deslizar(ate: f, 0.16)
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = 0.16
             ctx.timingFunction = CAMediaTimingFunction(name: .easeOut)
@@ -608,6 +637,7 @@ final class SidebarController {
         state.mini = true
         let f = frameBarrinha(win)
         state.larguraMini = f.width
+        deslizar(ate: f, 0.14)
         NSAnimationContext.runAnimationGroup({ ctx in
             ctx.duration = 0.14
             ctx.timingFunction = CAMediaTimingFunction(name: .easeIn)
@@ -641,6 +671,7 @@ final class SidebarController {
     /// Reaplica as preferências (lado, largura, posição).
     func relayout() {
         followTimer?.invalidate(); followTimer = nil
+        pararElo()
         attachedWindow = nil
         vestir(nil)   // o acompanhamento põe de volta se for o caso
         if Prefs.placement == .attached {
@@ -657,6 +688,7 @@ final class SidebarController {
 
     /// Modo grudado: aparece junto do navegador quando ele está na frente e acompanha a janela.
     private func follow() {
+        guardada = nil
         guard Prefs.placement == .attached else { return }
         let front = NSWorkspace.shared.frontmostApplication
         let ours = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier
@@ -677,7 +709,8 @@ final class SidebarController {
             if visible { hide() }
             return
         }
-        janelaAtual = win.frame
+        // Começou a andar: daqui em diante, quadro a quadro.
+        if visible, win.number == attachedWindow, let antes = janelaAtual, antes != win.frame { acompanhar() }
         // Janela nova, ou a faixa de abas do Safari mudou de largura: reencaixa a janela.
         let c = cobertura.largura
         if win.number != attachedWindow || abs(c - ultimaCobertura) > 2 {
@@ -685,18 +718,68 @@ final class SidebarController {
             ultimaCobertura = c
             makeRoom(for: win.frame)
         }
+        posicionar(win.frame)
+    }
+
+    /// Põe a barra no lugar certo da janela do navegador.
+    private func posicionar(_ win: NSRect) {
+        janelaAtual = win
         if usaBarrinha {
             // Recolhida, a barra fica como a faixa do Safari; aberta, acompanha a janela.
             if !visible { state.mini = true }
-            present(at: attachedFrame(to: win.frame))
+            present(at: attachedFrame(to: win))
             return
         }
         if state.mini { state.mini = false }
         // Modo que some: só acompanha a janela enquanto aparece; quem chama é o mouse.
         if Prefs.autoEsconder && !visible { return }
-        let f = attachedFrame(to: win.frame), m = cobertura
-        vestir(!Prefs.autoEsconder && m.largura > 0 ? Self.recorte(barra: f, janela: win.frame, ferramentas: m.barra) : nil)
+        let f = attachedFrame(to: win), m = cobertura
+        vestir(!Prefs.autoEsconder && m.largura > 0 ? Self.recorte(barra: f, janela: win, ferramentas: m.barra) : nil)
         present(at: f)
+    }
+
+    // MARK: Acompanhar a janela enquanto ela anda
+
+    /// Arrasto que começou na barra de ferramentas do navegador: já liga, sem esperar a próxima conferida.
+    private func arrastou() {
+        guard visible, Prefs.placement == .attached, elo == nil, let win = janelaAtual else { return }
+        let p = NSEvent.mouseLocation
+        if p.x >= win.minX, p.x <= win.maxX, p.y <= win.maxY + 12, p.y >= win.maxY - barraAtual - 12 { acompanhar() }
+    }
+
+    private func acompanhar() {
+        andouEm = CACurrentMediaTime()
+        guard elo == nil else { return }
+        ligarElo()
+    }
+
+    private func ligarElo() {
+        elo?.invalidate()
+        telaDoElo = panel.screen ?? NSScreen.main
+        elo = telaDoElo?.displayLink(target: self, selector: #selector(quadro))
+        elo?.add(to: .main, forMode: .common)
+    }
+
+    private func pararElo() { elo?.invalidate(); elo = nil; guardada = nil }
+
+    @objc private func quadro(_ l: CADisplayLink) {
+        guard visible, Prefs.placement == .attached, let n = attachedWindow, let win = Self.quadroDaJanela(n) else { return pararElo() }
+        if win != janelaAtual {
+            andouEm = CACurrentMediaTime()
+            if guardada == nil { guardada = (lerCobertura(), lerBarra()) }
+            posicionar(win)
+            // Passou para outro monitor: segue no ritmo dele.
+            if let t = panel.screen, t !== telaDoElo { ligarElo() }
+        } else if CACurrentMediaTime() - andouEm > 0.4 { pararElo() }
+    }
+
+    /// Posição de uma janela só, bem mais barata do que listar todas.
+    private static func quadroDaJanela(_ n: Int) -> NSRect? {
+        var id = UnsafeRawPointer(bitPattern: n)
+        guard let ids = CFArrayCreate(nil, &id, 1, nil),
+              let w = (CGWindowListCreateDescriptionFromArray(ids) as? [[String: Any]])?.first,
+              let d = w[kCGWindowBounds as String] as? NSDictionary, let r = CGRect(dictionaryRepresentation: d as CFDictionary) else { return nil }
+        return NSRect(x: r.minX, y: (NSScreen.screens.first?.frame.height ?? 0) - r.maxY, width: r.width, height: r.height)
     }
 
     /// Colada na janela do Safari (com o recorte) ou solta, com os quatro cantos redondos (nil).
