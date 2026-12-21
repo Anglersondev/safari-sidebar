@@ -159,7 +159,7 @@ struct Linha<Direita: View, Baixo: View>: View {
         HStack(spacing: 16) {
             Image(systemName: icone).font(.system(size: 19)).frame(width: 28).foregroundStyle(.primary.opacity(0.85))
             VStack(alignment: .leading, spacing: 4) {
-                Text(titulo).font(.system(size: 13.5, weight: .semibold))
+                Text(titulo).font(.system(size: 13.5, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
                 if let texto {
                     Text(texto).font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
