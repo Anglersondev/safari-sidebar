@@ -12,6 +12,8 @@ enum Prefs {
     @AppStorage("trigger") static var trigger: TriggerMode = .edge
     @AppStorage("width") static var width: Double = 248
     @AppStorage("liveTabs") static var liveTabs = true
+    /// Ícone lá em cima, na barra de menus do Mac.
+    @AppStorage("iconeMenu") static var iconeMenu = true
     @AppStorage("placement") static var placement: Placement = .attached
     @AppStorage("makeRoom") static var makeRoom = true
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.

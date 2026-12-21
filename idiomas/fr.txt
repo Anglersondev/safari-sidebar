@@ -12,6 +12,8 @@ Ouvrir au démarrage du Mac
 {app} est prêt à côté du navigateur.
 Afficher les onglets ouverts du navigateur
 Reflète les onglets dans la barre. Fermer dans {app} ferme dans le navigateur.
+Afficher dans la barre des menus
+Sans l’icône, rouvrez {app} pour accéder aux réglages.
 
 Vos données
 Aucune télémétrie. Tout reste sur ce Mac.

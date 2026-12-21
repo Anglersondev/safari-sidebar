@@ -12,6 +12,8 @@ Start
 {app} er klar ved siden af browseren.
 Vis browserens åbne faner
 Spejler fanerne i bjælken. Når du lukker i {app}, lukkes der i browseren.
+Vis på menulinjen
+Uden symbolet kan du åbne {app} igen for at se indstillingerne.
 
 Dine data
 Ingen telemetri. Alt bliver på denne Mac.

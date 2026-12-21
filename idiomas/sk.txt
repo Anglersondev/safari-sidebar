@@ -12,6 +12,8 @@ Otvoriť po spustení Macu
 {app} je pripravený vedľa prehliadača.
 Zobraziť otvorené taby prehliadača
 Zrkadlí taby v lište. Zatvorením v {app} sa zatvoria aj v prehliadači.
+Zobraziť v lište
+Bez ikony sa k nastaveniam dostanete opätovným otvorením aplikácie {app}.
 
 Vaše dáta
 Žiadna telemetria. Všetko zostáva na tomto Macu.

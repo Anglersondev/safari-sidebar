@@ -12,6 +12,8 @@ Oppstart
 {app} er klar ved siden av nettleseren.
 Vis åpne faner i nettleseren
 Speiler fanene i panelet. Når du lukker i {app}, lukkes de i nettleseren.
+Vis i menylinjen
+Uten symbolet åpner du {app} på nytt for å se innstillingene.
 
 Dine data
 Ingen telemetri. Alt blir på denne Macen.

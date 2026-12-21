@@ -12,6 +12,8 @@ Open when the Mac starts
 {app} is ready next to your browser.
 Show open browser tabs
 Mirrors tabs in the sidebar. Closing in {app} closes in the browser.
+Show in the menu bar
+Without the icon, open {app} again to get to the settings.
 
 Your data
 No telemetry. Everything stays on this Mac.

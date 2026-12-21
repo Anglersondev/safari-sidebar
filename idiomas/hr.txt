@@ -12,6 +12,8 @@ Otvori pri pokretanju Maca
 {app} je spreman pored preglednika.
 Prikaži otvorene kartice preglednika
 Preslikava kartice u traku. Zatvaranje u {app} zatvara ih u pregledniku.
+Prikaži u traci s izbornicima
+Bez ikone ponovno otvorite {app} da biste vidjeli postavke.
 
 Vaši podaci
 Bez telemetrije. Sve ostaje na ovom Macu.

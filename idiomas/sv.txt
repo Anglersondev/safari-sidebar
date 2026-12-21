@@ -12,6 +12,8 @@ Start
 {app} är redo bredvid webbläsaren.
 Visa öppna flikar i webbläsaren
 Speglar flikarna i fältet. Att stänga i {app} stänger i webbläsaren.
+Visa i menyraden
+Utan symbolen öppnar du {app} igen för att se inställningarna.
 
 Dina data
 Ingen telemetri. Allt stannar på den här datorn.

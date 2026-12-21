@@ -12,6 +12,8 @@ Abrir al encender el Mac
 {app} queda listo junto al navegador.
 Mostrar las pestañas abiertas del navegador
 Refleja las pestañas en la barra. Cerrar en {app} cierra en el navegador.
+Mostrar en la barra de menús
+Sin el icono, vuelve a abrir {app} para ver los ajustes.
 
 Tus datos
 Sin telemetría. Todo queda en este Mac.

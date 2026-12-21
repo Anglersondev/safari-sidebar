@@ -12,6 +12,8 @@ Otwórz przy starcie Maca
 {app} jest gotowy obok przeglądarki.
 Pokazuj otwarte karty przeglądarki
 Odzwierciedla karty na pasku. Zamknięcie w {app} zamyka je w przeglądarce.
+Pokazuj na pasku menu
+Bez ikony otwórz ponownie {app}, aby przejść do ustawień.
 
 Twoje dane
 Bez telemetrii. Wszystko zostaje na tym Macu.

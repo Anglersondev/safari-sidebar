@@ -12,6 +12,8 @@ Abrir ao ligar o Mac
 O {app} fica pronto ao lado do navegador.
 Mostrar os separadores abertos do navegador
 Espelha os separadores na barra. Fechar no {app} fecha no navegador.
+Mostrar na barra de menus
+Sem o ícone, volte a abrir o {app} para ver as definições.
 
 Os seus dados
 Sem telemetria. Tudo fica neste Mac.

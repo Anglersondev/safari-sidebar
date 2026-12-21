@@ -12,6 +12,8 @@ Buka apabila Mac dihidupkan
 {app} sedia di sebelah pelayar.
 Tunjukkan tab pelayar yang terbuka
 Mencerminkan tab dalam bar. Menutup dalam {app} juga menutup dalam pelayar.
+Tunjukkan dalam bar menu
+Tanpa ikon, buka {app} semula untuk melihat seting.
 
 Data anda
 Tiada telemetri. Semuanya kekal pada Mac ini.

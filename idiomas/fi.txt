@@ -12,6 +12,8 @@ Avaa, kun Mac käynnistyy
 {app} on valmiina selaimen vieressä.
 Näytä selaimen avoimet välilehdet
 Peilaa välilehdet palkkiin. Kun suljet täällä ({app}), välilehti sulkeutuu selaimessa.
+Näytä valikkorivillä
+Ilman kuvaketta pääset asetuksiin avaamalla sovelluksen {app} uudelleen.
 
 Omat tiedot
 Ei telemetriaa. Kaikki pysyy tällä Macilla.

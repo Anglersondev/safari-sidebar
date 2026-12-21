@@ -12,6 +12,8 @@ Deschide la pornirea Mac-ului
 {app} este gata lângă browser.
 Afișează filele deschise ale browserului
 Oglindește filele în bară. Închiderea în {app} închide în browser.
+Afișează în bara de meniu
+Fără pictogramă, deschide din nou {app} pentru a vedea configurările.
 
 Datele tale
 Fără telemetrie. Totul rămâne pe acest Mac.

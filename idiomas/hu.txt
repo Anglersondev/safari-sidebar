@@ -12,6 +12,8 @@ Megnyitás a Mac indításakor
 A(z) {app} készen áll a böngésző mellett.
 A böngésző megnyitott lapjainak megjelenítése
 Tükrözi a lapokat a sávban. Az itt bezárt lap a böngészőben is bezárul ({app}).
+Megjelenítés a menüsorban
+Az ikon nélkül a beállításokhoz nyissa meg újra a(z) {app} appot.
 
 Az Ön adatai
 Nincs telemetria. Minden ezen a Macen marad.

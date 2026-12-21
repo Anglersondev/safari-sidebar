@@ -77,11 +77,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: Idioma.app)
         statusItem.menu = buildMenu()
+        mostrarIcone()
         trocaDeIdioma = AppState.shared.$idioma.dropFirst().receive(on: RunLoop.main).sink { [weak self] _ in
             MainActor.assumeIsolated { self?.statusItem.menu = self?.buildMenu() }
         }
 
     }
+
+    /// Escondido, os ajustes abrem pela engrenagem da barra ou abrindo o app de novo.
+    func mostrarIcone() { statusItem?.isVisible = Prefs.iconeMenu }
 
     func applicationWillTerminate(_ note: Notification) { if ligado { Store.shared.saveNow() } }
 

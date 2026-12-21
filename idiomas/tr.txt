@@ -12,6 +12,8 @@ Mac başlarken aç
 {app} tarayıcının yanında hazır olur.
 Tarayıcının açık sekmelerini göster
 Sekmeleri çubukta yansıtır. {app} içinde kapatmak tarayıcıda da kapatır.
+Menü çubuğunda göster
+Simge yokken ayarları görmek için {app} uygulamasını yeniden açın.
 
 Verileriniz
 Telemetri yok. Her şey bu Mac’te kalır.

@@ -12,6 +12,8 @@ Odpri ob zagonu Maca
 {app} je pripravljen ob brskalniku.
 Prikaži odprte zavihke brskalnika
 Zrcali zavihke v vrstici. Zapiranje v {app} jih zapre tudi v brskalniku.
+Prikaži v menijski vrstici
+Brez ikone znova odprite {app}, da vidite nastavitve.
 
 Vaši podatki
 Brez telemetrije. Vse ostane na tem Macu.

@@ -12,6 +12,8 @@ Openen bij opstarten van de Mac
 {app} staat klaar naast je browser.
 Toon geopende browsertabbladen
 Spiegelt tabbladen in de balk. Sluiten in {app} sluit in de browser.
+Toon in menubalk
+Open {app} zonder het symbool opnieuw om de instellingen te zien.
 
 Je gegevens
 Geen telemetrie. Alles blijft op deze Mac.

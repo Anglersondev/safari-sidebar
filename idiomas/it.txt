@@ -12,6 +12,8 @@ Apri all’avvio del Mac
 {app} è pronto accanto al browser.
 Mostra i pannelli aperti del browser
 Rispecchia i pannelli nella barra. Chiudere in {app} chiude nel browser.
+Mostra nella barra dei menu
+Senza l’icona, riapri {app} per vedere le impostazioni.
 
 I tuoi dati
 Nessuna telemetria. Tutto resta su questo Mac.

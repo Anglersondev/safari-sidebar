@@ -12,6 +12,8 @@ Buka saat Mac dinyalakan
 {app} langsung siap di samping browser.
 Tampilkan tab browser yang terbuka
 Mencerminkan tab di bar. Menutup di {app} juga menutup di browser.
+Tampilkan di bar menu
+Tanpa ikon, buka {app} lagi untuk melihat pengaturan.
 
 Data Anda
 Tanpa telemetri. Semua tetap di Mac ini.
