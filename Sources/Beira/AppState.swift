@@ -41,6 +41,10 @@ final class AppState: ObservableObject {
     @Published var spaceDirection = 1
     @Published var showTrash = false
     @Published var showMemoria = false
+    /// Barra recolhida na barrinha que imita a faixa de abas do Safari.
+    @Published var mini = false
+    @Published var larguraMini: CGFloat = 53
+    @Published var larguraCheia: CGFloat = CGFloat(Prefs.width)
 
     /// Última vez que cada URL (chave tolerante) esteve em foco, para a suspensão automática.
     private var lastActive: [String: Date] = [:]

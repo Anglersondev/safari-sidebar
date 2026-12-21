@@ -159,13 +159,14 @@ final class SidebarController {
     private var janelaAtual: NSRect?
     /// Mostrada pelo atalho: não some ao afastar o mouse até ele passar por ela.
     private var peloAtalho = false
+    private var abrirWork: DispatchWorkItem?
     private let gap: CGFloat = 6
     let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
 
     func setUp() {
         // Material de barra lateral do macOS: deixa a cor do papel de parede atravessar, como no Zen.
         panel = makeGlassPanel(size: NSSize(width: Prefs.width, height: 600), radius: 12, material: .sidebar) {
-            SidebarView().environmentObject(AppState.shared).environmentObject(Store.shared)
+            RaizDaBarra().environmentObject(AppState.shared).environmentObject(Store.shared)
         }
         panel.onEscape = { [weak self] in if Prefs.placement == .screenEdge { self?.hide() } }
         panel.onKey = { [weak self] e in self?.handleKey(e) ?? false }
@@ -238,9 +239,28 @@ final class SidebarController {
     /// Largura da barra: se a faixa do Safari for mais larga, a barra cresce para tampar tudo.
     private func largura(_ c: Cobertura) -> CGFloat { max(CGFloat(Prefs.width), c.largura) }
 
+    /// Com abas verticais no Safari, a Beira recolhida vira a barrinha em vez de sumir.
+    private var usaBarrinha: Bool { Prefs.autoEsconder && cobertura.largura >= 20 }
+
+    private func frameBarrinha(_ win: NSRect) -> NSRect {
+        Self.barrinha(janela: win, faixa: cobertura.largura, barra: cobertura.barra)
+    }
+
+    /// A barrinha cobre a faixa do Safari: começa embaixo da barra de ferramentas e para um pouco
+    /// antes do fim da janela, onde a faixa do Safari (da mesma cor) contorna o canto arredondado.
+    static func barrinha(janela win: NSRect, faixa: CGFloat, barra: CGFloat) -> NSRect {
+        let baixo: CGFloat = 12
+        return NSRect(x: win.minX, y: win.minY + baixo, width: faixa, height: max(200, win.height - barra - baixo))
+    }
+
     private func attachedFrame(to win: NSRect) -> NSRect {
         let screen = NSScreen.screens.first { $0.frame.intersects(win) }?.visibleFrame ?? win
         let c = cobertura
+        if usaBarrinha {
+            var f = frameBarrinha(win)
+            if !state.mini { f.size.width = largura(c) }
+            return f
+        }
         if Prefs.autoEsconder {
             return Self.flutuante(janela: win, largura: largura(c), lado: Prefs.side, barra: barraAtual)
         }
@@ -358,7 +378,9 @@ final class SidebarController {
     // MARK: Mostrar e esconder
 
     func toggle() {
-        if Prefs.placement == .attached && Prefs.autoEsconder {
+        if Prefs.placement == .attached && usaBarrinha && visible {
+            if state.mini { peloAtalho = true; expandir(); panel.makeKey() } else { recolher() }
+        } else if Prefs.placement == .attached && Prefs.autoEsconder {
             if visible { hide() } else if let win = browserWindow() {
                 hideWork?.cancel(); hideWork = nil
                 peloAtalho = true
@@ -382,7 +404,21 @@ final class SidebarController {
     }
 
     private func present(at frame: NSRect) {
-        if !visible {
+        if !state.mini && abs(state.larguraCheia - frame.width) > 0.5 { state.larguraCheia = frame.width }
+        if state.mini && abs(state.larguraMini - frame.width) > 0.5 { state.larguraMini = frame.width }
+        panel.hasShadow = !state.mini
+        if !visible && state.mini {
+            // A barrinha aparece no lugar da faixa do Safari, sem deslizar.
+            visible = true
+            panel.setFrame(frame, display: false)
+            panel.alphaValue = 0
+            panel.orderFrontRegardless()
+            NSAnimationContext.runAnimationGroup { ctx in
+                ctx.duration = 0.1
+                panel.animator().alphaValue = 1
+            }
+            state.startPolling()
+        } else if !visible {
             visible = true
             let offset: CGFloat = Prefs.side == .left ? -12 : 12
             panel.setFrame(frame.offsetBy(dx: offset, dy: 0), display: false)
@@ -402,9 +438,47 @@ final class SidebarController {
 
     var frame: NSRect { panel.frame }
 
+    /// Barrinha → barra inteira, abrindo para a direita por cima da página.
+    private func expandir() {
+        guard let win = janelaAtual, state.mini else { return }
+        abrirWork?.cancel(); abrirWork = nil
+        hideWork?.cancel(); hideWork = nil
+        let c = cobertura
+        state.larguraCheia = largura(c)
+        state.mini = false
+        panel.hasShadow = true
+        var f = frameBarrinha(win)
+        f.size.width = largura(c)
+        NSAnimationContext.runAnimationGroup { ctx in
+            ctx.duration = 0.16
+            ctx.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            panel.animator().setFrame(f, display: true)
+        }
+    }
+
+    /// Barra inteira → barrinha de novo.
+    private func recolher() {
+        guard let win = janelaAtual, !state.mini else { return }
+        hideWork?.cancel(); hideWork = nil
+        peloAtalho = false
+        MemoriaPanelController.shared.hide()
+        state.editingID = nil
+        state.mini = true
+        let f = frameBarrinha(win)
+        state.larguraMini = f.width
+        NSAnimationContext.runAnimationGroup({ ctx in
+            ctx.duration = 0.14
+            ctx.timingFunction = CAMediaTimingFunction(name: .easeIn)
+            panel.animator().setFrame(f, display: true)
+        }, completionHandler: { [weak self] in
+            MainActor.assumeIsolated { if self?.state.mini == true { self?.panel.hasShadow = false } }
+        })
+    }
+
     func hide() {
         guard visible else { return }
         peloAtalho = false
+        abrirWork?.cancel(); abrirWork = nil
         MemoriaPanelController.shared.hide()
         if Prefs.placement == .screenEdge && Prefs.trigger == .always { return }
         visible = false
@@ -461,6 +535,13 @@ final class SidebarController {
             ultimaCobertura = c
             makeRoom(for: win.frame)
         }
+        if usaBarrinha {
+            // Recolhida, a Beira fica como a faixa do Safari; aberta, acompanha a janela.
+            if !visible { state.mini = true }
+            present(at: attachedFrame(to: win.frame))
+            return
+        }
+        if state.mini { state.mini = false }
         // Modo que some: só acompanha a janela enquanto aparece; quem chama é o mouse.
         if Prefs.autoEsconder && !visible { return }
         present(at: attachedFrame(to: win.frame))
@@ -473,6 +554,20 @@ final class SidebarController {
         let p = NSEvent.mouseLocation
         if grudada {
             guard let win = janelaAtual, !collapsed else { return }
+            if visible && state.mini {
+                // Passou o mouse nas abas da barrinha: abre depois de um instante.
+                if NSMouseInRect(p, panel.frame, false) && NSEvent.pressedMouseButtons == 0 {
+                    if abrirWork == nil {
+                        let work = DispatchWorkItem { [weak self] in
+                            self?.abrirWork = nil
+                            if let self, NSMouseInRect(NSEvent.mouseLocation, self.panel.frame, false) { self.expandir() }
+                        }
+                        abrirWork = work
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
+                    }
+                } else { abrirWork?.cancel(); abrirWork = nil }
+                return
+            }
             if !visible {
                 guard NSEvent.pressedMouseButtons == 0 else { return }
                 let zona = Self.zonaDoMouse(janela: win, faixa: cobertura.largura, lado: Prefs.side, barra: barraAtual)
@@ -492,7 +587,10 @@ final class SidebarController {
         if dentro || peloAtalho || sobreJanelaNossa(p) || state.editingID != nil || NSApp.modalWindow != nil || hasOpenMenu {
             hideWork?.cancel(); hideWork = nil
         } else if hideWork == nil {
-            let work = DispatchWorkItem { [weak self] in self?.hideWork = nil; self?.hide() }
+            let work = DispatchWorkItem { [weak self] in
+                self?.hideWork = nil
+                if grudada && self?.usaBarrinha == true { self?.recolher() } else { self?.hide() }
+            }
             hideWork = work
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: work)
         }

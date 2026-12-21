@@ -134,4 +134,11 @@ struct MemoriaTests {
         #expect(zona.contains(NSPoint(x: 0, y: 700)) && zona.contains(NSPoint(x: 50, y: 700)))
         #expect(!zona.contains(NSPoint(x: 120, y: 700)) && !zona.contains(NSPoint(x: 20, y: 1400)))
     }
+
+    @Test @MainActor func barrinhaNoLugarDaFaixa() {
+        let janela = NSRect(x: 0, y: 0, width: 2560, height: 1409)
+        let f = SidebarController.barrinha(janela: janela, faixa: 53, barra: 52)
+        #expect(f.minX == 0 && f.width == 53)
+        #expect(f.maxY == 1409 - 52 && f.minY > 0)
+    }
 }

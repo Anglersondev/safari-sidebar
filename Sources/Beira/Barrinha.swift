@@ -1,0 +1,76 @@
+import AppKit
+import SwiftUI
+
+/// Beira recolhida: imita a faixa de abas verticais do Safari (mesma largura, cor, ícones e
+/// seleção redonda) e fica por cima dela. Passar o mouse abre a barra inteira.
+struct Barrinha: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var state: AppState
+    @Environment(\.colorScheme) private var cs
+
+    private var abas: [LiveTab] { state.liveTabs.filter { $0.window == 1 } }
+
+    var body: some View {
+        ZStack(alignment: .trailing) {
+            Self.cor(cs, escuro: 0x262626, claro: 0xECECEC)
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 17) {
+                    ForEach(store.pinned) { l in
+                        icone(l.url, ativo: false).help(l.title).onTapGesture { state.activate(l) }
+                    }
+                    if !store.pinned.isEmpty && !abas.isEmpty {
+                        Rectangle().fill(Self.cor(cs, escuro: 0x484848, claro: 0xD6D6D6)).frame(width: 20, height: 1)
+                    }
+                    ForEach(abas) { t in
+                        icone(t.url, ativo: t.active).help(t.title).onTapGesture { BrowserBridge.focus(t) }
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 14).padding(.bottom, 24)
+            }
+            .padding(.trailing, 1)
+            // A linha que separa a faixa da página, igual à do Safari.
+            Rectangle().fill(Self.cor(cs, escuro: 0x484848, claro: 0xD6D6D6)).frame(width: 1)
+        }
+    }
+
+    private func icone(_ url: String, ativo: Bool) -> some View {
+        Favicon(url: url, size: 20)
+            .frame(width: 20, height: 20)
+            .background {
+                if ativo {
+                    Circle().fill(Self.cor(cs, escuro: 0x1F1F1F, claro: 0xFFFFFF))
+                        .overlay(Circle().strokeBorder(Self.cor(cs, escuro: 0x4F4F4F, claro: 0xD0D0D0), lineWidth: 1))
+                        .frame(width: 38, height: 38)
+                }
+            }
+            .frame(width: 38, height: 20)
+            .contentShape(Rectangle())
+    }
+
+    static func cor(_ cs: ColorScheme, escuro: UInt32, claro: UInt32) -> Color {
+        let v = cs == .dark ? escuro : claro
+        return Color(red: Double(v >> 16 & 0xFF) / 255, green: Double(v >> 8 & 0xFF) / 255, blue: Double(v & 0xFF) / 255)
+    }
+}
+
+/// Conteúdo da barra lateral: a barra inteira ou a barrinha, com troca suave por opacidade.
+/// A barra inteira tem largura fixa para não se espremer enquanto o painel abre.
+struct RaizDaBarra: View {
+    @EnvironmentObject var state: AppState
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            SidebarView()
+                .frame(width: state.larguraCheia)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .opacity(state.mini ? 0 : 1)
+                .allowsHitTesting(!state.mini)
+            if state.mini {
+                Barrinha().frame(width: state.larguraMini).frame(maxHeight: .infinity).transition(.opacity)
+            }
+        }
+        .clipped()
+        .animation(.easeOut(duration: 0.12), value: state.mini)
+    }
+}
