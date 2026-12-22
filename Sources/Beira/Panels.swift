@@ -277,7 +277,7 @@ final class SidebarController {
     /// Modo grudado: escondida pelo atalho até o usuário pedir de novo.
     private var collapsed = false
     private var followTimer: Timer?
-    private var batidas = 0, mexeuEm = 0
+    private var batidas = 0, mexeuEm = 0, semMedida = 0
     private var attachedWindow: Int?
     /// Ligado só enquanto a janela do navegador anda: a barra vai junto a cada quadro da tela.
     private var elo: CADisplayLink?
@@ -337,7 +337,7 @@ final class SidebarController {
 
     /// Janela da frente do navegador, lida do servidor de janelas (não precisa de permissão).
     private func browserWindow() -> (frame: NSRect, number: Int)? {
-        guard let b = BrowserBridge.preferred, let pid = b.app?.processIdentifier,
+        guard let b = BrowserBridge.preferred, let pid = b.pid,
               let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]]
         else { return nil }
         let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
@@ -396,7 +396,7 @@ final class SidebarController {
         let nada = Cobertura(largura: 0, barra: 0)
         guard Prefs.cobrirAbas, Prefs.side == .left,
               let b = BrowserBridge.preferred, b == .safari || b == .safariTP else { return nada }
-        if let m = medida, medidaPid == b.app?.processIdentifier {
+        if let m = medida, medidaPid == b.pid {
             return m.faixa >= 20 ? Cobertura(largura: m.faixa, barra: m.barra) : nada
         }
         return Cobertura(largura: CGFloat(Prefs.larguraAbas), barra: Self.barraFerramentas)
@@ -405,7 +405,7 @@ final class SidebarController {
     /// Altura da barra de ferramentas do navegador da frente (medida real quando houver).
     private func lerBarra() -> CGFloat {
         let b = BrowserBridge.preferred
-        if let m = medida, medidaPid == b?.app?.processIdentifier { return m.barra }
+        if let m = medida, medidaPid == b?.pid { return m.barra }
         return b == .safari || b == .safariTP ? Self.barraFerramentas : 80
     }
 
@@ -457,7 +457,7 @@ final class SidebarController {
         guard let tela = NSScreen.screens.first(where: { $0.frame.intersects(win) })?.frame,
               abs(win.width - tela.width) < 2, abs(win.height - tela.height) < 2 else { return false }
         guard Prefs.mostrarEmTelaCheia else { return true }
-        let atual = medidaPid == BrowserBridge.preferred?.app?.processIdentifier ? medida : nil
+        let atual = medidaPid == BrowserBridge.preferred?.pid ? medida : nil
         return Self.telaCheiaDeVideo(janela: win, tela: tela, medida: atual)
     }
 
@@ -474,9 +474,10 @@ final class SidebarController {
         // Arrastando a borda das abas, ou a janela mudou de tamanho (ex.: vídeo em tela cheia): mede logo.
         // Só andando, sem mudar de tamanho, não há o que medir: não ocupa o navegador no meio do arrasto.
         let andando = CACurrentMediaTime() - andouEm < 0.2
-        let intervalo = urgente ? 0.05 : NSEvent.pressedMouseButtons != 0 && !andando ? 0.12 : 0.9
+        // Sem conseguir a medida nova depois de umas tentativas, volta ao ritmo normal em vez de insistir.
+        let intervalo = urgente && semMedida < 6 ? 0.05 : NSEvent.pressedMouseButtons != 0 && !andando ? 0.12 : 0.9
         guard !medindo, Date().timeIntervalSince(medidaEm) > intervalo, acessoLiberado,
-              let pid = BrowserBridge.preferred?.app?.processIdentifier else { return }
+              let pid = BrowserBridge.preferred?.pid else { return }
         medindo = true
         DispatchQueue.global(qos: .utility).async {
             let m = Acesso.medir(pid: pid)
@@ -485,7 +486,9 @@ final class SidebarController {
                     let s = SidebarController.shared
                     s.medindo = false
                     s.medidaEm = Date()
-                    guard let m else { return }
+                    guard let m else { s.semMedida += 1; return }
+                    let serve = s.janelaAtual.map { abs($0.width - m.janela.width) <= 2 && abs($0.height - m.janela.height) <= 2 } ?? false
+                    s.semMedida = serve ? 0 : s.semMedida + 1
                     let mudou = s.medidaPid != pid || s.medida.map { abs($0.faixa - m.faixa) > 1 || abs($0.barra - m.barra) > 1 } ?? true
                     if s.debug && mudou { NSLog("Beira medida faixa=\(m.faixa) barra=\(m.barra) janela=\(m.janela)") }
                     s.medida = m
@@ -806,7 +809,7 @@ final class SidebarController {
 
     /// Põe a barra no lugar certo da janela do navegador.
     private func posicionar(_ win: NSRect) {
-        if win != janelaAtual { mexeuEm = batidas }
+        if win != janelaAtual { mexeuEm = batidas; semMedida = 0 }
         janelaAtual = win
         if usaBarrinha {
             // Recolhida, a barra fica como a faixa do Safari; aberta, acompanha a janela.

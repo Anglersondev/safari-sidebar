@@ -19,7 +19,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - **Smart Save** ⌥⌘S salva a aba atual · **Smart Copy** ⇧⌥⌘C copia o link · ⌥⌘T salva todas as abas numa pasta nova.
 - **Command Panel** ⌥⌘K: busca aproximada em salvos e abas, abre endereços digitados, pesquisa na web, ações rápidas.
 - Arraste links para a barra ou para uma pasta; arraste links entre pastas.
-- **Abas salvas e suspensas** (estilo Zen): o que está salvo no espaço fica na barra mesmo fechado no navegador. Aberta = normal; suspensa = esmaecida, sem gastar RAM. A lua 🌙 suspende na hora.
+- **Abas salvas e suspensas** (estilo Zen): o que está salvo no espaço fica na barra mesmo fechado no navegador. Aberta = normal; suspensa = esmaecida, sem gastar RAM. O X fecha a aba no navegador, e o site continua guardado.
 - **Memória Leve** (porte nativo do userscript do usuário): exceções, sites intensivos, níveis Baixo/Médio/Alto de limpeza de mídia, suspender ou recarregar após 30 s a 60 min, por aba ou por site, protegendo mídia tocando e formulários editados. Suspender aqui fecha a aba de verdade (libera o processo) e a guarda na barra com a posição de rolagem. Painel ⌃⌥R, suspender agora ⌃⌥S. Os Ajustes listam as abas do Safari que mais pesam no momento, com a memória de cada uma.
 - **Cores e aparência**: vidro ou sólido, cor de fundo pronta ou qualquer cor, intensidade sobre o vidro, cor de cada espaço e cor de destaque. Na engrenagem e em Ajustes; tudo fica salvo.
 - Lixeira de 30 dias, backup diário automático (10 últimos), importação do backup `.ssb` e exportação JSON.
@@ -30,7 +30,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - **iCloud e backup** (desligado de fábrica): `Safari Sidebar/Macs` no iCloud Drive tem um arquivo por Mac, e `Juncao.swift` junta por item, valendo a mudança mais nova. `Safari Sidebar/Backups` guarda as 10 últimas cópias diárias. Abas suspensas e visitas não saem do Mac. Teste com `BEIRA_ICLOUD_DIR` apontando para outra pasta.
 - **Voltar e avançar** funcionam sem ligar opção nenhuma no Safari, para as páginas vistas com o app aberto (`Historico.swift`); com a opção de JavaScript ou a permissão de medir as abas, vale o histórico do próprio Safari.
 - **Ícones dos sites**: lidos da página do site, como um navegador, num processo separado que termina em seguida (`--icone`), para não ocupar memória.
-- **Nova aba** abre o Google numa aba de verdade, ou o buscador ou site escolhido em Ajustes › Geral (também com o botão direito em Nova aba).
+- **Nova aba** abre uma barra de busca, como a do Spotlight, ou direto a página do buscador (Ajustes › Geral).
 - Esquema `safari-sidebar://save?url=…&title=…` para salvar de atalhos ou scripts.
 
 Dados: `~/Library/Application Support/Safari Sidebar/library.json`.

@@ -1,4 +1,5 @@
 import AppKit
+import os
 
 /// Navegadores suportados via Apple Events. Nunca abrimos um navegador só para ler abas:
 /// os scripts rodam apenas nos que já estão em execução.
@@ -12,7 +13,9 @@ enum Browser: String, CaseIterable {
     case arc = "company.thebrowser.Browser"
 
     var isSafari: Bool { self == .safari || self == .safariTP }
-    var app: NSRunningApplication? { NSRunningApplication.runningApplications(withBundleIdentifier: rawValue).first }
+    /// Perguntar ao Mac quem está aberto é caro, e a barra confere várias vezes por segundo: a resposta vale um segundo.
+    var app: NSRunningApplication? { abertos.withLockUnchecked { $0.ver(self).app } }
+    var pid: pid_t? { abertos.withLockUnchecked { $0.ver(self).pid } }
     var isRunning: Bool { app != nil }
     var name: String { app?.localizedName ?? rawValue }
     var icon: NSImage? {
@@ -20,6 +23,19 @@ enum Browser: String, CaseIterable {
     }
     static var running: [Browser] { allCases.filter(\.isRunning) }
 }
+
+private struct Abertos {
+    private var vistos: [Browser: (app: NSRunningApplication?, pid: pid_t?, em: TimeInterval)] = [:]
+    mutating func ver(_ b: Browser) -> (app: NSRunningApplication?, pid: pid_t?, em: TimeInterval) {
+        let agora = ProcessInfo.processInfo.systemUptime
+        if let v = vistos[b], agora - v.em < 1 { return v }
+        let a = NSRunningApplication.runningApplications(withBundleIdentifier: b.rawValue).first
+        let v = (a, a?.processIdentifier, agora)
+        vistos[b] = v
+        return v
+    }
+}
+private let abertos = OSAllocatedUnfairLock(uncheckedState: Abertos())
 
 enum BrowserBridge {
     private static let queue = DispatchQueue(label: "beira.applescript", qos: .userInitiated)
