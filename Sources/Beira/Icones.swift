@@ -282,7 +282,7 @@ struct PainelDeIcone: View {
                     }
                 }
             }
-            .scrollIndicators(.automatic).frame(height: 214)
+            .scrollIndicators(.never).frame(height: 214)
             .id(busca ? -1 : modelo.grupo.rawValue)
         }
     }

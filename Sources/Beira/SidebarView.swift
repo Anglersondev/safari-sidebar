@@ -90,9 +90,9 @@ struct SidebarView: View {
                         ForEach(store.folders(parent: nil)) { NoDePasta(ref: .minha($0.id), altura: Theme.rowHeight - 4) }
                         ForEach(store.links(in: nil)) { LinkRow(link: $0, altura: Theme.rowHeight - 4) }
                     }
-                    .padding(.leading, 14)
+                    .padding(.leading, 19)
                     .overlay(alignment: .leading) {
-                        Capsule().fill(Color(hex: store.active.colorHex).opacity(0.45)).frame(width: 2).padding(.leading, 18).padding(.vertical, 4)
+                        Capsule().fill(Color(hex: store.active.colorHex).opacity(0.45)).frame(width: 1.5).padding(.leading, 15).padding(.vertical, 5)
                     }
                     .transition(.opacity.combined(with: .offset(y: -6)))
                 }
@@ -459,7 +459,7 @@ struct LinkRow: View {
             }
             // O mesmo X das abas: fecha a aba no navegador, e o site continua salvo aqui, suspenso.
             if open && (hover || front) {
-                Button { state.suspend(link) } label: {
+                Button { state.fechar(link) } label: {
                     Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
                         .frame(width: 18, height: 18)
                         .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
@@ -545,13 +545,14 @@ struct TabRow: View {
             if hover || isFront {
                 Button {
                     if salvar() { state.show(T("Salvo em %1", store.active.name)) }
-                } label: { Image(systemName: "pin").font(.system(size: 10.5, weight: .medium)) }
+                } label: { Image(systemName: "pin").font(.system(size: 10.5, weight: .medium)).frame(width: 18, height: 18).contentShape(Rectangle()) }
                 .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Salvar no espaço")).opacity(hover ? 1 : 0)
                 Button {
                     state.fechar(tab)
                 } label: {
                     Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))
                         .frame(width: 18, height: 18).background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba"))
             }
@@ -633,7 +634,7 @@ struct TrashView: View {
             HStack {
                 Text(T("Lixeira")).font(.system(size: 12, weight: .semibold)).foregroundStyle(.secondary)
                 Spacer()
-                Button(T("Esvaziar")) { store.emptyTrash() }.disabled(store.trashed.isEmpty)
+                Button(T("Esvaziar")) { AppState.shared.esvaziarLixeira() }.disabled(store.trashed.isEmpty)
                     .buttonStyle(.plain).font(.system(size: 11, weight: .medium)).foregroundStyle(.red)
             }
             .padding(.horizontal, 10).frame(height: 30)
@@ -675,13 +676,29 @@ struct InlineRename: View {
     let initial: String
     let commit: (String) -> Void
     @Local private var text = ""
+    @Local private var id: UUID?
+    @Local private var janela: ObjectIdentifier?
     @FocusState private var focused: Bool
     var body: some View {
         TextField("", text: $text).textFieldStyle(.plain).font(.barra(13))
             .focused($focused)
-            .onAppear { text = initial; focused = true; SidebarController.shared.focusForTyping() }
-            .onSubmit { commit(text.trimmingCharacters(in: .whitespaces)); state.editingID = nil }
-            .onExitCommand { state.editingID = nil }
+            .onAppear { text = initial; id = state.editingID; focused = true; janela = SidebarController.shared.focusForTyping().map(ObjectIdentifier.init) }
+            .onSubmit { terminar(true) }
+            .onExitCommand { terminar(false) }
+            // Clicou em outro lugar: vale o que foi digitado, como no Finder. Sem isto a barra ficava presa aberta.
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { n in
+                if let j = n.object as? NSWindow, ObjectIdentifier(j) == janela { terminar(true) }
+            }
+            .onChange(of: focused) { antes, agora in if antes && !agora { terminar(true) } }
+            .onDisappear { if let id, state.editingID == id { state.editingID = nil } }
+    }
+
+    private func terminar(_ guardar: Bool) {
+        guard let id else { return }
+        self.id = nil
+        let novo = text.trimmingCharacters(in: .whitespaces)
+        if guardar && !novo.isEmpty && novo != initial { commit(novo) }
+        if state.editingID == id { state.editingID = nil }
     }
 }
 

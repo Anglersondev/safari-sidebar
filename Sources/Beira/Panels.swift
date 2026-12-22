@@ -277,6 +277,7 @@ final class SidebarController {
     /// Modo grudado: escondida pelo atalho até o usuário pedir de novo.
     private var collapsed = false
     private var followTimer: Timer?
+    private var batidas = 0, mexeuEm = 0
     private var attachedWindow: Int?
     /// Ligado só enquanto a janela do navegador anda: a barra vai junto a cada quadro da tela.
     private var elo: CADisplayLink?
@@ -753,7 +754,12 @@ final class SidebarController {
         vestir(nil)   // o acompanhamento põe de volta se for o caso
         if Prefs.placement == .attached {
             followTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 20, repeats: true) { [weak self] _ in
-                MainActor.assumeIsolated { self?.follow() }
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    // Janela parada há uns 5 s: confere menos vezes. Mover com o mouse religa na hora (`segurou`).
+                    self.batidas += 1
+                    if self.batidas - self.mexeuEm < 100 || self.batidas % 3 == 0 { self.follow() }
+                }
             }
             follow()
         } else if Prefs.trigger == .always {
@@ -800,6 +806,7 @@ final class SidebarController {
 
     /// Põe a barra no lugar certo da janela do navegador.
     private func posicionar(_ win: NSRect) {
+        if win != janelaAtual { mexeuEm = batidas }
         janelaAtual = win
         if usaBarrinha {
             // Recolhida, a barra fica como a faixa do Safari; aberta, acompanha a janela.
@@ -968,8 +975,10 @@ final class SidebarController {
     var vista: NSView? { panel.contentView }
 
     /// Edição inline precisa da sua janela como janela-chave: a barra ou a lista aberta ao lado dela.
-    func focusForTyping() {
-        (FavoritosAoLado.shared.ultima.janela ?? panel)?.makeKey()
+    @discardableResult func focusForTyping() -> NSWindow? {
+        let j = FavoritosAoLado.shared.ultima.janela ?? panel
+        j?.makeKey()
+        return j
     }
 
     /// Onde encostar o mouse para a barra voltar: a borda da janela e, com as abas verticais
@@ -1025,8 +1034,9 @@ final class CommandPanelController {
         let vf = screenWithMouse().visibleFrame
         topo = vf.minY + vf.height * 0.62 + 210
         model.reset(); model.novaAba = novaAba
-        altura(novaAba ? 56 : 420)
-        panel.setFrameOrigin(NSPoint(x: vf.midX - 320, y: topo - panel.frame.height))
+        if model.tabs.isEmpty && Prefs.liveTabs { model.tabs = AppState.shared.liveTabs }   // já no tamanho certo; a leitura completa vem em seguida
+        let h = model.altura
+        panel.setFrame(NSRect(x: vf.midX - 320, y: topo - h, width: 640, height: h), display: true)
         panel.alphaValue = 0
         panel.orderFrontRegardless()
         panel.makeKey()

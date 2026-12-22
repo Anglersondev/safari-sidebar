@@ -106,21 +106,25 @@ enum BrowserBridge {
     }
 
     /// Lê as abas de todos os navegadores em execução.
-    static func liveTabs(_ browsers: [Browser]) async -> [LiveTab] {
+    static func liveTabs(_ browsers: [Browser]) async -> [LiveTab] { await lerAbas(browsers).abas }
+
+    /// `inteira` é falso quando um navegador não respondeu ou uma aba abriu ou fechou no meio da leitura.
+    static func lerAbas(_ browsers: [Browser]) async -> (abas: [LiveTab], inteira: Bool) {
         await withCheckedContinuation { cont in
             queue.async {
-                var all: [LiveTab] = []
+                var all: [LiveTab] = [], inteira = true
                 for b in browsers {
                     autoreleasepool {
                         if b.isSafari {
-                            guard let l = Eventos.abasDoSafari(b.rawValue) else { return }
+                            guard let l = Eventos.abasDoSafari(b.rawValue) else { inteira = false; return }
+                            if !l.inteira { inteira = false }
                             all += l.abas.map { LiveTab(browser: b, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa) }
                             let n = Set(l.janelas), frente = l.janelas.first
                             DispatchQueue.main.async { MainActor.assumeIsolated { if janelas != n { janelas = n }; janelaDaFrente = frente } }
-                        } else if let raw = run(tabsScript(b)) { all += parse(raw, browser: b) }
+                        } else if let raw = run(tabsScript(b)) { all += parse(raw, browser: b) } else { inteira = false }
                     }
                 }
-                cont.resume(returning: all)
+                cont.resume(returning: (all, inteira))
             }
         }
     }
@@ -156,7 +160,13 @@ enum BrowserBridge {
     }
 
     static func focus(_ t: LiveTab) {
-        if t.browser.isSafari { return queue.async { Eventos.mostrar(t.browser.rawValue, aba: t.index, janela: t.window) } }
+        if t.browser.isSafari {
+            // As abas podem ter mudado de lugar desde a última leitura: confere antes de trocar.
+            return queue.async {
+                let app = t.browser.rawValue
+                Eventos.mostrar(app, aba: Eventos.achar(app, aba: t.index, janela: t.window, url: t.url) ?? t.index, janela: t.window)
+            }
+        }
         let script = "tell application id \"\(t.browser.rawValue)\"\nset active tab index of window \(t.window) to \(t.index)\nset index of window \(t.window) to 1\nactivate\nend tell"
         queue.async { _ = run(script) }
     }
@@ -318,22 +328,13 @@ enum BrowserBridge {
         queue.async { _ = run(script) }
     }
 
-    /// Fecha exatamente esta aba, só se ela ainda estiver no mesmo lugar com a mesma URL.
-    static func closeChecked(_ t: LiveTab) {
-        if t.browser.isSafari { return queue.async { Eventos.fechar(t.browser.rawValue, aba: t.index, janela: t.window, url: t.url) } }
-        let s = "tell application id \"\(t.browser.rawValue)\"\nset tb to tab \(t.index) of window \(t.window)\nif (URL of tb) is \(asString(t.url)) then close tb\nend tell"
-        queue.async { _ = run(s) }
-    }
-
     /// Fecha a aba no navegador de verdade. Confere o endereço: se as abas mudaram de lugar desde
     /// a última leitura, procura a mesma aba na janela em vez de fechar outra.
     static func close(_ t: LiveTab) {
         if t.browser.isSafari {
             return queue.async {
                 let app = t.browser.rawValue
-                if Eventos.fechar(app, aba: t.index, janela: t.window, url: t.url) { return }
-                let u = Eventos.ler(app, Eventos.propriedade("pURL", de: Eventos.todos("bTab", em: Eventos.item("cwin", t.window)))).map(Eventos.lista) ?? []
-                if let i = u.firstIndex(where: { Eventos.texto($0) == t.url }) { Eventos.fechar(app, aba: i + 1, janela: t.window, url: t.url) }
+                if let i = Eventos.achar(app, aba: t.index, janela: t.window, url: t.url) { Eventos.fechar(app, aba: i, janela: t.window, url: t.url) }
             }
         }
         let u = asString(t.url)

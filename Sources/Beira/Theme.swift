@@ -141,7 +141,12 @@ extension View {
 extension String {
     /// Comparação tolerante de URLs (ignora barra final e www).
     var urlKey: String {
-        var s = lowercased().replacingOccurrences(of: "://www.", with: "://")
+        // Só o nome do site ignora maiúsculas: no resto elas contam (youtube.com/watch?v=aB não é ?v=Ab).
+        var s = self
+        if let p = range(of: "://") {
+            let fim = self[p.upperBound...].firstIndex { $0 == "/" || $0 == "?" || $0 == "#" } ?? endIndex
+            s = self[..<fim].lowercased().replacingOccurrences(of: "://www.", with: "://") + self[fim...]
+        }
         while s.hasSuffix("/") { s.removeLast() }
         return s
     }

@@ -195,7 +195,7 @@ final class MemoriaLeve: ObservableObject {
     func start() {
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { Task { await self?.tick() } }
+            MainActor.assumeIsolated { _ = Task { await self?.tick() } }
         }
     }
 
@@ -248,7 +248,7 @@ final class MemoriaLeve: ObservableObject {
     /// Executa e registra se o navegador permite JavaScript dos Eventos Apple. nil = não rodou.
     private func js(_ t: LiveTab, _ code: String) async -> String? {
         switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: code) {
-        case .ok(let r): jsPermitido[t.browser] = true; return r
+        case .ok(let r): if jsPermitido[t.browser] != true { jsPermitido[t.browser] = true }; return r
         case .notAllowed: jsPermitido[t.browser] = false; jsTeste[t.browser] = Date(); return nil
         case .moved: return nil
         }
@@ -273,7 +273,7 @@ final class MemoriaLeve: ObservableObject {
                 return false
             }
         case .ok(let r):
-            jsPermitido[t.browser] = true
+            if jsPermitido[t.browser] != true { jsPermitido[t.browser] = true }
             let partes = r.components(separatedBy: "|")
             let motivo = partes.first ?? ""
             rolagem = partes.count > 1 ? Int(partes[1]) : nil
@@ -286,7 +286,7 @@ final class MemoriaLeve: ObservableObject {
         switch modo {
         case .susp:
             Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: rolagem, espaco: AppState.shared.espaco(de: t))
-            BrowserBridge.closeChecked(t)
+            BrowserBridge.close(t)
             resumo[t.url] = T("Suspensa às %1.", hora)
         case .rec:
             _ = await js(t, "location.reload();'ok'")

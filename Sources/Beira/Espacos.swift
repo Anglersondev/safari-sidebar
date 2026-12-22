@@ -33,6 +33,17 @@ extension AppState {
         Task { try? await Task.sleep(for: .milliseconds(300)); await refreshTabs() }
     }
 
+    /// Não tem volta: confirma antes.
+    func esvaziarLixeira() {
+        let a = NSAlert()
+        a.messageText = T("Esvaziar") + ": " + T("Lixeira") + " (\(store.trashed.count))"
+        a.informativeText = store.trashed.prefix(5).map(\.title).joined(separator: "\n") + (store.trashed.count > 5 ? "\n…" : "")
+        a.addButton(withTitle: T("Esvaziar")).hasDestructiveAction = true
+        a.addButton(withTitle: T("Cancelar"))
+        NSApp.activate(ignoringOtherApps: true)
+        if a.runModal() == .alertFirstButtonReturn { withAnimation(Theme.spring) { store.emptyTrash() } }
+    }
+
     /// A pessoa escolheu no próprio Safari uma aba de outro espaço, ou fechou a que estava usando.
     func seguir(_ passo: Historico.Passo) {
         guard separa, Date().timeIntervalSince(trocouEm) > 2, editingID == nil else { return }

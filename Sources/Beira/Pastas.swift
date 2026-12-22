@@ -263,7 +263,12 @@ struct NoDePasta: View {
             MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: lista.pai == nil ? area : FavoritosAoLado.shared.area) { c in store.enfeitar(ref) { $0.cor = c } }
             if let id = minha {
                 Button(T("Renomear")) { state.editingID = id }
-                Button(T("Nova subpasta")) { let f = store.addFolder(name: T("Nova pasta"), parent: id); state.editingID = f.id }
+                Button(T("Nova subpasta")) {
+                    // Aberta, para o nome da nova aparecer e poder ser digitado.
+                    abrirEmbaixo(true)
+                    let f = store.addFolder(name: T("Nova pasta"), parent: id)
+                    state.editingID = f.id
+                }
                 Divider()
                 Button(T("Apagar pasta (links vão para a lixeira)"), role: .destructive) { store.deleteFolder(id) }
             } else if case .safari(let id) = ref {

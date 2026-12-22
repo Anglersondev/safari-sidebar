@@ -53,7 +53,7 @@ enum Eventos {
 
     // MARK: Safari
 
-    struct Leitura { var janelas: [Int] = []; var abas: [(janela: Int, indice: Int, titulo: String, url: String, ativa: Bool, processo: Int32)] = [] }
+    struct Leitura { var janelas: [Int] = []; var inteira = true; var abas: [(janela: Int, indice: Int, titulo: String, url: String, ativa: Bool, processo: Int32)] = [] }
 
     /// Todas as abas de todas as janelas do Safari, na ordem das janelas (1 é a da frente).
     /// `processos`: pergunta também qual processo do Mac cuida de cada aba, para saber quanta memória ela usa.
@@ -81,7 +81,7 @@ enum Eventos {
     }
 
     private static func junta(_ l: inout Leitura, _ j: Int, _ u: [D], _ n: [D], _ atual: Int, _ p: [D]) {
-        guard u.count == n.count else { return }   // uma aba abriu ou fechou entre as duas perguntas: fica para a próxima
+        guard u.count == n.count else { l.inteira = false; return }   // uma aba abriu ou fechou entre as duas perguntas: fica para a próxima
         for i in u.indices {
             let url = texto(u[i]), nome = texto(n[i])
             if !url.isEmpty { l.abas.append((j, i + 1, nome.isEmpty ? url : nome, url, i + 1 == atual, p.count == u.count ? p[i].int32Value : 0)) }
@@ -94,6 +94,12 @@ enum Eventos {
     static func aba(_ i: Int, _ j: Int) -> D { item("bTab", i, em: item("cwin", j)) }
     static func abaAtual(_ j: Int) -> D { propriedade("cTab", de: item("cwin", j)) }
     static func url(_ app: String, _ aba: D) -> String { texto(ler(app, propriedade("pURL", de: aba))) }
+
+    /// Em que lugar da janela está a aba com este endereço: o de antes, se ainda for ela.
+    static func achar(_ app: String, aba i: Int, janela j: Int, url u: String) -> Int? {
+        if url(app, aba(i, j)) == u { return i }
+        return ler(app, propriedade("pURL", de: todos("bTab", em: item("cwin", j)))).map(lista)?.firstIndex { texto($0) == u }.map { $0 + 1 }
+    }
 
     static func mostrar(_ app: String, aba i: Int, janela j: Int) {
         mudar(app, abaAtual(j), para: aba(i, j))

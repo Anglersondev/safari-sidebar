@@ -167,8 +167,6 @@ final class AppState: ObservableObject {
     /// Colada na janela do Safari: canto que a barra deixa livre para a barra de ferramentas dele. Solta: nil.
     @Published var recorte: CGSize?
 
-    /// Última vez que cada URL (chave tolerante) esteve em foco, para a suspensão automática.
-    private var lastActive: [String: Date] = [:]
     private var pollTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
     let store = Store.shared
@@ -193,17 +191,22 @@ final class AppState: ObservableObject {
     var trocouEm = Date.distantPast
     var abasGravadas: [String: UUID] = [:]
     private var gravouAbas = Date()
+    private var falhas = 0
     private var irParaAba: Task<Void, Never>?
 
     /// Grudada: só as abas da janela da frente do navegador ao lado. Borda da tela: todos os navegadores.
     func refreshTabs() async {
         var tabs: [LiveTab]
         if Prefs.placement == .attached, let b = BrowserBridge.preferred {
-            tabs = await BrowserBridge.liveTabs([b]).filter { $0.window == 1 }
+            let l = await BrowserBridge.lerAbas([b])
+            // O navegador engasgou: fica o que já se sabia. Uma lista vazia faria todas as abas voltarem como
+            // novas, no espaço aberto agora. Sem resposta várias vezes seguidas, aí sim não há abas.
+            falhas = l.inteira ? 0 : falhas + 1
+            if !l.inteira && falhas < 6 { return }
+            tabs = l.abas.filter { $0.window == 1 }
         } else {
             tabs = await BrowserBridge.liveTabs(Browser.running)
         }
-        track(tabs)
         let antes = historico.abas.map(\.espaco)
         let passo = historico.acompanhar(tabs.map(\.url), janela: tabs.first?.browser.isSafari == true && Prefs.placement == .attached ? BrowserBridge.janelaDaFrente : nil, ativa: tabs.firstIndex { $0.active && $0.window == 1 }, espaco: store.active.id)
         FavoritosDoSafari.shared.conferir()
@@ -213,14 +216,6 @@ final class AppState: ObservableObject {
     }
 
     // MARK: Abas salvas e suspensão
-
-    private func track(_ tabs: [LiveTab]) {
-        let now = Date()
-        for t in tabs {
-            let k = t.url.urlKey
-            if t.active || lastActive[k] == nil { lastActive[k] = now }
-        }
-    }
 
     /// Abas abertas no navegador que correspondem a este link salvo.
     func liveMatches(_ link: Link) -> [LiveTab] {
@@ -254,11 +249,20 @@ final class AppState: ObservableObject {
             levar(t, para: store.active.id)   // aberta em outro espaço: agora é usada neste
             BrowserBridge.focus(t)
         } else {
-            BrowserBridge.open(link.url)
-            MemoriaLeve.shared.restaurarRolagem(link.scrollY, url: link.url)
+            let k = link.url.urlKey
+            Task {
+                // Só as abas da janela da frente ficam na barra: pode estar aberta em outra.
+                if Prefs.liveTabs, Prefs.placement == .attached, let b = BrowserBridge.preferred, b.isRunning,
+                   let t = await BrowserBridge.liveTabs([b]).first(where: { $0.url.urlKey == k }) { return BrowserBridge.focus(t) }
+                BrowserBridge.open(link.url)
+                MemoriaLeve.shared.restaurarRolagem(link.scrollY, url: link.url)
+            }
         }
         Task { try? await Task.sleep(for: .milliseconds(500)); await refreshTabs() }
     }
+
+    /// O X de um site salvo: fecha as abas dele que a barra mostra, como o X das abas. Ele continua salvo.
+    func fechar(_ link: Link) { liveMatches(link).reversed().forEach { fechar($0) } }
 
     /// Fecha no navegador todas as abas deste link; ele continua salvo no espaço.
     func suspend(_ link: Link) {
@@ -307,6 +311,7 @@ final class AppState: ObservableObject {
 
     func selectSpace(_ id: UUID, comAba: Bool = true) {
         let spaces = store.library.spaces
+        showTrash = false   // o nome e as pastas do espaço não aparecem com a lixeira aberta
         guard let to = spaces.firstIndex(where: { $0.id == id }), id != store.active.id else { return }
         spaceDirection = to > store.activeIndex ? 1 : -1
         editingID = nil
@@ -427,6 +432,7 @@ final class AppState: ObservableObject {
 
     func novaPasta() {
         withAnimation(Theme.spring) {
+            showTrash = false
             if store.espacoFechado { store.alternarEspaco() }
             editingID = store.addFolder(name: T("Nova pasta")).id
         }
@@ -502,7 +508,7 @@ final class AppState: ObservableObject {
             guard !tabs.isEmpty else { return show(T("Nenhuma aba encontrada")) }
             let f = DateFormatter(); f.locale = Idioma.locale; f.setLocalizedDateFormatFromTemplate("dMMMjmm")
             let n = store.saveAll(tabs, folderName: T("Abas de %1", f.string(from: Date())))
-            show(T("Abas salvas numa pasta nova: %1", n))
+            show(n == 0 ? T("Salvo em %1", store.active.name) : T("Abas salvas numa pasta nova: %1", n))
         }
     }
 

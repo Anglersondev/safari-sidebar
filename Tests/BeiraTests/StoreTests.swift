@@ -18,6 +18,48 @@ struct StoreTests {
         #expect(Store.normalize("") == nil)
     }
 
+    @Test func enderecoOuPesquisa() {
+        #expect(Store.normalize("localhost:3000/a") == "http://localhost:3000/a")
+        #expect(Store.normalize("192.168.0.1") == "https://192.168.0.1")
+        #expect(Store.normalize("medium.com/@ana") == "https://medium.com/@ana")
+        for q in ["ana@site.com", "3.14", "node.js como usar", "fim."] { #expect(Store.normalize(q) == nil, "\(q)") }
+    }
+
+    @Test func chaveDoEndereco() {
+        #expect("https://WWW.Site.com/".urlKey == "https://site.com".urlKey)
+        #expect("https://youtu.be/aBc".urlKey != "https://youtu.be/AbC".urlKey)
+        #expect("https://Site.com?q=Aa".urlKey == "https://site.com?q=Aa")
+    }
+
+    /// Um arquivo estragado não pode apagar tudo o que a pessoa guardou.
+    @Test func bibliotecaEstragadaVoltaDoBackup() throws {
+        let s = tempStore()
+        s.save(title: "Apple", url: "https://apple.com")
+        Store.backup(s.library, em: s.directory.appendingPathComponent("Backups"))
+        for ruim in ["{ quebrado", "{\"version\":1,\"spaces\":[]}"] {
+            try Data(ruim.utf8).write(to: s.directory.appendingPathComponent("library.json"))
+            let r = Store(directory: s.directory)
+            #expect(r.active.links.map(\.title) == ["Apple"])
+            #expect(try String(contentsOf: s.directory.appendingPathComponent("library-estragada.json"), encoding: .utf8) == ruim)
+        }
+    }
+
+    @Test func apagarPastaNaoLevaFavorito() {
+        let s = tempStore(), f = s.addFolder(name: "P")
+        let fica = s.save(title: "A", url: "https://a.com", folder: f.id)!, vai = s.save(title: "B", url: "https://b.com", folder: f.id)!
+        s.favoritar(fica.id); s.deleteFolder(f.id)
+        #expect(s.pinned.map(\.id) == [fica.id] && s.trashed.map(\.id) == [vai.id])
+    }
+
+    @Test func salvarTodasSemPastaVazia() {
+        let s = tempStore()
+        func aba(_ i: Int, _ u: String) -> LiveTab { LiveTab(browser: .safari, window: 1, index: i, title: u, url: u, active: false) }
+        s.save(title: "A", url: "https://a.com")
+        #expect(s.saveAll([aba(1, "https://a.com/")], folderName: "P") == 0 && s.active.folders.isEmpty)
+        #expect(s.saveAll([aba(1, "https://a.com/"), aba(2, "https://b.com"), aba(3, "https://b.com/")], folderName: "P") == 1)
+        #expect(s.links(in: s.active.folders.first?.id).map(\.url) == ["https://b.com"])
+    }
+
     @Test func saveDeduplicatesAndPersists() throws {
         let s = tempStore()
         s.save(title: "Apple", url: "https://apple.com")

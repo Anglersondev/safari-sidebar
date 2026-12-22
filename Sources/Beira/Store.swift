@@ -20,8 +20,14 @@ final class Store: ObservableObject {
         self.directory = dir
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("library.json")
-        if let data = try? Data(contentsOf: url), let lib = try? Self.decoder.decode(Library.self, from: data) {
+        if let lib = Self.ler(url) {
             library = lib
+        } else if FileManager.default.fileExists(atPath: url.path) {
+            // Arquivo estragado: fica guardado ao lado, e a barra volta do backup mais novo que abrir.
+            let ruim = dir.appendingPathComponent("library-estragada.json")
+            try? FileManager.default.removeItem(at: ruim)
+            try? FileManager.default.moveItem(at: url, to: ruim)
+            library = Self.backups(em: dir.appendingPathComponent("Backups")).lazy.compactMap(Self.ler).first ?? Library()
         } else {
             library = Library()
         }
@@ -36,6 +42,12 @@ final class Store: ObservableObject {
         let e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .sortedKeys]; e.dateEncodingStrategy = .iso8601; return e
     }()
     nonisolated static let decoder: JSONDecoder = { let d = JSONDecoder(); d.dateDecodingStrategy = .iso8601; return d }()
+
+    /// nil quando não dá para ler, ou sem nenhum espaço (a barra precisa de pelo menos um).
+    nonisolated private static func ler(_ u: URL) -> Library? {
+        guard let d = try? Data(contentsOf: u), let l = try? decoder.decode(Library.self, from: d), !l.spaces.isEmpty else { return nil }
+        return l
+    }
 
     private func scheduleSave() {
         saveWork?.cancel()
@@ -57,6 +69,7 @@ final class Store: ObservableObject {
         let dia = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
         guard dia != diaDoBackup else { return }
         diaDoBackup = dia
+        purgeOldTrash()
         Self.backup(library, em: backupDir)
     }
 
@@ -113,7 +126,7 @@ final class Store: ObservableObject {
 
     private func purgeOldTrash() {
         let limit = Date().addingTimeInterval(-30 * 86_400)
-        for s in library.spaces.indices {
+        for s in library.spaces.indices where library.spaces[s].links.contains(where: { ($0.deletedAt ?? .distantFuture) < limit }) {
             library.spaces[s].links.removeAll { ($0.deletedAt ?? .distantFuture) < limit }
         }
     }
@@ -170,8 +183,8 @@ final class Store: ObservableObject {
     @discardableResult
     func save(title: String, url: String, folder: UUID? = nil, pinned: Bool = false) -> Link? {
         guard let normalized = Self.normalize(url) else { return nil }
-        let i = activeIndex
-        if let existing = library.spaces[i].links.firstIndex(where: { $0.url == normalized && !$0.isTrashed }) {
+        let i = activeIndex, k = normalized.urlKey
+        if let existing = library.spaces[i].links.firstIndex(where: { !$0.isTrashed && $0.url.urlKey == k }) {
             return library.spaces[i].links[existing]
         }
         let order = (library.spaces[i].links.map(\.order).max() ?? 0) + 1
@@ -282,7 +295,7 @@ final class Store: ObservableObject {
     /// Põe um site nos favoritos; se ele já estava salvo no espaço, só muda de lugar.
     @discardableResult
     func favoritar(title: String, url: String) -> Link? {
-        if let u = Self.normalize(url), let ja = pinned.first(where: { $0.url == u }) { return ja }
+        if let k = Self.normalize(url)?.urlKey, let ja = pinned.first(where: { $0.url.urlKey == k }) { return ja }
         guard let l = save(title: title, url: url) else { return nil }
         favoritar(l.id)
         return pinned.first { $0.id == l.id }
@@ -356,13 +369,18 @@ final class Store: ObservableObject {
         }
         let now = Date()
         for l in library.spaces[i].links.indices where library.spaces[i].links[l].folderID.map(doomed.contains) == true {
-            library.spaces[i].links[l].deletedAt = now
+            // Um favorito que veio desta pasta continua nos favoritos.
+            if !library.spaces[i].links[l].pinned { library.spaces[i].links[l].deletedAt = library.spaces[i].links[l].deletedAt ?? now }
             library.spaces[i].links[l].folderID = nil
         }
         library.spaces[i].folders.removeAll { doomed.contains($0.id) }
     }
 
+    /// Só as que ainda não estão neste espaço; se todas já estão, não cria uma pasta vazia.
     func saveAll(_ tabs: [LiveTab], folderName: String) -> Int {
+        var ja = Set(active.links.filter { !$0.isTrashed }.map(\.url.urlKey))
+        let tabs = tabs.filter { Self.normalize($0.url) != nil && ja.insert($0.url.urlKey).inserted }
+        guard !tabs.isEmpty else { return 0 }
         let folder = addFolder(name: folderName)
         var count = 0
         for t in tabs where save(title: t.title, url: t.url, folder: folder.id) != nil { count += 1 }
@@ -397,8 +415,13 @@ final class Store: ObservableObject {
         let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !s.isEmpty else { return nil }
         if let u = URL(string: s), let scheme = u.scheme, ["http", "https", "file"].contains(scheme.lowercased()) { return s }
-        if s.contains("."), !s.contains(" "), let u = URL(string: "https://" + s), u.host != nil { return u.absoluteString }
-        return nil
+        guard !s.contains(where: \.isWhitespace) else { return nil }
+        if s == "localhost" || s.hasPrefix("localhost:") || s.hasPrefix("localhost/") { return "http://" + s }
+        // "nome@site.com" e "3.14" são coisas a pesquisar, não endereços.
+        guard s.contains("."), let u = URL(string: "https://" + s), let h = u.host, u.user == nil else { return nil }
+        let partes = h.split(separator: ".")
+        guard (partes.count > 1 && partes.last?.first?.isLetter == true) || (partes.count == 4 && partes.allSatisfy { UInt8($0) != nil }) else { return nil }
+        return u.absoluteString
     }
 
     // MARK: Importar / exportar
