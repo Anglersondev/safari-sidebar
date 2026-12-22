@@ -162,7 +162,13 @@ Ei keskeytä, jos lomaketta on muokattu tai kenttä on käytössä.
 Sivustokohtaiset asetukset: %1.
 
 Älä koske (poikkeukset)
-Näitä ei tyhjennetä eikä keskeytetä. Hyvä musiikille, videoille ja puheluille.
+Ei koskaan siivota eikä keskeytetä, ei edes hiljaisina.
+Video, musiikki ja puhelut
+Ääneen ei kosketa: mikään ei muutu, kun ääni, kamera tai mikrofoni on käytössä. Vain pysäytetty ja hiljainen välilehti keskeytetään.
+Keskeytä, kun hiljaista on ollut
+Kun välilehti avataan uudelleen, video palaa kohtaan, johon se jäi.
+Keskeytetään, kun hiljaista on ollut %1
+Ääneen ei kosketa: mikään ei muutu äänen tai puhelun aikana.
 Aina korkea säästö (raskaat sivustot)
 Saavat vahvimman säästön ollessaan taustalla.
 Lisää sivusto, esim. netflix.com

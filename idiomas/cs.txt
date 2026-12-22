@@ -162,7 +162,13 @@ Neuspí při upraveném formuláři nebo používaném poli.
 Nastavení pro web: %1.
 
 Nikdy se nedotýkat (výjimky)
-Nikdy se nečistí ani neuspávají. Vhodné pro hudbu, video a hovory.
+Nikdy se nečistí ani neuspávají, ani v tichu.
+Video, hudba a hovory
+Bez zásahu do zvuku: dokud běží zvuk, kamera nebo mikrofon, nic se nemění. Uspí se jen zastavený a tichý panel.
+Uspat po tichu trvajícím
+Po opětovném otevření se video vrátí tam, kde skončilo.
+Uspí se po %1 ticha
+Bez zásahu do zvuku: dokud běží zvuk nebo hovor, nic se nemění.
 Vždy vysoká úspora (náročné weby)
 Na pozadí dostanou nejsilnější úsporu.
 Přidat web, např. netflix.com

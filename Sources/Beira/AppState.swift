@@ -267,6 +267,7 @@ final class AppState: ObservableObject {
                    let t = await BrowserBridge.liveTabs([b]).first(where: { $0.url.urlKey == k }) { return BrowserBridge.focus(t) }
                 BrowserBridge.open(link.url)
                 MemoriaLeve.shared.restaurarRolagem(link.scrollY, url: link.url)
+                MemoriaLeve.shared.restaurarMidia(link.midia, url: link.url)
             }
         }
         Task { try? await Task.sleep(for: .milliseconds(500)); await refreshTabs() }
@@ -288,6 +289,7 @@ final class AppState: ObservableObject {
         store.unpark(parked.id)
         BrowserBridge.open(parked.url)
         MemoriaLeve.shared.restaurarRolagem(parked.scrollY, url: parked.url)
+        MemoriaLeve.shared.restaurarMidia(parked.midia, url: parked.url)
         Task { try? await Task.sleep(for: .milliseconds(600)); await refreshTabs() }
     }
 
@@ -300,10 +302,12 @@ final class AppState: ObservableObject {
         let saved = Set(store.library.spaces.flatMap(\.links).filter { !$0.isTrashed }.map { $0.url.urlKey })
         Task {
             let all = await BrowserBridge.liveTabs(Browser.running)
-            let urls = Set(all.filter { saved.contains($0.url.urlKey) && !($0.active && $0.window == 1) }.map(\.url))
-            guard !urls.isEmpty else { return show(T("Nenhuma aba salva aberta para suspender")) }
-            suspend(urls: urls, in: Browser.running)
-            show(T("Abas suspensas: %1", urls.count))
+            let ml = MemoriaLeve.shared
+            let alvos = all.filter { saved.contains($0.url.urlKey) && !($0.active && $0.window == 1) && !ml.excecao(MemoriaLeve.host($0.url)) }
+            // De trás para a frente, para fechar uma não mudar o lugar das outras. Quem toca som ou tem texto por enviar fica.
+            var n = 0
+            for t in alvos.sorted(by: { ($0.window, $0.index) > ($1.window, $1.index) }) where await ml.executar(t, modo: .susp, manual: false) { n += 1 }
+            show(n == 0 ? T("Nenhuma aba salva aberta para suspender") : T("Abas suspensas: %1", n))
         }
     }
 

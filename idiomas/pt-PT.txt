@@ -162,7 +162,13 @@ Não suspende com um formulário editado ou campo em uso.
 Definições por site: %1.
 
 Nunca mexer (exceções)
-Nunca são limpos nem suspensos. Bom para música, vídeo e chamadas.
+Nunca são limpos nem suspensos, nem em silêncio.
+Vídeo, música e chamadas
+Sem mexer no áudio: enquanto houver som, câmara ou microfone, nada muda. Só o separador parado e em silêncio é suspenso.
+Suspender quando ficar em silêncio durante
+Ao reabrir, o vídeo volta ao ponto em que parou.
+Suspende após %1 em silêncio
+Sem mexer no áudio: nada muda enquanto houver som ou chamada.
 Poupança Alta sempre (sites pesados)
 Recebem a poupança mais forte quando ficam em segundo plano.
 Adicionar site, ex.: netflix.com

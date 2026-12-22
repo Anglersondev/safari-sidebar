@@ -162,7 +162,13 @@ Düzenlenmiş form veya kullanılan alan varken askıya almaz.
 Site ayarları: %1.
 
 Hiç dokunma (istisnalar)
-Hiç temizlenmez veya askıya alınmaz. Müzik, video ve aramalar için uygundur.
+Sessizken bile asla temizlenmez ve askıya alınmaz.
+Video, müzik ve aramalar
+Sese dokunulmaz: ses, kamera veya mikrofon açıkken hiçbir şey değişmez. Yalnızca durmuş ve sessiz sekme askıya alınır.
+Şu kadar sessizlikten sonra askıya al
+Yeniden açıldığında video kaldığı yere döner.
+%1 sessizlikten sonra askıya alınır
+Sese dokunulmaz: ses veya arama varken hiçbir şey değişmez.
 Her zaman Yüksek tasarruf (ağır siteler)
 Arka plandayken en güçlü tasarrufu alır.
 Site ekleyin, örn. netflix.com

@@ -162,7 +162,13 @@ Pauser ikke ved et endret skjema eller et felt i bruk.
 Innstillinger per nettsted: %1.
 
 Rør aldri (unntak)
-Tømmes eller pauses aldri. Bra for musikk, video og samtaler.
+Ryddes og settes aldri på pause, heller ikke når de er stille.
+Video, musikk og samtaler
+Lyden røres ikke: Så lenge det er lyd, kamera eller mikrofon, endres ingenting. Bare en stoppet og stille fane settes på pause.
+Sett på pause etter stillhet i
+Når fanen åpnes igjen, går videoen tilbake dit den stoppet.
+Settes på pause etter %1 stillhet
+Lyden røres ikke: Ingenting endres så lenge det er lyd eller en samtale.
 Alltid høy sparing (tunge nettsteder)
 Får den sterkeste sparingen i bakgrunnen.
 Legg til nettsted, f.eks. netflix.com

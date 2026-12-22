@@ -162,7 +162,13 @@ Non sospende con un modulo modificato o un campo in uso.
 Impostazioni per sito: %1.
 
 Non toccare mai (eccezioni)
-Mai puliti né sospesi. Ideale per musica, video e chiamate.
+Mai puliti né sospesi, nemmeno in silenzio.
+Video, musica e chiamate
+Senza toccare l’audio: finché ci sono suono, fotocamera o microfono, non cambia nulla. Viene sospeso solo il pannello fermo e in silenzio.
+Sospendi dopo un silenzio di
+Alla riapertura, il video torna al punto in cui si era fermato.
+Si sospende dopo %1 di silenzio
+Senza toccare l’audio: non cambia nulla finché c’è suono o una chiamata.
 Risparmio Alto sempre (siti pesanti)
 Ricevono il risparmio più forte quando sono in background.
 Aggiungi sito, es.: netflix.com

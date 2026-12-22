@@ -162,7 +162,13 @@ No suspende con un formulario editado o un campo en uso.
 Ajustes por sitio: %1.
 
 No tocar nunca (excepciones)
-Nunca se limpian ni se suspenden. Ideal para música, vídeo y llamadas.
+Nunca se limpian ni se suspenden, ni en silencio.
+Vídeo, música y llamadas
+Sin tocar el audio: mientras haya sonido, cámara o micrófono, nada cambia. Solo se suspende la pestaña detenida y en silencio.
+Suspender tras estar en silencio
+Al reabrir, el vídeo vuelve al punto en que se detuvo.
+Se suspende tras %1 en silencio
+Sin tocar el audio: nada cambia mientras haya sonido o una llamada.
 Ahorro Alto siempre (sitios pesados)
 Reciben el ahorro más fuerte cuando están en segundo plano.
 Añadir sitio, p. ej.: netflix.com

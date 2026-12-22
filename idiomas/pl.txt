@@ -162,7 +162,13 @@ Nie usypia, gdy formularz jest edytowany lub pole jest używane.
 Ustawienia witryny: %1.
 
 Nigdy nie ruszaj (wyjątki)
-Nigdy nie są czyszczone ani usypiane. Dobre dla muzyki, wideo i rozmów.
+Nigdy nie są czyszczone ani wstrzymywane, nawet w ciszy.
+Wideo, muzyka i rozmowy
+Bez ingerencji w dźwięk: dopóki działa dźwięk, kamera lub mikrofon, nic się nie zmienia. Wstrzymywana jest tylko zatrzymana i cicha karta.
+Wstrzymaj po ciszy trwającej
+Po ponownym otwarciu wideo wraca do miejsca, w którym się zatrzymało.
+Wstrzymanie po %1 ciszy
+Bez ingerencji w dźwięk: nic się nie zmienia, dopóki trwa dźwięk lub rozmowa.
 Zawsze wysokie oszczędzanie (ciężkie witryny)
 W tle otrzymują najsilniejsze oszczędzanie.
 Dodaj witrynę, np. netflix.com

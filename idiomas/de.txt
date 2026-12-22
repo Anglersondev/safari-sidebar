@@ -162,7 +162,13 @@ Hält nicht an, wenn ein Formular bearbeitet oder ein Feld benutzt wird.
 Einstellungen pro Website: %1.
 
 Nie anfassen (Ausnahmen)
-Werden nie geleert oder angehalten. Gut für Musik, Video und Anrufe.
+Werden nie bereinigt oder angehalten, auch nicht bei Stille.
+Video, Musik und Anrufe
+Der Ton bleibt unberührt: Solange Ton, Kamera oder Mikrofon aktiv sind, ändert sich nichts. Nur ein gestoppter, stiller Tab wird angehalten.
+Anhalten nach Stille von
+Beim erneuten Öffnen springt das Video an die Stelle zurück, an der es war.
+Wird nach %1 Stille angehalten
+Der Ton bleibt unberührt: Bei Ton oder Anruf ändert sich nichts.
 Immer hohes Sparen (schwere Websites)
 Erhalten im Hintergrund die stärkste Einsparung.
 Website hinzufügen, z. B. netflix.com

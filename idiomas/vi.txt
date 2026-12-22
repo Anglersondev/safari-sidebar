@@ -162,7 +162,13 @@ Không tạm ngưng khi biểu mẫu đã sửa hoặc trường đang dùng.
 Cài đặt theo trang web: %1.
 
 Không bao giờ động đến (ngoại lệ)
-Không bao giờ bị dọn hay tạm ngưng. Hợp với nhạc, video và cuộc gọi.
+Không bao giờ bị dọn hay tạm ngưng, kể cả khi im lặng.
+Video, nhạc và cuộc gọi
+Không đụng đến âm thanh: khi còn âm thanh, camera hoặc micrô, không có gì thay đổi. Chỉ tab đã dừng và im lặng mới bị tạm ngưng.
+Tạm ngưng sau khi im lặng trong
+Khi mở lại, video trở về chỗ đã dừng.
+Tạm ngưng sau %1 im lặng
+Không đụng đến âm thanh: không có gì thay đổi khi còn âm thanh hoặc cuộc gọi.
 Luôn tiết kiệm Cao (trang web nặng)
 Được tiết kiệm mạnh nhất khi ở trong nền.
 Thêm trang web, ví dụ: netflix.com

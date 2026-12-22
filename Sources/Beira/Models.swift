@@ -69,6 +69,8 @@ struct Link: Codable, Identifiable, Equatable {
     var deletedAt: Date?
     /// Posição de rolagem guardada na suspensão, restaurada ao reabrir.
     var scrollY: Int?
+    /// Segundo em que o vídeo ou a música estava na suspensão.
+    var midia: Int?
 
     var host: String { URL(string: url)?.host?.replacingOccurrences(of: "www.", with: "") ?? url }
     var isTrashed: Bool { deletedAt != nil }

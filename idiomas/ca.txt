@@ -162,7 +162,13 @@ No suspèn amb un formulari editat o un camp en ús.
 Configuració per lloc: %1.
 
 No tocar mai (excepcions)
-Mai no es netegen ni se suspenen. Ideal per a música, vídeo i trucades.
+No es netegen ni se suspenen mai, ni en silenci.
+Vídeo, música i trucades
+Sense tocar l’àudio: mentre hi hagi so, càmera o micròfon, no canvia res. Només se suspèn la pestanya aturada i en silenci.
+Suspendre després d’estar en silenci
+En reobrir, el vídeo torna al punt on s’havia aturat.
+Se suspèn després de %1 en silenci
+Sense tocar l’àudio: no canvia res mentre hi hagi so o una trucada.
 Estalvi Alt sempre (llocs pesants)
 Reben l’estalvi més fort quan són en segon pla.
 Afegir un lloc, p. ex.: netflix.com

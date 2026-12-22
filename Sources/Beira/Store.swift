@@ -227,7 +227,7 @@ final class Store: ObservableObject {
     func soltar(_ id: UUID, aberta: Bool) {
         guard let l = link(id) else { return }
         for s in library.spaces.indices { library.spaces[s].links.removeAll { $0.id == id } }
-        if !aberta { park(title: l.title, url: l.url, scrollY: l.scrollY) }
+        if !aberta { park(title: l.title, url: l.url, scrollY: l.scrollY, midia: l.midia) }
     }
 
     /// Move um link para outro espaço (fica sem pasta no destino).
@@ -247,15 +247,15 @@ final class Store: ObservableObject {
 
     var parked: [Link] { active.parked ?? [] }
 
-    func park(title: String, url: String, scrollY: Int?, espaco: UUID? = nil) {
+    func park(title: String, url: String, scrollY: Int?, midia: Int? = nil, espaco: UUID? = nil) {
         let k = url.urlKey, e = library.spaces.firstIndex { $0.id == espaco } ?? activeIndex, links = library.spaces[e].links
         if links.contains(where: { $0.url.urlKey == k && !$0.isTrashed }) {
             // Já é uma aba salva: só guarda a rolagem.
-            for l in links.indices where links[l].url.urlKey == k { library.spaces[e].links[l].scrollY = scrollY }
+            for l in links.indices where links[l].url.urlKey == k { library.spaces[e].links[l].scrollY = scrollY; library.spaces[e].links[l].midia = midia }
             return
         }
         var list = (library.spaces[e].parked ?? []).filter { $0.url.urlKey != k }
-        list.insert(Link(title: title, url: url, scrollY: scrollY), at: 0)
+        list.insert(Link(title: title, url: url, scrollY: scrollY, midia: midia), at: 0)
         library.spaces[e].parked = Array(list.prefix(60))
     }
 
@@ -266,7 +266,7 @@ final class Store: ObservableObject {
     func trash(_ id: UUID) { update(id) { $0.deletedAt = Date(); $0.pinned = false } }
     func restore(_ id: UUID) { update(id) { $0.deletedAt = nil } }
     func emptyTrash() { library.spaces[activeIndex].links.removeAll(where: \.isTrashed) }
-    func markOpened(_ id: UUID) { update(id) { $0.lastOpenedAt = Date() } }
+    func markOpened(_ id: UUID) { update(id) { $0.lastOpenedAt = Date(); $0.midia = nil } }   // o ponto do vídeo vale uma vez só
 
     /// Os favoritos são os mesmos em todos os espaços, como no Arc.
     var pinned: [Link] { library.spaces.flatMap(\.links).filter { $0.pinned && !$0.isTrashed }.sorted { $0.order < $1.order } }

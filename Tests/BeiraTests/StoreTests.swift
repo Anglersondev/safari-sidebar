@@ -2,6 +2,7 @@ import AppKit
 import Metal
 import QuartzCore
 import Testing
+import WebKit
 @testable import Beira
 
 @MainActor
@@ -211,7 +212,7 @@ struct MemoriaTests {
     @Test func regrasDoScript() {
         let ml = MemoriaLeve.shared
         ml.config = MemoriaConfig()
-        #expect(ml.excecao("music.youtube.com"))
+        #expect(ml.deMidia("music.youtube.com") && !ml.excecao("music.youtube.com"))
         #expect(!ml.excecao("notyoutube.com"))
         #expect(ml.nivel("https://chatgpt.com/c/1") == 2)        // intensivo
         #expect(ml.nivel("https://g1.globo.com") == 0)
@@ -226,10 +227,92 @@ struct MemoriaTests {
         ml.config = MemoriaConfig()
     }
 
+    /// Vídeo, música e chamadas saem das exceções e ganham a regra própria; o que a pessoa pôs lá continua lá.
+    @Test func midiaSaiDasExcecoes() throws {
+        let antiga = #"{"revisao":2,"padrao":0,"nivelPadrao":1,"excecoes":["youtube.com","youtu.be","meet.google.com","discord.com","banco.com"]}"#
+        let c = try JSONDecoder().decode(MemoriaConfig.self, from: Data(antiga.utf8))
+        #expect(c.excecoes == ["discord.com", "banco.com"])
+        #expect(c.midia == ["youtube.com", "youtu.be", "meet.google.com"])    // tinha tirado o Spotify: continua fora
+        #expect(c.revisao == 3 && c.tempoMidia == 900 && c.nivelPadrao == 1 && c.padrao == 0)
+        // Já na versão nova, nada volta a mudar de lista.
+        var d = c; d.excecoes.append("youtube.com"); d.tempoMidia = 0
+        #expect(try JSONDecoder().decode(MemoriaConfig.self, from: JSONEncoder().encode(d)) == d)
+    }
+
+    @Test func regraDosSitesDeMidia() {
+        let ml = MemoriaLeve.shared
+        ml.config = MemoriaConfig()
+        defer { ml.config = MemoriaConfig() }
+        let u = "https://music.youtube.com/watch?v=1"
+        #expect(ml.tempo(u) == 900 && ml.tempo("https://g1.globo.com") == 0)
+        ml.ajustar(u) { $0.tempo = 0 }                                       // este site: nunca
+        #expect(ml.tempo(u) == 0 && ml.tempo("https://www.youtube.com/") == 900)
+        ml.excecoes.append("youtube.com")                                    // a exceção manda mais
+        #expect(!ml.deMidia("music.youtube.com"))
+    }
+
+    @Test func travaDoSom() {
+        #expect(MemoriaLeve.segura(elementos: 1, som: false, microfone: true))     // microfone: pode ser chamada
+        #expect(MemoriaLeve.segura(elementos: 0, som: true, microfone: false))     // toca e a página não mostra o quê
+        #expect(!MemoriaLeve.segura(elementos: 1, som: true, microfone: false))    // o som é de outra aba
+        #expect(!MemoriaLeve.segura(elementos: 0, som: false, microfone: false))
+        #expect(Som.pertence("com.apple.WebKit.GPU", .safari) && !Som.pertence("com.spotify.client", .safari))
+        let p = MemoriaLeve.Pagina("|900|125|600|1")
+        #expect(p.motivo.isEmpty && p.rolagem == 900 && p.posicao == 125 && p.elementos == 1)
+        #expect(MemoriaLeve.Pagina("|0|595|600|1").posicao == nil)                 // no fim: recomeça
+    }
+
+    /// A página de verdade, com um som todo em silêncio: tocando não deixa suspender; parada deixa, e volta ao ponto.
+    @Test func paginaTocandoEParada() async throws {
+        var wav = Data("RIFF".utf8)
+        func n(_ v: UInt32, _ k: Int) { withUnsafeBytes(of: v.littleEndian) { wav.append(contentsOf: $0.prefix(k)) } }
+        let dados = 8000 * 60
+        n(UInt32(36 + dados), 4); wav.append(Data("WAVEfmt ".utf8)); n(16, 4); n(1, 2); n(1, 2); n(8000, 4); n(8000, 4); n(1, 2); n(8, 2)
+        wav.append(Data("data".utf8)); n(UInt32(dados), 4); wav.append(Data(repeating: 128, count: dados))
+        let c = WKWebViewConfiguration(); c.mediaTypesRequiringUserActionForPlayback = []; c.websiteDataStore = .nonPersistent()
+        let v = WKWebView(frame: NSRect(x: 0, y: 0, width: 300, height: 200), configuration: c)
+        // Fora de uma janela o motor não carrega som. Esta não recebe teclado nem mouse e quase não se vê.
+        let w = NSPanel(contentRect: v.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        w.ignoresMouseEvents = true; w.alphaValue = 0.02; w.level = .init(rawValue: -1000); w.isReleasedWhenClosed = false
+        w.contentView = v; w.orderFrontRegardless()
+        defer { w.orderOut(nil) }
+        if let pasta = ProcessInfo.processInfo.environment["JS_DIR"] {
+            try MemoriaLeve.jsImpedimento(midia: true, edicao: true).write(toFile: pasta + "/imp.js", atomically: true, encoding: .utf8)
+            try MemoriaLeve.jsPosicao(40, url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ").write(toFile: pasta + "/pos.js", atomically: true, encoding: .utf8)
+        }
+        let html = "<audio id=a preload=auto src='data:audio/wav;base64,\(wav.base64EncodedString())'></audio>"
+        func abrir(_ endereco: String) async throws {
+            v.loadHTMLString(html, baseURL: URL(string: endereco))
+            for _ in 0..<60 {
+                try await Task.sleep(for: .milliseconds(100))
+                if try await v.evaluateJavaScript("!!window.a&&a.readyState>=1&&location.href==='\(endereco)'") as? Bool == true { return }
+            }
+            throw CocoaError(.fileReadUnknown)
+        }
+        func ver() async throws -> MemoriaLeve.Pagina {
+            MemoriaLeve.Pagina(try await v.evaluateJavaScript(MemoriaLeve.jsImpedimento(midia: true, edicao: true)) as? String ?? "erro")
+        }
+        try await abrir("https://www.youtube.com/watch?v=x")
+        _ = try await v.evaluateJavaScript("a.currentTime=20;a.play();0")
+        try await Task.sleep(for: .milliseconds(600))
+        #expect(try await ver().motivo == "mídia em reprodução")
+        #expect(try await v.evaluateJavaScript("a.paused") as? Bool == false)      // perguntar não mexe no som
+        _ = try await v.evaluateJavaScript("a.pause();0")
+        let p = try await ver()
+        #expect(p.motivo.isEmpty && p.elementos == 1 && (20...24).contains(p.posicao ?? 0))
+        try await abrir("https://www.youtube.com/watch?v=y")
+        #expect(try await v.evaluateJavaScript(MemoriaLeve.jsPosicao(20, url: "https://www.youtube.com/watch?v=y")) as? String == "s")
+        #expect(try await v.evaluateJavaScript("Math.round(a.currentTime)") as? Int == 20)
+        try await abrir("https://meet.google.com/abc-defg-hij")
+        #expect(try await ver().motivo == "mídia em reprodução")                   // reunião, mesmo muda
+        try await abrir("https://meet.google.com/landing")
+        #expect(try await ver().motivo.isEmpty)
+    }
+
     @Test func parkGuardaAbaNaoSalva() {
         let s = Store(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        s.park(title: "Notícia", url: "https://g1.globo.com/x", scrollY: 900)
-        #expect(s.parked.first?.scrollY == 900)
+        s.park(title: "Notícia", url: "https://g1.globo.com/x", scrollY: 900, midia: 73)
+        #expect(s.parked.first?.scrollY == 900 && s.parked.first?.midia == 73)
         s.save(title: "Salva", url: "https://salva.com")
         s.park(title: "Salva", url: "https://salva.com/", scrollY: 50)
         #expect(s.parked.count == 1)                               // salva não vira "suspensa"
@@ -395,7 +478,7 @@ struct MemoriaTests {
     @Test func padraoSemSuspenderComoNoScript() throws {
         let antiga = #"{"padrao":1800,"excecoes":[],"intensivos":[],"sites":{},"abas":{},"alvoAba":[]}"#
         let c = try JSONDecoder().decode(MemoriaConfig.self, from: Data(antiga.utf8))
-        #expect(c.padrao == 0 && c.nivelPadrao == 0 && c.revisao == 2)
+        #expect(c.padrao == 0 && c.nivelPadrao == 0 && c.revisao == 3)
         let escolhida = #"{"padrao":600,"revisao":2,"nivelPadrao":1}"#
         let d = try JSONDecoder().decode(MemoriaConfig.self, from: Data(escolhida.utf8))
         #expect(d.padrao == 600 && d.nivelPadrao == 1)

@@ -99,20 +99,24 @@ struct MemoriaCompacta: View {
         if ml.excecao(hostPuro) { return T("Nunca suspender") }
         if ml.pausado(url) { return T("Automático pausado neste site") }
         let t = ml.tempo(url)
-        guard t > 0 else { return T("Só economia, sem suspender") }
+        guard t > 0 else { return ml.deMidia(hostPuro) ? T("Nunca suspender") : T("Só economia, sem suspender") }
+        if ml.deMidia(hostPuro) && ml.modo(url) == .susp { return T("Suspende após %1 em silêncio", MemoriaLeve.fmt(t)) }
         return T(ml.modo(url) == .susp ? "Suspende após %1 em segundo plano" : "Recarrega após %1 em segundo plano", MemoriaLeve.fmt(t))
     }
 
     @ViewBuilder private var controles: some View {
         Divider().padding(.vertical, 12)
         VStack(alignment: .leading, spacing: 12) {
-            linha(T("Economia sem suspender")) {
+            if ml.deMidia(hostPuro) {
+                Label(T("Sem mexer no áudio: nada muda enquanto houver som ou chamada."), systemImage: "speaker.wave.2")
+                    .font(.system(size: 11.5)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            } else { linha(T("Economia sem suspender")) {
                 Picker("", selection: regras.nivel) {
                     Text(T("Baixo")).tag(0); Text(T("Médio")).tag(1); Text(T("Alto")).tag(2)
                 }.pickerStyle(.segmented).labelsHidden().disabled(!ml.config.limpeza)
                 Text(ml.config.limpeza ? T(MemoriaLeve.ajudaNivel[ml.nivel(url)]) : T("Desligada nos Ajustes › Memória Leve."))
                     .font(.system(size: 11)).foregroundStyle(.secondary)
-            }
+            } }
             linha(T("Suspender ou recarregar após")) {
                 Picker("", selection: Binding(
                     get: { custom ? MemoriaRegras.personalizado : regras.tempo.wrappedValue },
@@ -120,7 +124,7 @@ struct MemoriaCompacta: View {
                         if n == MemoriaRegras.personalizado { custom = true; preencher() }
                         else { custom = false; regras.tempo.wrappedValue = n }
                     })) {
-                    Text(T("Padrão") + " (" + (ml.config.padrao > 0 ? MemoriaLeve.fmt(ml.config.padrao) : T("Desligado")) + ")").tag(MemoriaRegras.padrao)
+                    Text(T("Padrão") + " (" + (ml.tempoPadrao(url) > 0 ? MemoriaLeve.fmt(ml.tempoPadrao(url)) : T("Desligado")) + ")").tag(MemoriaRegras.padrao)
                     Text(T("Desligado")).tag(0)
                     Divider()
                     ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
@@ -183,8 +187,10 @@ struct MemoriaCompacta: View {
             Menu {
                 if let tab {
                     Button(T("Recarregar agora")) { ml.recarregar(tab) }
-                    Button(T("Liberar memória agora")) { ml.liberarAba(tab) }
-                    Button(T("Restaurar itens")) { ml.restaurarAba(tab) }
+                    if !ml.deMidia(hostPuro) {
+                        Button(T("Liberar memória agora")) { ml.liberarAba(tab) }
+                        Button(T("Restaurar itens")) { ml.restaurarAba(tab) }
+                    }
                     Divider()
                 }
                 Button(T("Nunca suspender este site")) { ml.adicionarExcecao(url) }
@@ -226,8 +232,10 @@ struct MemoriaMenu: View {
             if ml.excecao(MemoriaLeve.host(url)) {
                 Button(T("Remover das exceções")) { ml.removerExcecao(url) }
             } else {
-                Picker(T("Economia de memória"), selection: r.nivel) {
-                    Text(T("Baixo")).tag(0); Text(T("Médio")).tag(1); Text(T("Alto")).tag(2)
+                if !ml.deMidia(MemoriaLeve.host(url)) {
+                    Picker(T("Economia de memória"), selection: r.nivel) {
+                        Text(T("Baixo")).tag(0); Text(T("Médio")).tag(1); Text(T("Alto")).tag(2)
+                    }
                 }
                 Picker(T("Suspender após"), selection: r.tempo) {
                     Text(T("Padrão")).tag(MemoriaRegras.padrao)

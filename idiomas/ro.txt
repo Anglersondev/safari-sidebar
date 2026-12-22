@@ -162,7 +162,13 @@ Nu suspendă dacă un formular e editat sau un câmp e în uz.
 Configurări pe site: %1.
 
 Nu atinge niciodată (excepții)
-Nu sunt curățate sau suspendate niciodată. Bun pentru muzică, video și apeluri.
+Nu sunt niciodată curățate sau suspendate, nici în liniște.
+Video, muzică și apeluri
+Fără a atinge sunetul: cât timp există sunet, cameră sau microfon, nimic nu se schimbă. Se suspendă doar fila oprită și silențioasă.
+Suspendă după o liniște de
+La redeschidere, videoclipul revine la punctul în care s-a oprit.
+Se suspendă după %1 de liniște
+Fără a atinge sunetul: nimic nu se schimbă cât timp există sunet sau un apel.
 Economie ridicată mereu (site-uri grele)
 Primesc cea mai puternică economie când sunt în fundal.
 Adaugă un site, ex.: netflix.com

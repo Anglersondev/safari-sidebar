@@ -162,7 +162,13 @@ Pauzeert niet bij een bewerkt formulier of een veld in gebruik.
 Instellingen per site: %1.
 
 Nooit aanraken (uitzonderingen)
-Worden nooit gewist of gepauzeerd. Handig voor muziek, video en gesprekken.
+Worden nooit opgeschoond of onderbroken, ook niet als ze stil zijn.
+Video, muziek en gesprekken
+Het geluid blijft ongemoeid: zolang er geluid, camera of microfoon is, verandert er niets. Alleen een gestopt en stil tabblad wordt onderbroken.
+Onderbreek na een stilte van
+Bij het heropenen gaat de video terug naar waar die stopte.
+Wordt onderbroken na %1 stilte
+Het geluid blijft ongemoeid: er verandert niets zolang er geluid of een gesprek is.
 Altijd hoge besparing (zware sites)
 Krijgen op de achtergrond de sterkste besparing.
 Voeg site toe, bijv. netflix.com

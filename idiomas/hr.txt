@@ -162,7 +162,13 @@ Ne obustavlja ako je obrazac uređen ili se polje koristi.
 Postavke po stranici: %1.
 
 Nikad ne diraj (iznimke)
-Nikad se ne čiste ni ne obustavljaju. Dobro za glazbu, video i pozive.
+Nikad se ne čiste i ne obustavljaju, ni u tišini.
+Video, glazba i pozivi
+Bez diranja zvuka: dok ima zvuka, kamere ili mikrofona, ništa se ne mijenja. Obustavlja se samo zaustavljena i tiha kartica.
+Obustavi nakon tišine od
+Pri ponovnom otvaranju video se vraća na mjesto gdje je stao.
+Obustavlja se nakon %1 tišine
+Bez diranja zvuka: ništa se ne mijenja dok ima zvuka ili poziva.
 Uvijek visoka ušteda (zahtjevne stranice)
 U pozadini dobivaju najjaču uštedu.
 Dodaj stranicu, npr. netflix.com

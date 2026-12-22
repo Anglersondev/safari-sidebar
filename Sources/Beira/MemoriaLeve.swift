@@ -21,8 +21,15 @@ struct MemoriaConfig: Codable, Equatable {
     /// Economia sem suspender em todo site: 0 Baixo, 1 Médio, 2 Alto. Os sites pesados usam Alto.
     var nivelPadrao = 0
     /// 2: padrão do script (sem suspender). Configurações antigas vinham com 30 min.
-    var revisao = 2
-    var excecoes = ["youtube.com", "youtu.be", "spotify.com", "meet.google.com", "zoom.us", "teams.microsoft.com", "discord.com"]
+    /// 3: vídeo, música e chamadas saíram das exceções e ganharam regra própria (`midia`).
+    var revisao = 3
+    /// Zoom, Teams e Discord ficam aqui porque avisam de mensagens: fechar a aba calaria os avisos.
+    var excecoes = ["zoom.us", "teams.microsoft.com", "discord.com"]
+    /// Sites em que nada é mexido enquanto há som, câmera ou microfone; em silêncio, a aba é suspensa.
+    var midia = MemoriaConfig.sitesDeMidia
+    static let sitesDeMidia = ["youtube.com", "youtu.be", "spotify.com", "meet.google.com"]
+    /// Segundos em silêncio, em segundo plano, até suspender um site de `midia`. 0 = nunca.
+    var tempoMidia = 900
     var intensivos = ["adsmanager.facebook.com", "chatgpt.com", "publish.mlabs.io"]
     var sites: [String: RegraSite] = [:] // por host
     var abas: [String: RegraSite] = [:]  // por URL ("Esta aba")
@@ -43,9 +50,16 @@ struct MemoriaConfig: Codable, Equatable {
         if revisao < 2 {
             // Pedido do usuário: economia em todo site, sem suspender, como no script.
             if padrao == 1800 { padrao = 0 }
-            revisao = 2
         }
         excecoes = try c.decodeIfPresent([String].self, forKey: .excecoes) ?? p.excecoes
+        midia = try c.decodeIfPresent([String].self, forKey: .midia) ?? p.midia
+        tempoMidia = max(0, try c.decodeIfPresent(Int.self, forKey: .tempoMidia) ?? p.tempoMidia)
+        if revisao < 3 {
+            // Só muda de lista o que ainda estava nas exceções: quem tirou um site de lá quis a regra normal.
+            midia = Self.sitesDeMidia.filter(excecoes.contains)
+            excecoes.removeAll(where: Self.sitesDeMidia.contains)
+            revisao = 3
+        }
         intensivos = try c.decodeIfPresent([String].self, forKey: .intensivos) ?? p.intensivos
         sites = try c.decodeIfPresent([String: RegraSite].self, forKey: .sites) ?? [:]
         abas = try c.decodeIfPresent([String: RegraSite].self, forKey: .abas) ?? [:]
@@ -72,7 +86,8 @@ final class MemoriaLeve: ObservableObject {
     @Published var resumo: [String: String] = [:]   // por URL: última ação, para o painel
     @Published var status: String?                  // confirmação da última mudança no painel
 
-    private struct Estado { var ocultaDesde: Date?; var limpou = false; var agiu = false; var preparado = false }
+    private struct Estado { var ocultaDesde: Date?; var limpou = false; var agiu = false; var preparado = false
+        var proxima = Date.distantPast }   // quando vale a pena perguntar de novo à página
     private var estados: [String: Estado] = [:]
     private var jsTeste: [Browser: Date] = [:]
     private var timer: Timer?
@@ -94,13 +109,16 @@ final class MemoriaLeve: ObservableObject {
     static func host(_ url: String) -> String { URL(string: url)?.host?.lowercased() ?? "" }
 
     func excecao(_ host: String) -> Bool { config.excecoes.contains { Self.pertence(host, $0) } }
+    /// Site de vídeo, música ou chamada. As exceções mandam mais: lá, nem suspender.
+    func deMidia(_ host: String) -> Bool { !excecao(host) && config.midia.contains { Self.pertence(host, $0) } }
+    func tempoPadrao(_ url: String) -> Int { deMidia(Self.host(url)) ? config.tempoMidia : config.padrao }
     func naAba(_ url: String) -> Bool { config.alvoAba.contains(url) }
     private func site(_ host: String) -> RegraSite { config.sites[host] ?? RegraSite() }
     private func aba(_ url: String) -> RegraSite? { naAba(url) ? config.abas[url] : nil }
 
     func tempo(_ url: String) -> Int {
         let h = Self.host(url)
-        return aba(url)?.tempo ?? site(h).tempo ?? config.padrao
+        return aba(url)?.tempo ?? site(h).tempo ?? tempoPadrao(url)
     }
     func nivel(_ url: String) -> Int {
         let h = Self.host(url)
@@ -183,7 +201,7 @@ final class MemoriaLeve: ObservableObject {
     private func reaplicar(_ url: String, restaurar: Bool) {
         estados[url]?.limpou = false
         guard let t = AppState.shared.liveTabs.first(where: { $0.url == url }), jsLiberado(t.browser) else { return }
-        let ativo = config.limpeza && nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url))
+        let ativo = config.limpeza && nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url)) && !deMidia(Self.host(url))
         Task {
             if restaurar { _ = await js(t, Self.jsRestaurar) }
             _ = await js(t, Self.jsPreparar(rede: ativo))
@@ -217,9 +235,10 @@ final class MemoriaLeve: ObservableObject {
             var e = estados[k] ?? Estado()
             let host = Self.host(t.url)
             let ativa = t.url.hasPrefix("http") && !excecao(host) && !pausado(t.url)
+            let midia = deMidia(host)
             // Prepara a página assim que aparece: anota campos editados e, no Alto, a limitação de rede.
             if !e.preparado && t.url.hasPrefix("http") && !excecao(host) && jsLiberado(t.browser) {
-                if await js(t, Self.jsPreparar(rede: ativa && config.limpeza && nivel(t.url) == 2)) != nil { e.preparado = true }
+                if await js(t, Self.jsPreparar(rede: ativa && !midia && config.limpeza && nivel(t.url) == 2)) != nil { e.preparado = true }
             }
             if t.active {
                 if e.limpou { await restaurar(t) }
@@ -229,15 +248,22 @@ final class MemoriaLeve: ObservableObject {
             if e.ocultaDesde == nil { e.ocultaDesde = agora }
             estados[k] = e
             guard ativa else { continue }
+            // Vídeo, música e chamada: o tempo só conta em silêncio. Sem poder conferir, conta como som.
+            if midia && tempo(t.url) > 0 && !e.agiu && agora >= e.proxima {
+                estados[k]?.proxima = agora.addingTimeInterval(Self.intervalo)
+                if jsLiberado(t.browser), await calada(t) {} else { e.ocultaDesde = agora; estados[k]?.ocultaDesde = agora }
+            }
             let decorrido = Int(agora.timeIntervalSince(e.ocultaDesde!))
             let nv = nivel(t.url)
             let tp = tempo(t.url)
-            if tp > 0 && decorrido >= tp && !e.agiu {
+            if tp > 0 && decorrido >= tp && !e.agiu && (midia || agora >= e.proxima) {
                 if await executar(t, modo: modo(t.url), manual: false) { estados[k]?.agiu = true; continue }
+                estados[k]?.proxima = agora.addingTimeInterval(Self.intervalo)
             }
-            if config.limpeza && !e.limpou && decorrido >= Self.atrasos[nv] && jsLiberado(t.browser) {
-                estados[k]?.limpou = true
-                await liberar(t, nivel: nv)
+            if !midia && config.limpeza && !e.limpou && decorrido >= Self.atrasos[nv] && jsLiberado(t.browser) {
+                // Adiada (som tocando, campo em uso): tenta de novo depois, em vez de desistir até a próxima visita.
+                if await liberar(t, nivel: nv) { estados[k]?.limpou = true }
+                else { estados[k]?.ocultaDesde = agora.addingTimeInterval(Self.intervalo - Double(Self.atrasos[nv])) }
             }
         }
         estados = estados.filter { vistas.contains($0.key) }
@@ -254,29 +280,58 @@ final class MemoriaLeve: ObservableObject {
         }
     }
 
+    static let intervalo: TimeInterval = 30
+
+    /// Resposta de `jsImpedimento`: motivo|rolagem|posição|duração|quantos elementos de mídia.
+    struct Pagina: Equatable {
+        var motivo = "", rolagem: Int?, posicao: Int?, elementos = 0
+        init(_ r: String) {
+            let p = r.components(separatedBy: "|")
+            motivo = p.first ?? ""
+            rolagem = p.count > 1 ? Int(p[1]) : nil
+            if p.count > 4, let t = Int(p[2]), let d = Int(p[3]), t > 5, d - t > 10 { posicao = t }
+            elementos = p.count > 4 ? Int(p[4]) ?? 0 : 0
+        }
+    }
+
+    /// Trava dos sites de vídeo, música e chamada. Microfone ligado no navegador segura todos eles. Se a página
+    /// não mostra nenhum elemento de mídia, o som que o navegador toca pode ser dela: também segura.
+    nonisolated static func segura(elementos: Int, som: Bool, microfone: Bool) -> Bool { microfone || (som && elementos == 0) }
+
+    private func ocupada(_ p: Pagina, _ b: Browser) -> Bool {
+        let u = Som.usando(b)
+        return Self.segura(elementos: p.elementos, som: u.som, microfone: u.microfone)
+    }
+
+    private func calada(_ t: LiveTab) async -> Bool {
+        guard let r = await js(t, Self.jsImpedimento(midia: true, edicao: false)) else { return false }
+        let p = Pagina(r)
+        return p.motivo.isEmpty && !ocupada(p, t.browser)
+    }
+
     // MARK: Ações
 
     /// Suspender (fecha e guarda na barra) ou recarregar. Respeita as proteções do script;
     /// numa ação manual com impedimento, pergunta antes, como o `confirm()` do script.
     @discardableResult
     func executar(_ t: LiveTab, modo: Modo, manual: Bool) async -> Bool {
-        var rolagem: Int?
-        switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsImpedimento(midia: config.protegerMidia, edicao: config.protegerEdicao)) {
+        var pagina = Pagina("")
+        let midia = deMidia(Self.host(t.url))
+        switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsImpedimento(midia: config.protegerMidia || midia, edicao: config.protegerEdicao)) {
         case .moved: return false
         case .notAllowed:
             jsPermitido[t.browser] = false; jsTeste[t.browser] = Date()
             // Sem JavaScript não dá para conferir mídia e formulários: no automático, só abas já salvas.
             let k = t.url.urlKey
             let salva = Store.shared.library.spaces.flatMap(\.links).contains { !$0.isTrashed && $0.url.urlKey == k }
-            if !manual && (!salva || modo == .rec) {
+            if !manual && (midia || !salva || modo == .rec) {
                 resumo[t.url] = T("Adiada: sem “{eventos}” não consigo conferir mídia e formulários.")
                 return false
             }
         case .ok(let r):
             if jsPermitido[t.browser] != true { jsPermitido[t.browser] = true }
-            let partes = r.components(separatedBy: "|")
-            let motivo = partes.first ?? ""
-            rolagem = partes.count > 1 ? Int(partes[1]) : nil
+            pagina = Pagina(r)
+            let motivo = pagina.motivo.isEmpty && midia && ocupada(pagina, t.browser) ? "mídia em reprodução" : pagina.motivo
             if !motivo.isEmpty {
                 if !manual { resumo[t.url] = T("Adiada: %1.", T(motivo)); return false }
                 if !confirmar(motivo) { return false }
@@ -285,7 +340,7 @@ final class MemoriaLeve: ObservableObject {
         let hora = Date().formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: Idioma.locale))
         switch modo {
         case .susp:
-            Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: rolagem, espaco: AppState.shared.espaco(de: t))
+            Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: pagina.rolagem, midia: pagina.posicao, espaco: AppState.shared.espaco(de: t))
             BrowserBridge.close(t)
             resumo[t.url] = T("Suspensa às %1.", hora)
         case .rec:
@@ -308,9 +363,15 @@ final class MemoriaLeve: ObservableObject {
         return a.runModal() == .alertFirstButtonReturn
     }
 
-    func liberar(_ t: LiveTab, nivel: Int) async {
+    /// `false` quando a página pediu para adiar.
+    @discardableResult
+    func liberar(_ t: LiveTab, nivel: Int) async -> Bool {
+        // Nos sites de vídeo, música e chamada a limpeza não entra: só a aba inteira, e em silêncio.
+        guard !deMidia(Self.host(t.url)) else { resumo[t.url] = T("Sem mexer no áudio: nada muda enquanto houver som ou chamada."); return true }
         let js = Self.jsLiberar(nivel: nivel, midia: config.protegerMidia, edicao: config.protegerEdicao)
-        if let r = await self.js(t, js), !r.isEmpty { resumo[t.url] = Self.traduzir(r) }
+        guard let r = await self.js(t, js), !r.isEmpty else { return true }
+        resumo[t.url] = Self.traduzir(r)
+        return !r.hasPrefix("adiada")
     }
 
     /// O script da página devolve só a chave (e números); o texto sai no idioma do app.
@@ -372,6 +433,22 @@ final class MemoriaLeve: ObservableObject {
                 if case .ok(let r) = await BrowserBridge.runJSFront(b, js: "(function(){if(location.href.indexOf(\(BrowserBridge.asString(String(url.prefix(60)))))!==0||document.readyState==='loading')return 'n';if(scrollY<10)scrollTo(0,\(y));return 's';})()"), r == "s" { return }
             }
         }
+    }
+
+    /// Ao reabrir um vídeo suspenso, volta ao ponto em que estava. Não dá play nem pausa: isso é com o site.
+    func restaurarMidia(_ s: Int?, url: String) {
+        guard let s, s > 0, let b = BrowserBridge.preferred else { return }
+        Task {
+            for _ in 0..<20 {
+                try? await Task.sleep(for: .milliseconds(700))
+                if case .ok(let r) = await BrowserBridge.runJSFront(b, js: Self.jsPosicao(s, url: url)), r == "s" { return }
+            }
+        }
+    }
+
+    /// Espera o anúncio acabar (é o mesmo elemento de vídeo) e não volta quem já passou do ponto.
+    static func jsPosicao(_ s: Int, url: String) -> String {
+        "(function(){if(location.href.indexOf(\(BrowserBridge.asString(String(url.prefix(60)))))!==0||document.querySelector('.ad-showing'))return 'n';var m=document.querySelectorAll('video,audio');for(var i=0;i<m.length;i++){var v=m[i];if(v.readyState>0&&isFinite(v.duration)&&v.duration>\(s)){if(v.currentTime<\(s))v.currentTime=\(s);return 's';}}return 'n';})()"
     }
 
     // MARK: JavaScript portado do script
@@ -445,9 +522,12 @@ final class MemoriaLeve: ObservableObject {
         "(function(){var S=\(jsNucleo);" + (rede ? "S.rede();" : "if(S.ctl)S.ctl.remover();") + "return 'ok';})()"
     }
 
-    /// Mesmo critério de `impedimento()` do script. Retorna "motivo|rolagem".
+    /// Mesmo critério de `impedimento()` do script, mais o ponto do vídeo principal (o mais longo). Ver `Pagina`.
     static func jsImpedimento(midia: Bool, edicao: Bool) -> String {
-        "(function(){var S=\(jsNucleo);return S.impedimento(\(midia),\(edicao))+'|'+Math.round(scrollY);})()"
+        // Sala do Meet: conta como chamada mesmo com tudo mudo e a câmera desligada. Ao sair, o endereço muda.
+        "(function(){var S=\(jsNucleo);var r=S.impedimento(\(midia),\(edicao))||(\(midia)&&location.hostname==='meet.google.com'&&/^\\/[a-z]{3}-[a-z]{4}-[a-z]{3}/.test(location.pathname)?'mídia em reprodução':''),m=document.querySelectorAll('audio,video'),t=0,l=0,n=0;" +
+        "for(var i=0;i<m.length;i++){var v=m[i];if(v.readyState>0||v.currentSrc)n++;if(isFinite(v.duration)&&v.duration>l){l=v.duration;t=v.currentTime;}}" +
+        "if(document.querySelector('.ad-showing'))t=0;return r+'|'+Math.round(scrollY)+'|'+Math.floor(t)+'|'+Math.floor(l)+'|'+n;})()"
     }
 
     /// Porte de `liberar()`: troca imagens fora da tela por um GIF vazio, descarrega vídeos parados ou mudos,

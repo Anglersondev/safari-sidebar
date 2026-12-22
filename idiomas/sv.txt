@@ -162,7 +162,13 @@ Pausar inte vid ett ändrat formulär eller ett fält som används.
 Inställningar per webbplats: %1.
 
 Rör aldrig (undantag)
-Rensas eller pausas aldrig. Bra för musik, video och samtal.
+Rensas och pausas aldrig, inte ens när de är tysta.
+Video, musik och samtal
+Ljudet rörs inte: så länge ljud, kamera eller mikrofon används ändras inget. Bara en stoppad och tyst flik pausas.
+Pausa efter tystnad i
+När fliken öppnas igen återgår videon till där den stannade.
+Pausas efter %1 tystnad
+Ljudet rörs inte: inget ändras så länge det finns ljud eller ett samtal.
 Alltid hög besparing (tunga webbplatser)
 Får den starkaste besparingen i bakgrunden.
 Lägg till webbplats, t.ex. netflix.com

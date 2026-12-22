@@ -162,7 +162,13 @@ Não suspende com formulário editado ou campo em uso.
 Ajustes por site: %1.
 
 Nunca mexer (exceções)
-Nunca são limpos nem suspensos. Bom para música, vídeo e chamadas.
+Nunca são limpos nem suspensos, nem em silêncio.
+Vídeo, música e chamadas
+Sem mexer no áudio: enquanto houver som, câmera ou microfone, nada muda. Só a aba parada e em silêncio é suspensa.
+Suspender quando ficar em silêncio por
+Ao reabrir, o vídeo volta para o ponto em que parou.
+Suspende após %1 em silêncio
+Sem mexer no áudio: nada muda enquanto houver som ou chamada.
 Economia Alta sempre (sites pesados)
 Recebem a economia mais forte quando ficam em segundo plano.
 Adicionar site, ex.: netflix.com

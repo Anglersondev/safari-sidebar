@@ -162,7 +162,13 @@ Tidak menangguhkan jika formulir diedit atau bidang sedang dipakai.
 Pengaturan per situs: %1.
 
 Jangan pernah sentuh (pengecualian)
-Tidak pernah dibersihkan atau ditangguhkan. Cocok untuk musik, video, dan panggilan.
+Tidak pernah dibersihkan atau ditangguhkan, bahkan saat senyap.
+Video, musik, dan panggilan
+Tanpa menyentuh audio: selama ada suara, kamera, atau mikrofon, tidak ada yang berubah. Hanya tab yang berhenti dan senyap yang ditangguhkan.
+Tangguhkan setelah senyap selama
+Saat dibuka kembali, video kembali ke titik terakhir.
+Ditangguhkan setelah senyap %1
+Tanpa menyentuh audio: tidak ada yang berubah selama ada suara atau panggilan.
 Selalu hemat Tinggi (situs berat)
 Mendapat penghematan terkuat saat di latar belakang.
 Tambah situs, mis. netflix.com

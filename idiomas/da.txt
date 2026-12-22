@@ -162,7 +162,13 @@ Sætter ikke på pause ved en ændret formular eller et felt i brug.
 Indstillinger pr. websted: %1.
 
 Rør aldrig (undtagelser)
-Ryddes eller sættes aldrig på pause. God til musik, video og opkald.
+Ryddes og sættes aldrig på pause, heller ikke når de er stille.
+Video, musik og opkald
+Lyden røres ikke: Så længe der er lyd, kamera eller mikrofon, ændres intet. Kun en stoppet og stille fane sættes på pause.
+Sæt på pause efter stilhed i
+Når fanen åbnes igen, fortsætter videoen, hvor den slap.
+Sættes på pause efter %1 stilhed
+Lyden røres ikke: Intet ændres, så længe der er lyd eller et opkald.
 Altid høj besparelse (tunge websteder)
 Får den stærkeste besparelse i baggrunden.
 Tilføj websted, f.eks. netflix.com

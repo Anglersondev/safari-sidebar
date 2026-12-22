@@ -162,7 +162,13 @@ Nem függeszt fel szerkesztett űrlapnál vagy használt mezőnél.
 Webhelyenkénti beállítások: %1.
 
 Soha ne nyúljon hozzá (kivételek)
-Soha nem törli vagy függeszti fel őket. Zenéhez, videóhoz és hívásokhoz jó.
+Soha nem tisztítja és nem függeszti fel, csendben sem.
+Videó, zene és hívások
+A hanghoz nem nyúl: amíg hang, kamera vagy mikrofon működik, semmi sem változik. Csak a leállított, néma lapot függeszti fel.
+Felfüggesztés ennyi csend után
+Újranyitáskor a videó oda tér vissza, ahol megállt.
+Felfüggesztés %1 csend után
+A hanghoz nem nyúl: hang vagy hívás közben semmi sem változik.
 Mindig magas takarékosság (nehéz webhelyek)
 A háttérben a legerősebb takarékosságot kapják.
 Webhely hozzáadása, pl. netflix.com

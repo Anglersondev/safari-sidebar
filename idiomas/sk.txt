@@ -162,7 +162,13 @@ Neuspí pri upravenom formulári alebo používanom poli.
 Nastavenia pre stránku: %1.
 
 Nikdy sa nedotýkať (výnimky)
-Nikdy sa nečistia ani neuspávajú. Vhodné pre hudbu, video a hovory.
+Nikdy sa nečistia ani neuspávajú, ani v tichu.
+Video, hudba a hovory
+Bez zásahu do zvuku: kým beží zvuk, kamera alebo mikrofón, nič sa nemení. Uspí sa len zastavený a tichý panel.
+Uspať po tichu trvajúcom
+Po opätovnom otvorení sa video vráti tam, kde skončilo.
+Uspí sa po %1 ticha
+Bez zásahu do zvuku: kým beží zvuk alebo hovor, nič sa nemení.
 Vždy vysoká úspora (náročné stránky)
 Na pozadí dostanú najsilnejšiu úsporu.
 Pridať stránku, napr. netflix.com

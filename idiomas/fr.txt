@@ -162,7 +162,13 @@ Ne suspend pas si un formulaire est modifié ou un champ utilisé.
 Réglages par site : %1.
 
 Ne jamais toucher (exceptions)
-Jamais nettoyés ni suspendus. Idéal pour musique, vidéo et appels.
+Jamais nettoyés ni suspendus, même en silence.
+Vidéo, musique et appels
+Sans toucher au son : tant qu’il y a du son, une caméra ou un micro, rien ne change. Seul un onglet arrêté et silencieux est suspendu.
+Suspendre après un silence de
+À la réouverture, la vidéo reprend là où elle s’était arrêtée.
+Suspendu après %1 de silence
+Sans toucher au son : rien ne change tant qu’il y a du son ou un appel.
 Économie haute toujours (sites lourds)
 Reçoivent l’économie la plus forte en arrière-plan.
 Ajouter un site, ex. : netflix.com

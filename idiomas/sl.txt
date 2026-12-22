@@ -162,7 +162,13 @@ Ne zaustavi pri urejenem obrazcu ali polju v uporabi.
 Nastavitve za mesto: %1.
 
 Nikoli se ne dotakni (izjeme)
-Nikoli niso počiščena ali zaustavljena. Primerno za glasbo, video in klice.
+Nikoli se ne čistijo in ne zaustavijo, niti v tišini.
+Video, glasba in klici
+Brez poseganja v zvok: dokler deluje zvok, kamera ali mikrofon, se nič ne spremeni. Zaustavi se le ustavljen in tih zavihek.
+Zaustavi po tišini, ki traja
+Ob ponovnem odprtju se video vrne tja, kjer se je ustavil.
+Zaustavi se po %1 tišine
+Brez poseganja v zvok: nič se ne spremeni, dokler traja zvok ali klic.
 Vedno visoko varčevanje (zahtevna mesta)
 V ozadju dobijo najmočnejše varčevanje.
 Dodaj mesto, npr. netflix.com

@@ -162,7 +162,13 @@ Tidak menggantung jika borang diedit atau medan sedang digunakan.
 Seting setiap laman: %1.
 
 Jangan sentuh (pengecualian)
-Tidak pernah dikosongkan atau digantung. Sesuai untuk muzik, video dan panggilan.
+Tidak pernah dibersihkan atau digantung, walaupun senyap.
+Video, muzik dan panggilan
+Tanpa menyentuh audio: selagi ada bunyi, kamera atau mikrofon, tiada apa berubah. Hanya tab yang berhenti dan senyap digantung.
+Gantung selepas senyap selama
+Apabila dibuka semula, video kembali ke tempat ia berhenti.
+Digantung selepas senyap %1
+Tanpa menyentuh audio: tiada apa berubah selagi ada bunyi atau panggilan.
 Sentiasa jimat Tinggi (laman berat)
 Mendapat penjimatan terkuat di latar belakang.
 Tambah laman, cth. netflix.com

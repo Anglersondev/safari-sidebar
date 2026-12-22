@@ -162,7 +162,13 @@ Doesn’t suspend with an edited form or a field in use.
 Settings per site: %1.
 
 Never touch (exceptions)
-Never cleared or suspended. Good for music, video and calls.
+Never cleaned or suspended, not even when silent.
+Video, music and calls
+Audio is never touched: while there is sound, camera or microphone, nothing changes. Only a stopped, silent tab is suspended.
+Suspend after being silent for
+When reopened, the video returns to where it stopped.
+Suspends after %1 of silence
+Audio is never touched: nothing changes while there is sound or a call.
 Always High saving (heavy sites)
 Get the strongest saving while in the background.
 Add a site, e.g. netflix.com

@@ -33,7 +33,7 @@ private func fichas(_ b: Library) -> [String: Ficha] {
         var so = s; so.folders = []; so.links = []; so.parked = nil; so.favoritosFechados = nil; so.fechado = nil
         r[s.id.uuidString] = .espaco(so)
         for f in s.folders { var f = f; f.collapsed = false; r[f.id.uuidString] = .pasta(f, s.id) }
-        for l in s.links { var l = l; l.lastOpenedAt = nil; l.scrollY = nil; r[l.id.uuidString] = .site(l, s.id) }
+        for l in s.links { var l = l; l.lastOpenedAt = nil; l.scrollY = nil; l.midia = nil; r[l.id.uuidString] = .site(l, s.id) }
     }
     for (k, e) in b.pastasDoSafari ?? [:] where e.cor != nil || e.simbolo != nil || e.oculto != nil || e.solta != nil {
         var e = e; e.aberta = nil; r["safari/" + k] = .enfeite(e)
@@ -95,7 +95,7 @@ extension Copia {
                 f.collapsed = minhasPastas[f.id]?.collapsed ?? false
                 espacos[lugar[e] ?? 0].folders.append(f)
             case .site(var l, let e):
-                l.lastOpenedAt = meusSites[l.id]?.lastOpenedAt; l.scrollY = meusSites[l.id]?.scrollY
+                l.lastOpenedAt = meusSites[l.id]?.lastOpenedAt; l.scrollY = meusSites[l.id]?.scrollY; l.midia = meusSites[l.id]?.midia
                 espacos[lugar[e] ?? 0].links.append(l)
             case .enfeite(var e):
                 let id = String(k.dropFirst(7))
@@ -128,7 +128,7 @@ extension Copia {
         var c = self
         for s in c.biblioteca.spaces.indices {
             c.biblioteca.spaces[s].parked = nil
-            for l in c.biblioteca.spaces[s].links.indices { c.biblioteca.spaces[s].links[l].lastOpenedAt = nil; c.biblioteca.spaces[s].links[l].scrollY = nil }
+            for l in c.biblioteca.spaces[s].links.indices { c.biblioteca.spaces[s].links[l].lastOpenedAt = nil; c.biblioteca.spaces[s].links[l].scrollY = nil; c.biblioteca.spaces[s].links[l].midia = nil }
         }
         return c
     }
