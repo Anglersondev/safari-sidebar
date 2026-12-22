@@ -119,13 +119,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             m.addItem(item)
         }
         add(T("Mostrar barra lateral"), "b") { SidebarController.shared.show(focus: true) }
-        add(T("Command Panel"), "k") { CommandPanelController.shared.show() }
+        add(T("Buscar abas e sites"), "k") { CommandPanelController.shared.show() }
         m.addItem(.separator())
         add(T("Salvar a aba atual"), "s") { AppState.shared.smartSave() }
         add(T("Copiar o link atual"), "c", [.command, .option, .shift]) { AppState.shared.smartCopy() }
         add(T("Salvar todas as abas"), "t") { AppState.shared.saveAllTabs() }
         m.addItem(.separator())
-        add(T("Importar backup…")) { AppState.shared.importBackup() }
+        add(T("Importar cópia de segurança…")) { AppState.shared.importBackup() }
         add(T("Exportar biblioteca…")) { AppState.shared.exportLibrary() }
     }
 

@@ -148,7 +148,7 @@ final class Assistente: NSObject, NSWindowDelegate {
             do { try await Instalador.instalar { m.etapas.append($0) } }
             catch Instalador.Falha.gravar { m.erro = T("Sem permissão para escrever em %1.", Instalador.destino) }
             catch Instalador.Falha.abrir {}   // já instalou; o Finder mostra onde está
-            catch { m.erro = T("Não consegui assinar o app.") }
+            catch { m.erro = T("Não consegui registrar o app neste Mac.") }
             m.instalando = false
         }
     }
@@ -200,7 +200,7 @@ struct AssistenteView: View {
     // MARK: Permissões
 
     private var navegador: some View {
-        Explicacao(titulo: T("Controlar o %1", p.nome), texto: T("Espelha, troca, fecha e salva as abas.")) {
+        Explicacao(titulo: T("Controlar o %1", p.nome), texto: T("Para mostrar, trocar, fechar e salvar as suas abas.")) {
             if p.automacao == .negada {
                 Cartao(texto: T("Em {automacao}, ligue o %1 dentro do {app}.", p.nome)) { ItemDeLista(nome: p.nome) { Chave() } }
             } else {
@@ -337,8 +337,8 @@ struct TelaInstalar: View {
             Text(T("Suas abas organizadas numa barra leve, ao lado do navegador.")).font(.system(size: 15)).foregroundStyle(.secondary)
             if m.instalando || !m.etapas.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
-                    etapa(.assinatura, T("Assinatura local pronta"))
-                    etapa(.assinado, T("App assinado"))
+                    etapa(.assinatura, T("Registro neste Mac pronto"))
+                    etapa(.assinado, T("App registrado"))
                     etapa(.instalado, T("{app} instalado em %1", Instalador.destino))
                 }
                 .font(.system(size: 13.5)).frame(height: 96)
@@ -346,7 +346,7 @@ struct TelaInstalar: View {
                 VStack(spacing: 14) {
                     Picker(T("Idioma"), selection: Binding(get: { Idioma.escolhido }, set: { Idioma.escolher($0) })) { OpcoesDeIdioma() }
                         .fixedSize()
-                    Text(T("Vou colocar o {app} em Aplicativos e criar uma assinatura local, só deste Mac, para ele não esquecer as permissões."))
+                    Text(T("Vou colocar o {app} em Aplicativos e registrá-lo neste Mac, para ele não esquecer as permissões."))
                         .font(.system(size: 12)).foregroundStyle(.secondary).frame(maxWidth: 420)
                 }
                 .frame(height: 96)

@@ -82,8 +82,8 @@ final class MemoriaLeve: ObservableObject {
     static let atrasos = [45, 10, 5]                                  // segundos até a limpeza por nível
     static let tempos = [30, 60, 120, 180, 300, 600, 1200, 1800, 3600]
     static let maximo = 2_147_483                                     // mesmo teto do script (35.791 min)
-    static let ajudaNivel = ["Limpa mídia após 45 s.", "Após 10 s, inclui imagens responsivas e vídeos mudos.",
-                             "Após 5 s, pode interromper respostas, conexões e salvamentos."]
+    static let ajudaNivel = ["Depois de 45 segundos, solta algumas imagens que não estão à vista.", "Depois de 10 segundos, solta mais imagens e os vídeos sem som.",
+                             "Depois de 5 segundos, pausa também a internet da aba. Pode interromper algo que o site esteja enviando."]
 
     @Published var config: MemoriaConfig { didSet { save() } }
     /// Navegadores em que o JavaScript dos Eventos Apple está liberado (nil = ainda não testado).
@@ -139,7 +139,7 @@ final class MemoriaLeve: ObservableObject {
         let nivelAntes = nivel(url)
         if naAba(url) {
             var r = config.abas[url] ?? RegraSite(); mudar(&r); config.abas[url] = r
-            status = T("Aplicado só a esta aba.")
+            status = T("Vale só para esta aba.")
         } else {
             let h = Self.host(url)
             let antes = config.sites[h] ?? RegraSite()
@@ -151,7 +151,7 @@ final class MemoriaLeve: ObservableObject {
                 if r.nivel != antes.nivel { a.nivel = nil }
                 config.abas[url] = a
             }
-            status = T("Preferência aplicada a este site.")
+            status = T("Vale para todo este site.")
         }
         estados[url]?.agiu = false
         estados[url]?.ocultaDesde = nil
@@ -330,15 +330,15 @@ final class MemoriaLeve: ObservableObject {
             let k = t.url.urlKey
             let salva = Store.shared.library.spaces.flatMap(\.links).contains { !$0.isTrashed && $0.url.urlKey == k }
             if !manual && (midia || !salva || modo == .rec) {
-                resumo[t.url] = T("Adiada: sem “{eventos}” não consigo conferir mídia e formulários.")
+                resumo[t.url] = T("Ainda não: sem “{eventos}” não sei se há algo tocando ou escrito na página.")
                 return false
             }
         case .ok(let r):
             if jsPermitido[t.browser] != true { jsPermitido[t.browser] = true }
             pagina = Pagina(r)
-            let motivo = pagina.motivo.isEmpty && midia && ocupada(pagina, t.browser) ? "mídia em reprodução" : pagina.motivo
+            let motivo = pagina.motivo.isEmpty && midia && ocupada(pagina, t.browser) ? "há som, vídeo ou chamada" : pagina.motivo
             if !motivo.isEmpty {
-                if !manual { resumo[t.url] = T("Adiada: %1.", T(motivo)); return false }
+                if !manual { resumo[t.url] = T("Ainda não: %1.", T(motivo)); return false }
                 if !confirmar(motivo) { return false }
             }
         }
@@ -360,8 +360,8 @@ final class MemoriaLeve: ObservableObject {
 
     private func confirmar(_ motivo: String) -> Bool {
         let a = NSAlert()
-        a.messageText = T("Detectado: %1.", T(motivo))
-        a.informativeText = T("Você pode perder alterações ou interromper a reprodução. Continuar?")
+        a.messageText = T("Atenção: %1.", T(motivo))
+        a.informativeText = T("Você pode perder o que escreveu ou parar o que está tocando. Continuar?")
         a.addButton(withTitle: T("Continuar"))
         a.addButton(withTitle: T("Cancelar"))
         NSApp.activate(ignoringOtherApps: true)
@@ -383,9 +383,9 @@ final class MemoriaLeve: ObservableObject {
     static func traduzir(_ r: String) -> String {
         let p = r.components(separatedBy: "|")
         switch p[0] {
-        case "adiada" where p.count > 1: return T("Adiada: %1.", T(p[1]))
+        case "adiada" where p.count > 1: return T("Ainda não: %1.", T(p[1]))
         case "limpou" where p.count > 4:
-            let s = T("Imagens: %1 · vídeos: %2 · quadros externos: %3", p[1], p[2], p[3])
+            let s = T("Imagens: %1 · vídeos: %2 · anúncios e afins: %3", p[1], p[2], p[3])
             return p[4].isEmpty ? s : s + ". " + T(p[4])
         default: return T(r)
         }
@@ -410,7 +410,7 @@ final class MemoriaLeve: ObservableObject {
     func restaurarAba(_ t: LiveTab) { Task { await restaurar(t) } }
 
     func suspenderAgora() {
-        guard let t = abaAtual else { return AppState.shared.show(T("Nenhuma aba em foco")) }
+        guard let t = abaAtual else { return AppState.shared.show(T("Nenhuma aba aberta na frente")) }
         Task { if await executar(t, modo: .susp, manual: true) { AppState.shared.show(T("Aba suspensa · memória liberada")) } }
     }
 
@@ -479,16 +479,16 @@ final class MemoriaLeve: ObservableObject {
     for(var i=0;i<f.length&&i<500;i++){var t=f[i];if(/^(hidden|submit|button|reset|image|file)$/.test(t.type))continue;try{if(S.mudou(t))S.anotar(t);}catch(x){}}}
     S.impedimento=function(midia,edicao){var a=d.activeElement;
     if(edicao!==false){
-    if(a&&a.tagName==='IFRAME')return 'campo ou quadro em uso';
-    if(ed(a)&&(!d.hidden||S.mudou(a)))return 'campo ou quadro em uso';
+    if(a&&a.tagName==='IFRAME')return 'uma parte da página está em uso';
+    if(ed(a)&&(!d.hidden||S.mudou(a)))return 'uma parte da página está em uso';
     var r='';S.alt.forEach(function(ref){if(r)return;var t=ref.deref();
     if(!t||!t.isConnected){if(t)S.campos.delete(t);S.alt.delete(ref);return;}
-    try{if(S.mudou(t))r='possível edição não salva';}catch(x){}});
+    try{if(S.mudou(t))r='há algo escrito e não enviado';}catch(x){}});
     if(r)return r;}
     if(midia===false)return '';
-    if(d.pictureInPictureElement||(navigator.mediaSession&&navigator.mediaSession.playbackState==='playing'))return 'mídia em reprodução';
+    if(d.pictureInPictureElement||(navigator.mediaSession&&navigator.mediaSession.playbackState==='playing'))return 'há som, vídeo ou chamada';
     var m=d.querySelectorAll('audio,video');
-    for(var n=0;n<m.length;n++){var v=m[n];if((v.srcObject&&v.srcObject.active)||v.webkitPresentationMode==='picture-in-picture'||(!v.paused&&!v.ended&&!v.muted&&v.volume>0))return 'mídia em reprodução';}
+    for(var n=0;n<m.length;n++){var v=m[n];if((v.srcObject&&v.srcObject.active)||v.webkitPresentationMode==='picture-in-picture'||(!v.paused&&!v.ended&&!v.muted&&v.volume>0))return 'há som, vídeo ou chamada';}
     return '';};
     S.rede=function(){if(S.ctl)return S.ctl;
     var conexoes=new Set(),permanentes=[],temporarios=[],dormindo=false,encerrar=null;
@@ -530,7 +530,7 @@ final class MemoriaLeve: ObservableObject {
     /// Mesmo critério de `impedimento()` do script, mais o ponto do vídeo principal (o mais longo). Ver `Pagina`.
     static func jsImpedimento(midia: Bool, edicao: Bool) -> String {
         // Sala do Meet: conta como chamada mesmo com tudo mudo e a câmera desligada. Ao sair, o endereço muda.
-        "(function(){var S=\(jsNucleo);var r=S.impedimento(\(midia),\(edicao))||(\(midia)&&location.hostname==='meet.google.com'&&/^\\/[a-z]{3}-[a-z]{4}-[a-z]{3}/.test(location.pathname)?'mídia em reprodução':''),m=document.querySelectorAll('audio,video'),t=0,l=0,n=0;" +
+        "(function(){var S=\(jsNucleo);var r=S.impedimento(\(midia),\(edicao))||(\(midia)&&location.hostname==='meet.google.com'&&/^\\/[a-z]{3}-[a-z]{4}-[a-z]{3}/.test(location.pathname)?'há som, vídeo ou chamada':''),m=document.querySelectorAll('audio,video'),t=0,l=0,n=0;" +
         "for(var i=0;i<m.length;i++){var v=m[i];if(v.readyState>0||v.currentSrc)n++;if(isFinite(v.duration)&&v.duration>l){l=v.duration;t=v.currentTime;}}" +
         "if(document.querySelector('.ad-showing'))t=0;return r+'|'+Math.round(scrollY)+'|'+Math.floor(t)+'|'+Math.floor(l)+'|'+n;})()"
     }
@@ -547,9 +547,9 @@ final class MemoriaLeve: ObservableObject {
         // Som tocando ou texto por enviar seguram todos os níveis, inclusive o Alto.
         var imp=S.impedimento(\(midia),\(edicao));if(imp)return 'adiada|'+imp;
         if(max){var c=S.rede();c.dormir();
-        extra=(c.pronto===3&&c.ativo()===3)?'':'Limitação de rede parcial ou indisponível neste site.';
+        extra=(c.pronto===3&&c.ativo()===3)?'':'Neste site não deu para pausar toda a internet da aba.';
         if(d.readyState==='complete')try{W.stop();}catch(x){}}
-        if(S.mapa.size&&!max)return 'Use Restaurar itens para trazer os itens de volta.';
+        if(S.mapa.size&&!max)return 'Esta aba já foi aliviada. Use “Trazer tudo de volta” para ver tudo.';
         var total=forte?200:40,lista=[],imgs=d.images,min=forte?4096:25600;
         for(var i=Math.min(imgs.length,forte?1600:600)-1;i>=0&&lista.length<total;i--){var img=imgs[i];
         if(S.mapa.has(img)||!img.complete||img.naturalWidth*img.naturalHeight<min||!/^https?:/.test(img.currentSrc||img.src)||img.isContentEditable)continue;
@@ -606,6 +606,6 @@ final class MemoriaLeve: ObservableObject {
     if(dd.tocava&&e.isConnected){var p=e.play();if(p&&p.catch)p.catch(function(){});}}
     else if(e.getAttribute('src')==='about:blank')e.setAttribute('src',dd.src);
     }catch(x){}});
-    S.mapa.clear();return 'Itens restaurados.';})()
+    S.mapa.clear();return 'Tudo voltou.';})()
     """
 }

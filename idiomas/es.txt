@@ -11,7 +11,7 @@ Inicio
 Abrir al encender el Mac
 {app} queda listo junto al navegador.
 Mostrar las pestañas abiertas del navegador
-Refleja las pestañas en la barra. Cerrar en {app} cierra en el navegador.
+Las pestañas del navegador aparecen en la barra. Cerrar en {app} también las cierra allí.
 Buscador
 Se abre en las pestañas nuevas y hace las búsquedas.
 Otro sitio…
@@ -65,7 +65,7 @@ Guardado en iCloud
 Enviando a iCloud…
 Activa iCloud Drive en los Ajustes del Mac.
 El Mac no ha permitido usar iCloud Drive.
-Sin telemetría. Todo queda en tus Mac y en tu iCloud.
+No recopilamos nada. Todo se queda en tus Mac y en tu iCloud.
 Copia de seguridad
 Una copia al día. Se conservan las 10 últimas.
 Restaurar…
@@ -73,7 +73,7 @@ Deshacer la restauración
 Biblioteca restaurada
 
 Tus datos
-Sin telemetría. Todo queda en este Mac.
+No recopilamos nada. Todo se queda en este Mac.
 Pestañas guardadas y ajustes
 Mostrar en el Finder
 Biblioteca
@@ -110,7 +110,7 @@ Mostrar en pantalla completa
 Desactivado: se oculta en cualquier pantalla completa. Activado: solo con vídeo.
 
 Fondo
-Material
+Tipo de fondo
 Cristal deja ver lo que hay detrás. Sólido es un color liso.
 Cristal
 Sólido
@@ -139,29 +139,29 @@ Verde
 Agua
 
 Ahorro de memoria
-Ahorrar en todos los sitios, sin suspender
-Limpia lo que las pestañas en segundo plano no están usando.
+Ahorrar memoria sin cerrar nada
+Aligera las pestañas que no estás viendo. Todo vuelve al abrir la pestaña.
 Intensidad del ahorro
 Bajo
 Medio
 Alto
-Limpia multimedia tras 45 s.
-Tras 10 s, incluye imágenes adaptables y vídeos sin sonido.
-Tras 5 s, puede interrumpir respuestas, conexiones y guardados.
+Tras 45 segundos, suelta algunas imágenes que no están a la vista.
+Tras 10 segundos, suelta más imágenes y los vídeos sin sonido.
+Tras 5 segundos, también pausa internet en la pestaña. Puede interrumpir algo que el sitio esté enviando.
 Pestañas más pesadas ahora
 Juntas usan %1. Al suspender una pestaña se pierde lo que escribiste en ella y no enviaste.
 Suspender pestañas
-Suspender en segundo plano tras
-Cierra la pestaña en el navegador y la deja en la barra para reabrirla en la misma posición.
+Suspender pestañas sin uso después de
+La pestaña se cierra en el navegador, pero sigue en la barra. Un clic la abre de nuevo, en el mismo lugar.
 Suspender tras
 Nunca
-Proteger multimedia en reproducción
-No suspende mientras suena audio o vídeo.
-Proteger formularios
-No suspende con un formulario editado o un campo en uso.
+Esperar a lo que está sonando
+La pestaña no se suspende mientras haya música o vídeo en reproducción.
+No perder lo que has escrito
+La pestaña no se suspende si hay algo escrito sin enviar.
 Ajustes por sitio: %1.
 
-No tocar nunca (excepciones)
+Sitios que no se tocan
 Nunca se limpian ni se suspenden, ni en silencio.
 Vídeo, música y llamadas
 Sin tocar el audio: mientras haya sonido, cámara o micrófono, nada cambia. Solo se suspende la pestaña detenida y en silencio.
@@ -169,8 +169,8 @@ Suspender tras estar en silencio
 Al reabrir, el vídeo vuelve al punto en que se detuvo.
 Se suspende tras %1 en silencio
 Sin tocar el audio: nada cambia mientras haya sonido o una llamada.
-Ahorro Alto siempre (sitios pesados)
-Reciben el ahorro más fuerte cuando están en segundo plano.
+Sitios pesados
+Siempre reciben el ahorro más fuerte cuando no estás en ellos.
 Añadir sitio, p. ej.: netflix.com
 Añadir
 Añadir el sitio abierto ahora: %1
@@ -180,17 +180,17 @@ Ya está en la lista.
 
 Atajos de teclado
 Mostrar o contraer la barra
-Panel de comandos
+Buscar pestañas y sitios
 Guardar la pestaña actual
 Copiar el enlace actual
 Guardar todas las pestañas
 Panel Memoria Ligera
 Suspender la pestaña ahora
-Abrir elemento fijado (barra activa)
+Abrir un favorito (con la barra en uso)
 
 Permitidos: %1 de 3. Todo queda en este Mac.
 Controlar %1
-Refleja, cambia, cierra y guarda pestañas.
+Para mostrar, cambiar, cerrar y guardar tus pestañas.
 Permitido
 Permitir
 Abrir Ajustes
@@ -209,7 +209,7 @@ Exportar biblioteca…
 Ajustes…
 Permisos…
 Salir
-Elige una copia .ssb o un JSON exportado por {app}
+Elige una copia de seguridad hecha por {app}
 Enlaces importados: %1
 Archivo no reconocido
 Biblioteca exportada
@@ -226,7 +226,7 @@ Pestañas de %1
 Espacio %1
 No hay pestañas guardadas abiertas para suspender
 No se encontraron pestañas
-Ninguna pestaña activa
+Ninguna pestaña abierta delante
 Ningún navegador abierto
 Abre un navegador para guardar la página
 No se pudo leer la pestaña de %1
@@ -298,19 +298,19 @@ Suspender pestañas guardadas abiertas
 Opciones de la pestaña actual
 Ajustes de Memoria Ligera…
 
-Este sitio es una excepción: no se limpia ni se suspende.
-Quitar de las excepciones
+Este sitio está en tu lista de sitios que no se tocan.
+Quitar de la lista
 Esta página
 No suspender nunca
 No suspender nunca este sitio
 Automático en pausa en este sitio
 Automático activado en este sitio
 Automático en este sitio
-Solo ahorro, sin suspender
-Ahorro sin suspender
+Ahorra sin cerrar la pestaña
+Ahorro sin cerrar la pestaña
 Desactivado en Ajustes › Memoria Ligera.
-Suspende tras %1 en segundo plano
-Recarga tras %1 en segundo plano
+Se suspende tras %1 sin uso
+Se recarga tras %1 sin uso
 Suspender o recargar tras
 Predeterminado
 Desactivado
@@ -325,29 +325,29 @@ Solo esta pestaña
 Suspender ahora
 Recargar ahora
 Liberar memoria ahora
-Restaurar elementos
+Recuperar todo
 Cerrada · se abre con un clic en la barra
 Memoria Ligera de esta pestaña
 Abre una página en el navegador para ajustar su ahorro.
 
-Para limpiar multimedia y proteger formularios, activa “{eventos}” en los ajustes del navegador.
-Aplicado solo a esta pestaña.
-Preferencia aplicada a este sitio.
-Aplazado: sin “{eventos}” no puedo comprobar multimedia ni formularios.
-Aplazado: %1.
-campo o marco en uso
-posible edición sin guardar
-multimedia en reproducción
+Para ahorrar dentro de las páginas, activa «{eventos}» en los ajustes del navegador.
+Solo vale para esta pestaña.
+Vale para todo este sitio.
+Todavía no: sin «{eventos}» no sé si hay algo sonando o escrito en la página.
+Todavía no: %1.
+una parte de la página está en uso
+hay algo escrito sin enviar
+hay sonido, vídeo o una llamada
 Suspendida a las %1.
 Recargada a las %1.
-Detectado: %1.
-Puedes perder cambios o interrumpir la reproducción. ¿Continuar?
+Atención: %1.
+Podrías perder lo que has escrito o parar lo que suena. ¿Continuar?
 Continuar
 Cancelar
-Elementos restaurados.
-Usa Restaurar elementos para recuperarlos.
-Imágenes: %1 · vídeos: %2 · marcos externos: %3
-La limitación de red es parcial o no está disponible en este sitio.
+Todo ha vuelto.
+Esta pestaña ya está aligerada. Usa «Recuperar todo» para verlo todo.
+Imágenes: %1 · vídeos: %2 · anuncios y similares: %3
+En este sitio no se pudo pausar todo internet en la pestaña.
 
 Configuración guiada
 Te damos la bienvenida a {app}
@@ -355,7 +355,7 @@ Tus pestañas, organizadas en una barra ligera junto al navegador.
 Instalar
 Instalando…
 Reintentar
-{app} irá a Aplicaciones. También se crea una firma local, solo de este Mac, para que no olvide los permisos.
+Pondré {app} en Aplicaciones y lo registraré en este Mac, para que no olvide los permisos.
 Paso %1 de %2
 Opcional
 Ahora no
@@ -380,10 +380,10 @@ Empezar
 Desinstalar
 La app va a la Papelera y se borran sus permisos.
 Borrar también las pestañas guardadas y los ajustes
-Firma local lista
-App firmada
+Registro en este Mac listo
+App registrada
 {app} instalado en %1
-No se pudo firmar la app.
+No pude registrar la app en este Mac.
 Sin permiso para escribir en %1.
 Desinstalar {app}
 
@@ -410,8 +410,8 @@ Color de las carpetas
 Texto
 Tipo de letra
 Redondeada
-Con serifa
-Monoespaciada
+Clásica, de libro
+De máquina de escribir
 Tamaño del texto
 Color del texto
 Barra contraída

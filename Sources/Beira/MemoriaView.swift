@@ -61,9 +61,9 @@ struct MemoriaCompacta: View {
         VStack(alignment: .leading, spacing: 0) {
             cabecalho
             if ml.excecao(hostPuro) {
-                Text(T("Este site está nas exceções: não é limpo nem suspenso."))
+                Text(T("Este site está na sua lista de sites para nunca mexer."))
                     .font(.system(size: 11.5)).foregroundStyle(.secondary).padding(.top, 12)
-                Button(T("Remover das exceções")) { ml.removerExcecao(url) }
+                Button(T("Tirar da lista")) { ml.removerExcecao(url) }
                     .controlSize(.small).padding(.top, 8)
             } else {
                 controles
@@ -99,9 +99,9 @@ struct MemoriaCompacta: View {
         if ml.excecao(hostPuro) { return T("Nunca suspender") }
         if ml.pausado(url) { return T("Automático pausado neste site") }
         let t = ml.tempo(url)
-        guard t > 0 else { return ml.deMidia(hostPuro) ? T("Nunca suspender") : T("Só economia, sem suspender") }
+        guard t > 0 else { return ml.deMidia(hostPuro) ? T("Nunca suspender") : T("Economiza sem fechar a aba") }
         if ml.deMidia(hostPuro) && ml.modo(url) == .susp { return T("Suspende após %1 em silêncio", MemoriaLeve.fmt(t)) }
-        return T(ml.modo(url) == .susp ? "Suspende após %1 em segundo plano" : "Recarrega após %1 em segundo plano", MemoriaLeve.fmt(t))
+        return T(ml.modo(url) == .susp ? "Suspende depois de %1 sem uso" : "Recarrega depois de %1 sem uso", MemoriaLeve.fmt(t))
     }
 
     @ViewBuilder private var controles: some View {
@@ -110,7 +110,7 @@ struct MemoriaCompacta: View {
             if ml.deMidia(hostPuro) {
                 Label(T("Sem mexer no áudio: nada muda enquanto houver som ou chamada."), systemImage: "speaker.wave.2")
                     .font(.system(size: 11.5)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            } else { linha(T("Economia sem suspender")) {
+            } else { linha(T("Economia sem fechar a aba")) {
                 Picker("", selection: regras.nivel) {
                     Text(T("Baixo")).tag(0); Text(T("Médio")).tag(1); Text(T("Alto")).tag(2)
                 }.pickerStyle(.segmented).labelsHidden().disabled(!ml.config.limpeza)
@@ -169,7 +169,7 @@ struct MemoriaCompacta: View {
                 VStack(alignment: .leading, spacing: 3) {
                     ForEach(avisos, id: \.self) { Text($0) }
                     if semJS {
-                        Text(T("Para limpar mídia e proteger formulários, ligue “{eventos}” nos ajustes do navegador."))
+                        Text(T("Para economizar dentro das páginas, ligue “{eventos}” nos ajustes do navegador."))
                             .foregroundStyle(.orange)
                     }
                 }.font(.system(size: 11)).foregroundStyle(.secondary)
@@ -189,7 +189,7 @@ struct MemoriaCompacta: View {
                     Button(T("Recarregar agora")) { ml.recarregar(tab) }
                     if !ml.deMidia(hostPuro) {
                         Button(T("Liberar memória agora")) { ml.liberarAba(tab) }
-                        Button(T("Restaurar itens")) { ml.restaurarAba(tab) }
+                        Button(T("Trazer tudo de volta")) { ml.restaurarAba(tab) }
                     }
                     Divider()
                 }
@@ -230,7 +230,7 @@ struct MemoriaMenu: View {
         let r = MemoriaRegras(url: url)
         Menu(T("Memória Leve")) {
             if ml.excecao(MemoriaLeve.host(url)) {
-                Button(T("Remover das exceções")) { ml.removerExcecao(url) }
+                Button(T("Tirar da lista")) { ml.removerExcecao(url) }
             } else {
                 if !ml.deMidia(MemoriaLeve.host(url)) {
                     Picker(T("Economia de memória"), selection: r.nivel) {

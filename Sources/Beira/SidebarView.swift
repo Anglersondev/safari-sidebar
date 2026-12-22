@@ -161,11 +161,11 @@ struct SidebarView: View {
                         Text(T("Nunca")).tag(0)
                         ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
                     }
-                    Toggle(T("Economia sem suspender"), isOn: Binding(
+                    Toggle(T("Economia sem fechar a aba"), isOn: Binding(
                         get: { MemoriaLeve.shared.config.limpeza }, set: { MemoriaLeve.shared.config.limpeza = $0 }))
-                    Toggle(T("Proteger mídia tocando"), isOn: Binding(
+                    Toggle(T("Esperar o que está tocando"), isOn: Binding(
                         get: { MemoriaLeve.shared.config.protegerMidia }, set: { MemoriaLeve.shared.config.protegerMidia = $0 }))
-                    Toggle(T("Proteger formulários"), isOn: Binding(
+                    Toggle(T("Não perder o que você escreveu"), isOn: Binding(
                         get: { MemoriaLeve.shared.config.protegerEdicao }, set: { MemoriaLeve.shared.config.protegerEdicao = $0 }))
                     Divider()
                     Button(T("Opções da aba atual") + "  " + HotKeys.memoriaPainel.label) { MemoriaPanelController.shared.show() }
@@ -174,7 +174,7 @@ struct SidebarView: View {
                     Button(T("Ajustes da Memória Leve…")) { SettingsWindow.shared.show(.memoria) }
                 }
                 Divider()
-                Button(T("Importar backup…")) { state.importBackup() }
+                Button(T("Importar cópia de segurança…")) { state.importBackup() }
                 Button(T("Exportar biblioteca…")) { state.exportLibrary() }
                 Divider()
                 Button(T("Sair")) { NSApp.terminate(nil) }

@@ -54,7 +54,7 @@ struct AbasPesadas: View {
             // A aba que está sendo vista e os sites das exceções ficam como estão.
             if p.aba.active || ml.excecao(MemoriaLeve.host(p.aba.url)) {
                 Image(systemName: p.aba.active ? "eye" : "shield").font(.system(size: 12)).foregroundStyle(.tertiary).frame(width: 26, height: 22)
-                    .help(p.aba.active ? "" : T("Este site está nas exceções: não é limpo nem suspenso."))
+                    .help(p.aba.active ? "" : T("Este site está na sua lista de sites para nunca mexer."))
             } else {
                 Button { ml.suspender(p.aba); pesos.removeAll { $0.id == p.id } } label: {
                     Image(systemName: "moon.zzz").font(.system(size: 12)).frame(width: 26, height: 22).contentShape(Rectangle())

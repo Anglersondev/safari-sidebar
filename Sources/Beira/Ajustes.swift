@@ -345,7 +345,7 @@ struct AbaGeral: View {
                 Pilula(nome: T("Abrir ao ligar o Mac"), ligado: Binding(get: { state.launchAtLogin }, set: { state.launchAtLogin = $0 }))
             })
             Separador()
-            Linha("square.on.square", T("Mostrar as abas abertas do navegador"), T("Espelha as abas na barra. Fechar no {app} fecha no navegador."), direita: {
+            Linha("square.on.square", T("Mostrar as abas abertas do navegador"), T("As abas do navegador aparecem na barra. Fechar no {app} fecha lá também."), direita: {
                 Pilula(nome: T("Mostrar as abas abertas do navegador"), ligado: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             })
             Separador()
@@ -381,7 +381,7 @@ struct AbaGeral: View {
                 }.labelsHidden().fixedSize()
             })
         }
-        Secao(T("Seus dados"), rodape: nuvem ? T("Sem telemetria. Tudo fica nos seus Macs e no seu iCloud.") : T("Sem telemetria. Tudo fica neste Mac.")) {
+        Secao(T("Seus dados"), rodape: nuvem ? T("Não coletamos nada. Tudo fica nos seus Macs e no seu iCloud.") : T("Não coletamos nada. Tudo fica neste Mac.")) {
             Linha("folder", T("Abas salvas e ajustes"), direita: {
                 Button(T("Mostrar no Finder")) { NSWorkspace.shared.activateFileViewerSelecting([Store.shared.directory]) }
             })
@@ -496,7 +496,7 @@ private struct AjustesDaNuvem: View {
                 }
             })
             Separador()
-            Linha("clock.arrow.circlepath", T("Backup"), T("Uma cópia por dia. Ficam guardadas as 10 últimas."), direita: {
+            Linha("clock.arrow.circlepath", T("Cópia de segurança"), T("Uma cópia por dia. Ficam guardadas as 10 últimas."), direita: {
                 Menu(T("Restaurar…")) {
                     if Store.shared.podeDesfazer {
                         Button(T("Desfazer a restauração")) { fazer { try Store.shared.desfazerRestauracao() } }
@@ -655,7 +655,7 @@ struct AbaAparencia: View {
             Linha("textformat", T("Fonte"), direita: {
                 Picker(T("Fonte"), selection: $fonte) {
                     Text(T("Do sistema")).tag("")
-                    Text(T("Arredondada")).tag("redonda"); Text(T("Com serifa")).tag("serifa"); Text(T("Monoespaçada")).tag("mono")
+                    Text(T("Arredondada")).tag("redonda"); Text(T("Clássica, de livro")).tag("serifa"); Text(T("De máquina de escrever")).tag("mono")
                     Divider()
                     ForEach(fontes, id: \.self) { Text($0).tag($0) }
                 }.labelsHidden().frame(maxWidth: 210).fixedSize()
@@ -682,8 +682,8 @@ struct AbaAparencia: View {
             fontes = ["", "redonda", "serifa", "mono"].contains(fonte) || l.contains(fonte) ? l : [fonte] + l
         }
         Secao(T("Fundo")) {
-            Linha("drop", T("Material"), T("Vidro deixa ver o que está atrás. Sólido é uma cor lisa."), direita: {
-                Picker(T("Material"), selection: $fundo) {
+            Linha("drop", T("Tipo de fundo"), T("Vidro deixa ver o que está atrás. Sólido é uma cor lisa."), direita: {
+                Picker(T("Tipo de fundo"), selection: $fundo) {
                     Text(T("Vidro")).tag(Fundo.vidro); Text(T("Sólido")).tag(Fundo.solido)
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
             })
@@ -755,7 +755,7 @@ private struct SecaoDasListas: View {
                     Text(daAberta).tag("")
                     Divider()
                     Text(T("Do sistema")).tag("sistema")
-                    Text(T("Arredondada")).tag("redonda"); Text(T("Com serifa")).tag("serifa"); Text(T("Monoespaçada")).tag("mono")
+                    Text(T("Arredondada")).tag("redonda"); Text(T("Clássica, de livro")).tag("serifa"); Text(T("De máquina de escrever")).tag("mono")
                     Divider()
                     ForEach(["", "sistema", "redonda", "serifa", "mono"].contains(fonte) || fontes.contains(fonte) ? fontes : [fonte] + fontes, id: \.self) { Text($0).tag($0) }
                 }.labelsHidden().frame(maxWidth: 210).fixedSize()
@@ -809,7 +809,7 @@ private struct SecaoDaFaixa: View {
                         Text(daAberta).tag("")
                         Divider()
                         Text(T("Do sistema")).tag("sistema")
-                        Text(T("Arredondada")).tag("redonda"); Text(T("Com serifa")).tag("serifa"); Text(T("Monoespaçada")).tag("mono")
+                        Text(T("Arredondada")).tag("redonda"); Text(T("Clássica, de livro")).tag("serifa"); Text(T("De máquina de escrever")).tag("mono")
                         Divider()
                         ForEach(["", "sistema", "redonda", "serifa", "mono"].contains(fonte) || fontes.contains(fonte) ? fontes : [fonte] + fontes, id: \.self) { Text($0).tag($0) }
                     }.labelsHidden().frame(maxWidth: 210).fixedSize()
@@ -869,8 +869,8 @@ struct AbaMemoria: View {
 
     var body: some View {
         Secao(T("Economia de memória")) {
-            Linha("leaf", T("Economizar em todo site, sem suspender"), T("Limpa o que as abas em segundo plano não estão usando."), direita: {
-                Pilula(nome: T("Economizar em todo site, sem suspender"), ligado: $ml.config.limpeza)
+            Linha("leaf", T("Economizar memória sem fechar nada"), T("Alivia as abas que você não está vendo. Tudo volta quando você abre a aba."), direita: {
+                Pilula(nome: T("Economizar memória sem fechar nada"), ligado: $ml.config.limpeza)
             })
             if ml.config.limpeza {
                 Separador()
@@ -890,7 +890,7 @@ struct AbaMemoria: View {
         }
         AbasPesadas(pesos: $pesos)
         Secao(T("Suspender abas"), rodape: T("Ajustes por site: %1.", HotKeys.memoriaPainel.label)) {
-            Linha("moon.zzz", T("Suspender em segundo plano após"), T("Fecha a aba no navegador e a deixa na barra para reabrir na mesma posição."), direita: {
+            Linha("moon.zzz", T("Suspender abas sem uso depois de"), T("A aba fecha no navegador, mas continua na barra. Um clique abre de novo, no mesmo lugar."), direita: {
                 Picker(T("Suspender após"), selection: $ml.config.padrao) {
                     Text(T("Nunca")).tag(0)
                     ForEach(MemoriaLeve.tempos, id: \.self) { n in Text(MemoriaLeve.fmt(n)).tag(n) }
@@ -905,21 +905,21 @@ struct AbaMemoria: View {
                 }.labelsHidden().fixedSize()
             })
             Separador()
-            Linha("speaker.wave.2", T("Proteger mídia tocando"), T("Não suspende enquanto toca som ou vídeo."), direita: {
-                Pilula(nome: T("Proteger mídia tocando"), ligado: $ml.config.protegerMidia)
+            Linha("speaker.wave.2", T("Esperar o que está tocando"), T("A aba não é suspensa enquanto houver música ou vídeo tocando."), direita: {
+                Pilula(nome: T("Esperar o que está tocando"), ligado: $ml.config.protegerMidia)
             })
             Separador()
-            Linha("square.and.pencil", T("Proteger formulários"), T("Não suspende com formulário editado ou campo em uso."), direita: {
-                Pilula(nome: T("Proteger formulários"), ligado: $ml.config.protegerEdicao)
+            Linha("square.and.pencil", T("Não perder o que você escreveu"), T("A aba não é suspensa se houver algo escrito e não enviado."), direita: {
+                Pilula(nome: T("Não perder o que você escreveu"), ligado: $ml.config.protegerEdicao)
             })
         }
         ListaDeSites(titulo: T("Vídeo, música e chamadas"),
                      dica: T("Sem mexer no áudio: enquanto houver som, câmera ou microfone, nada muda. Só a aba parada e em silêncio é suspensa."),
                      sites: $ml.config.midia)
-        ListaDeSites(titulo: T("Nunca mexer (exceções)"),
+        ListaDeSites(titulo: T("Sites para nunca mexer"),
                      dica: T("Nunca são limpos nem suspensos, nem em silêncio."), sites: $ml.config.excecoes)
-        ListaDeSites(titulo: T("Economia Alta sempre (sites pesados)"),
-                     dica: T("Recebem a economia mais forte quando ficam em segundo plano."), sites: $ml.config.intensivos)
+        ListaDeSites(titulo: T("Sites pesados"),
+                     dica: T("Recebem sempre a economia mais forte quando você não está neles."), sites: $ml.config.intensivos)
     }
 }
 
@@ -981,14 +981,14 @@ struct ListaDeSites: View {
 struct AbaAtalhos: View {
     private let itens: [(String, String, String)] = [
         ("sidebar.left", "Mostrar ou recolher a barra", HotKeys.toggleSidebar.label),
-        ("command", "Command Panel", HotKeys.commandPanel.label),
+        ("command", "Buscar abas e sites", HotKeys.commandPanel.label),
         ("bookmark", "Salvar a aba atual", HotKeys.smartSave.label),
         ("link", "Copiar o link atual", HotKeys.smartCopy.label),
         ("square.stack", "Salvar todas as abas", HotKeys.saveAllTabs.label),
         ("memorychip", "Painel Memória Leve", HotKeys.memoriaPainel.label),
         ("moon.zzz", "Suspender a aba agora", HotKeys.suspenderAgora.label),
         ("square.on.square", "Ir para um espaço", "⌃1 … ⌃9"),
-        ("pin", "Abrir item fixado (barra em foco)", "⌘1 … ⌘9"),
+        ("pin", "Abrir um favorito (com a barra em uso)", "⌘1 … ⌘9"),
     ]
     var body: some View {
         Secao(T("Atalhos do teclado")) {
@@ -1008,7 +1008,7 @@ struct AbaPermissoes: View {
 
     var body: some View {
         Secao(T("Permissões"), rodape: T("Liberadas: %1 de 3. Tudo fica só neste Mac.", p.liberadas)) {
-            linha("safari", T("Controlar o %1", p.nome), T("Espelha, troca, fecha e salva as abas."), p.automacao == .permitida, .navegador)
+            linha("safari", T("Controlar o %1", p.nome), T("Para mostrar, trocar, fechar e salvar as suas abas."), p.automacao == .permitida, .navegador)
             Separador()
             linha("ruler", T("Largura das abas do Safari"), T("Mede as abas do Safari para a barrinha ficar na medida certa."), p.acesso, .acesso)
             Separador()

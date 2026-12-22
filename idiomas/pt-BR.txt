@@ -11,7 +11,7 @@ Início
 Abrir ao ligar o Mac
 O {app} já fica pronto ao lado do navegador.
 Mostrar as abas abertas do navegador
-Espelha as abas na barra. Fechar no {app} fecha no navegador.
+As abas do navegador aparecem na barra. Fechar no {app} fecha lá também.
 Buscador
 Abre em Nova aba e faz as pesquisas.
 Outro site…
@@ -65,15 +65,15 @@ Salvo no iCloud
 Enviando ao iCloud…
 Ligue o iCloud Drive nos Ajustes do Mac.
 O Mac não deixou usar o iCloud Drive.
-Sem telemetria. Tudo fica nos seus Macs e no seu iCloud.
-Backup
+Não coletamos nada. Tudo fica nos seus Macs e no seu iCloud.
+Cópia de segurança
 Uma cópia por dia. Ficam guardadas as 10 últimas.
 Restaurar…
 Desfazer a restauração
 Biblioteca restaurada
 
 Seus dados
-Sem telemetria. Tudo fica neste Mac.
+Não coletamos nada. Tudo fica neste Mac.
 Abas salvas e ajustes
 Mostrar no Finder
 Biblioteca
@@ -110,7 +110,7 @@ Aparecer em tela cheia
 Desligado, some em qualquer tela cheia. Ligado, some só no vídeo.
 
 Fundo
-Material
+Tipo de fundo
 Vidro deixa ver o que está atrás. Sólido é uma cor lisa.
 Vidro
 Sólido
@@ -139,29 +139,29 @@ Verde
 Água
 
 Economia de memória
-Economizar em todo site, sem suspender
-Limpa o que as abas em segundo plano não estão usando.
+Economizar memória sem fechar nada
+Alivia as abas que você não está vendo. Tudo volta quando você abre a aba.
 Força da economia
 Baixo
 Médio
 Alto
-Limpa mídia após 45 s.
-Após 10 s, inclui imagens responsivas e vídeos mudos.
-Após 5 s, pode interromper respostas, conexões e salvamentos.
+Depois de 45 segundos, solta algumas imagens que não estão à vista.
+Depois de 10 segundos, solta mais imagens e os vídeos sem som.
+Depois de 5 segundos, pausa também a internet da aba. Pode interromper algo que o site esteja enviando.
 Abas mais pesadas agora
 Somadas, usam %1. Ao suspender, perde-se o que foi escrito na página e não foi enviado.
 Suspender abas
-Suspender em segundo plano após
-Fecha a aba no navegador e a deixa na barra para reabrir na mesma posição.
+Suspender abas sem uso depois de
+A aba fecha no navegador, mas continua na barra. Um clique abre de novo, no mesmo lugar.
 Suspender após
 Nunca
-Proteger mídia tocando
-Não suspende enquanto toca som ou vídeo.
-Proteger formulários
-Não suspende com formulário editado ou campo em uso.
+Esperar o que está tocando
+A aba não é suspensa enquanto houver música ou vídeo tocando.
+Não perder o que você escreveu
+A aba não é suspensa se houver algo escrito e não enviado.
 Ajustes por site: %1.
 
-Nunca mexer (exceções)
+Sites para nunca mexer
 Nunca são limpos nem suspensos, nem em silêncio.
 Vídeo, música e chamadas
 Sem mexer no áudio: enquanto houver som, câmera ou microfone, nada muda. Só a aba parada e em silêncio é suspensa.
@@ -169,8 +169,8 @@ Suspender quando ficar em silêncio por
 Ao reabrir, o vídeo volta para o ponto em que parou.
 Suspende após %1 em silêncio
 Sem mexer no áudio: nada muda enquanto houver som ou chamada.
-Economia Alta sempre (sites pesados)
-Recebem a economia mais forte quando ficam em segundo plano.
+Sites pesados
+Recebem sempre a economia mais forte quando você não está neles.
 Adicionar site, ex.: netflix.com
 Adicionar
 Adicionar o site aberto agora: %1
@@ -180,17 +180,17 @@ Já está na lista.
 
 Atalhos do teclado
 Mostrar ou recolher a barra
-Command Panel
+Buscar abas e sites
 Salvar a aba atual
 Copiar o link atual
 Salvar todas as abas
 Painel Memória Leve
 Suspender a aba agora
-Abrir item fixado (barra em foco)
+Abrir um favorito (com a barra em uso)
 
 Liberadas: %1 de 3. Tudo fica só neste Mac.
 Controlar o %1
-Espelha, troca, fecha e salva as abas.
+Para mostrar, trocar, fechar e salvar as suas abas.
 Liberada
 Permitir
 Abrir Ajustes
@@ -204,12 +204,12 @@ Libere primeiro o controle do %1.
 
 O {app} aparece ao lado do seu navegador. %1 mostra e esconde.
 Mostrar barra lateral
-Importar backup…
+Importar cópia de segurança…
 Exportar biblioteca…
 Ajustes…
 Permissões…
 Sair
-Escolha um backup .ssb ou um JSON exportado pelo {app}
+Escolha uma cópia de segurança feita pelo {app}
 Links importados: %1
 Arquivo não reconhecido
 Biblioteca exportada
@@ -226,7 +226,7 @@ Abas de %1
 Espaço %1
 Nenhuma aba salva aberta para suspender
 Nenhuma aba encontrada
-Nenhuma aba em foco
+Nenhuma aba aberta na frente
 Nenhum navegador aberto
 Abra um navegador para salvar a página
 Não consegui ler a aba do %1
@@ -298,19 +298,19 @@ Suspender abas salvas abertas
 Opções da aba atual
 Ajustes da Memória Leve…
 
-Este site está nas exceções: não é limpo nem suspenso.
-Remover das exceções
+Este site está na sua lista de sites para nunca mexer.
+Tirar da lista
 Esta página
 Nunca suspender
 Nunca suspender este site
 Automático pausado neste site
 Automático ativado neste site
 Automático neste site
-Só economia, sem suspender
-Economia sem suspender
+Economiza sem fechar a aba
+Economia sem fechar a aba
 Desligada nos Ajustes › Memória Leve.
-Suspende após %1 em segundo plano
-Recarrega após %1 em segundo plano
+Suspende depois de %1 sem uso
+Recarrega depois de %1 sem uso
 Suspender ou recarregar após
 Padrão
 Desligado
@@ -325,29 +325,29 @@ Só esta aba
 Suspender agora
 Recarregar agora
 Liberar memória agora
-Restaurar itens
+Trazer tudo de volta
 Fechada · abre com um clique na barra
 Memória Leve desta aba
 Abra uma página no navegador para ajustar a economia dela.
 
-Para limpar mídia e proteger formulários, ligue “{eventos}” nos ajustes do navegador.
-Aplicado só a esta aba.
-Preferência aplicada a este site.
-Adiada: sem “{eventos}” não consigo conferir mídia e formulários.
-Adiada: %1.
-campo ou quadro em uso
-possível edição não salva
-mídia em reprodução
+Para economizar dentro das páginas, ligue “{eventos}” nos ajustes do navegador.
+Vale só para esta aba.
+Vale para todo este site.
+Ainda não: sem “{eventos}” não sei se há algo tocando ou escrito na página.
+Ainda não: %1.
+uma parte da página está em uso
+há algo escrito e não enviado
+há som, vídeo ou chamada
 Suspensa às %1.
 Recarregada às %1.
-Detectado: %1.
-Você pode perder alterações ou interromper a reprodução. Continuar?
+Atenção: %1.
+Você pode perder o que escreveu ou parar o que está tocando. Continuar?
 Continuar
 Cancelar
-Itens restaurados.
-Use Restaurar itens para trazer os itens de volta.
-Imagens: %1 · vídeos: %2 · quadros externos: %3
-Limitação de rede parcial ou indisponível neste site.
+Tudo voltou.
+Esta aba já foi aliviada. Use “Trazer tudo de volta” para ver tudo.
+Imagens: %1 · vídeos: %2 · anúncios e afins: %3
+Neste site não deu para pausar toda a internet da aba.
 
 Configuração guiada
 Bem-vindo ao {app}
@@ -355,7 +355,7 @@ Suas abas organizadas numa barra leve, ao lado do navegador.
 Instalar
 Instalando…
 Tentar de novo
-Vou colocar o {app} em Aplicativos e criar uma assinatura local, só deste Mac, para ele não esquecer as permissões.
+Vou colocar o {app} em Aplicativos e registrá-lo neste Mac, para ele não esquecer as permissões.
 Passo %1 de %2
 Opcional
 Agora não
@@ -380,10 +380,10 @@ Começar a usar
 Desinstalar
 O app vai para a Lixeira e as permissões são apagadas.
 Apagar também as abas salvas e os ajustes
-Assinatura local pronta
-App assinado
+Registro neste Mac pronto
+App registrado
 {app} instalado em %1
-Não consegui assinar o app.
+Não consegui registrar o app neste Mac.
 Sem permissão para escrever em %1.
 Desinstalar o {app}
 
@@ -410,8 +410,8 @@ Cor das pastas
 Texto
 Fonte
 Arredondada
-Com serifa
-Monoespaçada
+Clássica, de livro
+De máquina de escrever
 Tamanho do texto
 Cor do texto
 Barra recolhida

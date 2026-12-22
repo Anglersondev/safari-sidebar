@@ -11,7 +11,7 @@ Startup
 Open when the Mac starts
 {app} is ready next to your browser.
 Show open browser tabs
-Mirrors tabs in the sidebar. Closing in {app} closes in the browser.
+Your browser’s tabs show up in the sidebar. Closing one in {app} closes it there too.
 Search engine
 Opens in new tabs and runs your searches.
 Another website…
@@ -65,15 +65,15 @@ Saved to iCloud
 Uploading to iCloud…
 Turn on iCloud Drive in your Mac’s settings.
 Your Mac didn’t allow access to iCloud Drive.
-No telemetry. Everything stays on your Macs and in your iCloud.
-Backup
+We collect nothing. Everything stays on your Macs and in your iCloud.
+Backup copy
 One copy a day. The last 10 are kept.
 Restore…
 Undo restore
 Library restored
 
 Your data
-No telemetry. Everything stays on this Mac.
+We collect nothing. Everything stays on this Mac.
 Saved tabs and settings
 Show in Finder
 Library
@@ -110,7 +110,7 @@ Show in full screen
 Off: hides in any full screen. On: hides only for video.
 
 Background
-Material
+Background type
 Glass shows what’s behind. Solid is a flat color.
 Glass
 Solid
@@ -139,29 +139,29 @@ Green
 Aqua
 
 Memory saving
-Save on every site, without suspending
-Clears what background tabs aren’t using.
+Save memory without closing anything
+Lightens the tabs you’re not looking at. Everything comes back when you open the tab.
 Saving strength
 Low
 Medium
 High
-Clears media after 45 s.
-After 10 s, includes responsive images and muted videos.
-After 5 s, may interrupt replies, connections and saves.
+After 45 seconds, lets go of some images that are out of view.
+After 10 seconds, lets go of more images and videos with no sound.
+After 5 seconds, also pauses the tab’s internet. May interrupt something the site is sending.
 Heaviest tabs right now
 Together they use %1. Suspending a tab loses anything you typed on the page and didn’t send.
 Suspend tabs
-Suspend in the background after
-Closes the tab in the browser and keeps it in the sidebar to reopen at the same position.
+Suspend unused tabs after
+The tab closes in the browser but stays in the sidebar. One click opens it again, right where you were.
 Suspend after
 Never
-Protect playing media
-Doesn’t suspend while audio or video is playing.
-Protect forms
-Doesn’t suspend with an edited form or a field in use.
+Wait for what’s playing
+The tab isn’t suspended while music or video is playing.
+Keep what you’ve typed
+The tab isn’t suspended if something is typed but not sent.
 Settings per site: %1.
 
-Never touch (exceptions)
+Sites to leave alone
 Never cleaned or suspended, not even when silent.
 Video, music and calls
 Audio is never touched: while there is sound, camera or microphone, nothing changes. Only a stopped, silent tab is suspended.
@@ -169,8 +169,8 @@ Suspend after being silent for
 When reopened, the video returns to where it stopped.
 Suspends after %1 of silence
 Audio is never touched: nothing changes while there is sound or a call.
-Always High saving (heavy sites)
-Get the strongest saving while in the background.
+Heavy sites
+Always get the strongest saving when you’re not on them.
 Add a site, e.g. netflix.com
 Add
 Add the site open now: %1
@@ -180,17 +180,17 @@ Already in the list.
 
 Keyboard shortcuts
 Show or collapse the sidebar
-Command Panel
+Search tabs and sites
 Save the current tab
 Copy the current link
 Save all tabs
 Light Memory panel
 Suspend the tab now
-Open pinned item (sidebar focused)
+Open a favorite (while using the sidebar)
 
 Allowed: %1 of 3. Everything stays on this Mac.
 Control %1
-Mirrors, switches, closes and saves tabs.
+To show, switch, close and save your tabs.
 Allowed
 Allow
 Open Settings
@@ -204,12 +204,12 @@ Allow control of %1 first.
 
 {app} appears next to your browser. %1 shows and hides it.
 Show sidebar
-Import backup…
+Import a backup copy…
 Export library…
 Settings…
 Permissions…
 Quit
-Choose an .ssb backup or a JSON exported by {app}
+Choose a backup copy made by {app}
 Links imported: %1
 File not recognized
 Library exported
@@ -226,7 +226,7 @@ Tabs from %1
 Space %1
 No saved tabs open to suspend
 No tabs found
-No tab in focus
+No tab open in front
 No browser open
 Open a browser to save the page
 Couldn’t read the tab in %1
@@ -298,19 +298,19 @@ Suspend open saved tabs
 Current tab options
 Light Memory settings…
 
-This site is an exception: it’s never cleared or suspended.
-Remove from exceptions
+This site is on your list of sites to leave alone.
+Take off the list
 This page
 Never suspend
 Never suspend this site
 Automatic paused on this site
 Automatic turned on for this site
 Automatic on this site
-Saving only, no suspending
-Saving without suspending
+Saves memory without closing the tab
+Saving without closing the tab
 Turned off in Settings › Light Memory.
-Suspends after %1 in the background
-Reloads after %1 in the background
+Suspends after %1 unused
+Reloads after %1 unused
 Suspend or reload after
 Default
 Off
@@ -325,29 +325,29 @@ Only this tab
 Suspend now
 Reload now
 Free memory now
-Restore items
+Bring everything back
 Closed · opens with a click in the sidebar
 Light Memory for this tab
 Open a page in the browser to adjust its saving.
 
-To clear media and protect forms, turn on “{eventos}” in the browser’s settings.
-Applied only to this tab.
-Preference applied to this site.
-Postponed: without “{eventos}” I can’t check media and forms.
-Postponed: %1.
-field or frame in use
-possible unsaved edit
-media playing
+To save memory inside pages, turn on “{eventos}” in the browser’s settings.
+Applies to this tab only.
+Applies to this whole site.
+Not yet: without “{eventos}” I can’t tell if something is playing or typed on the page.
+Not yet: %1.
+part of the page is in use
+something is typed but not sent
+there is sound, video or a call
 Suspended at %1.
 Reloaded at %1.
-Detected: %1.
-You may lose changes or interrupt playback. Continue?
+Heads up: %1.
+You could lose what you typed or stop what’s playing. Continue?
 Continue
 Cancel
-Items restored.
-Use Restore items to bring them back.
-Images: %1 · videos: %2 · external frames: %3
-Network limiting is partial or unavailable on this site.
+Everything is back.
+This tab is already lightened. Use “Bring everything back” to see it all.
+Images: %1 · videos: %2 · ads and similar: %3
+On this site, the tab’s internet couldn’t be fully paused.
 
 Guided Setup
 Welcome to {app}
@@ -355,7 +355,7 @@ Your tabs, organized in a light bar next to your browser.
 Install
 Installing…
 Try Again
-{app} goes into Applications. A local signature, only for this Mac, is also created so it won’t forget the permissions.
+I’ll put {app} in Applications and register it on this Mac, so it remembers its permissions.
 Step %1 of %2
 Optional
 Not Now
@@ -380,10 +380,10 @@ Get Started
 Uninstall
 The app goes to the Trash and its permissions are erased.
 Also delete saved tabs and settings
-Local signature ready
-App signed
+Registered on this Mac
+App registered
 {app} installed in %1
-Couldn’t sign the app.
+I couldn’t register the app on this Mac.
 No permission to write to %1.
 Uninstall {app}
 
@@ -410,8 +410,8 @@ Folder color
 Text
 Font
 Rounded
-Serif
-Monospaced
+Classic, like a book
+Typewriter
 Text size
 Text color
 Collapsed sidebar

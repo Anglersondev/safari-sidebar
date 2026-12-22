@@ -319,10 +319,10 @@ struct MemoriaTests {
         try await abrir("https://www.youtube.com/watch?v=x")
         _ = try await v.evaluateJavaScript("a.currentTime=20;a.play();0")
         try await Task.sleep(for: .milliseconds(600))
-        #expect(try await ver().motivo == "mídia em reprodução")
+        #expect(try await ver().motivo == "há som, vídeo ou chamada")
         #expect(try await v.evaluateJavaScript("a.paused") as? Bool == false)      // perguntar não mexe no som
         for nivel in 0...2 {                                                       // nenhum nível toca em quem toca som
-            #expect(try await v.evaluateJavaScript(MemoriaLeve.jsLiberar(nivel: nivel)) as? String == "adiada|mídia em reprodução")
+            #expect(try await v.evaluateJavaScript(MemoriaLeve.jsLiberar(nivel: nivel)) as? String == "adiada|há som, vídeo ou chamada")
         }
         #expect(try await v.evaluateJavaScript("a.paused") as? Bool == false)
         _ = try await v.evaluateJavaScript("a.pause();0")
@@ -332,7 +332,7 @@ struct MemoriaTests {
         #expect(try await v.evaluateJavaScript(MemoriaLeve.jsPosicao(20, url: "https://www.youtube.com/watch?v=y")) as? String == "s")
         #expect(try await v.evaluateJavaScript("Math.round(a.currentTime)") as? Int == 20)
         try await abrir("https://meet.google.com/abc-defg-hij")
-        #expect(try await ver().motivo == "mídia em reprodução")                   // reunião, mesmo muda
+        #expect(try await ver().motivo == "há som, vídeo ou chamada")                   // reunião, mesmo muda
         try await abrir("https://meet.google.com/landing")
         #expect(try await ver().motivo.isEmpty)
     }

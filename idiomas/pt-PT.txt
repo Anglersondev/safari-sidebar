@@ -11,7 +11,7 @@ Arranque
 Abrir ao ligar o Mac
 O {app} fica pronto ao lado do navegador.
 Mostrar os separadores abertos do navegador
-Espelha os separadores na barra. Fechar no {app} fecha no navegador.
+Os separadores do navegador aparecem na barra. Fechar no {app} fecha lá também.
 Motor de pesquisa
 Abre em novos separadores e faz as pesquisas.
 Outro site…
@@ -65,7 +65,7 @@ Guardado no iCloud
 A enviar para o iCloud…
 Ligue a iCloud Drive nas Definições do Mac.
 O Mac não deixou usar a iCloud Drive.
-Sem telemetria. Tudo fica nos seus Macs e no seu iCloud.
+Não recolhemos nada. Tudo fica nos seus Macs e no seu iCloud.
 Cópia de segurança
 Uma cópia por dia. Ficam guardadas as 10 últimas.
 Restaurar…
@@ -73,7 +73,7 @@ Desfazer o restauro
 Biblioteca restaurada
 
 Os seus dados
-Sem telemetria. Tudo fica neste Mac.
+Não recolhemos nada. Tudo fica neste Mac.
 Separadores guardados e definições
 Mostrar no Finder
 Biblioteca
@@ -110,7 +110,7 @@ Aparecer em ecrã completo
 Desligado, esconde-se em qualquer ecrã completo. Ligado, só no vídeo.
 
 Fundo
-Material
+Tipo de fundo
 O vidro deixa ver o que está atrás. Sólido é uma cor lisa.
 Vidro
 Sólido
@@ -139,29 +139,29 @@ Verde
 Água
 
 Poupança de memória
-Poupar em todos os sites, sem suspender
-Limpa o que os separadores em segundo plano não estão a usar.
+Poupar memória sem fechar nada
+Alivia os separadores que não está a ver. Tudo volta quando abre o separador.
 Força da poupança
 Baixa
 Média
 Alta
-Limpa multimédia após 45 s.
-Após 10 s, inclui imagens adaptáveis e vídeos sem som.
-Após 5 s, pode interromper respostas, ligações e gravações.
+Após 45 segundos, liberta algumas imagens que não estão à vista.
+Após 10 segundos, liberta mais imagens e os vídeos sem som.
+Após 5 segundos, pausa também a internet do separador. Pode interromper algo que o site esteja a enviar.
 Separadores mais pesados agora
 Somados, usam %1. Ao suspender, perde-se o que foi escrito na página e não foi enviado.
 Suspender separadores
-Suspender em segundo plano após
-Fecha o separador no navegador e deixa-o na barra para reabrir na mesma posição.
+Suspender separadores sem uso após
+O separador fecha no navegador, mas continua na barra. Um clique abre-o de novo, no mesmo sítio.
 Suspender após
 Nunca
-Proteger multimédia em reprodução
-Não suspende enquanto há som ou vídeo a tocar.
-Proteger formulários
-Não suspende com um formulário editado ou campo em uso.
+Esperar pelo que está a tocar
+O separador não é suspenso enquanto houver música ou vídeo a tocar.
+Não perder o que escreveu
+O separador não é suspenso se houver algo escrito e não enviado.
 Definições por site: %1.
 
-Nunca mexer (exceções)
+Sites em que nunca mexer
 Nunca são limpos nem suspensos, nem em silêncio.
 Vídeo, música e chamadas
 Sem mexer no áudio: enquanto houver som, câmara ou microfone, nada muda. Só o separador parado e em silêncio é suspenso.
@@ -169,8 +169,8 @@ Suspender quando ficar em silêncio durante
 Ao reabrir, o vídeo volta ao ponto em que parou.
 Suspende após %1 em silêncio
 Sem mexer no áudio: nada muda enquanto houver som ou chamada.
-Poupança Alta sempre (sites pesados)
-Recebem a poupança mais forte quando ficam em segundo plano.
+Sites pesados
+Recebem sempre a poupança mais forte quando não está neles.
 Adicionar site, ex.: netflix.com
 Adicionar
 Adicionar o site aberto agora: %1
@@ -180,17 +180,17 @@ Já está na lista.
 
 Atalhos de teclado
 Mostrar ou recolher a barra
-Painel de comandos
+Procurar separadores e sites
 Guardar o separador atual
 Copiar a ligação atual
 Guardar todos os separadores
 Painel Memória Leve
 Suspender o separador agora
-Abrir item fixado (barra em foco)
+Abrir um favorito (com a barra em uso)
 
 Permitidas: %1 de 3. Tudo fica só neste Mac.
 Controlar o %1
-Espelha, troca, fecha e guarda os separadores.
+Para mostrar, trocar, fechar e guardar os seus separadores.
 Permitida
 Permitir
 Abrir Definições
@@ -209,7 +209,7 @@ Exportar biblioteca…
 Definições…
 Permissões…
 Sair
-Escolha uma cópia .ssb ou um JSON exportado pelo {app}
+Escolha uma cópia de segurança feita pelo {app}
 Ligações importadas: %1
 Ficheiro não reconhecido
 Biblioteca exportada
@@ -226,7 +226,7 @@ Separadores de %1
 Espaço %1
 Nenhum separador guardado aberto para suspender
 Nenhum separador encontrado
-Nenhum separador em foco
+Nenhum separador aberto à frente
 Nenhum navegador aberto
 Abra um navegador para guardar a página
 Não foi possível ler o separador do %1
@@ -298,19 +298,19 @@ Suspender separadores guardados abertos
 Opções do separador atual
 Definições da Memória Leve…
 
-Este site está nas exceções: não é limpo nem suspenso.
-Remover das exceções
+Este site está na sua lista de sites em que nunca mexer.
+Tirar da lista
 Esta página
 Nunca suspender
 Nunca suspender este site
 Automático em pausa neste site
 Automático ativado neste site
 Automático neste site
-Só poupança, sem suspender
-Poupança sem suspender
+Poupa sem fechar o separador
+Poupança sem fechar o separador
 Desligada em Definições › Memória Leve.
-Suspende após %1 em segundo plano
-Recarrega após %1 em segundo plano
+Suspende após %1 sem uso
+Recarrega após %1 sem uso
 Suspender ou recarregar após
 Predefinição
 Desligado
@@ -325,29 +325,29 @@ Só este separador
 Suspender agora
 Recarregar agora
 Libertar memória agora
-Restaurar itens
+Trazer tudo de volta
 Fechado · abre com um clique na barra
 Memória Leve deste separador
 Abra uma página no navegador para ajustar a poupança.
 
-Para limpar multimédia e proteger formulários, ligue “{eventos}” nas definições do navegador.
-Aplicado só a este separador.
-Preferência aplicada a este site.
-Adiado: sem “{eventos}” não consigo verificar multimédia e formulários.
-Adiado: %1.
-campo ou moldura em uso
-possível edição por guardar
-multimédia em reprodução
+Para poupar dentro das páginas, ligue “{eventos}” nas definições do navegador.
+Vale só para este separador.
+Vale para todo este site.
+Ainda não: sem “{eventos}” não sei se há algo a tocar ou escrito na página.
+Ainda não: %1.
+uma parte da página está em uso
+há algo escrito e não enviado
+há som, vídeo ou chamada
 Suspenso às %1.
 Recarregado às %1.
-Detetado: %1.
-Pode perder alterações ou interromper a reprodução. Continuar?
+Atenção: %1.
+Pode perder o que escreveu ou parar o que está a tocar. Continuar?
 Continuar
 Cancelar
-Itens restaurados.
-Use Restaurar itens para os trazer de volta.
-Imagens: %1 · vídeos: %2 · molduras externas: %3
-Limitação de rede parcial ou indisponível neste site.
+Tudo voltou.
+Este separador já foi aliviado. Use “Trazer tudo de volta” para ver tudo.
+Imagens: %1 · vídeos: %2 · anúncios e afins: %3
+Neste site não foi possível pausar toda a internet do separador.
 
 Configuração guiada
 Bem-vindo ao {app}
@@ -355,7 +355,7 @@ Os seus separadores organizados numa barra leve, ao lado do navegador.
 Instalar
 A instalar…
 Tentar de novo
-O {app} vai para Aplicações. Também é criada uma assinatura local, só deste Mac, para não esquecer as permissões.
+Vou colocar o {app} em Aplicações e registá-lo neste Mac, para não esquecer as permissões.
 Passo %1 de %2
 Opcional
 Agora não
@@ -380,10 +380,10 @@ Começar a usar
 Desinstalar
 A app vai para o Lixo e as permissões são apagadas.
 Apagar também os separadores guardados e as definições
-Assinatura local pronta
-App assinada
+Registo neste Mac pronto
+App registada
 {app} instalado em %1
-Não foi possível assinar a app.
+Não consegui registar a app neste Mac.
 Sem permissão para escrever em %1.
 Desinstalar o {app}
 
@@ -410,8 +410,8 @@ Cor das pastas
 Texto
 Tipo de letra
 Arredondado
-Com serifa
-Monoespaçado
+Clássica, de livro
+De máquina de escrever
 Tamanho do texto
 Cor do texto
 Barra recolhida
