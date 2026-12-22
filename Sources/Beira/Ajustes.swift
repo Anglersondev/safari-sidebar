@@ -258,7 +258,7 @@ struct Amostras: View {
         let propria = !cores.contains { igual($0.hex) }
         HStack(spacing: 9) {
             ForEach(cores, id: \.hex) { c in
-                bola(c.nome, AnyShapeStyle(c.hex.isEmpty ? vazio : Color(hex: c.hex)), igual(c.hex), auto: c.hex.isEmpty) { hex = c.hex }
+                bola(c.nome, AnyShapeStyle(c.hex.isEmpty ? vazio : c.hex == Faixa.safari ? Color(nsColor: NSColor(hex: "#DEDEDE")!) : Color(hex: c.hex)), igual(c.hex), auto: c.hex.isEmpty) { hex = c.hex }
             }
             bola(T("Outra cor…"), propria ? AnyShapeStyle(Color(hex: hex)) : AnyShapeStyle(
                 AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)), propria, auto: false) {
@@ -685,15 +685,18 @@ private struct SecaoDaFaixa: View {
     @AppStorage("tamanhoTextoFaixa") private var tamanhoTexto = 1.0
     @AppStorage("tamanhoIcones") private var tamanhoIcones = 1.0
     @AppStorage("nomesNaFaixa") private var nomes = false
+    @AppStorage("corFundo") private var corFundo = ""
 
     var body: some View {
+        let daAberta = T("Igual à da barra aberta")
         Secao(T("Barra recolhida")) {
             Linha("paintpalette", T("Cor do fundo"), direita: {
-                Amostras(nome: T("Cor do fundo"), cores: [(T("Igual ao Safari"), "")] + CoresProntas.fundo.dropFirst().map { (T($0.nome), $0.hex) }, hex: $cor)
+                Amostras(nome: T("Cor do fundo"), cores: [(daAberta, ""), (T("Igual ao Safari"), Faixa.safari)] + CoresProntas.fundo.dropFirst().map { (T($0.nome), $0.hex) }, hex: $cor,
+                         vazio: corFundo.isEmpty ? Color(nsColor: .windowBackgroundColor) : Color(hex: corFundo))
             })
             Separador()
             Linha("character", T("Cor do texto"), direita: {
-                Amostras(nome: T("Cor do texto"), cores: CoresProntas.texto.map { (T($0.nome), $0.hex) }, hex: $corTexto)
+                Amostras(nome: T("Cor do texto"), cores: [(daAberta, "")] + CoresProntas.texto.dropFirst().map { (T($0.nome), $0.hex) }, hex: $corTexto)
             })
             Separador()
             Linha("square.grid.2x2", T("Tamanho dos ícones"), baixo: {
@@ -705,7 +708,7 @@ private struct SecaoDaFaixa: View {
                 Separador()
                 Linha("textformat", T("Fonte"), direita: {
                     Picker(T("Fonte"), selection: $fonte) {
-                        Text(T("Igual à da barra aberta")).tag("")
+                        Text(daAberta).tag("")
                         Divider()
                         Text(T("Do sistema")).tag("sistema")
                         Text(T("Arredondada")).tag("redonda"); Text(T("Com serifa")).tag("serifa"); Text(T("Monoespaçada")).tag("mono")
@@ -720,7 +723,7 @@ private struct SecaoDaFaixa: View {
             }
             if !cor.isEmpty || !corTexto.isEmpty || !fonte.isEmpty || tamanhoTexto != 1 || tamanhoIcones != 1 || nomes {
                 Separador()
-                Linha("arrow.counterclockwise", T("Igual ao Safari"), direita: {
+                Linha("arrow.counterclockwise", daAberta, direita: {
                     Button(T("Restaurar")) { cor = ""; corTexto = ""; fonte = ""; tamanhoTexto = 1; tamanhoIcones = 1; nomes = false }
                 })
             }

@@ -1,18 +1,27 @@
 import AppKit
 import SwiftUI
 
-/// As cores da barra recolhida: as do Safari, ou as que a pessoa escolheu nos Ajustes.
+/// As cores da barra recolhida: a própria, se a pessoa escolheu; senão a da barra aberta; senão a do Safari.
 enum Faixa {
-    /// Sem cor escolhida, a exata da faixa do Safari, medida na tela.
-    static var fundo: NSColor {
-        NSColor(hex: Prefs.corFaixa) ?? NSColor(name: nil) { a in
-            a.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(hex: "#262626")! : NSColor(hex: "#DEDEDE")!
-        }
+    /// "safari" em `corFaixa`: não acompanha a barra aberta.
+    static let safari = "safari"
+
+    static func cor(escuro: Bool) -> NSColor {
+        // A exata da faixa do Safari, medida na tela.
+        let base = NSColor(hex: escuro ? "#262626" : "#DEDEDE")!
+        if let propria = NSColor(hex: Prefs.corFaixa) { return propria }
+        guard Prefs.corFaixa != safari, let c = NSColor(hex: Prefs.corFundo) else { return base }
+        // No vidro a cor tem uma força; aqui não há vidro, então ela se mistura à do Safari na mesma medida.
+        return Prefs.fundo == .solido ? c : base.blended(withFraction: min(max(Prefs.intensidade, 0), 1), of: c) ?? c
     }
 
-    /// Claro ou escuro conforme a cor escolhida, para os ícones e os nomes aparecerem; nil segue o sistema.
-    static func esquema(_ hex: String) -> ColorScheme? {
-        guard let c = NSColor(hex: hex) else { return nil }
+    static var fundo: NSColor {
+        NSColor(name: nil) { cor(escuro: $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua) }
+    }
+
+    /// Claro ou escuro conforme a cor que ficou, para os ícones e os nomes aparecerem.
+    static func esquema(_ c: NSColor) -> ColorScheme {
+        guard let c = c.usingColorSpace(.sRGB) else { return .light }
         return 0.2126 * c.redComponent + 0.7152 * c.greenComponent + 0.0722 * c.blueComponent < 0.5 ? .dark : .light
     }
 }
@@ -20,17 +29,30 @@ enum Faixa {
 /// Barra recolhida: imita a faixa de abas verticais do Safari (mesma largura, cor, ícones e
 /// seleção redonda) e fica por cima dela. Passar o mouse abre a barra inteira.
 struct Barrinha: View {
-    @AppStorage("corFaixa") private var corFaixa = ""
     @Environment(\.colorScheme) private var cs
-    var body: some View { ConteudoDaBarrinha().environment(\.colorScheme, Faixa.esquema(corFaixa) ?? cs) }
+    // Só para redesenhar quando uma delas muda.
+    @AppStorage("corFaixa") private var corFaixa = ""
+    @AppStorage("corFundo") private var corFundo = ""
+    @AppStorage("fundo") private var fundo: Fundo = .vidro
+    @AppStorage("intensidade") private var intensidade = 0.35
+    var body: some View {
+        let _ = (corFaixa, corFundo, fundo, intensidade)
+        let c = Faixa.cor(escuro: cs == .dark)
+        ConteudoDaBarrinha(fundo: Color(nsColor: c)).environment(\.colorScheme, Faixa.esquema(c))
+    }
 }
 
 private struct ConteudoDaBarrinha: View {
+    let fundo: Color
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     @AppStorage("corFaixa") private var corFaixa = ""
-    @AppStorage("corTextoFaixa") private var corTexto = ""
+    @AppStorage("corTextoFaixa") private var corPropria = ""
+    @AppStorage("corTexto") private var corDaAberta = ""
+    @AppStorage("destaque") private var destaque = ""
+    /// Com fundo próprio, a letra da barra aberta podia sumir nele: aí vale a automática.
+    private var corTexto: String { !corPropria.isEmpty ? corPropria : corFaixa.isEmpty ? corDaAberta : "" }
     @AppStorage("fonte") private var fonte = ""
     @AppStorage("fonteFaixa") private var fonteFaixa = ""
     @AppStorage("tamanhoTextoFaixa") private var tamanhoTexto = 1.0
@@ -52,7 +74,7 @@ private struct ConteudoDaBarrinha: View {
     var body: some View {
         ZStack(alignment: .trailing) {
             // A mesma cor do fundo da faixa, que fica atrás e vai até as bordas.
-            corFaixa.isEmpty ? Self.cor(cs, escuro: 0x262626, claro: 0xDEDEDE) : Color(hex: corFaixa)
+            fundo
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: nomes ? 13 : 17) {
                     // Muitos, ou recolhidos: uma pastinha só, para as abas continuarem à vista.
@@ -104,6 +126,7 @@ private struct ConteudoDaBarrinha: View {
                     // Só o ícone: a bola do Safari. Com o nome, um cartão que abraça os dois.
                     let f = RoundedRectangle(cornerRadius: nomes ? 9 : 24, style: nomes ? .continuous : .circular)
                     f.fill(cs == .dark ? Color.black.opacity(0.18) : .white)
+                        .overlay(f.fill(Color(hex: destaque).opacity(destaque.isEmpty ? 0 : cs == .dark ? 0.38 : 0.26)))
                         .overlay(f.strokeBorder(Self.veu(cs, escuro: 0.19, claro: 0.063), lineWidth: 1))
                         .frame(width: nomes ? nil : lado + 18, height: nomes ? nil : lado + 18)
                         .padding(.vertical, nomes ? -5 : 0)

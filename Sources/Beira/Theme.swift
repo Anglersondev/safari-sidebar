@@ -116,6 +116,7 @@ struct SurfaceRow: ViewModifier {
     var height: CGFloat = Theme.rowHeight
     var margem: CGFloat = 9
     @Local private var hover = false
+    @AppStorage("destaque") private var destaque = ""
     @Environment(\.colorScheme) private var cs
 
     func body(content: Content) -> some View {
@@ -124,6 +125,9 @@ struct SurfaceRow: ViewModifier {
             .background {
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .fill(selected ? Theme.fill(.selected, cs) : targeted ? Color.accentColor.opacity(0.3) : Theme.fill(.hover, cs))
+                    // A aba atual leva a cor de destaque escolhida; sem escolha, fica branca como no Safari.
+                    .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                        .fill(Color(hex: destaque).opacity(selected && !destaque.isEmpty ? (cs == .dark ? 0.38 : 0.26) : 0)))
                     .opacity(selected || targeted || hover ? 1 : 0)
                     .shadow(color: .black.opacity(selected ? (cs == .dark ? 0.25 : 0.08) : 0), radius: 2, y: 1)
             }

@@ -325,10 +325,17 @@ struct MemoriaTests {
     }
 
     @Test @MainActor func coresDaFaixa() {
-        #expect(Faixa.esquema("") == nil && Faixa.esquema("#1F3A4D") == .dark && Faixa.esquema("#DDE3EA") == .light)
-        let antes = Prefs.corFaixa; defer { Prefs.corFaixa = antes }
-        Prefs.corFaixa = "#1F3A4D"; #expect(Faixa.fundo.hex == "#1F3A4D")
-        Prefs.corFaixa = ""; #expect(["#DEDEDE", "#262626"].contains(Faixa.fundo.hex))
+        let antes = (Prefs.corFaixa, Prefs.corFundo, Prefs.fundo, Prefs.intensidade)
+        defer { (Prefs.corFaixa, Prefs.corFundo, Prefs.fundo, Prefs.intensidade) = antes }
+        func hex(_ escuro: Bool = false) -> String { Faixa.cor(escuro: escuro).hex }
+        Prefs.corFaixa = ""; Prefs.corFundo = ""; #expect(hex() == "#DEDEDE" && hex(true) == "#262626")
+        // Acompanha a barra aberta, na mesma força.
+        Prefs.corFundo = "#1F3A4D"; Prefs.fundo = .solido; #expect(hex() == "#1F3A4D")
+        Prefs.fundo = .vidro; Prefs.intensidade = 0; #expect(hex() == "#DEDEDE")
+        Prefs.intensidade = 0.95; #expect(Faixa.esquema(Faixa.cor(escuro: false)) == .dark)
+        // Com cor própria, ou presa à do Safari, não acompanha.
+        Prefs.corFaixa = "#FBE4EC"; #expect(hex(true) == "#FBE4EC" && Faixa.esquema(Faixa.cor(escuro: true)) == .light)
+        Prefs.corFaixa = Faixa.safari; #expect(hex() == "#DEDEDE")
     }
 
     @Test @MainActor func bordasEnquantoAJanelaMuda() {

@@ -85,7 +85,7 @@ enum Prefs {
     @Ajuste("tamanhoTexto") static var tamanhoTexto = 1.0
     @Ajuste("linhas") static var linhas: AlturaDasLinhas = .normal
     @Ajuste("corTexto") static var corTexto = ""          // hex; vazio = conforme o fundo
-    /// Barra recolhida. Vazio = igual ao Safari; na fonte, vazio = a mesma da barra aberta.
+    /// Barra recolhida. Vazio = como na barra aberta; no fundo, "safari" = sempre a cor da faixa do Safari.
     @Ajuste("corFaixa") static var corFaixa = ""
     @Ajuste("corTextoFaixa") static var corTextoFaixa = ""
     @Ajuste("fonteFaixa") static var fonteFaixa = ""

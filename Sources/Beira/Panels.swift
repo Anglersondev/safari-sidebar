@@ -309,6 +309,7 @@ enum Aparencia {
     static func aplicarTodos() {
         caixas.removeAll { $0.panel == nil }
         caixas.forEach(aplicar)
+        SidebarController.shared.pintarFaixa()   // recolhida, a barra acompanha
     }
 
     static var corPersonalizada: NSColor? { NSColor(hex: Prefs.corFundo) }
