@@ -386,6 +386,13 @@ App signada
 No s’ha pogut signar l’app.
 Sense permís per escriure a %1.
 Desinstal·lar {app}
+Quant a
+Versió %1
+Creat per %1
+Visita el lloc web
+Convida’m a un cafè
+La teva donació ajuda a mantenir actiu el projecte.
+Fes un donatiu
 
 Sobre l’app {app}
 Oculta l’app {app}

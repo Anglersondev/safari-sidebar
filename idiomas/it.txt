@@ -386,6 +386,13 @@ App firmata
 Impossibile firmare l’app.
 Nessun permesso di scrittura in %1.
 Disinstalla {app}
+Informazioni
+Versione %1
+Creato da %1
+Visita il sito
+Offrimi un caffè
+La tua donazione aiuta a mantenere attivo il progetto.
+Dona
 
 Informazioni su {app}
 Nascondi {app}

@@ -386,6 +386,13 @@ App signée
 Impossible de signer l’app.
 Pas d’autorisation d’écriture dans %1.
 Désinstaller {app}
+À propos
+Version %1
+Créé par %1
+Visiter le site
+Offrez un café
+Votre don aide à garder le projet actif.
+Faire un don
 
 À propos de {app}
 Masquer {app}

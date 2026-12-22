@@ -386,6 +386,13 @@ Appen er signert
 Kunne ikke signere appen.
 Ingen skrivetilgang til %1.
 Avinstaller {app}
+Om
+Versjon %1
+Laget av %1
+Besøk nettstedet
+Spander en kaffe
+Donasjonen din bidrar til å holde prosjektet i live.
+Doner
 
 Om {app}
 Skjul {app}

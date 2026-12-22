@@ -386,6 +386,13 @@ Aplikacja podpisana
 Nie udało się podpisać aplikacji.
 Brak uprawnień do zapisu w %1.
 Odinstaluj {app}
+O aplikacji
+Wersja %1
+Autor: %1
+Odwiedź stronę
+Postaw kawę
+Twoja darowizna pomaga utrzymać projekt.
+Wesprzyj
 
 {app}…
 Ukryj {app}

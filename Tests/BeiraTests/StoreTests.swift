@@ -275,6 +275,11 @@ struct MemoriaTests {
         #expect(["corLista", "opacidadeLista", "corTextoLista", "fonteLista", "tamanhoTextoLista"].allSatisfy(Rascunho.chaves.contains))
     }
 
+    @Test func linksDoSobre() {
+        #expect(Sobre.site.absoluteString == "https://anglerson.com.br" && Sobre.doacao.absoluteString == "https://pixgg.com/Anglerson")
+        #expect(AbaAjustes.allCases.last == .sobre)
+    }
+
     @Test func travaDoSom() {
         #expect(MemoriaLeve.segura(elementos: 1, som: false, microfone: true))     // microfone: pode ser chamada
         #expect(MemoriaLeve.segura(elementos: 0, som: true, microfone: false))     // toca e a página não mostra o quê

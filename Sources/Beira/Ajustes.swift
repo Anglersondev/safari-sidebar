@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 enum AbaAjustes: String, CaseIterable, Identifiable {
-    case geral, barra, aparencia, memoria, atalhos, permissoes
+    case geral, barra, aparencia, memoria, atalhos, permissoes, sobre
     var id: String { rawValue }
     var nome: String {
         switch self {
@@ -12,6 +12,7 @@ enum AbaAjustes: String, CaseIterable, Identifiable {
         case .memoria: T("Memória Leve")
         case .atalhos: T("Atalhos")
         case .permissoes: T("Permissões")
+        case .sobre: T("Sobre")
         }
     }
     var icone: String {
@@ -22,6 +23,7 @@ enum AbaAjustes: String, CaseIterable, Identifiable {
         case .memoria: "memorychip"
         case .atalhos: "keyboard"
         case .permissoes: "lock.shield"
+        case .sobre: "info.circle"
         }
     }
 }
@@ -132,7 +134,7 @@ struct AjustesView: View {
                             Text(a.nome).font(.system(size: 12.5, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .foregroundStyle(modelo.aba == a ? .primary : .secondary)
-                        .frame(width: 112, height: 60)
+                        .frame(width: 104, height: 60)
                         .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(Color.primary.opacity(modelo.aba == a ? 0.09 : 0)))
                         .contentShape(Rectangle())
@@ -153,6 +155,7 @@ struct AjustesView: View {
                     case .memoria: AbaMemoria()
                     case .atalhos: AbaAtalhos()
                     case .permissoes: AbaPermissoes()
+                    case .sobre: AbaSobre()
                     }
                 }
                 .padding(.horizontal, 32).padding(.vertical, 24)

@@ -386,6 +386,13 @@ Appen signerad
 Det gick inte att signera appen.
 Ingen skrivbehörighet till %1.
 Avinstallera {app}
+Om
+Version %1
+Skapad av %1
+Besök webbplatsen
+Bjud på en kaffe
+Din donation hjälper till att hålla projektet vid liv.
+Donera
 
 Om {app}
 Göm {app}

@@ -386,6 +386,13 @@ Aplikácia podpísaná
 Aplikáciu sa nepodarilo podpísať.
 Chýba povolenie na zápis do %1.
 Odinštalovať {app}
+O aplikácii
+Verzia %1
+Vytvoril(a) %1
+Navštíviť web
+Kúp mi kávu
+Tvoj dar pomáha udržať projekt pri živote.
+Prispieť
 
 O aplikácii {app}
 Skryť {app}

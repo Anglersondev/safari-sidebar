@@ -386,6 +386,13 @@ Appen er signeret
 Appen kunne ikke signeres.
 Ingen skrivetilladelse til %1.
 Afinstaller {app}
+Om
+Version %1
+Skabt af %1
+Besøg hjemmesiden
+Giv en kop kaffe
+Din donation hjælper med at holde projektet i live.
+Donér
 
 Om {app}
 Skjul {app}

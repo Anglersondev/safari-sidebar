@@ -386,6 +386,13 @@ Chữ ký cục bộ đã sẵn sàng
 Không thể ký ứng dụng.
 Không có quyền ghi vào %1.
 Gỡ cài đặt {app}
+Giới thiệu
+Phiên bản %1
+Tạo bởi %1
+Ghé thăm trang web
+Mời một ly cà phê
+Khoản quyên góp của bạn giúp duy trì dự án.
+Quyên góp
 
 Giới thiệu về {app}
 Ẩn {app}

@@ -386,6 +386,13 @@ App ditandatangani
 App tidak dapat ditandatangani.
 Tidak ada izin menulis ke %1.
 Hapus Instalan {app}
+Tentang
+Versi %1
+Dibuat oleh %1
+Kunjungi situs web
+Traktir kopi
+Donasi Anda membantu proyek ini tetap aktif.
+Donasi
 
 Mengenai {app}
 Sembunyikan {app}

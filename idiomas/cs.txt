@@ -386,6 +386,13 @@ Aplikace podepsána
 Aplikaci se nepodařilo podepsat.
 Chybí oprávnění k zápisu do %1.
 Odinstalovat {app}
+O aplikaci
+Verze %1
+Vytvořil(a) %1
+Navštívit web
+Kup mi kávu
+Tvůj dar pomáhá udržet projekt při životě.
+Přispět
 
 O aplikaci {app}
 Skrýt aplikaci {app}

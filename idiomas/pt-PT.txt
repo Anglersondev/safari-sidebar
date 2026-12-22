@@ -386,6 +386,13 @@ App registada
 Não consegui registar a app neste Mac.
 Sem permissão para escrever em %1.
 Desinstalar o {app}
+Sobre
+Versão %1
+Criado por %1
+Visite o site
+Ofereça um café
+O seu donativo ajuda a manter o projeto ativo.
+Doar
 
 Acerca de {app}
 Ocultar {app}

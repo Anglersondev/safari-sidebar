@@ -386,6 +386,13 @@ App registered
 I couldn’t register the app on this Mac.
 No permission to write to %1.
 Uninstall {app}
+About
+Version %1
+Created by %1
+Visit the website
+Buy me a coffee
+Your donation helps keep the project alive.
+Donate
 
 About {app}
 Hide {app}

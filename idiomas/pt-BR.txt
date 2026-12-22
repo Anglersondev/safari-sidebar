@@ -386,6 +386,13 @@ App registrado
 Não consegui registrar o app neste Mac.
 Sem permissão para escrever em %1.
 Desinstalar o {app}
+Sobre
+Versão %1
+Criado por %1
+Visite o site
+Doe um café
+Sua doação ajuda a manter o projeto ativo.
+Doar
 
 Sobre o App {app}
 Ocultar {app}

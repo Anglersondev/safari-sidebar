@@ -70,3 +70,9 @@ Sources/Beira/
   HotKeys.swift      atalhos globais (Carbon, sem permissão)
   Favicon.swift      favicons direto do site, com cache
 ```
+
+## Sobre
+
+Criado por Anglerson · [anglerson.com.br](https://anglerson.com.br)
+
+Gostou? [Doe um café](https://pixgg.com/Anglerson) e ajude a manter o projeto ativo.

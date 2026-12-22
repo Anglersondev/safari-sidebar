@@ -386,6 +386,13 @@ App signiert
 Die App konnte nicht signiert werden.
 Keine Schreibberechtigung für %1.
 {app} deinstallieren
+Über
+Version %1
+Erstellt von %1
+Website besuchen
+Spendiere einen Kaffee
+Deine Spende hilft, das Projekt am Leben zu halten.
+Spenden
 
 Über „{app}“
 „{app}“ ausblenden

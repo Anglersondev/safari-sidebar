@@ -386,6 +386,13 @@ Aplikacija potpisana
 Aplikacija se nije mogla potpisati.
 Nema dozvole za pisanje u %1.
 Deinstaliraj {app}
+O aplikaciji
+Verzija %1
+Izradio/la %1
+Posjeti web-stranicu
+Počasti me kavom
+Tvoja donacija pomaže da projekt ostane aktivan.
+Doniraj
 
 Više o aplikaciji {app}
 Sakrij {app}

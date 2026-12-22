@@ -386,6 +386,13 @@ App ditandatangani
 App tidak dapat ditandatangani.
 Tiada keizinan menulis ke %1.
 Nyahpasang {app}
+Perihal
+Versi %1
+Dicipta oleh %1
+Lawati laman web
+Belanja saya kopi
+Derma anda membantu projek ini terus aktif.
+Derma
 
 Perihal {app}
 Sembunyikan {app}

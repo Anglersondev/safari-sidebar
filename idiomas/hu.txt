@@ -386,6 +386,13 @@ Alkalmazás aláírva
 Az alkalmazás aláírása nem sikerült.
 Nincs írási engedély ehhez: %1.
 {app} eltávolítása
+Névjegy
+%1 verzió
+Készítette: %1
+Webhely megnyitása
+Hívj meg egy kávéra
+Az adományod segít életben tartani a projektet.
+Adományozás
 
 A(z) {app} névjegye
 A(z) {app} elrejtése

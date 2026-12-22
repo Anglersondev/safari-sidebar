@@ -21,7 +21,9 @@ enum MenuPrincipal {
             m.addItem(i)
         }
         menu(Idioma.app) { m in
-            sistema(m, T("Sobre o App {app}"), #selector(NSApplication.orderFrontStandardAboutPanel(_:)))
+            // Antes da configuração guiada terminar não há Ajustes: vale a janela comum do Mac.
+            if arquivo != nil { daqui(m, T("Sobre o App {app}"), "") { SettingsWindow.shared.show(.sobre) } }
+            else { sistema(m, T("Sobre o App {app}"), #selector(NSApplication.orderFrontStandardAboutPanel(_:))) }
             m.addItem(.separator())
             if arquivo != nil {
                 daqui(m, T("Ajustes…"), ",") { SettingsWindow.shared.show() }

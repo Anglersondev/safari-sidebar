@@ -386,6 +386,13 @@ App ondertekend
 De app kon niet worden ondertekend.
 Geen schrijfrechten voor %1.
 Verwijder {app}
+Over
+Versie %1
+Gemaakt door %1
+Bezoek de website
+Trakteer op koffie
+Je donatie helpt het project in leven te houden.
+Doneer
 
 Over {app}
 Verberg {app}

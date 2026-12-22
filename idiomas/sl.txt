@@ -386,6 +386,13 @@ Aplikacija je podpisana
 Aplikacije ni bilo mogoče podpisati.
 Ni dovoljenja za pisanje v %1.
 Odstrani {app}
+O aplikaciji
+Različica %1
+Avtor: %1
+Obišči spletno stran
+Časti me s kavo
+Tvoj prispevek pomaga ohranjati projekt.
+Prispevaj
 
 O aplikaciji {app}
 Skrij aplikacijo {app}

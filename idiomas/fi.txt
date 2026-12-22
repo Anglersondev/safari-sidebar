@@ -386,6 +386,13 @@ Appi allekirjoitettu
 Appia ei voitu allekirjoittaa.
 Ei kirjoitusoikeutta: %1.
 Poista {app}
+Tietoja
+Versio %1
+Tekijä: %1
+Käy sivustolla
+Tarjoa kahvi
+Lahjoituksesi auttaa pitämään projektin elossa.
+Lahjoita
 
 Tietoja: {app}
 Kätke {app}

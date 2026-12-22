@@ -386,6 +386,13 @@ Aplicație semnată
 Aplicația nu a putut fi semnată.
 Fără permisiune de scriere în %1.
 Dezinstalează {app}
+Despre
+Versiunea %1
+Creat de %1
+Vizitează site-ul
+Oferă o cafea
+Donația ta ajută la menținerea proiectului activ.
+Donează
 
 Despre {app}
 Ascundeți {app}

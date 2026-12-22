@@ -386,6 +386,13 @@ Uygulama imzalandı
 Uygulama imzalanamadı.
 Yazma izni yok: %1.
 {app} Kaldır
+Hakkında
+Sürüm %1
+Yapan: %1
+Web sitesini ziyaret et
+Bir kahve ısmarla
+Bağışın projenin yaşamasına yardımcı olur.
+Bağış yap
 
 {app} Hakkında
 Gizle: {app}
