@@ -84,6 +84,14 @@ enum Prefs {
     @Ajuste("fonte") static var fonte = ""
     @Ajuste("tamanhoTexto") static var tamanhoTexto = 1.0
     @Ajuste("linhas") static var linhas: AlturaDasLinhas = .normal
+    @Ajuste("corTexto") static var corTexto = ""          // hex; vazio = conforme o fundo
+    /// Barra recolhida. Vazio = igual ao Safari; na fonte, vazio = a mesma da barra aberta.
+    @Ajuste("corFaixa") static var corFaixa = ""
+    @Ajuste("corTextoFaixa") static var corTextoFaixa = ""
+    @Ajuste("fonteFaixa") static var fonteFaixa = ""
+    @Ajuste("tamanhoTextoFaixa") static var tamanhoTextoFaixa = 1.0
+    @Ajuste("tamanhoIcones") static var tamanhoIcones = 1.0
+    @Ajuste("nomesNaFaixa") static var nomesNaFaixa = false
 }
 
 enum PastaAoClicar: String, CaseIterable, Identifiable {
@@ -164,6 +172,8 @@ final class AppState: ObservableObject {
     /// Com a barrinha na tela, se a barra inteira continua pronta por baixo (mouse por perto, ou recolhida agora há pouco).
     @Published var montada = false
     @Published var larguraMini: CGFloat = 53
+    /// Aberta por cima da faixa: encosta na barra de ferramentas e no fim da janela, sem moldura própria.
+    @Published var gaveta = false
     @Published var larguraCheia: CGFloat = CGFloat(Prefs.width)
     /// Colada na janela do Safari: canto que a barra deixa livre para a barra de ferramentas dele. Solta: nil.
     @Published var recorte: CGSize?

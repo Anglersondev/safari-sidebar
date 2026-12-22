@@ -407,6 +407,12 @@ Bulat
 Berserif
 Lebar tetap
 Saiz teks
+Warna teks
+Bar sisi dikuncupkan
+Sama seperti Safari
+Sama seperti bar yang terbuka
+Saiz ikon
+Nama di bawah ikon
 Tinggi baris
 Rapat
 Biasa

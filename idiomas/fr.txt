@@ -407,6 +407,12 @@ Arrondie
 Avec empattement
 À chasse fixe
 Taille du texte
+Couleur du texte
+Barre réduite
+Comme Safari
+Comme la barre ouverte
+Taille des icônes
+Noms sous les icônes
 Hauteur des lignes
 Compacte
 Normale

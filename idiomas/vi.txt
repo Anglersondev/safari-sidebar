@@ -407,6 +407,12 @@ Bo tròn
 Có chân
 Đơn cách
 Cỡ chữ
+Màu chữ
+Thanh bên thu gọn
+Giống Safari
+Giống thanh đang mở
+Cỡ biểu tượng
+Tên dưới biểu tượng
 Chiều cao hàng
 Gọn
 Thường

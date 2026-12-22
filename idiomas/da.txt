@@ -407,6 +407,12 @@ Afrundet
 Med seriffer
 Fast bredde
 Tekststørrelse
+Tekstfarve
+Sammenfoldet panel
+Samme som Safari
+Samme som det åbne panel
+Symbolstørrelse
+Navne under symboler
 Rækkehøjde
 Kompakt
 Normal

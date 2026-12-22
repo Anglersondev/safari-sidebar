@@ -595,6 +595,7 @@ struct AbaAparencia: View {
     @AppStorage("tamanhoTexto") private var tamanhoTexto = 1.0
     @AppStorage("linhas") private var linhas = AlturaDasLinhas.normal
     @ObservedObject private var store = Store.shared
+    @AppStorage("corTexto") private var corTexto = ""
     @Local private var fontes: [String] = []
 
     var body: some View {
@@ -623,6 +624,10 @@ struct AbaAparencia: View {
                     ForEach(AlturaDasLinhas.allCases) { Text($0.nome).tag($0) }
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
             })
+            Separador()
+            Linha("character", T("Cor do texto"), direita: {
+                Amostras(nome: T("Cor do texto"), cores: CoresProntas.texto.map { (T($0.nome), $0.hex) }, hex: $corTexto)
+            })
         }
         .onAppear {
             // A fonte escolhida entra mesmo que tenha sido removida do Mac, para o menu não ficar vazio.
@@ -649,6 +654,7 @@ struct AbaAparencia: View {
         .onChange(of: fundo) { Aparencia.aplicarTodos() }
         .onChange(of: corFundo) { Aparencia.aplicarTodos() }
         .onChange(of: intensidade) { Aparencia.aplicarTodos() }
+        SecaoDaFaixa(fontes: fontes)
         Secao(T("Cores")) {
             Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
                 Amostras(nome: T("Cor do espaço"), cores: Theme.palette.map { (T($0.name), $0.hex) }, hex: Binding(
@@ -664,9 +670,62 @@ struct AbaAparencia: View {
             })
             Separador()
             Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
-                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = ""; corPastas = "" }
+                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = ""; corPastas = ""; corTexto = "" }
             })
         }
+    }
+}
+
+/// A barra recolhida: a faixa estreita por cima das abas do Safari.
+private struct SecaoDaFaixa: View {
+    let fontes: [String]
+    @AppStorage("corFaixa") private var cor = ""
+    @AppStorage("corTextoFaixa") private var corTexto = ""
+    @AppStorage("fonteFaixa") private var fonte = ""
+    @AppStorage("tamanhoTextoFaixa") private var tamanhoTexto = 1.0
+    @AppStorage("tamanhoIcones") private var tamanhoIcones = 1.0
+    @AppStorage("nomesNaFaixa") private var nomes = false
+
+    var body: some View {
+        Secao(T("Barra recolhida")) {
+            Linha("paintpalette", T("Cor do fundo"), direita: {
+                Amostras(nome: T("Cor do fundo"), cores: [(T("Igual ao Safari"), "")] + CoresProntas.fundo.dropFirst().map { (T($0.nome), $0.hex) }, hex: $cor)
+            })
+            Separador()
+            Linha("character", T("Cor do texto"), direita: {
+                Amostras(nome: T("Cor do texto"), cores: CoresProntas.texto.map { (T($0.nome), $0.hex) }, hex: $corTexto)
+            })
+            Separador()
+            Linha("square.grid.2x2", T("Tamanho dos ícones"), baixo: {
+                BarraValor(rotulo: T("Tamanho dos ícones"), valor: $tamanhoIcones, faixa: 0.8...1.3, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+            })
+            Separador()
+            Linha("text.below.photo", T("Nomes embaixo dos ícones"), direita: { Pilula(nome: T("Nomes embaixo dos ícones"), ligado: $nomes) })
+            if nomes {
+                Separador()
+                Linha("textformat", T("Fonte"), direita: {
+                    Picker(T("Fonte"), selection: $fonte) {
+                        Text(T("Igual à da barra aberta")).tag("")
+                        Divider()
+                        Text(T("Do sistema")).tag("sistema")
+                        Text(T("Arredondada")).tag("redonda"); Text(T("Com serifa")).tag("serifa"); Text(T("Monoespaçada")).tag("mono")
+                        Divider()
+                        ForEach(["", "sistema", "redonda", "serifa", "mono"].contains(fonte) || fontes.contains(fonte) ? fontes : [fonte] + fontes, id: \.self) { Text($0).tag($0) }
+                    }.labelsHidden().frame(maxWidth: 210).fixedSize()
+                })
+                Separador()
+                Linha("textformat.size", T("Tamanho do texto"), baixo: {
+                    BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.4, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                })
+            }
+            if !cor.isEmpty || !corTexto.isEmpty || !fonte.isEmpty || tamanhoTexto != 1 || tamanhoIcones != 1 || nomes {
+                Separador()
+                Linha("arrow.counterclockwise", T("Igual ao Safari"), direita: {
+                    Button(T("Restaurar")) { cor = ""; corTexto = ""; fonte = ""; tamanhoTexto = 1; tamanhoIcones = 1; nomes = false }
+                })
+            }
+        }
+        .onChange(of: cor) { SidebarController.shared.pintarFaixa() }
     }
 }
 

@@ -407,6 +407,12 @@ Rounded
 Serif
 Monospaced
 Text size
+Text color
+Collapsed sidebar
+Same as Safari
+Same as the open sidebar
+Icon size
+Names below icons
 Row height
 Compact
 Normal

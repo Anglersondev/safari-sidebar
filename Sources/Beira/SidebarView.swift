@@ -48,7 +48,7 @@ struct SidebarView: View {
             bottomBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(SpaceBackground(hex: store.active.colorHex, borda: state.recorte == nil))
+        .background(SpaceBackground(hex: store.active.colorHex, borda: state.recorte == nil && !state.gaveta))
         .clipped()
     }
 
@@ -263,7 +263,6 @@ struct SpaceTitle: View {
                 Text("\(salvos)").font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.tertiary).padding(.trailing, 16)
             }
         }
-        .foregroundStyle(.secondary)
         .padding(.horizontal, 6).frame(height: 40)
         .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .botao(!editando) { if !vazio { withAnimation(Theme.spring) { store.alternarEspaco() } } }

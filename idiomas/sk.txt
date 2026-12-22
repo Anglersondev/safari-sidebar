@@ -407,6 +407,12 @@ Zaoblené
 Pätkové
 Neproporcionálne
 Veľkosť textu
+Farba textu
+Zbalený panel
+Rovnaké ako Safari
+Rovnaké ako otvorený panel
+Veľkosť ikon
+Názvy pod ikonami
 Výška riadkov
 Malá
 Normálna

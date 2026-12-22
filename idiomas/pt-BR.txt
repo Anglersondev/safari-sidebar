@@ -407,6 +407,12 @@ Arredondada
 Com serifa
 Monoespaçada
 Tamanho do texto
+Cor do texto
+Barra recolhida
+Igual ao Safari
+Igual à da barra aberta
+Tamanho dos ícones
+Nomes embaixo dos ícones
 Altura das linhas
 Compacta
 Normal

@@ -407,6 +407,12 @@ Zaobljena
 S serifi
 Enakomerna širina
 Velikost besedila
+Barva besedila
+Strnjena stranska vrstica
+Enako kot Safari
+Enako kot odprta vrstica
+Velikost ikon
+Imena pod ikonami
 Višina vrstic
 Majhna
 Običajna

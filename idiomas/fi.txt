@@ -407,6 +407,12 @@ Pyöristetty
 Päätteellinen
 Tasalevyinen
 Tekstin koko
+Tekstin väri
+Kutistettu sivupalkki
+Sama kuin Safarissa
+Sama kuin avatussa palkissa
+Kuvakkeiden koko
+Nimet kuvakkeiden alla
 Rivien korkeus
 Tiivis
 Normaali

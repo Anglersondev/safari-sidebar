@@ -407,6 +407,12 @@ Zaobljen
 Sa serifima
 Jednake širine
 Veličina teksta
+Boja teksta
+Sažeti rubni stupac
+Isto kao Safari
+Isto kao otvoreni stupac
+Veličina ikona
+Nazivi ispod ikona
 Visina redaka
 Mala
 Normalna

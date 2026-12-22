@@ -407,6 +407,12 @@ Arrodonida
 Amb serifa
 Monoespaiada
 Mida del text
+Color del text
+Barra replegada
+Igual que el Safari
+Igual que la barra oberta
+Mida de les icones
+Noms sota les icones
 Alçada de les files
 Compacta
 Normal

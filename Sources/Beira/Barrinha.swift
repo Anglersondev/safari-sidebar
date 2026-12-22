@@ -1,12 +1,45 @@
 import AppKit
 import SwiftUI
 
+/// As cores da barra recolhida: as do Safari, ou as que a pessoa escolheu nos Ajustes.
+enum Faixa {
+    /// Sem cor escolhida, a exata da faixa do Safari, medida na tela.
+    static var fundo: NSColor {
+        NSColor(hex: Prefs.corFaixa) ?? NSColor(name: nil) { a in
+            a.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(hex: "#262626")! : NSColor(hex: "#DEDEDE")!
+        }
+    }
+
+    /// Claro ou escuro conforme a cor escolhida, para os ícones e os nomes aparecerem; nil segue o sistema.
+    static func esquema(_ hex: String) -> ColorScheme? {
+        guard let c = NSColor(hex: hex) else { return nil }
+        return 0.2126 * c.redComponent + 0.7152 * c.greenComponent + 0.0722 * c.blueComponent < 0.5 ? .dark : .light
+    }
+}
+
 /// Barra recolhida: imita a faixa de abas verticais do Safari (mesma largura, cor, ícones e
 /// seleção redonda) e fica por cima dela. Passar o mouse abre a barra inteira.
 struct Barrinha: View {
+    @AppStorage("corFaixa") private var corFaixa = ""
+    @Environment(\.colorScheme) private var cs
+    var body: some View { ConteudoDaBarrinha().environment(\.colorScheme, Faixa.esquema(corFaixa) ?? cs) }
+}
+
+private struct ConteudoDaBarrinha: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
+    @AppStorage("corFaixa") private var corFaixa = ""
+    @AppStorage("corTextoFaixa") private var corTexto = ""
+    @AppStorage("fonte") private var fonte = ""
+    @AppStorage("fonteFaixa") private var fonteFaixa = ""
+    @AppStorage("tamanhoTextoFaixa") private var tamanhoTexto = 1.0
+    @AppStorage("tamanhoIcones") private var tamanhoIcones = 1.0
+    @AppStorage("nomesNaFaixa") private var nomes = false
+    private var lado: CGFloat { (20 * tamanhoIcones).rounded() }
+    private var largura: CGFloat { max(20, state.larguraMini - Self.sobra * 2) }
+    /// O fundo passa um pouco da área dos cliques: sem isto os ícones ficariam fora do centro dele.
+    private static let sobra: CGFloat = SidebarController.bordaLivre - 1
 
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
@@ -18,42 +51,41 @@ struct Barrinha: View {
 
     var body: some View {
         ZStack(alignment: .trailing) {
-            // Tem de ser a cor exata da faixa do Safari, medida na tela: ao lado e embaixo a barrinha deixa uma
-            // folga (para arrastar a borda das abas e o canto da janela), que só some com a cor igual.
-            Self.cor(cs, escuro: 0x262626, claro: 0xDEDEDE)
+            // A mesma cor do fundo da faixa, que fica atrás e vai até as bordas.
+            corFaixa.isEmpty ? Self.cor(cs, escuro: 0x262626, claro: 0xDEDEDE) : Color(hex: corFaixa)
             ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 17) {
+                VStack(spacing: nomes ? 13 : 17) {
                     // Muitos, ou recolhidos: uma pastinha só, para as abas continuarem à vista.
                     if !favoritos.isEmpty && (store.favoritosFechados || favoritosComo == .lado || favoritos.count > 5) {
-                        PastaNaBarrinha(alvo: .favoritos, links: favoritos.compactMap(\.link), nome: T("Favoritos"))
+                        nomeado(T("Favoritos")) { PastaNaBarrinha(alvo: .favoritos, links: favoritos.compactMap(\.link), nome: T("Favoritos"), lado: lado + 6) }
                     } else {
                         ForEach(favoritos) { i in
                             switch i {
-                            case .link(let l): icone(l.url, ativo: false).help(l.title).botao { state.activate(l) }
+                            case .link(let l): icone(l.url, l.title, ativo: false).help(l.title).botao { state.activate(l) }
                             case .pasta(let p):
-                                if let v = store.pasta(p) { PastaNaBarrinha(alvo: .pasta(p), links: store.itens(p).compactMap(\.link), nome: v.nome, vista: v) }
+                                if let v = store.pasta(p) { nomeado(v.nome) { PastaNaBarrinha(alvo: .pasta(p), links: store.itens(p).compactMap(\.link), nome: v.nome, vista: v, lado: lado + 6) } }
                             }
                         }
                     }
                     if !favoritos.isEmpty && !abas.isEmpty {
-                        Rectangle().fill(Self.cor(cs, escuro: 0x484848, claro: 0xD6D6D6)).frame(width: 20, height: 1)
+                        Rectangle().fill(Self.veu(cs, escuro: 0.156, claro: 0.036)).frame(width: 20, height: 1)
                     }
                     ForEach(abas) { t in
-                        icone(t.url, ativo: t.active).help(t.title).botao { BrowserBridge.focus(t) }
+                        icone(t.url, t.title, ativo: t.active).help(t.title).botao { BrowserBridge.focus(t) }
                     }
                 }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity).padding(.leading, Self.sobra)
                 .padding(.top, 14).padding(.bottom, 24)
             }
             .frame(maxHeight: .infinity, alignment: .top)
             .safeAreaInset(edge: .bottom) {
                 Button { SidebarController.shared.toggle() } label: {
                     Image(systemName: "sidebar.left").font(.system(size: 14))
-                        .foregroundStyle(Self.cor(cs, escuro: 0xA8A8A8, claro: 0x6E6E6E))
+                        .foregroundStyle(corTexto.isEmpty ? Self.cor(cs, escuro: 0xA8A8A8, claro: 0x6E6E6E) : Color(hex: corTexto))
                         .frame(width: 32, height: 28).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain).help(T("Abrir a barra inteira"))
-                .frame(maxWidth: .infinity).padding(.bottom, 10)
+                .frame(maxWidth: .infinity).padding(.leading, Self.sobra).padding(.bottom, 10)
             }
             // A linha que separa a faixa da página é a do próprio Safari, deixada à vista.
         }
@@ -65,18 +97,37 @@ struct Barrinha: View {
         .dropDestination(for: Solto.self) { itens, _ in mostrarFavoritos ? state.favoritar(itens) : state.guardar(itens) } isTargeted: { alvo = $0 }
     }
 
-    private func icone(_ url: String, ativo: Bool) -> some View {
-        Favicon(url: url, size: 20)
-            .frame(width: 20, height: 20)
+    private func icone(_ url: String, _ nome: String, ativo: Bool) -> some View {
+        nomeado(nome) { Favicon(url: url, size: lado) }
             .background {
                 if ativo {
-                    Circle().fill(Self.cor(cs, escuro: 0x1F1F1F, claro: 0xFFFFFF))
-                        .overlay(Circle().strokeBorder(Self.cor(cs, escuro: 0x4F4F4F, claro: 0xD0D0D0), lineWidth: 1))
-                        .frame(width: 38, height: 38)
+                    // Só o ícone: a bola do Safari. Com o nome, um cartão que abraça os dois.
+                    let f = RoundedRectangle(cornerRadius: nomes ? 9 : 24, style: nomes ? .continuous : .circular)
+                    f.fill(cs == .dark ? Color.black.opacity(0.18) : .white)
+                        .overlay(f.strokeBorder(Self.veu(cs, escuro: 0.19, claro: 0.063), lineWidth: 1))
+                        .frame(width: nomes ? nil : lado + 18, height: nomes ? nil : lado + 18)
+                        .padding(.vertical, nomes ? -5 : 0)
                 }
             }
-            .frame(width: 38, height: 20)
             .contentShape(Rectangle())
+    }
+
+    /// O ícone, com o nome embaixo quando a pessoa quer.
+    @ViewBuilder private func nomeado<V: View>(_ nome: String, @ViewBuilder _ v: () -> V) -> some View {
+        if nomes {
+            VStack(spacing: 3) {
+                v()
+                Text(nome).font(.letra(fonteFaixa.isEmpty ? fonte : fonteFaixa, 9 * tamanhoTexto, .medium)).lineLimit(1)
+                    .foregroundStyle(corTexto.isEmpty ? Self.veu(cs, escuro: 0.78, claro: 0.7) : Color(hex: corTexto))
+                    .padding(.horizontal, 2)
+            }
+            .frame(width: largura)
+        } else { v().frame(width: largura) }
+    }
+
+    /// Por cima de qualquer cor de fundo: um tanto de branco no escuro, de preto no claro.
+    static func veu(_ cs: ColorScheme, escuro: Double, claro: Double) -> Color {
+        cs == .dark ? .white.opacity(escuro) : .black.opacity(claro)
     }
 
     static func cor(_ cs: ColorScheme, escuro: UInt32, claro: UInt32) -> Color {
@@ -99,14 +150,23 @@ private struct PastaNaBarrinha: View {
     let links: [Link]
     let nome: String
     var vista: PastaVista?
+    var lado: CGFloat = 26
     @Local private var area = CGRect.zero
 
     var body: some View {
-        MiniPasta(links: links, lado: 26, vista: vista).help(nome)
-            .frame(width: 38, height: 26)
+        MiniPasta(links: links, lado: lado, vista: vista).help(nome)
+            .frame(width: lado + 12, height: lado)
             .botao { FavoritosAoLado.shared.alternar(alvo, area) }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
             .accessibilityElement().accessibilityLabel(nome).accessibilityAddTraits(.isButton)
+    }
+}
+
+/// A cor de texto escolhida nos Ajustes, na barra aberta e nas listas ao lado dela.
+struct CorDoTexto: ViewModifier {
+    @AppStorage("corTexto") private var cor = ""
+    func body(content: Content) -> some View {
+        content.foregroundStyle(cor.isEmpty ? AnyShapeStyle(.foreground) : AnyShapeStyle(Color(hex: cor)))
     }
 }
 
@@ -124,6 +184,7 @@ struct RaizDaBarra: View {
             if !state.mini || state.montada {
                 SidebarView()
                     .id("\(fonte) \(tamanhoTexto) \(linhas)")
+                    .modifier(CorDoTexto())
                     .environment(\.layoutDirection, Idioma.direcao)
                     .frame(width: state.larguraCheia)
                     .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

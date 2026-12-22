@@ -407,6 +407,12 @@ Arrotondato
 Con grazie
 Monospaziato
 Dimensione del testo
+Colore del testo
+Barra compressa
+Come Safari
+Come la barra aperta
+Dimensione icone
+Nomi sotto le icone
 Altezza delle righe
 Compatta
 Normale

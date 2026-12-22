@@ -407,6 +407,12 @@ Abgerundet
 Mit Serifen
 Feste Breite
 Textgröße
+Textfarbe
+Eingeklappte Seitenleiste
+Wie Safari
+Wie die geöffnete Leiste
+Symbolgröße
+Namen unter den Symbolen
 Zeilenhöhe
 Kompakt
 Normal

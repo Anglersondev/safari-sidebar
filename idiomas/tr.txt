@@ -407,6 +407,12 @@ Yuvarlak hatlı
 Tırnaklı
 Eş aralıklı
 Metin boyutu
+Metin rengi
+Daraltılmış kenar çubuğu
+Safari ile aynı
+Açık çubukla aynı
+Simge boyutu
+Simgelerin altında adlar
 Satır yüksekliği
 Dar
 Normal

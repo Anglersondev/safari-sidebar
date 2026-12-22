@@ -407,6 +407,12 @@ Lekerekített
 Talpas
 Rögzített szélességű
 Szövegméret
+Szövegszín
+Összecsukott oldalsáv
+Mint a Safariban
+Mint a nyitott oldalsávban
+Ikonméret
+Nevek az ikonok alatt
 Sorok magassága
 Kicsi
 Normál

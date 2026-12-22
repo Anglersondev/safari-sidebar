@@ -407,6 +407,12 @@ Rundat
 Med seriffer
 Fast bredd
 Textstorlek
+Textfärg
+Hopfälld sidopanel
+Samma som Safari
+Samma som den öppna panelen
+Symbolstorlek
+Namn under symboler
 Radhöjd
 Kompakt
 Normal

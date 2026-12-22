@@ -75,19 +75,30 @@ final class Vidro: NSVisualEffectView {
     /// Raio dos cantos das janelas do sistema, com uma pequena sobra para não aparecer um fio do fundo.
     static let raioDaJanela: CGFloat = { if #available(macOS 26, *) { 22 } else { 12 } }()
 
-    var recorte: CGSize? {
-        didSet {
-            layer?.cornerRadius = recorte == nil ? raio : Self.raioDaJanela - 4
-            layer?.maskedCorners = recorte == nil ? [.layerMinXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMinYCorner, .layerMaxXMaxYCorner]
-                : recorte == .zero ? [.layerMinXMinYCorner] : [.layerMinXMinYCorner, .layerMinXMaxYCorner]
-            if let r = recorte, r != .zero {
-                maskImage = Self.molde(r)
-            } else if recorte == nil {
-                maskImage = Self.redondo(raio)
-            } else { maskImage = nil }
-            tamanho = .zero
-            needsLayout = true
-        }
+    var recorte: CGSize? { didSet { formatar() } }
+
+    /// Sem recorte: solta (os quatro cantos), por cima da faixa do Safari (só os de baixo) ou recolhida (nenhum,
+    /// porque quem faz o canto é o fundo da faixa).
+    enum Cantos { case todos, baixo, nenhum }
+    var cantos = Cantos.todos { didSet { if cantos != oldValue { formatar() } } }
+    private var raioSolto: CGFloat { switch cantos { case .todos: raio; case .baixo: Self.cantoDaJanela; case .nenhum: 0 } }
+    private var quais: CACornerMask { cantos == .baixo ? [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        : [.layerMinXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMinYCorner, .layerMaxXMaxYCorner] }
+
+    /// O canto de baixo da janela do navegador, medido na tela.
+    static let cantoDaJanela: CGFloat = { if #available(macOS 27, *) { 17 } else if #available(macOS 26, *) { 18 } else { 10 } }()
+
+    private func formatar() {
+        layer?.cornerRadius = recorte == nil ? raioSolto : Self.raioDaJanela - 4
+        layer?.maskedCorners = recorte == nil ? quais
+            : recorte == .zero ? [.layerMinXMinYCorner] : [.layerMinXMinYCorner, .layerMinXMaxYCorner]
+        if let r = recorte, r != .zero {
+            maskImage = Self.molde(r)
+        } else if recorte == nil, cantos != .nenhum {
+            maskImage = Self.redondo(raioSolto, soEmbaixo: cantos == .baixo)
+        } else { maskImage = nil }
+        tamanho = .zero
+        needsLayout = true
     }
 
     /// Beiradas escondidas enquanto a janela do navegador mexe, vidro e conteúdo juntos. Nada sai do lugar.
@@ -123,7 +134,8 @@ final class Vidro: NSVisualEffectView {
             conteudo.layer?.mask = m
         } else { conteudo.layer?.mask = nil }
         // O vidro arredonda o fundo, mas não os filhos: sem isto a cor sólida aparece quadrada nos cantos.
-        conteudo.layer?.cornerRadius = recorte == nil ? raio : 0
+        conteudo.layer?.cornerRadius = recorte == nil ? raioSolto : 0
+        conteudo.layer?.maskedCorners = quais
         conteudo.layer?.cornerCurve = .continuous
         conteudo.layer?.masksToBounds = recorte == nil
         if margens != Margens() { esconderMargens() }
@@ -131,9 +143,11 @@ final class Vidro: NSVisualEffectView {
     }
 
     /// Máscara de cantos redondos que estica com a janela; também dá à sombra o formato certo.
-    static func redondo(_ r: CGFloat) -> NSImage {
+    static func redondo(_ r: CGFloat, soEmbaixo: Bool = false) -> NSImage {
         let img = NSImage(size: NSSize(width: r * 2 + 1, height: r * 2 + 1), flipped: false) { rect in
-            NSColor.black.setFill(); NSBezierPath(roundedRect: rect, xRadius: r, yRadius: r).fill(); return true
+            NSColor.black.setFill(); NSBezierPath(roundedRect: rect, xRadius: r, yRadius: r).fill()
+            if soEmbaixo { NSRect(x: 0, y: r, width: rect.width, height: rect.height - r).fill() }
+            return true
         }
         img.capInsets = NSEdgeInsets(top: r, left: r, bottom: r, right: r)
         img.resizingMode = .stretch
@@ -188,6 +202,83 @@ struct Margens: Equatable {
         }
         return Margens(esquerda: lado(esquerda, b.minX - a.minX), direita: lado(direita, a.minX - b.minX),
                        cima: lado(cima, a.maxY - b.maxY), baixo: lado(baixo, b.minY - a.minY))
+    }
+}
+
+/// A cor da faixa recolhida, de borda a borda: vai até a linha do Safari e contorna o canto da janela.
+/// Só desenho, atrás da barrinha. Os cliques passam direto, então a borda das abas e o canto da janela
+/// continuam sendo do Safari para puxar.
+@MainActor
+final class FundoDaFaixa {
+    private let painel: NSPanel
+    private let cor = Tinta(frame: .zero)
+    private var naTela = false
+    var margens = Margens() { didSet { if margens != oldValue { recortar() } } }
+
+    init() {
+        painel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
+        painel.isFloatingPanel = true
+        painel.level = .floating
+        painel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+        painel.isOpaque = false; painel.backgroundColor = .clear; painel.hasShadow = false
+        painel.hidesOnDeactivate = false; painel.ignoresMouseEvents = true; painel.animationBehavior = .none
+        painel.contentView = cor
+        Self.arredondar(cor.layer, Vidro.cantoDaJanela)
+        pintar()
+    }
+
+    /// Uma linha antes do fim da faixa fica o traço do próprio Safari, que continua à vista.
+    static func area(janela win: NSRect, faixa: CGFloat, barra: CGFloat) -> NSRect {
+        NSRect(x: win.minX, y: win.minY, width: max(20, faixa - 1), height: max(200, win.height - barra))
+    }
+
+    /// Só o canto de baixo, à esquerda, que é o da janela.
+    static func arredondar(_ l: CALayer?, _ raio: CGFloat) {
+        l?.maskedCorners = [.layerMinXMinYCorner]; l?.cornerCurve = .continuous; l?.cornerRadius = raio
+    }
+
+    func pintar() { cor.cor = Faixa.fundo }
+
+    func seguir(_ win: NSRect?, faixa: CGFloat, barra: CGFloat, atras p: NSPanel) {
+        guard let win, faixa >= 20 else { return sumir() }
+        let f = Self.area(janela: win, faixa: faixa, barra: barra)
+        if painel.frame.size == f.size {
+            if painel.frame.origin != f.origin { painel.setFrameOrigin(f.origin) }
+        } else { painel.setFrame(f, display: true); recortar() }
+        let cheia = painel.screen.map { abs($0.frame.width - win.width) < 2 && abs($0.frame.height - win.height) < 2 } ?? false
+        let raio = cheia ? 0 : Vidro.cantoDaJanela
+        if cor.layer?.cornerRadius != raio { cor.layer?.cornerRadius = raio }
+        guard !naTela else { return }
+        naTela = true
+        painel.alphaValue = 0
+        painel.order(.below, relativeTo: p.windowNumber)
+        alfa(1, 0.1)
+    }
+
+    func alfa(_ a: CGFloat, _ tempo: TimeInterval = 0.14) {
+        guard naTela else { return }
+        if a == 0 { painel.alphaValue = 0; return }
+        NSAnimationContext.runAnimationGroup { $0.duration = tempo; painel.animator().alphaValue = a }
+    }
+
+    func sumir() {
+        guard naTela else { return }
+        naTela = false
+        NSAnimationContext.runAnimationGroup({ $0.duration = 0.14; painel.animator().alphaValue = 0 }, completionHandler: { [weak self] in
+            MainActor.assumeIsolated { if self?.naTela == false { self?.painel.orderOut(nil) } }
+        })
+    }
+
+    private func recortar() {
+        guard let l = cor.layer else { return }
+        CATransaction.begin(); CATransaction.setDisableActions(true)
+        if margens == Margens() { l.mask = nil } else {
+            let m = l.mask ?? { let c = CALayer(); c.backgroundColor = .black; return c }()
+            m.frame = CGRect(x: margens.esquerda, y: margens.baixo, width: max(0, cor.bounds.width - margens.esquerda - margens.direita),
+                             height: max(0, cor.bounds.height - margens.cima - margens.baixo))
+            l.mask = m
+        }
+        CATransaction.commit()
     }
 }
 
@@ -434,7 +525,8 @@ final class SidebarController {
         let c = cobertura
         if usaBarrinha {
             var f = frameBarrinha(win)
-            if !state.mini { f.size.width = largura(c) }
+            // Aberta, vai até o fim da janela; recolhida, para antes, e o canto continua livre para puxar.
+            if !state.mini { f.size.width = largura(c); f.size.height += f.minY - win.minY; f.origin.y = win.minY }
             return f
         }
         if Prefs.autoEsconder {
@@ -619,6 +711,8 @@ final class SidebarController {
     }
 
     private func present(at frame: NSRect) {
+        if CACurrentMediaTime() >= deslize.ate { formatar() }
+        fundoDaFaixa.seguir(usaBarrinha ? janelaAtual : nil, faixa: cobertura.largura, barra: cobertura.barra, atras: panel)
         if !state.mini && abs(state.larguraCheia - frame.width) > 0.5 { state.larguraCheia = frame.width }
         if state.mini && abs(state.larguraMini - frame.width) > 0.5 { state.larguraMini = frame.width }
         let sombra = !state.mini && state.recorte == nil   // colada, a sombra marcaria a emenda
@@ -660,6 +754,16 @@ final class SidebarController {
         }
     }
 
+    private let fundoDaFaixa = FundoDaFaixa()
+    /// A cor da faixa mudou nos Ajustes.
+    func pintarFaixa() { fundoDaFaixa.pintar() }
+
+    private func formatar() {
+        let gaveta = usaBarrinha && !state.mini
+        if state.gaveta != gaveta { state.gaveta = gaveta }
+        (panel.contentView as? Vidro)?.cantos = !usaBarrinha ? .todos : gaveta ? .baixo : .nenhum
+    }
+
     private func deslizar(ate f: NSRect, _ duracao: TimeInterval) { deslize = (f, CACurrentMediaTime() + duracao) }
 
     var frame: NSRect { panel.frame }
@@ -676,8 +780,8 @@ final class SidebarController {
         state.mini = false
         margens = Margens()
         panel.hasShadow = true
-        var f = frameBarrinha(win)
-        f.size.width = largura(c)
+        formatar()
+        let f = attachedFrame(to: win)
         deslizar(ate: f, 0.16)
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = 0.16
@@ -733,6 +837,7 @@ final class SidebarController {
         MemoriaPanelController.shared.hide()
         if Prefs.placement == .screenEdge && Prefs.trigger == .always { return }
         visible = false
+        fundoDaFaixa.sumir()
         state.stopPolling()
         state.editingID = nil
         let offset: CGFloat = Prefs.side == .left ? -12 : 12
@@ -861,10 +966,10 @@ final class SidebarController {
         margens = Margens()
         guard sumida else { return }
         sumida = false
-        if visible { NSAnimationContext.runAnimationGroup { $0.duration = 0.14; panel.animator().alphaValue = 1 } }
+        if visible { NSAnimationContext.runAnimationGroup { $0.duration = 0.14; panel.animator().alphaValue = 1 }; fundoDaFaixa.alfa(1) }
     }
 
-    private var margens = Margens() { didSet { (panel.contentView as? Vidro)?.margens = state.mini ? margens : Margens() } }
+    private var margens = Margens() { didSet { (panel.contentView as? Vidro)?.margens = state.mini ? margens : Margens(); fundoDaFaixa.margens = margens } }
 
     /// Fora de vista enquanto a janela anda, se a pessoa preferir assim.
     private var sumida = false
@@ -874,7 +979,7 @@ final class SidebarController {
         margens = margens.seguindo(de: janelaAtual ?? win, para: win)
         if win != janelaAtual {
             andouEm = CACurrentMediaTime()
-            if Prefs.sumirAoMover && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0 }
+            if Prefs.sumirAoMover && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0; fundoDaFaixa.alfa(0) }
             if guardada == nil { guardada = (lerCobertura(), lerBarra()) }
             posicionar(win)
             // Passou para outro monitor: segue no ritmo dele.
@@ -1112,6 +1217,10 @@ final class Toast {
 /// Cores prontas para o fundo (vazio = cor do sistema).
 enum CoresProntas {
     static let fundo: [(nome: String, hex: String)] = [
+        ("Do sistema", ""), ("Grafite", "#2B2F3A"), ("Azul-noite", "#1F3A4D"), ("Café", "#3B2F28"),
+        ("Floresta", "#22332B"), ("Areia", "#E8E1D6"), ("Névoa", "#DDE3EA"),
+    ]
+    static let texto: [(nome: String, hex: String)] = [
         ("Do sistema", ""), ("Grafite", "#2B2F3A"), ("Azul-noite", "#1F3A4D"), ("Café", "#3B2F28"),
         ("Floresta", "#22332B"), ("Areia", "#E8E1D6"), ("Névoa", "#DDE3EA"),
     ]

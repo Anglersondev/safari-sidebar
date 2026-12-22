@@ -407,6 +407,12 @@ Membulat
 Berkait
 Lebar tetap
 Ukuran teks
+Warna teks
+Bar samping diciutkan
+Sama seperti Safari
+Sama seperti bar yang terbuka
+Ukuran ikon
+Nama di bawah ikon
 Tinggi baris
 Rapat
 Normal

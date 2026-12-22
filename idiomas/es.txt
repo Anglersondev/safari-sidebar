@@ -407,6 +407,12 @@ Redondeada
 Con serifa
 Monoespaciada
 Tamaño del texto
+Color del texto
+Barra contraída
+Igual que Safari
+Igual que la barra abierta
+Tamaño de los iconos
+Nombres debajo de los iconos
 Altura de las filas
 Compacta
 Normal

@@ -1,4 +1,6 @@
 import AppKit
+import Metal
+import QuartzCore
 import Testing
 @testable import Beira
 
@@ -296,6 +298,37 @@ struct MemoriaTests {
         let f = SidebarController.barrinha(janela: janela, faixa: 53, barra: 52)
         #expect(f.minX == 0 && f.width == 53 - SidebarController.bordaLivre)
         #expect(f.maxY == 1409 - 52 && f.minY > 0)
+        // A cor vai de borda a borda: só fica à vista o traço do Safari, no último ponto da faixa.
+        let fundo = FundoDaFaixa.area(janela: janela, faixa: 53, barra: 52)
+        #expect(fundo == NSRect(x: 0, y: 0, width: 52, height: 1409 - 52) && fundo.contains(f))
+    }
+
+    /// Desenha o fundo da faixa de verdade: cheio até as bordas, redondo só no canto da janela.
+    @Test @MainActor func fundoDaFaixaSemFresta() throws {
+        guard let gpu = MTLCreateSystemDefaultDevice(), let fila = gpu.makeCommandQueue() else { return }
+        let t = Tinta(frame: NSRect(x: 0, y: 0, width: 52, height: 300))
+        t.cor = NSColor(hex: "#1F3A4D")!; FundoDaFaixa.arredondar(t.layer, Vidro.cantoDaJanela); t.updateLayer()
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 52, height: 300, mipmapped: false)
+        d.usage = [.renderTarget, .shaderRead]; d.storageMode = .shared
+        let tela = try #require(gpu.makeTexture(descriptor: d)), r = CARenderer(mtlTexture: tela, options: [kCARendererMetalCommandQueue: fila])
+        CATransaction.begin(); CATransaction.setDisableActions(true)
+        let raiz = CALayer(); raiz.frame = t.bounds; raiz.addSublayer(try #require(t.layer)); r.layer = raiz; r.bounds = t.bounds
+        CATransaction.commit(); CATransaction.flush()
+        r.beginFrame(atTime: CACurrentMediaTime(), timeStamp: nil); r.addUpdate(r.bounds); r.render(); r.endFrame()
+        let fim = try #require(fila.makeCommandBuffer()); fim.commit(); fim.waitUntilCompleted()
+        var p = [UInt8](repeating: 0, count: 52 * 300 * 4)
+        tela.getBytes(&p, bytesPerRow: 52 * 4, from: MTLRegionMake2D(0, 0, 52, 300), mipmapLevel: 0)
+        let cantos = [p[3], p[51 * 4 + 3], p[299 * 52 * 4 + 3], p[(299 * 52 + 51) * 4 + 3]]
+        // Só um dos quatro cantos fica vazio, e as beiradas são cheias.
+        #expect(cantos.filter { $0 == 255 }.count == 3 && cantos.filter { $0 == 0 }.count == 1, "\(cantos)")
+        #expect((40..<260).allSatisfy { p[$0 * 52 * 4 + 3] == 255 && p[($0 * 52 + 51) * 4 + 3] == 255 })
+    }
+
+    @Test @MainActor func coresDaFaixa() {
+        #expect(Faixa.esquema("") == nil && Faixa.esquema("#1F3A4D") == .dark && Faixa.esquema("#DDE3EA") == .light)
+        let antes = Prefs.corFaixa; defer { Prefs.corFaixa = antes }
+        Prefs.corFaixa = "#1F3A4D"; #expect(Faixa.fundo.hex == "#1F3A4D")
+        Prefs.corFaixa = ""; #expect(["#DEDEDE", "#262626"].contains(Faixa.fundo.hex))
     }
 
     @Test @MainActor func bordasEnquantoAJanelaMuda() {

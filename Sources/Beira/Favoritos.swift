@@ -304,7 +304,7 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
         if trocando { pop?.animates = false; fechar() }
         guard let v = pai == nil ? SidebarController.shared.vista : pai?.pop?.contentViewController?.view else { return }
         let state = AppState.shared
-        let host = NSHostingController(rootView: PainelAoLado(alvo: a, dono: self).environmentObject(state.store).environmentObject(state)
+        let host = NSHostingController(rootView: PainelAoLado(alvo: a, dono: self).modifier(CorDoTexto()).environmentObject(state.store).environmentObject(state)
             .environment(\.layoutDirection, Idioma.direcao))
         host.sizingOptions = .preferredContentSize
         let p = NSPopover()
@@ -495,6 +495,6 @@ struct MiniPasta: View {
             }
         }
         .frame(width: lado, height: lado)
-        .background(Barrinha.cor(cs, escuro: 0x3A3A3A, claro: 0xCFCFCF), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+        .background(cs == .dark ? Color.white.opacity(0.092) : .black.opacity(0.068), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
     }
 }

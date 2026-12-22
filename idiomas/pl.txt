@@ -407,6 +407,12 @@ Zaokrąglona
 Szeryfowa
 Stała szerokość
 Wielkość tekstu
+Kolor tekstu
+Zwinięty pasek boczny
+Jak w Safari
+Jak w otwartym pasku
+Rozmiar ikon
+Nazwy pod ikonami
 Wysokość wierszy
 Mała
 Normalna

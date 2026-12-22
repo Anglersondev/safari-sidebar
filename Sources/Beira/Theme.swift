@@ -35,13 +35,16 @@ enum Theme {
 extension Font {
     /// A letra da barra: a fonte e o tamanho escolhidos nos Ajustes.
     static func barra(_ tamanho: CGFloat, _ peso: Weight = .regular) -> Font {
-        let t = tamanho * CGFloat(Prefs.tamanhoTexto)
-        return switch Prefs.fonte {
-        case "": .system(size: t, weight: peso)
+        letra(Prefs.fonte, tamanho * CGFloat(Prefs.tamanhoTexto), peso)
+    }
+
+    static func letra(_ fonte: String, _ t: CGFloat, _ peso: Weight = .regular) -> Font {
+        switch fonte {
+        case "", "sistema": .system(size: t, weight: peso)
         case "redonda": .system(size: t, weight: peso, design: .rounded)
         case "serifa": .system(size: t, weight: peso, design: .serif)
         case "mono": .system(size: t, weight: peso, design: .monospaced)
-        default: .custom(Prefs.fonte, fixedSize: t).weight(peso)
+        default: .custom(fonte, fixedSize: t).weight(peso)
         }
     }
 }
@@ -81,6 +84,7 @@ struct Tema: Identifiable, Equatable {
 
     @MainActor func usar() {
         Prefs.fundo = fundo; Prefs.corFundo = cor; Prefs.destaque = destaque; Prefs.corPastas = pastas; Prefs.intensidade = intensidade
+        Prefs.corTexto = ""   // uma cor escolhida para outro fundo podia sumir neste
         Aparencia.aplicarTodos()
         AppState.shared.objectWillChange.send()
     }

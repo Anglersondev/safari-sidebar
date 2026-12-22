@@ -407,6 +407,12 @@ Afgerond
 Met schreef
 Vaste breedte
 Tekstgrootte
+Tekstkleur
+Ingeklapte zijbalk
+Zelfde als Safari
+Zelfde als de open balk
+Symboolgrootte
+Namen onder symbolen
 Rijhoogte
 Compact
 Normaal
