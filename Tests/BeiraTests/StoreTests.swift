@@ -215,7 +215,7 @@ struct MemoriaTests {
         #expect(ml.deMidia("music.youtube.com") && !ml.excecao("music.youtube.com"))
         #expect(!ml.excecao("notyoutube.com"))
         #expect(ml.nivel("https://chatgpt.com/c/1") == 2)        // intensivo
-        #expect(ml.nivel("https://g1.globo.com") == 0)
+        #expect(ml.nivel("https://g1.globo.com") == 1)
         #expect(ml.tempo("https://g1.globo.com") == 0)             // padrão do script: não suspende
         ml.ajustar("https://g1.globo.com/a") { $0.tempo = 60 }     // este site
         #expect(ml.tempo("https://g1.globo.com/b") == 60)
@@ -233,10 +233,15 @@ struct MemoriaTests {
         let c = try JSONDecoder().decode(MemoriaConfig.self, from: Data(antiga.utf8))
         #expect(c.excecoes == ["discord.com", "banco.com"])
         #expect(c.midia == ["youtube.com", "youtu.be", "meet.google.com"])    // tinha tirado o Spotify: continua fora
-        #expect(c.revisao == 3 && c.tempoMidia == 900 && c.nivelPadrao == 1 && c.padrao == 0)
+        #expect(c.revisao == 4 && c.tempoMidia == 0 && c.nivelPadrao == 1 && c.padrao == 0)
         // Já na versão nova, nada volta a mudar de lista.
-        var d = c; d.excecoes.append("youtube.com"); d.tempoMidia = 0
+        var d = c; d.excecoes.append("youtube.com"); d.tempoMidia = 900
         #expect(try JSONDecoder().decode(MemoriaConfig.self, from: JSONEncoder().encode(d)) == d)
+        // De fábrica nada é suspenso; os 15 min da versão anterior saem, um tempo escolhido fica.
+        func tempo(_ j: String) throws -> Int { try JSONDecoder().decode(MemoriaConfig.self, from: Data(j.utf8)).tempoMidia }
+        #expect(try tempo(#"{"revisao":3,"tempoMidia":900}"#) == 0)
+        #expect(try tempo(#"{"revisao":3,"tempoMidia":600}"#) == 600)
+        #expect(try tempo(#"{"revisao":4,"tempoMidia":900}"#) == 900)
     }
 
     @Test func regraDosSitesDeMidia() {
@@ -244,6 +249,8 @@ struct MemoriaTests {
         ml.config = MemoriaConfig()
         defer { ml.config = MemoriaConfig() }
         let u = "https://music.youtube.com/watch?v=1"
+        #expect(ml.tempo(u) == 0)                                            // suspender é opção
+        ml.config.tempoMidia = 900
         #expect(ml.tempo(u) == 900 && ml.tempo("https://g1.globo.com") == 0)
         ml.ajustar(u) { $0.tempo = 0 }                                       // este site: nunca
         #expect(ml.tempo(u) == 0 && ml.tempo("https://www.youtube.com/") == 900)
@@ -297,6 +304,10 @@ struct MemoriaTests {
         try await Task.sleep(for: .milliseconds(600))
         #expect(try await ver().motivo == "mídia em reprodução")
         #expect(try await v.evaluateJavaScript("a.paused") as? Bool == false)      // perguntar não mexe no som
+        for nivel in 0...2 {                                                       // nenhum nível toca em quem toca som
+            #expect(try await v.evaluateJavaScript(MemoriaLeve.jsLiberar(nivel: nivel)) as? String == "adiada|mídia em reprodução")
+        }
+        #expect(try await v.evaluateJavaScript("a.paused") as? Bool == false)
         _ = try await v.evaluateJavaScript("a.pause();0")
         let p = try await ver()
         #expect(p.motivo.isEmpty && p.elementos == 1 && (20...24).contains(p.posicao ?? 0))
@@ -478,7 +489,7 @@ struct MemoriaTests {
     @Test func padraoSemSuspenderComoNoScript() throws {
         let antiga = #"{"padrao":1800,"excecoes":[],"intensivos":[],"sites":{},"abas":{},"alvoAba":[]}"#
         let c = try JSONDecoder().decode(MemoriaConfig.self, from: Data(antiga.utf8))
-        #expect(c.padrao == 0 && c.nivelPadrao == 0 && c.revisao == 3)
+        #expect(c.padrao == 0 && c.nivelPadrao == 1 && c.revisao == 4)
         let escolhida = #"{"padrao":600,"revisao":2,"nivelPadrao":1}"#
         let d = try JSONDecoder().decode(MemoriaConfig.self, from: Data(escolhida.utf8))
         #expect(d.padrao == 600 && d.nivelPadrao == 1)

@@ -19,17 +19,18 @@ struct MemoriaConfig: Codable, Equatable {
     /// Tempo padrão em segundo plano até suspender. Igual ao script: desligado (0), só economiza.
     var padrao = 0
     /// Economia sem suspender em todo site: 0 Baixo, 1 Médio, 2 Alto. Os sites pesados usam Alto.
-    var nivelPadrao = 0
+    var nivelPadrao = 1
     /// 2: padrão do script (sem suspender). Configurações antigas vinham com 30 min.
     /// 3: vídeo, música e chamadas saíram das exceções e ganharam regra própria (`midia`).
-    var revisao = 3
+    /// 4: economia forte (Médio) sem suspender nada; suspender é só para quem liga.
+    var revisao = 4
     /// Zoom, Teams e Discord ficam aqui porque avisam de mensagens: fechar a aba calaria os avisos.
     var excecoes = ["zoom.us", "teams.microsoft.com", "discord.com"]
     /// Sites em que nada é mexido enquanto há som, câmera ou microfone; em silêncio, a aba é suspensa.
     var midia = MemoriaConfig.sitesDeMidia
     static let sitesDeMidia = ["youtube.com", "youtu.be", "spotify.com", "meet.google.com"]
     /// Segundos em silêncio, em segundo plano, até suspender um site de `midia`. 0 = nunca.
-    var tempoMidia = 900
+    var tempoMidia = 0
     var intensivos = ["adsmanager.facebook.com", "chatgpt.com", "publish.mlabs.io"]
     var sites: [String: RegraSite] = [:] // por host
     var abas: [String: RegraSite] = [:]  // por URL ("Esta aba")
@@ -45,7 +46,7 @@ struct MemoriaConfig: Codable, Equatable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let p = MemoriaConfig()
         padrao = try c.decodeIfPresent(Int.self, forKey: .padrao) ?? p.padrao
-        nivelPadrao = min(2, max(0, try c.decodeIfPresent(Int.self, forKey: .nivelPadrao) ?? 0))
+        nivelPadrao = min(2, max(0, try c.decodeIfPresent(Int.self, forKey: .nivelPadrao) ?? p.nivelPadrao))
         revisao = try c.decodeIfPresent(Int.self, forKey: .revisao) ?? 1
         if revisao < 2 {
             // Pedido do usuário: economia em todo site, sem suspender, como no script.
@@ -58,7 +59,11 @@ struct MemoriaConfig: Codable, Equatable {
             // Só muda de lista o que ainda estava nas exceções: quem tirou um site de lá quis a regra normal.
             midia = Self.sitesDeMidia.filter(excecoes.contains)
             excecoes.removeAll(where: Self.sitesDeMidia.contains)
-            revisao = 3
+        }
+        if revisao < 4 {
+            if revisao == 3 && tempoMidia == 900 { tempoMidia = 0 }   // era o padrão da 3, não uma escolha
+            if nivelPadrao == 0 { nivelPadrao = 1 }
+            revisao = 4
         }
         intensivos = try c.decodeIfPresent([String].self, forKey: .intensivos) ?? p.intensivos
         sites = try c.decodeIfPresent([String: RegraSite].self, forKey: .sites) ?? [:]
@@ -539,12 +544,13 @@ final class MemoriaLeve: ObservableObject {
         var VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
         var per=function(h,s){return h===s||h.slice(-(s.length+1))==='.'+s;};
         var grau=\(nivel),forte=grau>=1,max=grau===2&&d.hidden,extra='';
+        // Som tocando ou texto por enviar seguram todos os níveis, inclusive o Alto.
+        var imp=S.impedimento(\(midia),\(edicao));if(imp)return 'adiada|'+imp;
         if(max){var c=S.rede();c.dormir();
         extra=(c.pronto===3&&c.ativo()===3)?'':'Limitação de rede parcial ou indisponível neste site.';
         if(d.readyState==='complete')try{W.stop();}catch(x){}}
-        else{var imp=S.impedimento(\(midia),\(edicao));if(imp)return 'adiada|'+imp;}
         if(S.mapa.size&&!max)return 'Use Restaurar itens para trazer os itens de volta.';
-        var total=max?120:forte?80:40,lista=[],imgs=d.images,min=forte?4096:25600;
+        var total=forte?200:40,lista=[],imgs=d.images,min=forte?4096:25600;
         for(var i=Math.min(imgs.length,forte?1600:600)-1;i>=0&&lista.length<total;i--){var img=imgs[i];
         if(S.mapa.has(img)||!img.complete||img.naturalWidth*img.naturalHeight<min||!/^https?:/.test(img.currentSrc||img.src)||img.isContentEditable)continue;
         var pic=!!img.parentElement&&img.parentElement.tagName==='PICTURE';

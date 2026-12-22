@@ -846,6 +846,14 @@ struct AbaMemoria: View {
                 }.labelsHidden().fixedSize()
             })
             Separador()
+            Linha("play.rectangle", T("Suspender quando ficar em silêncio por"),
+                  T("Vídeo, música e chamadas") + " · " + T("Ao reabrir, o vídeo volta para o ponto em que parou."), direita: {
+                Picker(T("Suspender quando ficar em silêncio por"), selection: $ml.config.tempoMidia) {
+                    Text(T("Nunca")).tag(0)
+                    ForEach([300, 600, 900, 1800, 3600], id: \.self) { n in Text(MemoriaLeve.fmt(n)).tag(n) }
+                }.labelsHidden().fixedSize()
+            })
+            Separador()
             Linha("speaker.wave.2", T("Proteger mídia tocando"), T("Não suspende enquanto toca som ou vídeo."), direita: {
                 Pilula(nome: T("Proteger mídia tocando"), ligado: $ml.config.protegerMidia)
             })
@@ -856,13 +864,7 @@ struct AbaMemoria: View {
         }
         ListaDeSites(titulo: T("Vídeo, música e chamadas"),
                      dica: T("Sem mexer no áudio: enquanto houver som, câmera ou microfone, nada muda. Só a aba parada e em silêncio é suspensa."),
-                     sites: $ml.config.midia, topo: AnyView(
-            Linha("play.rectangle", T("Suspender quando ficar em silêncio por"), T("Ao reabrir, o vídeo volta para o ponto em que parou."), direita: {
-                Picker(T("Suspender quando ficar em silêncio por"), selection: $ml.config.tempoMidia) {
-                    Text(T("Nunca")).tag(0)
-                    ForEach([300, 600, 900, 1800, 3600], id: \.self) { n in Text(MemoriaLeve.fmt(n)).tag(n) }
-                }.labelsHidden().fixedSize()
-            })))
+                     sites: $ml.config.midia)
         ListaDeSites(titulo: T("Nunca mexer (exceções)"),
                      dica: T("Nunca são limpos nem suspensos, nem em silêncio."), sites: $ml.config.excecoes)
         ListaDeSites(titulo: T("Economia Alta sempre (sites pesados)"),
@@ -876,7 +878,6 @@ struct ListaDeSites: View {
     let titulo: String
     let dica: String
     @Binding var sites: [String]
-    var topo: AnyView?
     @Local private var novo = ""
     @Local private var aviso = ""
 
@@ -887,7 +888,6 @@ struct ListaDeSites: View {
 
     var body: some View {
         Secao(titulo, rodape: dica) {
-            if let topo { topo; Separador() }
             ForEach(sites, id: \.self) { s in
                 HStack(spacing: 10) {
                     Favicon(url: "https://\(s)", size: 16).frame(width: 20)
