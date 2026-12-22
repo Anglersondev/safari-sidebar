@@ -417,6 +417,10 @@ Màu chữ
 Thanh bên thu gọn
 Giống Safari
 Giống thanh đang mở
+Danh sách mục ưa thích
+Nền áp dụng cho các danh sách mở bên cạnh.
+Độ mờ đục của nền
+Danh sách bên cạnh
 Cỡ biểu tượng
 Tên dưới biểu tượng
 Xem trước trực tiếp

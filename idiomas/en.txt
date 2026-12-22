@@ -417,6 +417,10 @@ Text color
 Collapsed sidebar
 Same as Safari
 Same as the open sidebar
+Favorites lists
+The background applies to lists that open to the side.
+Background opacity
+List to the side
 Icon size
 Names below icons
 Live preview

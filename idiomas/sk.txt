@@ -417,6 +417,10 @@ Farba textu
 Zbalený panel
 Rovnaké ako Safari
 Rovnaké ako otvorený panel
+Zoznamy obľúbených
+Pozadie platí pre zoznamy, ktoré sa otvárajú vedľa.
+Krytie pozadia
+Zoznam vedľa
 Veľkosť ikon
 Názvy pod ikonami
 Živý náhľad

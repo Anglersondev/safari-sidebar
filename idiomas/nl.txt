@@ -417,6 +417,10 @@ Tekstkleur
 Ingeklapte zijbalk
 Zelfde als Safari
 Zelfde als de open balk
+Lijsten met favorieten
+De achtergrond geldt voor lijsten die ernaast openen.
+Dekking van de achtergrond
+Lijst ernaast
 Symboolgrootte
 Namen onder symbolen
 Livevoorvertoning

@@ -417,6 +417,10 @@ Couleur du texte
 Barre réduite
 Comme Safari
 Comme la barre ouverte
+Listes de favoris
+Le fond s’applique aux listes qui s’ouvrent à côté.
+Opacité du fond
+Liste à côté
 Taille des icônes
 Noms sous les icônes
 Aperçu en direct

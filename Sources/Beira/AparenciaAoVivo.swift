@@ -8,7 +8,8 @@ import SwiftUI
 final class Rascunho: ObservableObject {
     static let shared = Rascunho()
     nonisolated static let chaves = ["fundo", "corFundo", "intensidade", "destaque", "corPastas", "fonte", "tamanhoTexto", "linhas", "corTexto",
-                                     "corFaixa", "corTextoFaixa", "fonteFaixa", "tamanhoTextoFaixa", "tamanhoIcones", "nomesNaFaixa"]
+                                     "corFaixa", "corTextoFaixa", "fonteFaixa", "tamanhoTextoFaixa", "tamanhoIcones", "nomesNaFaixa",
+                                     "corLista", "opacidadeLista", "corTextoLista", "fonteLista", "tamanhoTextoLista"]
     private static let guardado = "aparenciaAntes"
 
     @Published private(set) var mudou = false
@@ -114,9 +115,15 @@ struct PreviaAoVivo: View {
     @AppStorage("tamanhoTexto") private var tamanhoTexto = 1.0
     @AppStorage("linhas") private var linhas = AlturaDasLinhas.normal
     @AppStorage("corFaixa") private var corFaixa = ""
+    @AppStorage("corLista") private var corLista = ""
+    @AppStorage("opacidadeLista") private var opacidadeLista = 0.9
+    @AppStorage("corTextoLista") private var corTextoLista = ""
+    @AppStorage("fonteLista") private var fonteLista = ""
+    @AppStorage("tamanhoTextoLista") private var tamanhoTextoLista = 1.0
 
     var body: some View {
         let _ = (corFaixa, fundo)
+        let letra = "\(fonte) \(tamanhoTexto) \(linhas) \(fonteLista) \(tamanhoTextoLista)"
         VStack(alignment: .leading, spacing: 10) {
             Text(T("Prévia ao vivo")).font(.system(size: 19, weight: .semibold))
             HStack(alignment: .top, spacing: 12) {
@@ -133,12 +140,15 @@ struct PreviaAoVivo: View {
                         if !corFundo.isEmpty { Color(hex: corFundo).opacity(forca) }
                         // Com um nome em edição na barra de verdade, a prévia não abre um segundo campo.
                         if state.editingID == nil {
-                            SidebarView().id("\(fonte) \(tamanhoTexto) \(linhas)").modifier(CorDoTexto()).buttonStyle(.automatic)
+                            SidebarView().id(letra).modifier(CorDoTexto()).buttonStyle(.automatic)
                         }
                     }
                     .environment(\.colorScheme, Aparencia.esquemaForcado ?? cs)
                 }
             }
+            cartao(T("Lista ao lado"), 312) {
+                PreviaDaLista().id("\(letra) \(corLista) \(opacidadeLista) \(corTextoLista) \(corFundo) \(intensidade)")
+            }.frame(height: 184).padding(.top, 8)
         }
         .padding(.vertical, 24)
         .frame(width: Self.largura)

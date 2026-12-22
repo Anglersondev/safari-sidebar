@@ -417,6 +417,10 @@ Colore del testo
 Barra compressa
 Come Safari
 Come la barra aperta
+Elenchi dei preferiti
+Lo sfondo vale per gli elenchi che si aprono a lato.
+Opacità dello sfondo
+Elenco a lato
 Dimensione icone
 Nomi sotto le icone
 Anteprima dal vivo

@@ -417,6 +417,10 @@ Textfärg
 Hopfälld sidopanel
 Samma som Safari
 Samma som den öppna panelen
+Favoritlistor
+Bakgrunden gäller listor som öppnas bredvid.
+Bakgrundens opacitet
+Lista bredvid
 Symbolstorlek
 Namn under symboler
 Liveförhandsvisning

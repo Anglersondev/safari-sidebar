@@ -417,6 +417,10 @@ Kolor tekstu
 Zwinięty pasek boczny
 Jak w Safari
 Jak w otwartym pasku
+Listy ulubionych
+Tło dotyczy list otwieranych z boku.
+Krycie tła
+Lista z boku
 Rozmiar ikon
 Nazwy pod ikonami
 Podgląd na żywo

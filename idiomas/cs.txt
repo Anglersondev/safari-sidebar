@@ -417,6 +417,10 @@ Barva textu
 Sbalený panel
 Stejné jako Safari
 Stejné jako otevřený panel
+Seznamy oblíbených
+Pozadí platí pro seznamy, které se otevírají vedle.
+Krytí pozadí
+Seznam vedle
 Velikost ikon
 Názvy pod ikonami
 Živý náhled

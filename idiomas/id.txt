@@ -417,6 +417,10 @@ Warna teks
 Bar samping diciutkan
 Sama seperti Safari
 Sama seperti bar yang terbuka
+Daftar favorit
+Latar berlaku untuk daftar yang terbuka di samping.
+Opasitas latar
+Daftar di samping
 Ukuran ikon
 Nama di bawah ikon
 Pratinjau langsung

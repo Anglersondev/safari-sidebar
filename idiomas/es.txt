@@ -417,6 +417,10 @@ Color del texto
 Barra contraída
 Igual que Safari
 Igual que la barra abierta
+Listas de favoritos
+El fondo se aplica a las listas que se abren al lado.
+Opacidad del fondo
+Lista al lado
 Tamaño de los iconos
 Nombres debajo de los iconos
 Vista previa en vivo

@@ -417,6 +417,10 @@ Boja teksta
 Sažeti rubni stupac
 Isto kao Safari
 Isto kao otvoreni stupac
+Popisi favorita
+Pozadina vrijedi za popise koji se otvaraju sa strane.
+Neprozirnost pozadine
+Popis sa strane
 Veličina ikona
 Nazivi ispod ikona
 Pregled uživo

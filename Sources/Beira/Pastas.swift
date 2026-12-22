@@ -205,6 +205,7 @@ struct NoDePasta: View {
     @ObservedObject private var safari = FavoritosDoSafari.shared
     @AppStorage("pastaAoPassar") private var aoPassar = true
     @AppStorage("pastaAoClicar") private var aoClicar = PastaAoClicar.lado
+    @Environment(\.daLista) private var daLista
     let ref: PastaRef
     var altura = Theme.rowHeight
     /// Quem mostra esta pasta ao lado: a barra ou, numa subpasta, a lista em que ela está.
@@ -238,7 +239,7 @@ struct NoDePasta: View {
             if let id = minha, state.editingID == id {
                 InlineRename(initial: v.nome) { store.renameFolder(id, to: $0) }
             } else {
-                Text(v.nome).font(.barra(13.5, .medium)).lineLimit(1)
+                Text(v.nome).font(daLista ? .lista(13.5, .semibold) : .barra(13.5, .medium)).lineLimit(1)
             }
             Spacer(minLength: 14)
         }

@@ -417,6 +417,10 @@ Tekstfarge
 Sammenfoldet sidepanel
 Samme som Safari
 Samme som det åpne panelet
+Favorittlister
+Bakgrunnen gjelder for lister som åpnes ved siden av.
+Bakgrunnens dekkevne
+Liste ved siden av
 Symbolstørrelse
 Navn under symboler
 Direkte forhåndsvisning

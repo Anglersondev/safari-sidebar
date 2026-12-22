@@ -92,6 +92,12 @@ enum Prefs {
     @Ajuste("tamanhoTextoFaixa") static var tamanhoTextoFaixa = 1.0
     @Ajuste("tamanhoIcones") static var tamanhoIcones = 1.0
     @Ajuste("nomesNaFaixa") static var nomesNaFaixa = false
+    /// Listas dos favoritos. Vazio = como na barra aberta. O fundo e a opacidade são das que abrem ao lado.
+    @Ajuste("corLista") static var corLista = ""
+    @Ajuste("opacidadeLista") static var opacidadeLista = 0.9
+    @Ajuste("corTextoLista") static var corTextoLista = ""
+    @Ajuste("fonteLista") static var fonteLista = ""
+    @Ajuste("tamanhoTextoLista") static var tamanhoTextoLista = 1.0
 }
 
 enum PastaAoClicar: String, CaseIterable, Identifiable {

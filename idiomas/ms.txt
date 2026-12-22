@@ -417,6 +417,10 @@ Warna teks
 Bar sisi dikuncupkan
 Sama seperti Safari
 Sama seperti bar yang terbuka
+Senarai kegemaran
+Latar belakang digunakan untuk senarai yang dibuka di sisi.
+Kelegapan latar belakang
+Senarai di sisi
 Saiz ikon
 Nama di bawah ikon
 Pratonton langsung

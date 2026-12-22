@@ -417,6 +417,10 @@ Culoarea textului
 Bară laterală restrânsă
 La fel ca Safari
 La fel ca bara deschisă
+Liste de favorite
+Fundalul se aplică listelor care se deschid alături.
+Opacitatea fundalului
+Listă alături
 Dimensiunea pictogramelor
 Nume sub pictograme
 Previzualizare live

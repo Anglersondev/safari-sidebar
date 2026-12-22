@@ -417,6 +417,10 @@ Tekstfarve
 Sammenfoldet panel
 Samme som Safari
 Samme som det åbne panel
+Lister med favoritter
+Baggrunden gælder for lister, der åbner ved siden af.
+Baggrundens opacitet
+Liste ved siden af
 Symbolstørrelse
 Navne under symboler
 Liveeksempel

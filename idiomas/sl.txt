@@ -417,6 +417,10 @@ Barva besedila
 Strnjena stranska vrstica
 Enako kot Safari
 Enako kot odprta vrstica
+Seznami priljubljenih
+Ozadje velja za sezname, ki se odprejo ob strani.
+Prekrivnost ozadja
+Seznam ob strani
 Velikost ikon
 Imena pod ikonami
 Predogled v živo

@@ -417,6 +417,10 @@ Tekstin väri
 Kutistettu sivupalkki
 Sama kuin Safarissa
 Sama kuin avatussa palkissa
+Suosikkiluettelot
+Tausta koskee vieressä avautuvia luetteloita.
+Taustan peittävyys
+Luettelo vieressä
 Kuvakkeiden koko
 Nimet kuvakkeiden alla
 Live-esikatselu

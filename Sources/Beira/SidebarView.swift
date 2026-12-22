@@ -426,6 +426,7 @@ struct LinkRow: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
+    @Environment(\.daLista) private var daLista
     let link: Link
     var altura = Theme.rowHeight
     var aoAbrir: () -> Void = {}
@@ -441,12 +442,12 @@ struct LinkRow: View {
         HStack(spacing: 12) {
             // Suspensa: quase igual a uma aba aberta, como no Zen, só um pouco mais apagada.
             Favicon(url: link.url, size: 16).frame(width: 18)
-                .opacity(open ? 1 : 0.8)
+                .opacity(open || daLista ? 1 : 0.8)
             if state.editingID == link.id {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
-                Text(link.title).font(.barra(13.5)).lineLimit(1).truncationMode(.tail)
-                    .foregroundStyle(.primary.opacity(open ? 1 : 0.78))
+                Text(link.title).font(daLista ? .lista(13.5) : .barra(13.5)).lineLimit(1).truncationMode(.tail)
+                    .foregroundStyle(.primary.opacity(open || daLista ? 1 : 0.78))
             }
             Spacer(minLength: botoes)
         }

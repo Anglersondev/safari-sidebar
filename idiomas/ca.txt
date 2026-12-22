@@ -417,6 +417,10 @@ Color del text
 Barra replegada
 Igual que el Safari
 Igual que la barra oberta
+Llistes de favorits
+El fons s’aplica a les llistes que s’obren al costat.
+Opacitat del fons
+Llista al costat
 Mida de les icones
 Noms sota les icones
 Previsualització en directe

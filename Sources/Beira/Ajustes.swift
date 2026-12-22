@@ -43,7 +43,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     static func tamanho(_ a: AbaAjustes) -> NSSize {
         guard a == .aparencia else { return tamanho }
         let tela = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1440, height: 900)
-        return NSSize(width: min(tamanho.width + PreviaAoVivo.largura, tela.width), height: min(760, tela.height))
+        return NSSize(width: min(tamanho.width + PreviaAoVivo.largura, tela.width), height: min(880, tela.height))
     }
 
     /// Muda de tamanho pelo meio, com o topo parado, sem sair da tela.
@@ -701,6 +701,7 @@ struct AbaAparencia: View {
         .onChange(of: fundo) { Aparencia.aplicarTodos() }
         .onChange(of: corFundo) { Aparencia.aplicarTodos() }
         .onChange(of: intensidade) { Aparencia.aplicarTodos() }
+        SecaoDasListas(fontes: fontes)
         SecaoDaFaixa(fontes: fontes)
         Secao(T("Cores")) {
             Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
@@ -719,6 +720,56 @@ struct AbaAparencia: View {
             Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
                 Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = ""; corPastas = ""; corTexto = "" }
             })
+        }
+    }
+}
+
+/// As listas dos favoritos, na barra e ao lado dela.
+private struct SecaoDasListas: View {
+    let fontes: [String]
+    @AppStorage("corLista") private var cor = ""
+    @AppStorage("opacidadeLista") private var opacidade = 0.9
+    @AppStorage("corTextoLista") private var corTexto = ""
+    @AppStorage("fonteLista") private var fonte = ""
+    @AppStorage("tamanhoTextoLista") private var tamanho = 1.0
+    @AppStorage("corFundo") private var corFundo = ""
+
+    var body: some View {
+        let daAberta = T("Igual à da barra aberta")
+        Secao(T("Listas dos favoritos"), rodape: T("O fundo vale para as listas que abrem ao lado.")) {
+            Linha("circle.lefthalf.filled", T("Opacidade do fundo"), baixo: {
+                BarraValor(rotulo: T("Opacidade do fundo"), valor: $opacidade, faixa: 0...1, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+            })
+            Separador()
+            Linha("paintpalette", T("Cor do fundo"), direita: {
+                Amostras(nome: T("Cor do fundo"), cores: [(daAberta, "")] + CoresProntas.fundo.dropFirst().map { (T($0.nome), $0.hex) }, hex: $cor,
+                         vazio: corFundo.isEmpty ? Color(nsColor: .windowBackgroundColor) : Color(hex: corFundo))
+            })
+            Separador()
+            Linha("character", T("Cor do texto"), direita: {
+                Amostras(nome: T("Cor do texto"), cores: [(daAberta, "")] + CoresProntas.texto.dropFirst().map { (T($0.nome), $0.hex) }, hex: $corTexto)
+            })
+            Separador()
+            Linha("textformat", T("Fonte"), direita: {
+                Picker(T("Fonte"), selection: $fonte) {
+                    Text(daAberta).tag("")
+                    Divider()
+                    Text(T("Do sistema")).tag("sistema")
+                    Text(T("Arredondada")).tag("redonda"); Text(T("Com serifa")).tag("serifa"); Text(T("Monoespaçada")).tag("mono")
+                    Divider()
+                    ForEach(["", "sistema", "redonda", "serifa", "mono"].contains(fonte) || fontes.contains(fonte) ? fontes : [fonte] + fontes, id: \.self) { Text($0).tag($0) }
+                }.labelsHidden().frame(maxWidth: 210).fixedSize()
+            })
+            Separador()
+            Linha("textformat.size", T("Tamanho do texto"), baixo: {
+                BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanho, faixa: 0.85...1.4, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+            })
+            if !cor.isEmpty || !corTexto.isEmpty || !fonte.isEmpty || tamanho != 1 || opacidade != 0.9 {
+                Separador()
+                Linha("arrow.counterclockwise", daAberta, direita: {
+                    Button(T("Restaurar")) { cor = ""; corTexto = ""; fonte = ""; tamanho = 1; opacidade = 0.9 }
+                })
+            }
         }
     }
 }

@@ -417,6 +417,10 @@ Textfarbe
 Eingeklappte Seitenleiste
 Wie Safari
 Wie die geöffnete Leiste
+Favoritenlisten
+Der Hintergrund gilt für Listen, die sich daneben öffnen.
+Deckkraft des Hintergrunds
+Liste daneben
 Symbolgröße
 Namen unter den Symbolen
 Live-Vorschau

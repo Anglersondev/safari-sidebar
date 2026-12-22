@@ -417,6 +417,10 @@ Metin rengi
 Daraltılmış kenar çubuğu
 Safari ile aynı
 Açık çubukla aynı
+Favori listeleri
+Arka plan, yanda açılan listeler için geçerlidir.
+Arka plan opaklığı
+Yandaki liste
 Simge boyutu
 Simgelerin altında adlar
 Canlı önizleme

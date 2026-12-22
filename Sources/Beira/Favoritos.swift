@@ -146,13 +146,13 @@ struct ConteudoDosFavoritos: View {
     var lista = FavoritosAoLado.shared
     var aoAbrir: () -> Void = {}
     var body: some View {
-        let linha = Theme.rowHeight - 4, links = grade ? itens.compactMap(\.link) : [], resto = grade ? itens.filter { $0.link == nil } : itens
+        let linha = Lista.altura, links = grade ? itens.compactMap(\.link) : [], resto = grade ? itens.filter { $0.link == nil } : itens
         VStack(alignment: .leading, spacing: 4) {
             if itens.isEmpty { FavoritosVazios() }
             if !itens.isEmpty {
                 Rolavel(maximo: maximo, estimativa: CGFloat((links.count + 2) / 3) * 50 + CGFloat(resto.count) * (linha + 2)) {
                     if !links.isEmpty { FavoritesGrid(links: links).padding(.bottom, resto.isEmpty ? 0 : 4) }
-                    ListaDeItens(itens: resto, altura: linha, lista: lista, aoAbrir: aoAbrir)
+                    ListaDeItens(itens: resto, altura: linha, lista: lista, aoAbrir: aoAbrir).modifier(TextoDaLista(aoLado: lista.pai != nil))
                 }
             }
         }
@@ -215,21 +215,21 @@ struct PainelAoLado: View {
                     if itens.isEmpty {
                         Text(T("Pasta vazia")).font(.system(size: 12)).foregroundStyle(.secondary).padding(.horizontal, 9).padding(.bottom, 6)
                     } else {
-                        Rolavel(maximo: 460, estimativa: CGFloat(itens.count) * (Theme.rowHeight - 2)) {
-                            ListaDeItens(itens: itens, altura: Theme.rowHeight - 4, lista: dono.filho) { FavoritosAoLado.shared.fechar() }
+                        Rolavel(maximo: 460, estimativa: CGFloat(itens.count) * (Lista.altura + 2)) {
+                            ListaDeItens(itens: itens, altura: Lista.altura, lista: dono.filho) { FavoritosAoLado.shared.fechar() }
                         }
                     }
                 }
             }
         }
-        .padding(8).frame(width: 280).coordinateSpace(name: Self.espaco)
+        .padding(8).frame(width: Lista.largura).coordinateSpace(name: Self.espaco)
         .dropDestination(for: Solto.self) { itens, _ in alvo == .favoritos && state.favoritar(itens) }
     }
 
     private func titulo(_ nome: String, @ViewBuilder _ icone: () -> some View) -> some View {
         HStack(spacing: 9) {
             icone()
-            Text(nome).font(.barra(13.5, .semibold)).lineLimit(1)
+            Text(nome).font(.lista(14, .bold)).lineLimit(1)
             Spacer(minLength: 0)
             if case .pasta(.safari(let id)) = alvo {
                 IconButton("arrow.up.left.and.arrow.down.right", size: 10, help: T("Mostrar só o que tem dentro")) {
@@ -304,7 +304,7 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
         if trocando { pop?.animates = false; fechar() }
         guard let v = pai == nil ? SidebarController.shared.vista : pai?.pop?.contentViewController?.view else { return }
         let state = AppState.shared
-        let host = NSHostingController(rootView: PainelAoLado(alvo: a, dono: self).modifier(CorDoTexto()).environmentObject(state.store).environmentObject(state)
+        let host = NSHostingController(rootView: PainelAoLado(alvo: a, dono: self).modifier(TextoDaLista(aoLado: true)).environmentObject(state.store).environmentObject(state)
             .environment(\.layoutDirection, Idioma.direcao))
         host.sizingOptions = .preferredContentSize
         let p = NSPopover()
@@ -314,6 +314,7 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
         p.delegate = self
         let r = v.isFlipped ? area : NSRect(x: area.minX, y: v.bounds.height - area.maxY, width: area.width, height: area.height)
         p.show(relativeTo: r, of: v, preferredEdge: Prefs.side == .left ? .maxX : .minX)
+        Lista.pintar(p, escuro: NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua)
         pop = p; alvo = a; self.area = area
         if pai == nil { state.aoLado = a } else { state.aoLadoDentro.append(a) }
         if !peloMouse { fixar() } else if let w = v.window { vigiar(w.convertToScreen(v.convert(r, to: nil))) }

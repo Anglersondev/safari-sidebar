@@ -417,6 +417,10 @@ Cor do texto
 Barra recolhida
 Igual ao Safari
 Igual à da barra aberta
+Listas de favoritos
+O fundo aplica-se às listas que abrem ao lado.
+Opacidade do fundo
+Lista ao lado
 Tamanho dos ícones
 Nomes por baixo dos ícones
 Pré-visualização ao vivo

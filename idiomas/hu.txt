@@ -417,6 +417,10 @@ Szövegszín
 Összecsukott oldalsáv
 Mint a Safariban
 Mint a nyitott oldalsávban
+Kedvencek listái
+A háttér az oldalt megnyíló listákra vonatkozik.
+Háttér átlátszatlansága
+Lista oldalt
 Ikonméret
 Nevek az ikonok alatt
 Élő előnézet

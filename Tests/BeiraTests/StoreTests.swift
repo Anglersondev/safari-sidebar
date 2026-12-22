@@ -258,6 +258,23 @@ struct MemoriaTests {
         #expect(!ml.deMidia("music.youtube.com"))
     }
 
+    /// As listas dos favoritos seguem a barra até a pessoa escolher, e o texto acompanha o fundo.
+    @Test func listasDosFavoritos() {
+        let chaves = ["corFundo", "fundo", "intensidade", "corLista", "opacidadeLista", "tamanhoTextoLista"]
+        func limpar() { chaves.forEach(UserDefaults.standard.removeObject) }
+        limpar(); defer { limpar() }
+        #expect(Prefs.opacidadeLista == 0.9 && Lista.esquema(escuro: false) == .light && Lista.esquema(escuro: true) == .dark)
+        Prefs.fundo = .solido; Prefs.corFundo = "#14213D"
+        #expect(Lista.cor(escuro: false).hex.uppercased() == "#14213D" && Lista.esquema(escuro: false) == .dark)
+        Prefs.corLista = "#EFE7DA"
+        #expect(Lista.esquema(escuro: true) == .light)                       // a cor da lista manda mais que a da barra
+        Prefs.opacidadeLista = 0.1
+        #expect(Lista.esquema(escuro: true) == .dark)                        // quase transparente: segue o sistema
+        let normal = Lista.altura; Prefs.tamanhoTextoLista = 1.4
+        #expect(Lista.altura > normal && Lista.largura > 280)
+        #expect(["corLista", "opacidadeLista", "corTextoLista", "fonteLista", "tamanhoTextoLista"].allSatisfy(Rascunho.chaves.contains))
+    }
+
     @Test func travaDoSom() {
         #expect(MemoriaLeve.segura(elementos: 1, som: false, microfone: true))     // microfone: pode ser chamada
         #expect(MemoriaLeve.segura(elementos: 0, som: true, microfone: false))     // toca e a página não mostra o quê
