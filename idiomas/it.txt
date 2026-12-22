@@ -413,6 +413,14 @@ Come Safari
 Come la barra aperta
 Dimensione icone
 Nomi sotto le icone
+Anteprima dal vivo
+Compressa
+Aperta
+Lo stai vedendo dal vivo. Salva per mantenerlo così.
+Tutto salvato
+Salva
+Salvare le modifiche all’aspetto?
+Se non salvi, le barre tornano com’erano.
 Altezza delle righe
 Compatta
 Normale

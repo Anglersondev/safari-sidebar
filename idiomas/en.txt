@@ -413,6 +413,14 @@ Same as Safari
 Same as the open sidebar
 Icon size
 Names below icons
+Live preview
+Collapsed
+Open
+You’re seeing this live. Save to keep it.
+All saved
+Save
+Save the appearance changes?
+If you don’t save, the sidebars go back to how they were.
 Row height
 Compact
 Normal

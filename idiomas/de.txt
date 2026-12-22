@@ -413,6 +413,14 @@ Wie Safari
 Wie die geöffnete Leiste
 Symbolgröße
 Namen unter den Symbolen
+Live-Vorschau
+Eingeklappt
+Geöffnet
+Du siehst es live. Sichere, um es so zu behalten.
+Alles gesichert
+Sichern
+Änderungen am Erscheinungsbild sichern?
+Ohne Sichern sehen die Leisten wieder aus wie vorher.
 Zeilenhöhe
 Kompakt
 Normal

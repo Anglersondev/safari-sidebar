@@ -413,6 +413,14 @@ Sama seperti Safari
 Sama seperti bar yang terbuka
 Saiz ikon
 Nama di bawah ikon
+Pratonton langsung
+Dikuncupkan
+Terbuka
+Anda melihatnya secara langsung. Simpan untuk mengekalkannya.
+Semua disimpan
+Simpan
+Simpan perubahan penampilan?
+Jika tidak disimpan, bar kembali seperti asal.
 Tinggi baris
 Rapat
 Biasa

@@ -413,6 +413,14 @@ Isto kao Safari
 Isto kao otvoreni stupac
 Veličina ikona
 Nazivi ispod ikona
+Pregled uživo
+Sažeti
+Otvoreni
+Ovo vidite uživo. Spremite da tako ostane.
+Sve je spremljeno
+Spremi
+Spremiti promjene izgleda?
+Bez spremanja stupci se vraćaju na staro.
 Visina redaka
 Mala
 Normalna

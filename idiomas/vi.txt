@@ -413,6 +413,14 @@ Giống Safari
 Giống thanh đang mở
 Cỡ biểu tượng
 Tên dưới biểu tượng
+Xem trước trực tiếp
+Thu gọn
+Đang mở
+Bạn đang xem trực tiếp. Hãy lưu để giữ nguyên.
+Đã lưu tất cả
+Lưu
+Lưu các thay đổi giao diện?
+Nếu không lưu, các thanh sẽ trở lại như cũ.
 Chiều cao hàng
 Gọn
 Thường

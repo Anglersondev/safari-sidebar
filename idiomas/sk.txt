@@ -413,6 +413,14 @@ Rovnaké ako Safari
 Rovnaké ako otvorený panel
 Veľkosť ikon
 Názvy pod ikonami
+Živý náhľad
+Zbalený
+Otvorený
+Vidíte to naživo. Uložte, aby to tak zostalo.
+Všetko uložené
+Uložiť
+Uložiť zmeny vzhľadu?
+Bez uloženia sa panely vrátia do pôvodnej podoby.
 Výška riadkov
 Malá
 Normálna

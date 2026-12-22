@@ -413,6 +413,14 @@ Zelfde als Safari
 Zelfde als de open balk
 Symboolgrootte
 Namen onder symbolen
+Livevoorvertoning
+Ingeklapt
+Open
+Je ziet het live. Bewaar om het zo te houden.
+Alles bewaard
+Bewaar
+Wijzigingen in de weergave bewaren?
+Als je niet bewaart, worden de balken weer zoals ze waren.
 Rijhoogte
 Compact
 Normaal

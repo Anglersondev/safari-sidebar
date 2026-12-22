@@ -413,6 +413,14 @@ Samme som Safari
 Samme som det åbne panel
 Symbolstørrelse
 Navne under symboler
+Liveeksempel
+Sammenfoldet
+Åben
+Du ser det live. Arkiver for at beholde det.
+Alt er arkiveret
+Arkiver
+Arkiver ændringerne af udseendet?
+Hvis du ikke arkiverer, bliver panelerne som før.
 Rækkehøjde
 Kompakt
 Normal

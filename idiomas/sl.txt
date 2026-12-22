@@ -413,6 +413,14 @@ Enako kot Safari
 Enako kot odprta vrstica
 Velikost ikon
 Imena pod ikonami
+Predogled v živo
+Strnjena
+Odprta
+To vidite v živo. Shranite, da tako ostane.
+Vse je shranjeno
+Shrani
+Želite shraniti spremembe videza?
+Brez shranjevanja bosta vrstici spet takšni kot prej.
 Višina vrstic
 Majhna
 Običajna

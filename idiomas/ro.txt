@@ -413,6 +413,14 @@ La fel ca Safari
 La fel ca bara deschisă
 Dimensiunea pictogramelor
 Nume sub pictograme
+Previzualizare live
+Restrânsă
+Deschisă
+Vezi rezultatul live. Salvează ca să rămână așa.
+Totul este salvat
+Salvează
+Salvezi modificările de aspect?
+Dacă nu salvezi, barele revin la cum erau.
 Înălțimea rândurilor
 Mică
 Normală

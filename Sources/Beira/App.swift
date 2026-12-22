@@ -29,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var ligado = false
 
     func applicationDidFinishLaunching(_ note: Notification) {
+        Rascunho.shared.recuperar()
         BrowserBridge.startWatching()
         montarMenus()
         trocaDeIdioma = AppState.shared.$idioma.dropFirst().receive(on: RunLoop.main).sink { [weak self] _ in

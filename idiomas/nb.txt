@@ -413,6 +413,14 @@ Samme som Safari
 Samme som det åpne panelet
 Symbolstørrelse
 Navn under symboler
+Direkte forhåndsvisning
+Sammenfoldet
+Åpent
+Du ser det direkte. Arkiver for å beholde det.
+Alt er arkivert
+Arkiver
+Arkivere endringene i utseendet?
+Hvis du ikke arkiverer, blir panelene som før.
 Radhøyde
 Kompakt
 Normal

@@ -39,7 +39,45 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private var window: NSWindow?
     var aberta: Bool { window?.isVisible == true || window?.isMiniaturized == true }
 
+    /// A Aparência tem a prévia ao lado das opções.
+    static func tamanho(_ a: AbaAjustes) -> NSSize {
+        guard a == .aparencia else { return tamanho }
+        let tela = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1440, height: 900)
+        return NSSize(width: min(tamanho.width + PreviaAoVivo.largura, tela.width), height: min(760, tela.height))
+    }
+
+    /// Muda de tamanho pelo meio, com o topo parado, sem sair da tela.
+    func ajustarTamanho(_ a: AbaAjustes) {
+        guard let w = window else { return }
+        var f = w.frame; let t = Self.tamanho(a)
+        f.origin.x -= (t.width - f.width) / 2; f.origin.y -= t.height - f.height; f.size = t
+        if let v = w.screen?.visibleFrame {
+            f.origin.x = max(v.minX, min(f.origin.x, v.maxX - f.width)); f.origin.y = max(v.minY, min(f.origin.y, v.maxY - f.height))
+        }
+        w.setFrame(f, display: true)
+    }
+
+    /// Mudanças de aparência sem salvar: pergunta, em vez de perder calado.
+    func windowShouldClose(_ w: NSWindow) -> Bool {
+        guard Rascunho.shared.mudou else { return true }
+        let a = NSAlert()
+        a.messageText = T("Salvar as mudanças na aparência?")
+        a.informativeText = T("Sem salvar, as barras voltam a ser como eram.")
+        a.addButton(withTitle: T("Salvar")); a.addButton(withTitle: T("Cancelar")); a.addButton(withTitle: T("Descartar"))
+        a.beginSheetModal(for: w) { r in
+            MainActor.assumeIsolated {
+                if r == .alertSecondButtonReturn { return }
+                if r == .alertFirstButtonReturn { Rascunho.shared.salvar() } else { Rascunho.shared.descartar() }
+                w.close()
+            }
+        }
+        return false
+    }
+
     func windowWillClose(_ note: Notification) {
+        if NSColorPanel.sharedColorPanelExists { NSColorPanel.shared.close() }
+        if Rascunho.shared.mudou { Rascunho.shared.descartar() }
+        Rascunho.shared.terminar()
         if !Assistente.shared.aberto { NSApp.setActivationPolicy(.accessory) }
         Faxina.soltar(window); window = nil
     }
@@ -64,8 +102,9 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             host.autoresizingMask = [.width, .height]
             vidro.addSubview(host)
             w.contentView = vidro
-            w.center()
             window = w
+            ajustarTamanho(AjustesModelo.shared.aba)
+            w.center()
         }
         // Com ícone no Dock enquanto a janela está aberta.
         NSApp.setActivationPolicy(.regular)
@@ -80,8 +119,10 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
 
 struct AjustesView: View {
     @ObservedObject private var modelo = AjustesModelo.shared
+    @ObservedObject private var rascunho = Rascunho.shared
 
     var body: some View {
+        let t = SettingsWindow.tamanho(modelo.aba)
         VStack(spacing: 0) {
             HStack(spacing: 6) {
                 ForEach(AbaAjustes.allCases) { a in
@@ -102,6 +143,7 @@ struct AjustesView: View {
             }
             .padding(.top, 32).padding(.bottom, 10)
             Divider()
+            HStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
                     switch modelo.aba {
@@ -117,9 +159,13 @@ struct AjustesView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .id(modelo.aba)
+            if modelo.aba == .aparencia { PreviaAoVivo() }
+            }
+            if modelo.aba == .aparencia || rascunho.mudou { BarraSalvar() }
         }
         .buttonStyle(BotaoAjuste()).controlSize(.large)
-        .frame(width: SettingsWindow.tamanho.width, height: SettingsWindow.tamanho.height)
+        .frame(width: t.width, height: t.height)
+        .onChange(of: modelo.aba) { _, a in SettingsWindow.shared.ajustarTamanho(a) }
     }
 }
 
@@ -630,6 +676,7 @@ struct AbaAparencia: View {
             })
         }
         .onAppear {
+            Rascunho.shared.comecar()
             // A fonte escolhida entra mesmo que tenha sido removida do Mac, para o menu não ficar vazio.
             let l = NSFontManager.shared.availableFontFamilies.filter { !$0.hasPrefix(".") }
             fontes = ["", "redonda", "serifa", "mono"].contains(fonte) || l.contains(fonte) ? l : [fonte] + l
@@ -658,7 +705,7 @@ struct AbaAparencia: View {
         Secao(T("Cores")) {
             Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
                 Amostras(nome: T("Cor do espaço"), cores: Theme.palette.map { (T($0.name), $0.hex) }, hex: Binding(
-                    get: { store.active.colorHex }, set: { store.setSpace(store.active.id, color: $0) }))
+                    get: { store.active.colorHex }, set: { Rascunho.shared.pintarEspaco(store.active.id, $0) }))
             })
             Separador()
             Linha("sparkles", T("Destaque"), direita: {

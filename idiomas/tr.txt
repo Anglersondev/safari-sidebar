@@ -413,6 +413,14 @@ Safari ile aynı
 Açık çubukla aynı
 Simge boyutu
 Simgelerin altında adlar
+Canlı önizleme
+Daraltılmış
+Açık
+Bunu canlı görüyorsunuz. Böyle kalması için kaydedin.
+Her şey kaydedildi
+Kaydet
+Görünüm değişiklikleri kaydedilsin mi?
+Kaydetmezseniz çubuklar eski haline döner.
 Satır yüksekliği
 Dar
 Normal

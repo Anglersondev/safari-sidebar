@@ -413,6 +413,14 @@ Igual que el Safari
 Igual que la barra oberta
 Mida de les icones
 Noms sota les icones
+Previsualització en directe
+Replegada
+Oberta
+Ho estàs veient en directe. Desa-ho perquè quedi així.
+Tot desat
+Desa
+Vols desar els canvis d’aspecte?
+Si no ho deses, les barres tornen a ser com eren.
 Alçada de les files
 Compacta
 Normal

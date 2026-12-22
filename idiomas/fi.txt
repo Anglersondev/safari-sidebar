@@ -413,6 +413,14 @@ Sama kuin Safarissa
 Sama kuin avatussa palkissa
 Kuvakkeiden koko
 Nimet kuvakkeiden alla
+Live-esikatselu
+Kutistettu
+Avattu
+Näet tämän livenä. Tallenna, jotta se säilyy.
+Kaikki tallennettu
+Tallenna
+Tallennetaanko ulkoasun muutokset?
+Jos et tallenna, palkit palaavat ennalleen.
 Rivien korkeus
 Tiivis
 Normaali

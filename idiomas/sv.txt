@@ -413,6 +413,14 @@ Samma som Safari
 Samma som den öppna panelen
 Symbolstorlek
 Namn under symboler
+Liveförhandsvisning
+Hopfälld
+Öppen
+Du ser det live. Spara för att behålla det.
+Allt är sparat
+Spara
+Spara ändringarna av utseendet?
+Om du inte sparar blir panelerna som förut.
 Radhöjd
 Kompakt
 Normal

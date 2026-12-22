@@ -413,6 +413,14 @@ Comme Safari
 Comme la barre ouverte
 Taille des icônes
 Noms sous les icônes
+Aperçu en direct
+Réduite
+Ouverte
+Vous voyez le résultat en direct. Enregistrez pour le conserver.
+Tout est enregistré
+Enregistrer
+Enregistrer les changements d’apparence ?
+Sans enregistrement, les barres redeviennent comme avant.
 Hauteur des lignes
 Compacte
 Normale

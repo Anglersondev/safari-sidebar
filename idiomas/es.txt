@@ -413,6 +413,14 @@ Igual que Safari
 Igual que la barra abierta
 Tamaño de los iconos
 Nombres debajo de los iconos
+Vista previa en vivo
+Contraída
+Abierta
+Lo estás viendo en vivo. Guarda para dejarlo así.
+Todo guardado
+Guardar
+¿Guardar los cambios de apariencia?
+Si no guardas, las barras vuelven a ser como eran.
 Altura de las filas
 Compacta
 Normal

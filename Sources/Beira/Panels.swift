@@ -314,6 +314,12 @@ enum Aparencia {
 
     static var corPersonalizada: NSColor? { NSColor(hex: Prefs.corFundo) }
 
+    /// Com cor forte, o texto acompanha a cor (escuro sobre cor clara e vice-versa); nil segue o sistema.
+    static var esquemaForcado: ColorScheme? {
+        guard let cor = corPersonalizada, Prefs.fundo == .solido || Prefs.intensidade >= 0.5 else { return nil }
+        return Faixa.esquema(cor)
+    }
+
     private static func aplicar(_ c: Caixa) {
         guard let panel = c.panel, let tinta = c.tinta else { return }
         let cor = corPersonalizada
@@ -324,13 +330,7 @@ enum Aparencia {
         } else {
             tinta.cor = cor?.withAlphaComponent(forca) ?? .clear
         }
-        // Com cor forte, o texto acompanha a cor (escuro sobre cor clara e vice-versa).
-        if let cor, forca >= 0.5, let rgb = cor.usingColorSpace(.sRGB) {
-            let lum = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent
-            panel.appearance = NSAppearance(named: lum < 0.5 ? .darkAqua : .aqua)
-        } else {
-            panel.appearance = nil
-        }
+        panel.appearance = esquemaForcado.flatMap { NSAppearance(named: $0 == .dark ? .darkAqua : .aqua) }
         tinta.needsDisplay = true
     }
 }

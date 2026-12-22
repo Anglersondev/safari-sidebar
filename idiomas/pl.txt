@@ -413,6 +413,14 @@ Jak w Safari
 Jak w otwartym pasku
 Rozmiar ikon
 Nazwy pod ikonami
+Podgląd na żywo
+Zwinięty
+Otwarty
+Widzisz to na żywo. Zachowaj, aby tak zostało.
+Wszystko zachowane
+Zachowaj
+Zachować zmiany wyglądu?
+Bez zachowania paski wrócą do poprzedniego wyglądu.
 Wysokość wierszy
 Mała
 Normalna

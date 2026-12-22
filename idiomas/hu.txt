@@ -413,6 +413,14 @@ Mint a Safariban
 Mint a nyitott oldalsávban
 Ikonméret
 Nevek az ikonok alatt
+Élő előnézet
+Összecsukva
+Nyitva
+Élőben látja. Mentse, hogy így maradjon.
+Minden mentve
+Mentés
+Menti a megjelenés módosításait?
+Mentés nélkül a sávok visszaállnak a korábbira.
 Sorok magassága
 Kicsi
 Normál

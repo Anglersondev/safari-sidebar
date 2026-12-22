@@ -413,6 +413,14 @@ Igual ao Safari
 Igual à da barra aberta
 Tamanho dos ícones
 Nomes embaixo dos ícones
+Prévia ao vivo
+Recolhida
+Aberta
+Você está vendo ao vivo. Salve para ficar assim.
+Tudo salvo
+Salvar
+Salvar as mudanças na aparência?
+Sem salvar, as barras voltam a ser como eram.
 Altura das linhas
 Compacta
 Normal

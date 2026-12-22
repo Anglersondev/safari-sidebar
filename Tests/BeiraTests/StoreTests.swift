@@ -324,6 +324,29 @@ struct MemoriaTests {
         #expect((40..<260).allSatisfy { p[$0 * 52 * 4 + 3] == 255 && p[($0 * 52 + 51) * 4 + 3] == 255 })
     }
 
+    /// Aparência ao vivo: só o que foi salvo fica; o resto volta, mesmo se o app fechar no meio.
+    @Test @MainActor func aparenciaSoFicaSalva() throws {
+        let nome = "app.beira.teste.rascunho", d = try #require(UserDefaults(suiteName: nome))
+        d.removePersistentDomain(forName: nome); defer { d.removePersistentDomain(forName: nome) }
+        d.set("#111111", forKey: "corFundo"); d.set(0.5, forKey: "intensidade")
+        let r = Rascunho(d); r.comecar(); r.conferir()
+        #expect(!r.mudou && d.object(forKey: "aparenciaAntes") == nil)
+        // Descartar: volta o valor antigo e some o que não existia.
+        d.set("#222222", forKey: "corFundo"); d.set(true, forKey: "nomesNaFaixa"); r.conferir(); #expect(r.mudou)
+        r.descartar()
+        #expect(!r.mudou && d.string(forKey: "corFundo") == "#111111" && d.object(forKey: "nomesNaFaixa") == nil && d.double(forKey: "intensidade") == 0.5)
+        // Voltar à mão ao que era também conta como nada mudado.
+        d.set("#222222", forKey: "corFundo"); r.conferir(); d.set("#111111", forKey: "corFundo"); r.conferir()
+        #expect(!r.mudou && d.object(forKey: "aparenciaAntes") == nil)
+        // Salvar: fica, e descartar depois não desfaz.
+        d.set("#333333", forKey: "corFundo"); r.conferir(); r.salvar(); r.descartar()
+        #expect(d.string(forKey: "corFundo") == "#333333" && d.object(forKey: "aparenciaAntes") == nil)
+        // Fechou no meio: a próxima abertura volta ao salvo.
+        d.set("#444444", forKey: "corFundo"); d.set("mono", forKey: "fonte"); r.conferir()
+        Rascunho(d).recuperar()
+        #expect(d.string(forKey: "corFundo") == "#333333" && d.object(forKey: "fonte") == nil && d.object(forKey: "aparenciaAntes") == nil)
+    }
+
     @Test @MainActor func coresDaFaixa() {
         let antes = (Prefs.corFaixa, Prefs.corFundo, Prefs.fundo, Prefs.intensidade)
         defer { (Prefs.corFaixa, Prefs.corFundo, Prefs.fundo, Prefs.intensidade) = antes }
