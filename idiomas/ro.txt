@@ -49,6 +49,8 @@ Grupează din nou în dosarul „%1”
 La clic pe Filă nouă
 Bară de căutare, ca Spotlight
 Pagina motorului de căutare
+Sugestii de căutare
+Ce scrieți în căutare este trimis motorului de căutare.
 Caută sau introdu o adresă
 
 Spații

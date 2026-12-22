@@ -49,6 +49,8 @@ Regrouper dans le dossier « %1 »
 En cliquant sur Nouvel onglet
 Barre de recherche, comme Spotlight
 Page du moteur de recherche
+Suggestions de recherche
+Ce que vous saisissez dans la recherche est envoyé au moteur de recherche.
 Rechercher ou saisir une adresse
 
 Espaces

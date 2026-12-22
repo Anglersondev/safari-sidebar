@@ -49,6 +49,8 @@ Put back in the “%1” folder
 When clicking New Tab
 Search bar, like Spotlight
 Search engine page
+Search suggestions
+What you type in the search is sent to the search engine.
 Search or enter an address
 
 Spaces

@@ -56,6 +56,7 @@ enum Prefs {
     @Ajuste("buscador") static var buscador: Buscador = .google
     @Ajuste("novaAbaSite") static var novaAbaSite = ""
     @Ajuste("novaAba") static var novaAba: NovaAba = .busca
+    @Ajuste("sugestoes") static var sugestoes = true
     @Ajuste("placement") static var placement: Placement = .attached
     @Ajuste("makeRoom") static var makeRoom = true
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.

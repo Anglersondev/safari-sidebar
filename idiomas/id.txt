@@ -49,6 +49,8 @@ Satukan lagi ke folder “%1”
 Saat mengeklik Tab Baru
 Bilah pencarian, seperti Spotlight
 Halaman mesin pencari
+Saran pencarian
+Yang Anda ketik di pencarian dikirim ke mesin pencari.
 Cari atau masukkan alamat
 
 Ruang

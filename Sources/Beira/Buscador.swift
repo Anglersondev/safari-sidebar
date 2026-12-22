@@ -46,6 +46,24 @@ enum Buscador: String, CaseIterable, Identifiable {
         return c.url!.absoluteString
     }
 
+    /// Onde cada um responde com as sugestões, sempre no mesmo formato.
+    func sugestoes(_ texto: String) -> String {
+        let idioma = Locale.preferredLanguages.first ?? "en"
+        let (base, campo, mais): (String, String, [(String, String)]) = switch self {
+        case .google, .outro: ("https://suggestqueries.google.com/complete/search", "q", [("client", "firefox"), ("ie", "utf-8"), ("oe", "utf-8"), ("hl", idioma)])
+        case .bing: ("https://www.bing.com/osjson.aspx", "query", [("mkt", idioma)])
+        case .duckduckgo: ("https://duckduckgo.com/ac/", "q", [("type", "list")])
+        case .yahoo: ("https://search.yahoo.com/sugg/os", "command", [("output", "fxjson")])
+        case .brave: ("https://search.brave.com/api/suggest", "q", [])
+        case .ecosia: ("https://ac.ecosia.org/autocomplete", "q", [("type", "list")])
+        case .startpage: ("https://www.startpage.com/osuggestions", "q", [])
+        }
+        var c = URLComponents(string: base)!
+        c.queryItems = (mais + [(campo, texto)]).map { URLQueryItem(name: $0.0, value: $0.1) }
+        c.percentEncodedQuery = c.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+        return c.url!.absoluteString
+    }
+
     @MainActor static func abrirNovaAba() {
         if Prefs.novaAba == .busca { CommandPanelController.shared.show(novaAba: true); return }
         BrowserBridge.open(Prefs.buscador.inicio())

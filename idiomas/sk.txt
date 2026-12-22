@@ -49,6 +49,8 @@ Vrátiť do priečinka „%1“
 Po kliknutí na Nová karta
 Vyhľadávací panel ako Spotlight
 Stránka vyhľadávača
+Návrhy vyhľadávania
+Čo napíšete do vyhľadávania, sa odošle vyhľadávaču.
 Hľadajte alebo zadajte adresu
 
 Priestory

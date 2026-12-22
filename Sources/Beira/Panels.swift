@@ -1018,6 +1018,8 @@ final class CommandPanelController {
     static let shared = CommandPanelController()
     private var panel: KeyablePanel?
     let model = CommandModel()
+    /// Onde se digita, enquanto a busca está na tela.
+    var campo: NSTextView? { panel?.firstResponder as? NSTextView }
 
     func toggle() { panel?.isVisible == true ? hide() : show() }
 
@@ -1045,9 +1047,10 @@ final class CommandPanelController {
         panel.makeKey()
         NSAnimationContext.runAnimationGroup { $0.duration = 0.12; panel.animator().alphaValue = 1 }
         Task { await model.loadTabs() }
+        if novaAba { Sugestoes.shared.ligar() }
     }
 
-    func hide() { panel?.orderOut(nil) }
+    func hide() { panel?.orderOut(nil); Sugestoes.shared.desligar() }
 
     /// Cresce para baixo, com o alto parado no mesmo lugar. Fora da atualização da tela que pediu, para não
     /// atrapalhar o que está sendo digitado; e a sombra é refeita, senão fica a do tamanho antigo.

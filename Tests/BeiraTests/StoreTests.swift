@@ -404,6 +404,30 @@ struct MemoriaTests {
         #expect(Eventos.abasDoSafari("app.beira.nao-existe") == nil)
     }
 
+    @Test func sugestoesDoBuscador() {
+        let google = Data(#"["clima",["Clima","clima tempo","clima tempo"," ","clima são paulo"],[],{"x":[[1]]}]"#.utf8)
+        #expect(Sugestoes.decifrar(google, sem: "clima") == ["clima tempo", "clima são paulo"])
+        #expect(Sugestoes.decifrar(Data("<html>".utf8), sem: "a").isEmpty && Sugestoes.decifrar(Data(#"["a"]"#.utf8), sem: "a").isEmpty)
+        #expect(Sugestoes.resto("Clima Sao", "clima são paulo") == " paulo")
+        #expect(Sugestoes.resto("clima", "clima") == nil && Sugestoes.resto("tempo", "clima tempo") == nil)
+        #expect(!Sugestoes.pode("https://x.com/?token=1") && !Sugestoes.pode("") && Sugestoes.pode("clima"))
+        for b in Buscador.allCases { #expect(b.sugestoes("c++ é").hasSuffix("=c%2B%2B%20%C3%A9"), "\(b)") }
+    }
+
+    /// O campo grava de novo o mesmo texto no Enter: a linha escolhida com as setas tem de continuar escolhida.
+    @Test func enterAbreALinhaEscolhida() {
+        let m = CommandModel(); m.novaAba = true
+        let antes = Prefs.sugestoes; Prefs.sugestoes = false; defer { Prefs.sugestoes = antes }
+        m.query = "clima do te"
+        m.receber(.init(q: "clima do te", lista: ["clima do tempo", "clima do tempo hoje"]))
+        m.receber(.init(q: "clima", lista: ["atrasada"]))
+        #expect(m.sugestoes == ["clima do tempo", "clima do tempo hoje"] && m.fantasma == "mpo")
+        m.selection = 2; m.query = "clima do te"
+        guard m.items.indices.contains(2), case .sugestao(let s) = m.items[m.selection] else { Issue.record("perdeu a escolha"); return }
+        #expect(s == "clima do tempo hoje")
+        #expect(m.completar() && m.query == "clima do tempo hoje" && m.selection == 0)
+    }
+
     @Test func buscadorDaNovaAba() {
         #expect(Buscador.google.inicio() == "https://www.google.com/")
         #expect(Buscador.google.pesquisa("c++ é bom & rápido?") == "https://www.google.com/search?q=c%2B%2B%20%C3%A9%20bom%20%26%20r%C3%A1pido?")

@@ -49,6 +49,8 @@ Vrátit do složky „%1“
 Po kliknutí na Nový panel
 Vyhledávací pole jako Spotlight
 Stránka vyhledávače
+Návrhy vyhledávání
+Co napíšete do vyhledávání, se odesílá vyhledávači.
 Hledejte nebo zadejte adresu
 
 Prostory

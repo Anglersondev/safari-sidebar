@@ -49,6 +49,8 @@ Samle igjen i mappen «%1»
 Ved klikk på Ny fane
 Søkefelt, som Spotlight
 Søkemotorens side
+Søkeforslag
+Det du skriver i søket, sendes til søkemotoren.
 Søk eller skriv inn en adresse
 
 Områder

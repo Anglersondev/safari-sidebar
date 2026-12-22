@@ -49,6 +49,8 @@ Zbierz ponownie w folderze „%1”
 Po kliknięciu Nowa karta
 Pasek wyszukiwania jak w Spotlight
 Strona wyszukiwarki
+Podpowiedzi wyszukiwania
+To, co wpisujesz w wyszukiwaniu, jest wysyłane do wyszukiwarki.
 Szukaj lub wpisz adres
 
 Przestrzenie

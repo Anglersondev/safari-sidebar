@@ -49,6 +49,8 @@ Samla igen i mappen ”%1”
 När du klickar på Ny flik
 Sökfält, som Spotlight
 Sökmotorns sida
+Sökförslag
+Det du skriver i sökningen skickas till sökmotorn.
 Sök eller ange en adress
 
 Utrymmen

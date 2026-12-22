@@ -49,6 +49,8 @@ Volver a juntar en la carpeta “%1”
 Al hacer clic en Nueva pestaña
 Barra de búsqueda, como en Spotlight
 Página del buscador
+Sugerencias de búsqueda
+Lo que escribes en la búsqueda se envía al buscador.
 Busca o escribe una dirección
 
 Espacios

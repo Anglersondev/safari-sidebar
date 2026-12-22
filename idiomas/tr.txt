@@ -49,6 +49,8 @@ Yeniden “%1” klasöründe topla
 Yeni Sekme’yi tıklayınca
 Spotlight gibi arama çubuğu
 Arama motoru sayfası
+Arama önerileri
+Aramaya yazdıklarınız arama motoruna gönderilir.
 Arayın veya adres yazın
 
 Alanlar

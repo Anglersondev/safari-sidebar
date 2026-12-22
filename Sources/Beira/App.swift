@@ -6,6 +6,7 @@ import SwiftUI
 enum BeiraMain {
     static func main() {
         if CommandLine.arguments.contains(Acesso.registrar) { Acesso.consultarUmaVez(); return }
+        if CommandLine.arguments.count == 2, CommandLine.arguments[1] == Sugestoes.comando { Sugestoes.sozinho(); return }
         if CommandLine.arguments.count == 5, CommandLine.arguments[1] == BuscaDeIcone.comando { BuscaDeIcone.sozinho(Array(CommandLine.arguments[2...])); return }
         if !CommandLine.arguments.contains("--snapshot") { Idioma.alinharSistema() }
         let app = NSApplication.shared

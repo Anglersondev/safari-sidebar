@@ -49,6 +49,8 @@ Visszarendezés ebbe a mappába: „%1”
 Az Új lap gombra kattintva
 Keresősáv, mint a Spotlight
 A keresőmotor oldala
+Keresési javaslatok
+Amit a keresőbe ír, azt a keresőmotor megkapja.
 Keressen, vagy írjon be egy címet
 
 Terek

@@ -290,6 +290,7 @@ struct AbaGeral: View {
     @AppStorage("buscador") private var buscador = Buscador.google
     @AppStorage("novaAbaSite") private var novaAbaSite = ""
     @AppStorage("novaAba") private var novaAba = NovaAba.busca
+    @AppStorage("sugestoes") private var sugestoes = true
     @AppStorage("nuvem") private var nuvem = false
 
     var body: some View {
@@ -313,6 +314,10 @@ struct AbaGeral: View {
                     }
                     EscolhaDoBuscador().labelsHidden().fixedSize()
                 }
+            })
+            Separador()
+            Linha("text.magnifyingglass", T("Sugestões de pesquisa"), T("O que você digita na busca vai para o buscador."), direita: {
+                Pilula(nome: T("Sugestões de pesquisa"), ligado: $sugestoes)
             })
             Separador()
             Linha("menubar.rectangle", T("Mostrar na barra de menus"), T("Sem o ícone, abra o {app} de novo para ver os ajustes."), direita: {

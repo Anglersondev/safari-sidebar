@@ -49,6 +49,8 @@ Vrati u mapu „%1”
 Klikom na Nova kartica
 Traka za pretraživanje kao Spotlight
 Stranica tražilice
+Prijedlozi pretraživanja
+Ono što upišete u pretraživanje šalje se tražilici.
 Pretražite ili upišite adresu
 
 Prostori

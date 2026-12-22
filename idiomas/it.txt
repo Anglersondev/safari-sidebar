@@ -49,6 +49,8 @@ Riunisci nella cartella “%1”
 Facendo clic su Nuovo pannello
 Barra di ricerca, come Spotlight
 Pagina del motore di ricerca
+Suggerimenti di ricerca
+Ciò che scrivi nella ricerca viene inviato al motore di ricerca.
 Cerca o inserisci un indirizzo
 
 Spazi

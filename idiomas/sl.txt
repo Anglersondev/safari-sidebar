@@ -49,6 +49,8 @@ Vrni v mapo »%1«
 Ob kliku na Nov zavihek
 Iskalna vrstica kot Spotlight
 Stran iskalnika
+Predlogi iskanja
+Kar vtipkate v iskanje, se pošlje iskalniku.
 Iščite ali vnesite naslov
 
 Prostori

@@ -49,6 +49,8 @@ Satukan semula ke dalam folder “%1”
 Apabila mengklik Tab Baharu
 Bar carian, seperti Spotlight
 Halaman enjin carian
+Cadangan carian
+Apa yang anda taip dalam carian dihantar ke enjin carian.
 Cari atau masukkan alamat
 
 Ruang

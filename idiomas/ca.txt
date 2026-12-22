@@ -49,6 +49,8 @@ Torna-ho a ajuntar a la carpeta “%1”
 En fer clic a Pestanya nova
 Barra de cerca, com a Spotlight
 Pàgina del cercador
+Suggeriments de cerca
+El que escrius a la cerca s’envia al cercador.
 Cerca o escriu una adreça
 
 Espais

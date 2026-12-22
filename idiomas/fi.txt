@@ -49,6 +49,8 @@ Kokoa takaisin kansioon ”%1”
 Kun klikkaat Uusi välilehti
 Hakupalkki, kuten Spotlight
 Hakukoneen sivu
+Hakuehdotukset
+Hakuun kirjoittamasi teksti lähetetään hakukoneelle.
 Hae tai kirjoita osoite
 
 Tilat

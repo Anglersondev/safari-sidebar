@@ -30,7 +30,7 @@ Barra lateral leve para o macOS: seus links salvos, pastas, itens fixados e as a
 - **iCloud e backup** (desligado de fábrica): `Safari Sidebar/Macs` no iCloud Drive tem um arquivo por Mac, e `Juncao.swift` junta por item, valendo a mudança mais nova. `Safari Sidebar/Backups` guarda as 10 últimas cópias diárias. Abas suspensas e visitas não saem do Mac. Teste com `BEIRA_ICLOUD_DIR` apontando para outra pasta.
 - **Voltar e avançar** funcionam sem ligar opção nenhuma no Safari, para as páginas vistas com o app aberto (`Historico.swift`); com a opção de JavaScript ou a permissão de medir as abas, vale o histórico do próprio Safari.
 - **Ícones dos sites**: lidos da página do site, como um navegador, num processo separado que termina em seguida (`--icone`), para não ocupar memória.
-- **Nova aba** abre uma barra de busca, como a do Spotlight, ou direto a página do buscador (Ajustes › Geral).
+- **Nova aba** abre uma barra de busca, como a do Spotlight, ou direto a página do buscador (Ajustes › Geral). A barra mostra as sugestões do buscador escolhido (`Sugestoes.swift`); para isso, o texto digitado vai para ele, sem cookies. Dá para desligar.
 - Esquema `safari-sidebar://save?url=…&title=…` para salvar de atalhos ou scripts.
 
 Dados: `~/Library/Application Support/Safari Sidebar/library.json`.

@@ -49,6 +49,8 @@ Wieder im Ordner „%1“ zusammenfassen
 Beim Klicken auf „Neuer Tab“
 Suchleiste wie bei Spotlight
 Seite der Suchmaschine
+Suchvorschläge
+Was du in die Suche eingibst, wird an die Suchmaschine gesendet.
 Suchen oder Adresse eingeben
 
 Bereiche

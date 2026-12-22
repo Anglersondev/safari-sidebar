@@ -49,6 +49,8 @@ Weer samenvoegen in de map ‘%1’
 Bij klikken op Nieuw tabblad
 Zoekbalk, zoals Spotlight
 Pagina van de zoekmachine
+Zoeksuggesties
+Wat je in het zoekveld typt, wordt naar de zoekmachine gestuurd.
 Zoek of voer een adres in
 
 Ruimtes

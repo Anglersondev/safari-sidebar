@@ -49,6 +49,8 @@ Juntar de novo na pasta “%1”
 Ao clicar em Nova aba
 Barra de busca, como no Spotlight
 Página do buscador
+Sugestões de pesquisa
+O que você digita na busca vai para o buscador.
 Pesquisar ou digitar um endereço
 
 Espaços

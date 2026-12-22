@@ -49,6 +49,8 @@ Gộp lại vào thư mục “%1”
 Khi bấm Tab mới
 Thanh tìm kiếm, như Spotlight
 Trang công cụ tìm kiếm
+Gợi ý tìm kiếm
+Nội dung bạn nhập khi tìm kiếm được gửi đến công cụ tìm kiếm.
 Tìm kiếm hoặc nhập địa chỉ
 
 Không gian
