@@ -1,1 +1,0 @@
-{"code":"COMMAND_NOT_FOUND","message":"'inspect-asset-catalog /Applications/supasidebar.app/Contents/Resources/Assets.car' is not a command for 'rea'.","cta":{"description":"Suggested command:","commands":[{"command":"rea --help","description":"see all available commands"}]}}

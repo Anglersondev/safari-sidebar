@@ -446,7 +446,7 @@ final class Store: ObservableObject {
     }
 }
 
-/// Lê o formato de exportação JSON documentado em docs/rea-blueprint.md §5.
+/// Lê o formato de exportação JSON.
 enum SSBImporter {
     struct File: Decodable { let spaces: [S] }
     struct S: Decodable {

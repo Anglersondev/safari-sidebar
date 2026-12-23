@@ -2,20 +2,29 @@
 
 # Safari Sidebar: vertical tabs for Safari on Mac
 
-**A lightweight macOS sidebar with vertical tabs, folders, favorites, spaces and tab suspension for Safari.**
+**A free, lightweight Mac app that adds vertical tabs, folders, favorites, spaces and tab suspension to Safari.**
 
-[**Download for Mac**](https://github.com/Anglersondev/safari-sidebar/releases/latest) · [Website](https://anglerson.com.br) · [Buy me a coffee](https://pixgg.com/Anglerson)
+[**Download for Mac**](https://github.com/Anglersondev/safari-sidebar/releases/latest) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Vertical tabs guide](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html) · [Buy me a coffee](https://pixgg.com/Anglerson)
 
 ![Beta](https://img.shields.io/badge/status-beta-orange) ![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-blue) ![Apple silicon and Intel](https://img.shields.io/badge/Apple%20silicon%20%26%20Intel-universal-lightgrey) ![35 languages](https://img.shields.io/badge/languages-35-green)
 
-<img src="docs/screenshots/hero.png" alt="Safari Sidebar for Mac showing vertical tabs, folders, favorites and spaces in dark, light and pink themes" width="100%">
+<img src="docs/screenshots/hero.jpg" alt="Safari Sidebar for Mac showing vertical tabs, folders, favorites and spaces in dark, light and pink themes" width="100%">
 
 </div>
 
 > [!WARNING]
 > **This is a beta version.** It works day to day, but you may find bugs, and things can change between versions. Please [report any problem here](https://github.com/Anglersondev/safari-sidebar/issues).
 
-Safari Sidebar puts your tabs, bookmarks and folders in one tidy column next to the browser window. If you like the vertical tabs and spaces of Arc or Zen but want to stay in Safari, this app is for you. It is a native Mac app written in Swift, with no third-party libraries.
+Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in one tidy column next to the browser window. If you like the vertical tabs and spaces of Arc or Zen but want to stay in Safari, this app is for you. It is a native Mac app written in Swift, with no third-party libraries.
+
+| | |
+|---|---|
+| **What it is** | A tab manager and sidebar for Safari on Mac, not an extension |
+| **Price** | Free, donations optional |
+| **Works on** | macOS 14 or later, Apple silicon and Intel |
+| **Browsers** | Safari first, plus Chrome, Brave, Edge, Vivaldi and Arc |
+| **Languages** | 35 |
+| **Status** | Beta |
 
 ## Contents
 
@@ -46,7 +55,7 @@ Safari Sidebar puts your tabs, bookmarks and folders in one tidy column next to 
 
 ### Themes for every taste
 
-<img src="docs/screenshots/themes.png" alt="Six Safari Sidebar themes side by side: graphite, forest, lilac, mist, pink and coral" width="100%">
+<img src="docs/screenshots/themes.jpg" alt="Six Safari Sidebar themes side by side: graphite, forest, lilac, mist, pink and coral" width="100%">
 
 ### Customize it and see changes live
 
@@ -100,25 +109,41 @@ Safari is the main focus and gets the most testing. The sidebar can also list ta
 
 ## FAQ
 
+### What is Safari Sidebar?
+
+Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app in beta, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+
 ### Does Safari have vertical tabs on Mac?
 
-Safari has its own tab sidebar. Safari Sidebar adds folders, spaces, saved tabs, themes and tab suspension in a column that sits next to the browser window.
+Yes. Apple added built-in vertical tabs with macOS 27.3. Safari Sidebar is a separate app for people who also want folders with colors and icons, spaces, saved tabs, themes and tab suspension in the same column. It is built for macOS 14 or later.
 
-### Is it a Safari extension?
+### How do I get Arc-style spaces in Safari?
+
+Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color and icon, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions.
+
+### Is Safari Sidebar a Safari extension?
 
 No. It is a separate Mac app that works alongside Safari, so there is nothing to turn on in Safari's extension settings.
 
 ### Can it reduce Safari memory usage?
 
-Yes, mostly by suspending tabs. Suspending closes the tab in the browser and keeps it in the sidebar, so its memory is freed. Automatic suspension is off until you turn it on. Lightening tabs without closing them saves much less.
+Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on. Lightening tabs without closing them saves much less.
 
-### Is it an alternative to Arc for Safari users?
+### Which browsers does it support?
 
-It brings some of the same ideas to Safari, such as spaces, vertical tabs and saved sites. Your browser, passwords and extensions stay as they are.
+Safari is the main focus. The sidebar can also list tabs from Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc.
 
 ### Is it free?
 
-Yes, this beta is free to download. Donations help keep the project active.
+Yes, the beta is free to download from GitHub. Donations are optional and help keep the project active.
+
+### Is it private?
+
+The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off.
+
+### Why does macOS show a warning when I open it?
+
+The beta is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway.
 
 ## Build from source
 

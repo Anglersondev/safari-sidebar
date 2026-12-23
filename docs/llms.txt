@@ -1,0 +1,71 @@
+# Safari Sidebar
+
+> Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app in beta, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+
+## Key facts
+
+- Type: native Mac app, not a browser extension
+- Status: beta, version 1.0
+- Price: free, donations optional
+- Requirements: macOS 14 or later, Apple silicon or Intel
+- Browsers: Safari (main focus), Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc
+- Languages: 35
+- Author: Anglerson (https://anglerson.com.br)
+- Independent project, not affiliated with Apple Inc.
+
+## Features
+
+- **Vertical tabs:** See, switch and close your open Safari tabs from one column.
+- **Folders and favorites:** Keep sites as icons or a list, in folders with their own color and icon. Your existing Safari bookmarks can show up too.
+- **Spaces:** Separate work from personal life. Each space has its own tabs, color and icon.
+- **Saved tabs:** A saved site stays in the sidebar after you close it in the browser. One click brings it back.
+- **Tab suspension:** Free memory by suspending tabs you are not using. Tabs playing sound or in a call are left alone.
+- **Quick search:** Find tabs, saved sites and web results from one bar, with suggestions.
+- **Themes:** 12 ready-made themes, any color, your fonts and text size, all with a live preview.
+- **iCloud sync:** Optional sync between your Macs, plus a daily backup of your library.
+
+## Links
+
+- [Website](https://anglersondev.github.io/safari-sidebar/): overview, screenshots and FAQ
+- [Safari vertical tabs guide](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html): built-in vertical tabs and alternatives
+- [Download](https://github.com/Anglersondev/safari-sidebar/releases/latest): latest release
+- [Source code and README](https://github.com/Anglersondev/safari-sidebar)
+- [Report a problem](https://github.com/Anglersondev/safari-sidebar/issues)
+
+## FAQ
+
+### What is Safari Sidebar?
+
+Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app in beta, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+
+### Does Safari have vertical tabs on Mac?
+
+Yes. Apple added built-in vertical tabs with macOS 27.3. Safari Sidebar is a separate app for people who also want folders with colors and icons, spaces, saved tabs, themes and tab suspension in the same column. It is built for macOS 14 or later.
+
+### How do I get Arc-style spaces in Safari?
+
+Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color and icon, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions.
+
+### Is Safari Sidebar a Safari extension?
+
+No. It is a separate Mac app that works alongside Safari, so there is nothing to turn on in Safari's extension settings.
+
+### Can it reduce Safari memory usage?
+
+Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on. Lightening tabs without closing them saves much less.
+
+### Which browsers does it support?
+
+Safari is the main focus. The sidebar can also list tabs from Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc.
+
+### Is it free?
+
+Yes, the beta is free to download from GitHub. Donations are optional and help keep the project active.
+
+### Is it private?
+
+The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off.
+
+### Why does macOS show a warning when I open it?
+
+The beta is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway.
