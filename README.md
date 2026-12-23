@@ -26,17 +26,13 @@ Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in
 | **Languages** | 35 |
 | **Status** | Beta |
 
-## Contents
+## Get started
 
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Install](#install)
-- [Keyboard shortcuts](#keyboard-shortcuts)
-- [Supported browsers](#supported-browsers)
-- [Privacy](#privacy)
-- [FAQ](#faq)
-- [Build from source](#build-from-source)
-- [Support the project](#support-the-project)
+1. [Download the installer](https://github.com/Anglersondev/safari-sidebar/releases/latest) and open it.
+2. Double-click **Install Safari Sidebar**.
+3. Follow the setup guide. Your Safari tabs appear in the sidebar.
+
+See [Install](#install) if macOS shows a warning.
 
 ## Features
 
@@ -70,6 +66,20 @@ Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in
 <img src="docs/screenshots/light-memory.png" alt="Light Memory settings showing the heaviest Safari tabs and the option to suspend unused tabs" width="100%">
 
 <sub>Screenshots use sample sites and sample numbers.</sub>
+
+## Safari Sidebar or Safari's built-in vertical tabs?
+
+macOS 27.3 added vertical tabs to Safari itself. Both can be used together.
+
+| If you want | Use |
+|---|---|
+| A simple vertical tab list with nothing to install | Safari's built-in vertical tabs |
+| Tabs, colored folders and favorites in one column | Safari Sidebar |
+| Separate spaces for work and personal tabs | Safari Sidebar, or Safari's Tab Groups |
+| To suspend unused tabs and keep them one click away | Safari Sidebar |
+| Vertical tabs on a macOS version before 27.3 | Safari Sidebar (macOS 14 or later) |
+
+Read the full guide: [How to get vertical tabs in Safari on Mac](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html).
 
 ## Install
 
