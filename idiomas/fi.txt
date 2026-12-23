@@ -560,5 +560,30 @@ Lisää valintoja
 Näytä väri nykyisessä välilehdessä
 Pois päältä se merkitään neutraalilla sävyllä.
 
+Kansiot
+Suosikkien kansiot
+Tilan kansiot
+Tilat ja kansiot…
+Väri, kuvake ja keskeytys
+Muuta väriä ja kuvaa napsauttamalla kuvaketta. Aika koskee välilehtien keskeytystä.
+Mitä Safarin suosikeista näytetään.
+Näytä
+
+Kansiossa
+Vain kuvake
+Suosikkien asettelu
+Valitse kuvan perusteella. Viereinen esikatselu päivittyy heti.
+Kansion kuvake
+Koskee kansioita, joille olet valinnut symbolin.
+Hae asetuksista
+Tyhjennä haku
+Mitään ei löytynyt
+Palauta kaikki
+Sivupalkin ulkoasu ja toiminta palautuvat alkuperäisiksi. Sivustot, kansiot, kuvakkeet ja valitut värit säilyvät.
+Palautetaanko kaikki?
+
+Kopioi tilaan
+Kopioitu: %1
+
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

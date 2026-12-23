@@ -560,5 +560,30 @@ Plus d’options
 Afficher une couleur sur l’onglet actuel
 Désactivé, il est marqué d’un ton neutre.
 
+Dossiers
+Dossiers des favoris
+Dossiers de l’espace
+Espaces et dossiers…
+Couleur, icône et suspension
+Cliquez sur l’icône pour changer la couleur et le dessin. La durée est celle avant de suspendre les onglets.
+Ce qu’il faut afficher des favoris de Safari.
+Afficher
+
+Sur le dossier
+Icône seule
+Présentation des favoris
+Choisissez d’après le dessin. L’aperçu à côté change aussitôt.
+Icône des dossiers
+S’applique aux dossiers pour lesquels vous avez choisi un symbole.
+Rechercher dans les réglages
+Effacer la recherche
+Aucun résultat
+Tout réinitialiser
+L’apparence et le comportement de la barre reviennent à l’origine. Les sites, dossiers, icônes et couleurs choisis restent.
+Tout réinitialiser ?
+
+Copier dans l’espace
+Copié dans %1
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

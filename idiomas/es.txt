@@ -560,5 +560,30 @@ Más opciones
 Mostrar color en la pestaña actual
 Si está desactivado, se marca en un tono neutro.
 
+Carpetas
+Carpetas de Favoritos
+Carpetas del espacio
+Espacios y carpetas…
+Color, icono y suspensión
+Haz clic en el icono para cambiar el color y el dibujo. El tiempo es el de suspender las pestañas.
+Qué mostrar de los favoritos de Safari.
+Mostrar
+
+En la carpeta
+Solo el icono
+Diseño de favoritos
+Elige por el dibujo. La vista previa de al lado cambia al momento.
+Icono de las carpetas
+Se aplica a las carpetas en las que elegiste un símbolo.
+Buscar en Ajustes
+Borrar búsqueda
+No se encontró nada
+Restablecer todo
+El aspecto y el funcionamiento de la barra vuelven al principio. Los sitios, carpetas, iconos y colores que elegiste se quedan.
+¿Restablecer todo?
+
+Copiar al espacio
+Copiado a %1
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

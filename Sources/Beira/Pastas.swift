@@ -27,7 +27,7 @@ extension Store {
     func pasta(_ p: PastaRef) -> PastaVista? {
         switch p {
         case .minha(let id):
-            return active.folders.first { $0.id == id }.map { PastaVista(nome: $0.name, cor: $0.colorHex, simbolo: $0.symbol, aberta: !$0.collapsed) }
+            return library.spaces.lazy.compactMap { $0.folders.first { $0.id == id } }.first.map { PastaVista(nome: $0.name, cor: $0.colorHex, simbolo: $0.symbol, aberta: !$0.collapsed) }
         case .safari(PastaRef.dosFavoritos):
             let e = library.pastasDoSafari?[PastaRef.dosFavoritos]
             return PastaVista(nome: T("Favoritos"), cor: e?.cor, simbolo: e?.simbolo, aberta: !favoritosFechados)
@@ -69,11 +69,11 @@ extension Store {
     @discardableResult
     func trazer(pastaDoSafari id: String, dentroDe pai: UUID? = nil) -> UUID? {
         guard let p = FavoritosDoSafari.shared.item(id) else { return nil }
-        let f = addFolder(name: p.titulo, parent: pai), e = library.pastasDoSafari?[id]
-        enfeitar(.minha(f.id)) { $0.cor = e?.cor; $0.simbolo = e?.simbolo; $0.aberta = false }
-        setSuspender(folder: f.id, e?.suspender)
+        let ja = folders(parent: pai).first { $0.name == p.titulo }, e = library.pastasDoSafari?[id]
+        let f = ja ?? addFolder(name: p.titulo, parent: pai)
+        if ja == nil { enfeitar(.minha(f.id)) { $0.cor = e?.cor; $0.simbolo = e?.simbolo; $0.aberta = false } }
         for i in p.filhos ?? [] where !oculto(i.chave) {
-            if i.filhos != nil { trazer(pastaDoSafari: i.id, dentroDe: f.id) } else if let u = i.url { save(title: i.titulo, url: u, folder: f.id) }
+            if i.filhos != nil { trazer(pastaDoSafari: i.id, dentroDe: f.id) } else if let u = i.url { copiar(title: i.titulo, url: u, folder: f.id) }
         }
         return f.id
     }
@@ -90,27 +90,28 @@ extension Store {
     func suspender(_ p: PastaRef) -> Int? {
         switch p {
         case .minha(let id): library.spaces.lazy.compactMap { $0.folders.first { $0.id == id } }.first?.suspender
-        case .safari(let id): library.pastasDoSafari?[id]?.suspender
+        case .safari: nil
         }
     }
 
     func setSuspender(_ p: PastaRef, _ segundos: Int?) {
         switch p {
         case .minha(let id): setSuspender(folder: id, segundos)
-        case .safari: enfeitar(p) { $0.suspender = segundos }
+        case .safari: break
         }
     }
 
     func enfeitar(_ p: PastaRef, _ muda: (inout Enfeite) -> Void) {
         switch p {
         case .minha(let id):
-            guard let i = library.spaces[activeIndex].folders.firstIndex(where: { $0.id == id }) else { return }
-            let f = library.spaces[activeIndex].folders[i]
-            var e = Enfeite(cor: f.colorHex, simbolo: f.symbol, aberta: !f.collapsed)
-            muda(&e)
-            library.spaces[activeIndex].folders[i].colorHex = e.cor
-            library.spaces[activeIndex].folders[i].symbol = e.simbolo
-            library.spaces[activeIndex].folders[i].collapsed = !(e.aberta ?? false)
+            guard let e = library.spaces.firstIndex(where: { $0.folders.contains { $0.id == id } }),
+                  let i = library.spaces[e].folders.firstIndex(where: { $0.id == id }) else { return }
+            let f = library.spaces[e].folders[i]
+            var enfeite = Enfeite(cor: f.colorHex, simbolo: f.symbol, aberta: !f.collapsed)
+            muda(&enfeite)
+            var nova = f
+            nova.colorHex = enfeite.cor; nova.symbol = enfeite.simbolo; nova.collapsed = !(enfeite.aberta ?? false)
+            library.spaces[e].folders[i] = nova
         case .safari(let id):
             var e = library.pastasDoSafari?[id] ?? Enfeite()
             muda(&e)
@@ -127,9 +128,15 @@ struct IconeDePasta: View {
     var tamanho: CGFloat = 13
     @AppStorage("corPastas") private var padrao = ""
     @AppStorage("fundoIcones") private var fundo = false
+    @AppStorage("estiloIcone") private var estilo = EstiloIcone.sozinho
 
     var body: some View {
-        if let s = vista.simbolo, SpaceIcon.isEmoji(s) {
+        if let s = vista.simbolo, !SpaceIcon.isEmoji(s), estilo == .sozinho {
+            let cor = vista.cor ?? (padrao.isEmpty ? nil : padrao)
+            SpaceIcon(symbol: s, size: tamanho * 1.3, tint: cor.map { Color(hex: $0) } ?? .primary.opacity(0.75))
+                .frame(width: tamanho * 1.6, height: tamanho * 1.6)
+                .background((fundo ? vista.cor : nil).map { Color(hex: $0).opacity(0.22) } ?? .clear, in: RoundedRectangle(cornerRadius: tamanho * 0.42, style: .continuous))
+        } else if let s = vista.simbolo, SpaceIcon.isEmoji(s) {
             // Emoji não muda de cor: a cor escolhida vai na linha inteira (ou atrás dele, no estilo com fundo nos ícones).
             SpaceIcon(symbol: s, size: tamanho + 1)
                 .frame(width: tamanho * 1.6, height: tamanho * 1.6)
@@ -157,7 +164,11 @@ struct DesenhoDePasta: View {
                 .overlay { RoundedRectangle(cornerRadius: r, style: .continuous).fill(LinearGradient(colors: [.white.opacity(0.34), .white.opacity(0.04)], startPoint: .top, endPoint: .bottom)) }
                 .overlay { RoundedRectangle(cornerRadius: r, style: .continuous).strokeBorder(.white.opacity(0.28), lineWidth: 0.5) }
                 .overlay {
-                    if let simbolo { Image(systemName: SpaceIcon.cheio(simbolo)).font(.system(size: altura * 0.44, weight: .bold)).foregroundStyle(.white).shadow(color: .black.opacity(0.25), radius: 0.5, y: 0.5) }
+                    // Gravado num tom mais escuro da própria pasta; numa pasta quase preta, num tom claro.
+                    if let simbolo {
+                        Image(systemName: SpaceIcon.cheio(simbolo)).resizable().scaledToFit().frame(width: l * 0.56, height: altura * 0.5)
+                            .foregroundStyle(cor.escura ? .white.opacity(0.75) : .black.opacity(0.5))
+                    }
                 }
                 .frame(width: l, height: altura * 0.7)
                 .scaleEffect(x: aberta ? 1.06 : 1, y: aberta ? 0.8 : 1, anchor: .bottom)
@@ -260,7 +271,9 @@ struct NoDePasta: View {
     @ObservedObject private var safari = FavoritosDoSafari.shared
     @AppStorage("pastaAoPassar") private var aoPassar = true
     @AppStorage("linhasNasPastas") private var linhas = false
-    @AppStorage("pastaAoClicar") private var aoClicar = PastaAoClicar.lado
+    @AppStorage("pastaAoClicar") private var noEspaco = PastaAoClicar.lado
+    @AppStorage("favoritosAbrem") private var nosFavoritos = PastaAoClicar.baixo
+    @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
     @Environment(\.daLista) private var daLista
     let ref: PastaRef
     var altura = Theme.rowHeight
@@ -290,6 +303,9 @@ struct NoDePasta: View {
     }
 
     private var minha: UUID? { if case .minha(let id) = ref { id } else { nil } }
+    /// Na barra, as pastas dos Favoritos em lista (ou como um espaço) têm a sua própria escolha.
+    private var dosFavoritos: Bool { minha == nil && lista.pai == nil && (favoritosComo == .lista || favoritosComo == .espaco) }
+    private var aoClicar: PastaAoClicar { dosFavoritos ? nosFavoritos : noEspaco }
 
     private func linha(_ v: PastaVista) -> some View {
         // Com a pasta aberta embaixo, o clique só a recolhe.
@@ -346,8 +362,10 @@ struct NoDePasta: View {
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }
             Divider()
             MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: lista.pai == nil ? area : FavoritosAoLado.shared.area) { c in store.enfeitar(ref) { $0.cor = c } }
-            MenuSuspender(atual: store.suspender(ref)) { store.setSuspender(ref, $0) }
-            Button(T("Suspender as abas abertas")) { state.suspender(store.itens(ref).compactMap(\.link)) }
+            if minha != nil {
+                MenuSuspender(atual: store.suspender(ref)) { store.setSuspender(ref, $0) }
+                Button(T("Suspender as abas abertas")) { state.suspender(store.itens(ref).compactMap(\.link)) }
+            }
             Divider()
             if let id = minha {
                 Button(T("Renomear")) { state.editingID = id }
@@ -360,8 +378,9 @@ struct NoDePasta: View {
                 Divider()
                 Button(T("Apagar pasta (links vão para a lixeira)"), role: .destructive) { store.deleteFolder(id) }
             } else if case .safari(let id) = ref {
+                if dosFavoritos { AbrirNosFavoritos() }
                 Button(T("Mostrar só o que tem dentro")) { FavoritosAoLado.shared.fechar(); withAnimation(Theme.spring) { store.soltar(pastaDoSafari: id) } }
-                if Prefs.espacoVisivel { Button(T("Salvar no espaço")) { state.guardar([.pasta(ref)]) } }
+                if Prefs.espacoVisivel { Button(T("Copiar para o espaço")) { state.guardar([.pasta(ref)]) } }
                 Divider()
                 Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(id) } }
             }
@@ -379,11 +398,14 @@ struct NoDePasta: View {
         var ok = false
         for i in itens {
             switch i {
-            case .salvo(let l): store.guardar(l, pasta: id); ok = true
+            case .salvo(let l):
+                // Um favorito é copiado: ele continua nos Favoritos.
+                if let f = store.link(l), f.pinned { store.copiar(title: f.title, url: f.url, folder: id) } else { store.guardar(l, pasta: id) }
+                ok = true
             case .site(let url): if store.save(title: state.titulo(de: url), url: url, folder: id) != nil { ok = true }
             case .doSafari(let s): if state.trazer(site: s, pasta: id) { ok = true }
             case .pasta(.minha(let f)): withAnimation(Theme.spring) { store.moverPasta(f, noLugarDe: id) }; ok = true
-            case .pasta(.safari(let f)): store.trazer(pastaDoSafari: f, dentroDe: id); store.ocultar(f); ok = true
+            case .pasta(.safari(let f)): store.trazer(pastaDoSafari: f, dentroDe: id); ok = true
             case .espaco: continue
             }
         }

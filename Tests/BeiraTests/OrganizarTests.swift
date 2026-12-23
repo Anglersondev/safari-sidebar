@@ -53,12 +53,22 @@ import Testing
         #expect(st.soltarNasAbas([.pasta(.safari("dia"))]) && s.favoritos.isEmpty)
         #expect(FavoritosDoSafari.shared.itens.count == 2)                            // no Safari, tudo igual
         s.mostrarOcultos(); #expect(s.favoritos.count == 2)
-        // Arrastado para o espaço: passa a ser daqui, com a pasta e tudo.
+        // Arrastado para o espaço: é uma cópia, e os Favoritos continuam iguais.
         s.library.spaces[0].fechado = true
         #expect(st.guardar([.pasta(.safari("dia")), .doSafari(x)]))
-        #expect(s.folders(parent: nil).map(\.name) == ["Dia a dia"] && s.favoritos.isEmpty && !s.espacoFechado)
+        #expect(s.folders(parent: nil).map(\.name) == ["Dia a dia"] && s.favoritos.count == 2 && !s.espacoFechado)
         let f = try #require(s.folders(parent: nil).first)
         #expect(s.links(in: f.id).map(\.title) == ["Banco"] && s.folders(parent: f.id).map(\.name) == ["Sub"] && s.links(in: nil).map(\.title) == ["Solto"])
+        // Copiar de novo não repete nada.
+        #expect(st.guardar([.pasta(.safari("dia")), .doSafari(x)]))
+        #expect(s.folders(parent: nil).count == 1 && s.folders(parent: f.id).count == 1 && s.links(in: f.id).count == 1 && s.links(in: nil).count == 1)
+        // Um favorito daqui também é copiado, e apagar a cópia não mexe nele.
+        let fav = try #require(s.favoritar(title: "Meu", url: "https://meu.com"))
+        #expect(st.guardar([.salvo(fav.id)]))
+        let copia = try #require(s.links(in: nil).first { $0.title == "Meu" })
+        #expect(copia.id != fav.id && s.pinned.map(\.id) == [fav.id])
+        s.trash(copia.id); #expect(s.pinned.map(\.id) == [fav.id])
+        s.ocultar("dia")
         // Os outros Macs também escondem o que foi tirado aqui; o acordeão é de cada um.
         var eu = Copia(biblioteca: Library()); eu.carimbar(s.library)
         let outro = Copia(biblioteca: antes).juntar([eu.paraFora])

@@ -560,5 +560,30 @@ Flere valg
 Vis farge på gjeldende fane
 Når den er av, markeres den nøytralt.
 
+Mapper
+Mapper i Favoritter
+Mapper i området
+Områder og mapper…
+Farge, symbol og pause
+Klikk på symbolet for å endre farge og bilde. Tiden gjelder pause av faner.
+Hva som vises fra Safari-favorittene.
+Vis
+
+På mappen
+Bare symbolet
+Visning av favoritter
+Velg etter tegningen. Forhåndsvisningen ved siden av endres med en gang.
+Mappesymbol
+Gjelder mapper der du har valgt et symbol.
+Søk i innstillinger
+Tøm søket
+Fant ingenting
+Tilbakestill alt
+Utseendet og virkemåten til sidepanelet går tilbake til start. Nettsteder, mapper, symboler og valgte farger blir.
+Tilbakestille alt?
+
+Kopier til området
+Kopiert til %1
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

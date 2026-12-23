@@ -75,20 +75,20 @@ struct NovasTests {
         #expect(antes?.spaces[0].folders.count == 1 && antes?.guardados == 2)
     }
 
-    @Test func suspenderNosFavoritos() {
-        let link = { (id: String, u: String) in ItemDoSafari(id: id, titulo: u, url: u) }
-        let safari = [link("1", "https://solto.com"),
-                      ItemDoSafari(id: "work", titulo: "Work", filhos: [link("2", "https://work.com"),
-                          ItemDoSafari(id: "sites", titulo: "Sites", filhos: [link("3", "https://sites.com")])])]
-        var e = ["favoritos": Enfeite(suspender: 300), "work": Enfeite(suspender: 1800)]
+    @Test func favoritosNaoSuspendemPorLugar() {
         var meu = Space(name: "A"); meu.links = [Link(title: "p", url: "https://meu.com", pinned: true)]
-        let tempo = { (u: String) in MemoriaLeve.tempoDoLugar(u, em: [meu], espaco: meu.id, enfeites: e, safari: safari) }
-        #expect(tempo("https://solto.com") == 300 && tempo("https://meu.com") == 300 && tempo("https://work.com") == 1800)
-        #expect(tempo("https://sites.com") == nil && tempo("https://fora.com") == nil)   // a subpasta tem o próprio tempo
-        e["sites"] = Enfeite(solta: true)   // sem a pasta, os links contam como os de Work
-        #expect(tempo("https://sites.com") == 1800)
-        e["work"] = Enfeite(oculto: true, suspender: 1800)
-        #expect(tempo("https://work.com") == nil)
+        meu.suspender = 300
+        #expect(MemoriaLeve.tempoDoLugar("https://meu.com", em: [meu], espaco: meu.id) == nil)
+    }
+
+    @Test @MainActor func voltarAoPadraoSoMexeNaAparencia() {
+        let nome = "beira.teste.padrao", d = UserDefaults(suiteName: nome)!
+        defer { d.removePersistentDomain(forName: nome) }
+        for (k, v) in ["corFundo": "#000000", "favoritosComo": "lado", "visual.dia": "x", "idioma": "fr"] { d.set(v, forKey: k) }
+        d.set(true, forKey: "nuvem")
+        Padrao.limpar(d)
+        #expect(d.string(forKey: "corFundo") == nil && d.string(forKey: "favoritosComo") == nil && d.string(forKey: "visual.dia") == nil)
+        #expect(d.string(forKey: "idioma") == "fr" && d.bool(forKey: "nuvem"))
     }
 
     @Test func tempoDaPastaDoSafariViajaNaSincronia() {

@@ -560,5 +560,30 @@ Meer opties
 Kleur tonen op het huidige tabblad
 Als dit uit staat, wordt het neutraal gemarkeerd.
 
+Mappen
+Mappen in Favorieten
+Mappen in de ruimte
+Ruimtes en mappen…
+Kleur, symbool en onderbreken
+Klik op het symbool om kleur en afbeelding te wijzigen. De tijd geldt voor het onderbreken van tabbladen.
+Wat je van je Safari-favorieten ziet.
+Tonen
+
+Op de map
+Alleen het symbool
+Weergave van favorieten
+Kies aan de hand van de tekening. Het voorbeeld ernaast verandert meteen.
+Mapsymbool
+Geldt voor mappen waarvoor je een symbool hebt gekozen.
+Zoek in instellingen
+Zoekopdracht wissen
+Niets gevonden
+Alles herstellen
+Uiterlijk en gedrag van de balk gaan terug naar het begin. Sites, mappen, symbolen en gekozen kleuren blijven.
+Alles herstellen?
+
+Kopieer naar de ruimte
+Gekopieerd naar %1
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

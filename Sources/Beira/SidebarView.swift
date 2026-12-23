@@ -89,6 +89,16 @@ struct SidebarView: View {
 
     private var spaceContent: some View {
         VStack(alignment: .leading, spacing: 2) {
+            if !mostrarEspaco && mostrarFavoritos {
+                HStack(spacing: 12) {
+                    Image(systemName: "eye").font(.system(size: 13)).frame(width: 18)
+                    Text(T("Mostrar o espaço")).font(.barra(13.5)).lineLimit(1).minimumScaleFactor(0.8)
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(.secondary).miolo()
+                .botao { withAnimation(Theme.spring) { mostrarEspaco = true } }
+                .surfaceRow(margem: 0)
+            }
             if mostrarEspaco || !mostrarFavoritos {
             VStack(alignment: .leading, spacing: 2) {
                 SpaceTitle()
@@ -137,6 +147,7 @@ struct SidebarView: View {
                 Toggle(T("Mostrar o espaço"), isOn: Binding(
                     get: { mostrarEspaco || !mostrarFavoritos },
                     set: { v in withAnimation(Theme.spring) { mostrarEspaco = v; if !v { mostrarFavoritos = true } } }))
+                Button(T("Espaços e pastas…")) { SettingsWindow.shared.show(.pastas) }
                 Button(state.showTrash ? T("Fechar lixeira") : T("Lixeira") + (store.trashed.isEmpty ? "" : " (\(store.trashed.count))")) {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
@@ -268,7 +279,7 @@ struct SpaceTitle: View {
         let salvos = store.active.links.reduce(0) { $0 + ($1.isTrashed || $1.pinned ? 0 : 1) }, vazio = salvos == 0 && store.active.folders.isEmpty
         HStack(spacing: 10) {
             // A pasta principal: ícone num quadrado da cor do espaço e nome em negrito.
-            SpaceIcon(symbol: store.active.symbol, size: 14, tint: Color(hex: store.active.colorHex), filled: true)
+            SpaceIcon(symbol: store.active.symbol, size: 14, tint: Color(hex: store.active.colorHex))
                 .frame(width: 26, height: 26)
                 .background(Color(hex: store.active.colorHex).opacity(fundoIcones ? 0.2 : 0), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
             if editando {
@@ -346,20 +357,18 @@ struct SpaceDot: View {
         let active = space.id == store.active.id
         Group {
             if lado >= 20 || active {
-                SpaceIcon(symbol: space.symbol, size: active ? 15 : 14, tint: active ? Color(hex: space.colorHex) : .secondary, filled: active)
+                SpaceIcon(symbol: space.symbol, size: active ? 16 : 14, tint: !active ? .secondary : space.colorHex.isEmpty ? .primary : Color(hex: space.colorHex))
             } else {
                 Circle().fill(Color(hex: space.colorHex)).frame(width: 6, height: 6)
             }
         }
-            .grayscale(active || hover ? 0 : 0.35)
-            .opacity(active || hover ? 1 : 0.75)
+            .grayscale(active || hover ? 0 : 0.85)
+            .opacity(active || hover ? 1 : 0.45)
             .frame(width: lado, height: 28)
             .background {
-                let f = RoundedRectangle(cornerRadius: 9, style: .continuous)
-                // O espaço aberto fica num fundo da própria cor; os outros só mostram algo com o mouse em cima.
-                f.fill(active ? Color(hex: space.colorHex).opacity(cs == .dark ? 0.38 : 0.26) : Theme.fill(.hover, cs)).opacity(active || hover || alvo ? 1 : 0)
-                    .overlay(f.strokeBorder(Color(hex: space.colorHex).opacity(active ? 0.55 : 0), lineWidth: 1))
-                    .padding(.horizontal, 1)
+                // Sem quadrado no aberto: os outros é que ficam apagados. O fundo só aparece com o mouse.
+                RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.fill(.hover, cs))
+                    .opacity(alvo || hover && !active ? 1 : 0).padding(.horizontal, 1)
             }
             .scaleEffect(active ? 1 : hover ? 1.08 : 1)
             .animation(Theme.spring, value: active)
@@ -520,6 +529,16 @@ struct LinkRow: View {
     }
 }
 
+/// O favorito continua onde está; o espaço ganha uma cópia separada.
+struct CopiarParaOEspaco: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var state: AppState
+    let link: Link
+    var body: some View {
+        Button(T("Copiar para o espaço")) { if store.copiar(title: link.title, url: link.url) != nil { state.show(T("Copiado para %1", store.active.name)) } }
+    }
+}
+
 struct LinkMenu: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
@@ -541,6 +560,7 @@ struct LinkMenu: View {
                     withAnimation(Theme.spring) { if link.pinned { store.guardar(link.id) } else { store.favoritar(link.id) } }
                 }
             }
+            if link.pinned && Prefs.espacoVisivel { CopiarParaOEspaco(link: link) }
             Menu(T("Mover para")) {
                 Button(T("Sem pasta")) { state.mostrarEspaco(); store.guardar(link.id) }
                 ForEach(store.active.folders) { f in
@@ -557,7 +577,7 @@ struct LinkMenu: View {
         } else {
             // Um favorito do Safari: dá para guardar aqui ou tirar da barra. No Safari ele continua.
             if Prefs.espacoVisivel {
-                Button(T("Salvar no espaço")) { if store.save(title: link.title, url: link.url) != nil { state.show(T("Salvo em %1", store.active.name)) } }
+                CopiarParaOEspaco(link: link)
             }
             Divider()
             Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(link.id.uuidString) } }

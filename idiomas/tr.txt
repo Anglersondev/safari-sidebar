@@ -560,5 +560,30 @@ Daha fazla seçenek
 Geçerli sekmede renk göster
 Kapalıyken nötr bir tonla işaretlenir.
 
+Klasörler
+Favori klasörleri
+Alan klasörleri
+Alanlar ve klasörler…
+Renk, simge ve askıya alma
+Rengi ve resmi değiştirmek için simgeye tıklayın. Süre, sekmelerin askıya alınma süresidir.
+Safari favorilerinden neler gösterilsin.
+Göster
+
+Klasörün üstünde
+Yalnızca simge
+Favorilerin düzeni
+Çizime bakarak seçin. Yandaki önizleme hemen değişir.
+Klasör simgesi
+Sembol seçtiğiniz klasörler için geçerlidir.
+Ayarlarda ara
+Aramayı temizle
+Hiçbir şey bulunamadı
+Her şeyi sıfırla
+Kenar çubuğunun görünümü ve davranışı başa döner. Siteler, klasörler, simgeler ve seçtiğiniz renkler kalır.
+Her şey sıfırlansın mı?
+
+Alana kopyala
+%1 içine kopyalandı
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

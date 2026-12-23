@@ -560,5 +560,30 @@ Więcej opcji
 Pokazuj kolor na bieżącej karcie
 Po wyłączeniu jest oznaczona neutralnie.
 
+Foldery
+Foldery w Ulubionych
+Foldery przestrzeni
+Przestrzenie i foldery…
+Kolor, ikona i usypianie
+Kliknij ikonę, aby zmienić kolor i obrazek. Czas dotyczy usypiania kart.
+Co pokazywać z ulubionych Safari.
+Pokaż
+
+Na folderze
+Sama ikona
+Układ ulubionych
+Wybierz według rysunku. Podgląd obok zmienia się od razu.
+Ikona folderów
+Dotyczy folderów, dla których wybrano symbol.
+Szukaj w ustawieniach
+Wyczyść wyszukiwanie
+Nic nie znaleziono
+Przywróć wszystko
+Wygląd i działanie paska wracają do początku. Strony, foldery, ikony i wybrane kolory zostają.
+Przywrócić wszystko?
+
+Kopiuj do przestrzeni
+Skopiowano do %1
+
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

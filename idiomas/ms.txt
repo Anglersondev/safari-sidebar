@@ -560,5 +560,30 @@ Lagi pilihan
 Tunjukkan warna pada tab semasa
 Apabila dimatikan, tab ditanda dengan ton neutral.
 
+Folder
+Folder Kegemaran
+Folder ruang
+Ruang dan folder…
+Warna, ikon dan penggantungan
+Klik ikon untuk menukar warna dan gambar. Masa ialah bila tab digantung.
+Apa yang ditunjukkan daripada kegemaran Safari.
+Tunjukkan
+
+Pada folder
+Ikon sahaja
+Susun atur kegemaran
+Pilih mengikut lukisan. Pratonton di sebelah berubah serta-merta.
+Ikon folder
+Untuk folder yang anda pilihkan simbol.
+Cari dalam tetapan
+Kosongkan carian
+Tiada dijumpai
+Tetapkan semula semua
+Rupa dan cara kerja bar kembali ke asal. Laman, folder, ikon dan warna pilihan anda kekal.
+Tetapkan semula semua?
+
+Salin ke ruang
+Disalin ke %1
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

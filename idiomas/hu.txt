@@ -560,5 +560,30 @@ További beállítások
 Szín megjelenítése az aktuális lapon
 Kikapcsolva semleges árnyalattal jelöli.
 
+Mappák
+A Kedvencek mappái
+A tér mappái
+Terek és mappák…
+Szín, ikon és felfüggesztés
+Az ikonra kattintva módosítható a szín és a rajz. Az idő a lapok felfüggesztésére vonatkozik.
+Mi látszódjon a Safari kedvenceiből.
+Megjelenítés
+
+A mappán
+Csak az ikon
+Kedvencek elrendezése
+Válasszon a rajz alapján. A melletti előnézet azonnal változik.
+Mappák ikonja
+Azokra a mappákra vonatkozik, amelyekhez jelet választott.
+Keresés a beállításokban
+Keresés törlése
+Nincs találat
+Minden visszaállítása
+Az oldalsáv kinézete és működése visszaáll az eredetire. Az oldalak, mappák, ikonok és választott színek megmaradnak.
+Visszaállít mindent?
+
+Másolás a térbe
+Átmásolva ide: %1
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

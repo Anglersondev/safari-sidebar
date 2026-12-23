@@ -560,5 +560,30 @@ Weitere Optionen
 Farbe beim aktuellen Tab anzeigen
 Wenn aus, wird er neutral hervorgehoben.
 
+Ordner
+Favoriten-Ordner
+Ordner im Space
+Spaces und Ordner…
+Farbe, Symbol und Anhalten
+Klicke auf das Symbol, um Farbe und Bild zu ändern. Die Zeit gilt für das Anhalten der Tabs.
+Was aus den Safari-Favoriten angezeigt wird.
+Anzeigen
+
+Auf dem Ordner
+Nur das Symbol
+Darstellung der Favoriten
+Nach der Zeichnung wählen. Die Vorschau daneben ändert sich sofort.
+Ordnersymbol
+Gilt für Ordner, für die du ein Symbol gewählt hast.
+Einstellungen durchsuchen
+Suche löschen
+Nichts gefunden
+Alles zurücksetzen
+Aussehen und Verhalten der Leiste werden zurückgesetzt. Seiten, Ordner, Symbole und gewählte Farben bleiben.
+Alles zurücksetzen?
+
+In den Space kopieren
+Nach %1 kopiert
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

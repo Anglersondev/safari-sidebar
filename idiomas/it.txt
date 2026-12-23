@@ -560,5 +560,30 @@ Altre opzioni
 Mostra il colore sul pannello attuale
 Se disattivato, è evidenziato con un tono neutro.
 
+Cartelle
+Cartelle dei Preferiti
+Cartelle dello spazio
+Spazi e cartelle…
+Colore, icona e sospensione
+Fai clic sull’icona per cambiare colore e disegno. Il tempo è quello per sospendere i pannelli.
+Cosa mostrare dei preferiti di Safari.
+Mostra
+
+Sulla cartella
+Solo l’icona
+Disposizione dei preferiti
+Scegli in base al disegno. L’anteprima accanto cambia subito.
+Icona delle cartelle
+Vale per le cartelle in cui hai scelto un simbolo.
+Cerca nelle impostazioni
+Cancella ricerca
+Nessun risultato
+Ripristina tutto
+L’aspetto e il comportamento della barra tornano all’inizio. Siti, cartelle, icone e colori scelti restano.
+Ripristinare tutto?
+
+Copia nello spazio
+Copiato in %1
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

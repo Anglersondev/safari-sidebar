@@ -560,5 +560,30 @@ Fler alternativ
 Visa färg på aktuell flik
 När det är av markeras den neutralt.
 
+Mappar
+Mappar i Favoriter
+Mappar i utrymmet
+Utrymmen och mappar…
+Färg, symbol och paus
+Klicka på symbolen för att ändra färg och bild. Tiden gäller när flikarna pausas.
+Vad som visas från Safari-favoriterna.
+Visa
+
+På mappen
+Bara symbolen
+Visning av favoriter
+Välj efter bilden. Förhandsvisningen bredvid ändras direkt.
+Mappsymbol
+Gäller mappar där du har valt en symbol.
+Sök i inställningar
+Rensa sökningen
+Inget hittades
+Återställ allt
+Sidofältets utseende och beteende går tillbaka till början. Webbplatser, mappar, symboler och valda färger finns kvar.
+Återställa allt?
+
+Kopiera till utrymmet
+Kopierat till %1
+
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
 {app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.

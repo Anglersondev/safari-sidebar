@@ -560,5 +560,30 @@ Další možnosti
 Zobrazit barvu na aktuálním panelu
 Když je vypnuto, je označen neutrálně.
 
+Složky
+Složky v Oblíbených
+Složky prostoru
+Prostory a složky…
+Barva, ikona a uspávání
+Kliknutím na ikonu změníte barvu a obrázek. Čas platí pro uspání panelů.
+Co zobrazovat z oblíbených v Safari.
+Zobrazit
+
+Na složce
+Jen ikona
+Rozložení oblíbených
+Vyberte podle obrázku. Náhled vedle se hned změní.
+Ikona složek
+Platí pro složky, u kterých jste vybrali symbol.
+Hledat v nastavení
+Vymazat hledání
+Nic nenalezeno
+Obnovit vše
+Vzhled a chování panelu se vrátí na začátek. Stránky, složky, ikony a vybrané barvy zůstanou.
+Obnovit vše?
+
+Kopírovat do prostoru
+Zkopírováno do %1
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

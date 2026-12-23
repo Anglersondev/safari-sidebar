@@ -560,5 +560,30 @@ Mais opções
 Mostrar cor no separador atual
 Desligado, fica marcado num tom neutro.
 
+Pastas
+Pastas dos Favoritos
+Pastas do espaço
+Espaços e pastas…
+Cor, ícone e suspensão
+Clique no ícone para mudar a cor e o desenho. O tempo é o de suspender os separadores.
+O que mostrar dos Favoritos do Safari.
+Mostrar
+
+Na pasta
+Só o ícone
+Aspeto dos favoritos
+Escolha pelo desenho. A pré-visualização ao lado mostra logo.
+Ícone das pastas
+Vale para as pastas em que escolheu um desenho.
+Pesquisar nas Definições
+Limpar a pesquisa
+Nada encontrado
+Repor tudo
+O aspeto e o comportamento da barra voltam ao início. Sites, pastas, ícones e cores que escolheu ficam.
+Repor tudo?
+
+Copiar para o espaço
+Copiado para %1
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

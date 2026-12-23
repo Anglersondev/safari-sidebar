@@ -4,7 +4,14 @@
 
 ### New
 
-- A suspend time for each space, each folder and your favorites, including Safari bookmark folders, and a command to suspend the open ones right away.
+- A suspend time for each space and each folder, and a command to suspend the open ones right away.
+- Favorites shown as a list or like a space open their folders downwards with one click. "Open to the side" stays one choice away, in the Favorites "…" menu and in Settings.
+- A Folders tab in Settings, with the favorites layouts shown as drawings, a live preview, and color, icon and suspend time of each space and folder in one place.
+- Two styles for folder symbols: on the folder, or alone as a thin line icon. The symbol picker now shows thin icons in the chosen color.
+- A search box in Settings, and "Reset everything", which keeps your sites, folders, icons and colors.
+- The current space at the bottom is no longer boxed: the other spaces are dimmed instead.
+- "Copy to space" copies a favorite or a favorites folder into the space and leaves your favorites as they are.
+- When the space is hidden, a "Show the space" button stays in the sidebar.
 - Favorites shown like a space, and a choice to show favorites, the space or both.
 - Folder colors on the whole row, always or only on hover.
 - "Back to default" for every color: spaces, folders and each color in Settings. The default for a space is no color.

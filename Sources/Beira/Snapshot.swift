@@ -216,7 +216,7 @@ enum Snapshot {
         m.sugestoes = ["weather today", "weather tomorrow", "weather this weekend", "weather radar", "weather new york"]
         NSApp.appearance = NSAppearance(named: .aqua)
         render(CommandView(model: m).environmentObject(store), size: NSSize(width: 640, height: min(CGFloat(m.items.count) * 48 + 16, 330) + 88), to: "\(dir)/search.png", appearance: .aqua)
-        for aba in [AbaAjustes.aparencia, .geral, .memoria, .atalhos, .sobre] {
+        for aba in [AbaAjustes.pastas, .aparencia, .geral, .memoria, .atalhos, .sobre] {
             AjustesModelo.shared.aba = aba
             render(AjustesView().environmentObject(s).environmentObject(store), size: SettingsWindow.tamanho(aba), to: "\(dir)/settings-\(aba.rawValue).png", appearance: .aqua)
         }

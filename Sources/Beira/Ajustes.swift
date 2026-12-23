@@ -2,12 +2,13 @@ import AppKit
 import SwiftUI
 
 enum AbaAjustes: String, CaseIterable, Identifiable {
-    case geral, barra, aparencia, memoria, atalhos, permissoes, sobre
+    case geral, barra, pastas, aparencia, memoria, atalhos, permissoes, sobre
     var id: String { rawValue }
     var nome: String {
         switch self {
         case .geral: T("Geral")
         case .barra: T("Barra lateral")
+        case .pastas: T("Pastas")
         case .aparencia: T("Aparência")
         case .memoria: T("Memória Leve")
         case .atalhos: T("Atalhos")
@@ -19,6 +20,7 @@ enum AbaAjustes: String, CaseIterable, Identifiable {
         switch self {
         case .geral: "gearshape"
         case .barra: "sidebar.left"
+        case .pastas: "folder"
         case .aparencia: "paintbrush"
         case .memoria: "memorychip"
         case .atalhos: "keyboard"
@@ -32,6 +34,7 @@ enum AbaAjustes: String, CaseIterable, Identifiable {
 final class AjustesModelo: ObservableObject {
     static let shared = AjustesModelo()
     @Published var aba: AbaAjustes = .geral
+    @Published var busca = ""
 }
 
 @MainActor
@@ -43,7 +46,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
 
     /// A Aparência tem a prévia ao lado das opções.
     static func tamanho(_ a: AbaAjustes) -> NSSize {
-        guard a == .aparencia else { return tamanho }
+        guard a == .aparencia || a == .pastas else { return tamanho }
         let tela = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1440, height: 900)
         return NSSize(width: min(tamanho.width + PreviaAoVivo.largura, tela.width), height: min(880, tela.height))
     }
@@ -144,18 +147,31 @@ struct AjustesView: View {
                 }
             }
             .padding(.top, 32).padding(.bottom, 10)
+            HStack(spacing: 6) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField(T("Buscar nos Ajustes"), text: $modelo.busca).textFieldStyle(.plain)
+                if !modelo.busca.isEmpty {
+                    Button { modelo.busca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }.buttonStyle(.plain).accessibilityLabel(T("Limpar a busca"))
+                }
+            }
+            .padding(.horizontal, 10).frame(width: 340, height: 28)
+            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .padding(.bottom, 10)
             Divider()
             HStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
+                    if !modelo.busca.isEmpty { ResultadosDaBusca() } else {
                     switch modelo.aba {
                     case .geral: AbaGeral()
                     case .barra: AbaBarra()
+                    case .pastas: AbaPastas()
                     case .aparencia: AbaAparencia()
                     case .memoria: AbaMemoria()
                     case .atalhos: AbaAtalhos()
                     case .permissoes: AbaPermissoes()
                     case .sobre: AbaSobre()
+                    }
                     }
                 }
                 .padding(.horizontal, 32).padding(.vertical, 24)
@@ -163,7 +179,7 @@ struct AjustesView: View {
                 .background(RolagemFina())
             }
             .id(modelo.aba)
-            if modelo.aba == .aparencia { PreviaAoVivo() }
+            if modelo.aba == .aparencia || modelo.aba == .pastas { PreviaAoVivo() }
             }
             if modelo.aba == .aparencia || rascunho.mudou { BarraSalvar() }
         }
@@ -388,9 +404,7 @@ struct AbaGeral: View {
             })
             .onChange(of: iconeMenu) { (NSApp.delegate as? AppDelegate)?.mostrarIcone() }
         }
-        AjustesDosFavoritos()
         AjustesDosOutros()
-        AjustesDosEspacos()
         AjustesDaNuvem()
         Secao(T("Idioma")) {
             Linha("globe", T("Idioma"), direita: {
@@ -408,6 +422,10 @@ struct AbaGeral: View {
                 HStack { Button(T("Importar…")) { state.importBackup() }; Button(T("Exportar…")) { state.exportLibrary() } }
             })
             Separador()
+            Linha("arrow.uturn.backward", T("Voltar tudo ao padrão"), T("A aparência e o jeito da barra voltam ao começo. Sites, pastas, ícones e cores que você escolheu ficam."), direita: {
+                Button(T("Voltar ao padrão")) { Padrao.confirmar() }
+            })
+            Separador()
             Linha("trash", T("Desinstalar o {app}"), direita: {
                 Button(T("Desinstalar"), role: .destructive) { Instalador.desinstalar() }
             })
@@ -422,6 +440,7 @@ private struct AjustesDosFavoritos: View {
     @AppStorage("favoritosDoSafari") private var doSafari = false
     @AppStorage("pastaAoPassar") private var aoPassar = true
     @AppStorage("pastaAoClicar") private var aoClicarNaPasta = PastaAoClicar.lado
+    @AppStorage("favoritosAbrem") private var favoritosAbrem = PastaAoClicar.baixo
     @AppStorage("abrirFavorito") private var abrir = AbrirFavorito.aberta
     @AppStorage("mostrarEspaco") private var mostrarEspaco = true
     @Local private var passos = false
@@ -439,15 +458,14 @@ private struct AjustesDosFavoritos: View {
             })
             Separador()
             Linha("star", T("Mostrar os favoritos"), T("Ocultos, eles continuam guardados."), direita: {
-                HStack(spacing: 12) {
-                    if mostrar {
-                        Picker(T("Favoritos"), selection: $como) {
-                            ForEach(FavoritosComo.allCases) { Text($0.nome).tag($0) }
-                        }.labelsHidden().fixedSize()
-                    }
-                    Pilula(nome: T("Mostrar os favoritos"), ligado: $mostrar)
-                }
+                Pilula(nome: T("Mostrar os favoritos"), ligado: $mostrar)
             })
+            if mostrar {
+                Separador()
+                Linha("rectangle.grid.1x2", T("Jeito dos favoritos"), T("Escolha pelo desenho. A prévia ao lado mostra na hora."), baixo: {
+                    Cartoes(opcoes: FavoritosComo.allCases.map { ($0, $0.nome) }, escolha: $como) { DesenhoDosFavoritos(como: $0) }.padding(.top, 6)
+                })
+            }
             Separador()
             Linha("safari", T("Favoritos do Safari"), safari.semAcesso ? T("Os favoritos do Safari mudaram") : T("Com as mesmas pastas. O que mudar no Safari muda aqui."), direita: {
                 HStack {
@@ -471,12 +489,20 @@ private struct AjustesDosFavoritos: View {
                 .padding(.leading, 58).padding(.trailing, 14).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
             }
             Separador()
-            Linha("folder", T("Ao clicar numa pasta"), T("A seta da pasta sempre abre embaixo."), direita: {
-                Picker(T("Ao clicar numa pasta"), selection: $aoClicarNaPasta) {
+            if como == .lista || como == .espaco {
+                Linha("folder", T("Pastas dos Favoritos"), T("A seta da pasta sempre abre embaixo."), direita: {
+                    Picker(T("Pastas dos Favoritos"), selection: $favoritosAbrem) {
+                        ForEach(PastaAoClicar.allCases) { Text($0.nome).tag($0) }
+                    }.labelsHidden().fixedSize()
+                })
+                Separador()
+            }
+            Linha("folder.badge.gearshape", T("Pastas do espaço"), direita: {
+                Picker(T("Pastas do espaço"), selection: $aoClicarNaPasta) {
                     ForEach(PastaAoClicar.allCases) { Text($0.nome).tag($0) }
                 }.labelsHidden().fixedSize()
             })
-            if aoClicarNaPasta == .lado {
+            if aoClicarNaPasta == .lado || como == .lado || ((como == .lista || como == .espaco) && favoritosAbrem == .lado) {
                 Separador()
                 Linha("cursorarrow.rays", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado, sem clicar."), direita: {
                     Pilula(nome: T("Abrir pastas ao passar o mouse"), ligado: $aoPassar)
@@ -488,6 +514,150 @@ private struct AjustesDosFavoritos: View {
                     ForEach(AbrirFavorito.allCases) { Text($0.nome).tag($0) }
                 }.labelsHidden().fixedSize()
             })
+        }
+    }
+}
+
+struct AbaPastas: View {
+    var body: some View {
+        AjustesDosFavoritos()
+        AjustesDosIcones()
+        AjustesDosEspacos()
+        AjustesDeCadaPasta()
+    }
+}
+
+private struct AjustesDosIcones: View {
+    @AppStorage("estiloIcone") private var estilo = EstiloIcone.sozinho
+    var body: some View {
+        Secao(T("Ícones")) {
+            Linha("app.badge", T("Ícone das pastas"), T("Vale para as pastas em que você escolheu um desenho."), baixo: {
+                Cartoes(opcoes: EstiloIcone.allCases.map { ($0, $0.nome) }, escolha: $estilo) { DesenhoDoIcone(estilo: $0) }.padding(.top, 6)
+            })
+        }
+    }
+}
+
+/// Cor, ícone, nome e "Suspender após" de cada espaço e pasta, o mesmo que está no "..." da barra.
+private struct AjustesDeCadaPasta: View {
+    @ObservedObject private var store = Store.shared
+    @ObservedObject private var safari = FavoritosDoSafari.shared
+    @AppStorage("favoritosDoSafari") private var doSafari = false
+    @Local private var mais = false
+
+    private struct Item: Identifiable {
+        let id: String, alvo: Enfeitado, nivel: Int
+    }
+
+    /// As pastas na ordem em que aparecem, cada uma depois da de cima.
+    private func pastas(_ e: Space, _ pai: UUID?, _ nivel: Int) -> [Item] {
+        e.folders.filter { $0.parentID == pai }.sorted { $0.order < $1.order }.flatMap {
+            [Item(id: $0.id.uuidString, alvo: .pasta(.minha($0.id)), nivel: nivel)] + pastas(e, $0.id, nivel + 1)
+        }
+    }
+
+    private func doSafari(_ lista: [ItemDoSafari], _ nivel: Int) -> [Item] {
+        lista.filter { $0.filhos != nil || (mais && nivel == 1) }.flatMap {
+            [Item(id: $0.id, alvo: .pasta(.safari($0.id)), nivel: nivel)] + doSafari($0.filhos ?? [], nivel + 1)
+        }
+    }
+
+    var body: some View {
+        let dosEspacos = store.library.spaces.flatMap { [Item(id: $0.id.uuidString, alvo: .espaco($0.id), nivel: 0)] + pastas($0, nil, 1) }
+        let favoritos = [Item(id: "favoritos", alvo: .pasta(.safari(PastaRef.dosFavoritos)), nivel: 0)] + (doSafari ? doSafari(safari.itens, 1) : [])
+        Secao(T("Cor, ícone e suspensão"), rodape: T("Clique no ícone para mudar a cor e o desenho. O tempo é o de suspender as abas.")) {
+            ForEach(Array((dosEspacos + favoritos).enumerated()), id: \.element.id) { n, i in
+                if n > 0 { Separador() }
+                LinhaDaPasta(alvo: i.alvo, nivel: i.nivel, mais: mais)
+            }
+            if doSafari {
+                Separador()
+                Linha("slider.horizontal.3", T("Mais opções"), T("O que mostrar dos Favoritos do Safari."), direita: {
+                    Pilula(nome: T("Mais opções"), ligado: $mais)
+                })
+            }
+        }
+    }
+}
+
+private struct LinhaDaPasta: View {
+    @ObservedObject private var store = Store.shared
+    @ObservedObject private var safari = FavoritosDoSafari.shared
+    let alvo: Enfeitado
+    let nivel: Int
+    let mais: Bool
+    @Local private var painel = false
+    @Local private var nome = ""
+    @FocusState private var digitando: Bool
+
+    private var espaco: Space? { if case .espaco(let id) = alvo { store.library.spaces.first { $0.id == id } } else { nil } }
+    private var pasta: PastaRef? { if case .pasta(let p) = alvo { p } else { nil } }
+    private var minha: UUID? { if case .minha(let id) = pasta { id } else { nil } }
+    private var doSafari: String? { if case .safari(let id) = pasta, id != PastaRef.dosFavoritos { id } else { nil } }
+    /// Um favorito solto do Safari só pode ser mostrado ou escondido.
+    private var solto: ItemDoSafari? { doSafari.flatMap { id in safari.itens.first { $0.id == id && $0.filhos == nil } } }
+    private var chave: String { solto?.chave ?? doSafari ?? "" }
+
+    private var titulo: String { espaco?.name ?? solto?.titulo ?? pasta.flatMap { store.pasta($0)?.nome } ?? "" }
+
+    private var tempo: Binding<Int> {
+        Binding(get: { (espaco.map { $0.suspender } ?? pasta.flatMap { store.suspender($0) }) ?? -1 }, set: { n in
+            let v = n < 0 ? nil : n
+            if let e = espaco { store.setSuspender(space: e.id, v) } else if let p = pasta { store.setSuspender(p, v) }
+        })
+    }
+
+    private func renomear() {
+        if let e = espaco { store.renameSpace(e.id, to: nome) } else if let id = minha { store.renameFolder(id, to: nome) }
+        nome = titulo
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if solto != nil {
+                Image(systemName: "globe").font(.system(size: 13)).foregroundStyle(.secondary).frame(width: 30, height: 28)
+            } else {
+                Button { painel = true } label: { icone.frame(width: 30, height: 28).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).help(T("Cor e ícone…")).accessibilityLabel(T("Cor e ícone…") + " " + titulo)
+                    .popover(isPresented: $painel) {
+                        PainelDeIcone(alvo: alvo, naBarra: false).environmentObject(store).environmentObject(AppState.shared)
+                    }
+            }
+            if espaco != nil || minha != nil {
+                TextField(titulo, text: $nome).textFieldStyle(.plain).font(.system(size: 13.5, weight: nivel == 0 ? .semibold : .regular))
+                    .focused($digitando).onSubmit(renomear).onChange(of: digitando) { if !digitando { renomear() } }
+                    .onAppear { nome = titulo }.onChange(of: titulo) { nome = titulo }
+            } else {
+                Text(titulo).font(.system(size: 13.5, weight: nivel == 0 ? .semibold : .regular)).lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            if doSafari != nil && mais {
+                if solto == nil {
+                    Toggle(T("Mostrar só o que tem dentro"), isOn: Binding(
+                        get: { store.library.pastasDoSafari?[chave]?.solta == true }, set: { store.soltar(pastaDoSafari: chave, $0) }))
+                        .toggleStyle(.checkbox).font(.system(size: 11.5))
+                }
+                Toggle(T("Mostrar"), isOn: Binding(get: { !store.oculto(chave) }, set: { store.ocultar(chave, !$0) }))
+                    .toggleStyle(.checkbox).font(.system(size: 11.5))
+            }
+            if espaco != nil || minha != nil {
+                Picker(T("Suspender após"), selection: tempo) {
+                    Text(T("Padrão")).tag(-1)
+                    Text(T("Nunca")).tag(0)
+                    ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
+                }.labelsHidden().frame(width: 110)
+            }
+        }
+        .padding(.leading, 12 + CGFloat(nivel) * 22).padding(.trailing, 14).padding(.vertical, 6)
+    }
+
+    @ViewBuilder private var icone: some View {
+        if let e = espaco {
+            SpaceIcon(symbol: e.symbol, size: 16, tint: e.colorHex.isEmpty ? .primary : Color(hex: e.colorHex))
+                .overlay(alignment: .bottomTrailing) { if !e.colorHex.isEmpty { Circle().fill(Color(hex: e.colorHex)).frame(width: 7, height: 7).offset(x: 4, y: 2) } }
+        } else if let p = pasta, let v = store.pasta(p) {
+            IconeDePasta(vista: v, aberta: false, tamanho: 14)
+                .overlay(alignment: .bottomTrailing) { if let c = v.cor { Circle().fill(Color(hex: c)).frame(width: 7, height: 7).offset(x: 4, y: 2) } }
         }
     }
 }

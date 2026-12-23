@@ -560,5 +560,30 @@ Opsi lainnya
 Tampilkan warna pada tab saat ini
 Jika mati, tab ditandai dengan nada netral.
 
+Folder
+Folder Favorit
+Folder ruang
+Ruang dan folder…
+Warna, ikon, dan penangguhan
+Klik ikon untuk mengubah warna dan gambar. Waktunya adalah saat tab ditangguhkan.
+Apa yang ditampilkan dari favorit Safari.
+Tampilkan
+
+Di folder
+Hanya ikon
+Tata letak favorit
+Pilih lewat gambarnya. Pratinjau di samping langsung berubah.
+Ikon folder
+Berlaku untuk folder yang Anda pilihkan simbol.
+Cari di pengaturan
+Hapus pencarian
+Tidak ditemukan
+Atur ulang semua
+Tampilan dan perilaku bilah kembali ke awal. Situs, folder, ikon, dan warna pilihan Anda tetap ada.
+Atur ulang semua?
+
+Salin ke ruang
+Disalin ke %1
+
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

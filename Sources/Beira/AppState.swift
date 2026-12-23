@@ -48,6 +48,8 @@ enum Prefs {
     @Ajuste("nuvem") static var nuvem = false
     /// O que o clique numa pasta faz.
     @Ajuste("pastaAoClicar") static var pastaAoClicar: PastaAoClicar = .lado
+    /// Nos Favoritos em lista ou como um espaço, onde as pastas abrem.
+    @Ajuste("favoritosAbrem") static var favoritosAbrem: PastaAoClicar = .baixo
     /// Partes da barra que a pessoa pode tirar.
     @Ajuste("mostrarSetas") static var mostrarSetas = true
     @Ajuste("mostrarEndereco") static var mostrarEndereco = false
@@ -56,6 +58,7 @@ enum Prefs {
     @Ajuste("sumirAoMover") static var sumirAoMover = true
     @Ajuste("iconesRecentes") static var iconesRecentes: [String] = []
     @Ajuste("tomDePele") static var tomDePele = 0
+    @Ajuste("estiloIcone") static var estiloIcone: EstiloIcone = .sozinho
     @Ajuste("abrirFavorito") static var abrirFavorito: AbrirFavorito = .aberta
     /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
     @Ajuste("buscador") static var buscador: Buscador = .google
@@ -484,23 +487,28 @@ final class AppState: ObservableObject {
     /// Soltos no nome do espaço ou entre os salvos: ficam guardados nele, no lugar de `alvo` ou no fim.
     @discardableResult
     func guardar(_ itens: [Solto], noLugarDe alvo: UUID? = nil) -> Bool {
-        var ok = false, novo = false
+        var ok = false, novo = false, copiado = false
         withAnimation(Theme.spring) {
             for i in itens {
                 var id: UUID?
                 switch i {
                 case .salvo(let l):
-                    novo = novo || store.link(l)?.pinned == true
-                    if alvo == nil { store.guardar(l) }
-                    id = l
+                    // Um favorito é copiado: ele continua nos Favoritos.
+                    if let f = store.link(l), f.pinned {
+                        id = store.copiar(title: f.title, url: f.url)?.id
+                        copiado = true
+                    } else {
+                        if alvo == nil { store.guardar(l) }
+                        id = l
+                    }
                 case .site(let url):
                     guard let l = store.save(title: titulo(de: url), url: url) else { continue }
                     for p in store.parked where p.url.urlKey == l.url.urlKey { store.unpark(p.id) }
                     if l.pinned { if !Prefs.mostrarFavoritos { store.guardar(l.id) } } else { id = l.id }
                     novo = true
-                case .doSafari(let s): guard trazer(site: s) else { continue }; novo = true
+                case .doSafari(let s): guard trazer(site: s) else { continue }; copiado = true
                 case .pasta(.minha(let f)): store.moverPasta(f, noLugarDe: nil)
-                case .pasta(.safari(let f)): store.trazer(pastaDoSafari: f); store.ocultar(f); novo = true
+                case .pasta(.safari(let f)): store.trazer(pastaDoSafari: f); copiado = true
                 case .espaco: continue
                 }
                 if let id, let alvo { store.guardar(id, noLugarDe: alvo) }
@@ -509,7 +517,7 @@ final class AppState: ObservableObject {
             if ok { mostrarEspaco() }
             if ok && store.espacoFechado { store.alternarEspaco() }
         }
-        if novo { show(T("Salvo em %1", store.active.name)) }
+        if copiado { show(T("Copiado para %1", store.active.name)) } else if novo { show(T("Salvo em %1", store.active.name)) }
         return ok
     }
 
@@ -524,9 +532,8 @@ final class AppState: ObservableObject {
 
     /// Um site dos favoritos do Safari passa a ser daqui. No Safari, nada muda.
     func trazer(site id: String, pasta: UUID? = nil) -> Bool {
-        guard let s = FavoritosDoSafari.shared.item(id), let u = s.url, store.save(title: s.titulo, url: u, folder: pasta) != nil else { return false }
-        store.ocultar(id)
-        return true
+        guard let s = FavoritosDoSafari.shared.item(id), let u = s.url else { return false }
+        return store.copiar(title: s.titulo, url: u, folder: pasta) != nil
     }
 
     /// Soltos lá embaixo, entre as abas: deixam de ser salvos ou favoritos. Um site de fora abre numa aba.

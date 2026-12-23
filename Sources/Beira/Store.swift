@@ -250,6 +250,18 @@ final class Store: ObservableObject {
         return link
     }
 
+    /// Cópia independente no espaço aberto: o favorito fica onde está. O mesmo endereço não se repete no mesmo lugar.
+    @discardableResult
+    func copiar(title: String, url: String, folder: UUID? = nil) -> Link? {
+        guard let normalized = Self.normalize(url) else { return nil }
+        let i = activeIndex, k = normalized.urlKey
+        if let l = library.spaces[i].links.first(where: { !$0.isTrashed && !$0.pinned && $0.folderID == folder && $0.url.urlKey == k }) { return l }
+        let order = (library.spaces[i].links.map(\.order).max() ?? 0) + 1
+        let link = Link(title: title.isEmpty ? normalized : title, url: normalized, folderID: folder, pinned: false, order: order)
+        library.spaces[i].links.append(link)
+        return link
+    }
+
     func update(_ id: UUID, _ change: (inout Link) -> Void) {
         for s in library.spaces.indices {
             if let l = library.spaces[s].links.firstIndex(where: { $0.id == id }) {
@@ -390,9 +402,9 @@ final class Store: ObservableObject {
     }
 
     func renameFolder(_ id: UUID, to name: String) {
-        let i = activeIndex
-        guard let f = library.spaces[i].folders.firstIndex(where: { $0.id == id }), !name.isEmpty else { return }
-        library.spaces[i].folders[f].name = name
+        for i in library.spaces.indices {
+            if let f = library.spaces[i].folders.firstIndex(where: { $0.id == id }), !name.isEmpty { library.spaces[i].folders[f].name = name; return }
+        }
     }
 
     /// Ocupa o lugar de outra pasta, ao lado dela, ou vai para o fim do espaço. Uma pasta não entra dentro de si mesma.

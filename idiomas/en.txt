@@ -560,5 +560,30 @@ More options
 Show color on the current tab
 When off, it is marked in a neutral tone.
 
+Folders
+Favorites folders
+Space folders
+Spaces and folders…
+Color, icon and suspending
+Click an icon to change its color and picture. The time is when its tabs are suspended.
+What to show from your Safari favorites.
+Show
+
+On the folder
+Icon only
+Favorites layout
+Pick by the drawing. The preview beside it updates right away.
+Folder icon
+Applies to folders where you chose a symbol.
+Search settings
+Clear search
+Nothing found
+Reset everything
+The look and behavior of the sidebar go back to the start. Sites, folders, icons and colors you chose stay.
+Reset everything?
+
+Copy to space
+Copied to %1
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

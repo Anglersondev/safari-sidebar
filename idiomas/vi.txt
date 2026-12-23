@@ -560,5 +560,30 @@ Tùy chọn khác
 Hiện màu trên thẻ hiện tại
 Khi tắt, thẻ được đánh dấu bằng tông trung tính.
 
+Thư mục
+Thư mục trong Mục ưa thích
+Thư mục của không gian
+Không gian và thư mục…
+Màu, biểu tượng và tạm ngưng
+Bấm vào biểu tượng để đổi màu và hình. Thời gian là lúc tạm ngưng các thẻ.
+Hiện gì từ mục ưa thích của Safari.
+Hiện
+
+Trên thư mục
+Chỉ biểu tượng
+Cách bày mục ưa thích
+Chọn theo hình vẽ. Bản xem trước bên cạnh đổi ngay.
+Biểu tượng thư mục
+Áp dụng cho thư mục bạn đã chọn biểu tượng.
+Tìm trong cài đặt
+Xóa tìm kiếm
+Không tìm thấy gì
+Đặt lại tất cả
+Giao diện và cách hoạt động của thanh bên trở về ban đầu. Trang web, thư mục, biểu tượng và màu bạn chọn vẫn giữ nguyên.
+Đặt lại tất cả?
+
+Sao chép vào không gian
+Đã sao chép vào %1
+
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

@@ -560,5 +560,30 @@ Més opcions
 Mostra color a la pestanya actual
 Desactivat, es marca amb un to neutre.
 
+Carpetes
+Carpetes de Preferits
+Carpetes de l’espai
+Espais i carpetes…
+Color, icona i suspensió
+Fes clic a la icona per canviar el color i el dibuix. El temps és el de suspendre les pestanyes.
+Què es mostra dels preferits del Safari.
+Mostra
+
+A la carpeta
+Només la icona
+Disposició dels preferits
+Tria pel dibuix. La vista prèvia del costat canvia a l’instant.
+Icona de les carpetes
+S’aplica a les carpetes on has triat un símbol.
+Cerca a la configuració
+Esborra la cerca
+No s’ha trobat res
+Restableix-ho tot
+L’aspecte i el funcionament de la barra tornen al principi. Els llocs, carpetes, icones i colors triats es queden.
+Vols restablir-ho tot?
+
+Copia a l’espai
+Copiat a %1
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

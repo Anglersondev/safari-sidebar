@@ -560,5 +560,30 @@ Predvolená ikona
 Zobraziť farbu na aktuálnej karte
 Keď je vypnuté, je označená neutrálne.
 
+Priečinky
+Priečinky v Obľúbených
+Priečinky priestoru
+Priestory a priečinky…
+Farba, ikona a uspávanie
+Kliknutím na ikonu zmeníte farbu a obrázok. Čas platí pre uspatie kariet.
+Čo zobrazovať z obľúbených v Safari.
+Zobraziť
+
+Na priečinku
+Len ikona
+Rozloženie obľúbených
+Vyberte podľa obrázka. Náhľad vedľa sa hneď zmení.
+Ikona priečinkov
+Platí pre priečinky, pri ktorých ste vybrali symbol.
+Hľadať v nastaveniach
+Vymazať hľadanie
+Nič sa nenašlo
+Obnoviť všetko
+Vzhľad a správanie panela sa vrátia na začiatok. Stránky, priečinky, ikony a vybrané farby zostanú.
+Obnoviť všetko?
+
+Kopírovať do priestoru
+Skopírované do %1
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

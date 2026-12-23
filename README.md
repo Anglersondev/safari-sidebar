@@ -36,8 +36,13 @@ See [Install](#install) if macOS shows a warning.
 
 ## What's new in 1.1
 
-- **Suspend tabs per space and per folder,** including your favorites and Safari bookmark folders. Right-click and pick a time, or suspend the open ones right away.
+- **Suspend tabs per space and per folder.** Right-click and pick a time, or suspend the open ones right away.
 - **Favorites that work like a space.** Each of your Safari folders gets a large title with its own color and icon, and you can show favorites, the space or both.
+- **Favorite folders open downwards** with one click, like an accordion. You can still choose to open them to the side.
+- **Copy favorites to a space.** Your favorites stay as they are, and the copy is yours to change.
+- **A Folders tab in Settings.** Pick the favorites layout by its drawing, watch a live preview, and set color, icon and suspend time in one place.
+- **Two icon styles** for folders: the symbol on the folder, or alone as a thin line icon.
+- **Easy to set up.** Search inside Settings, and put everything back with one button without losing any site.
 - **24 themes, including gradient ones,** and you can save your own look as a theme.
 - **Four list styles** (Classic, Clean, Colorful and Projects), with colored icon backgrounds, lines inside folders, uppercase titles, three selection shapes, corner shapes and up to six favorites per row.
 - **Safer backups.** A copy before anything is deleted, plus weekly and monthly copies.
@@ -59,11 +64,12 @@ See everything in the [changelog](CHANGELOG.md).
 - **Folders and favorites.** Keep sites as icons or as a list, in folders with their own color and icon. You can also show your existing Safari bookmarks, folders included.
 - **Spaces.** Separate work from personal life. Each space has its own tabs, color and icon.
 - **Saved tabs.** A saved site stays in the sidebar even after you close it in the browser. One click brings it back.
-- **Light Memory.** Lightens tabs you are not looking at, and can suspend unused tabs to free up memory. Set one time for everything, or a different one for each space, folder and your favorites. Tabs playing sound or in a call are left alone.
+- **Light Memory.** Lightens tabs you are not looking at, and can suspend unused tabs to free up memory. Set one time for everything, or a different one for each space and folder. Tabs playing sound or in a call are left alone.
 - **Tab clean-up.** Close duplicate Safari tabs in one click, reopen the ones you closed, or pick several with ⌘-click to save, move or close together.
 - **Quick search.** Search tabs, saved sites and the web from one bar, with suggestions from your search engine.
 - **Make it yours.** 24 ready-made themes with solid and gradient backgrounds, your own saved themes, any color, fonts, text size and row height, all with a live preview. Each space can have its own theme, and themes can switch between day and night.
-- **Folders your way.** Open them downwards like an accordion or to the side, with their color on the whole row.
+- **Folders your way.** Open them downwards like an accordion or to the side, with their color on the whole row. Choose a symbol and show it on the folder or on its own.
+- **Settings for everyone.** Choices with drawings, a live preview, a search box and a button to reset everything.
 - **List styles.** Four ready-made styles, or set icon backgrounds, folder lines, titles, the selected item, corners and favorites per row yourself.
 - **Collapsible.** Shrink the sidebar to a slim strip of icons when you need the room.
 - **Import from Chrome and Arc.** Bookmarks, folders and Arc spaces come in with one click, without duplicates.
@@ -85,6 +91,10 @@ A time set on a space applies to the sites saved directly in it. A time set on a
 <img src="docs/screenshots/favorites.jpg" alt="Safari Sidebar showing Safari bookmark folders as large colored sections, with favorites and a space, favorites only, and in dark mode" width="100%">
 
 Choose **Like a space** for your favorites: each Safari folder becomes a section with its color, icon and subfolders. In Settings you can show favorites and the space, only favorites or only the space. Hiding never deletes anything.
+
+### Set up folders and favorites
+
+<img src="docs/screenshots/folders.png" alt="Folders settings of Safari Sidebar with four favorites layouts shown as drawings, a search box and a live preview of the sidebar" width="100%">
 
 ### Four list styles
 
@@ -210,7 +220,7 @@ Yes. Right-click a space or a folder, choose Suspend after and pick a time or Ne
 
 ### Can I use only my Safari bookmarks in the sidebar?
 
-Yes. Connect your Safari favorites, then in Settings choose to show only the favorites. You can also display them like a space, with a large colored title for each folder, and set a suspend time for each one. The app only reads your Safari bookmarks and never changes them.
+Yes. Connect your Safari favorites, then in Settings choose to show only the favorites. You can also display them like a space, with a large colored title for each folder. The app only reads your Safari bookmarks and never changes them.
 
 ### Can I change how the sidebar looks?
 

@@ -20,8 +20,10 @@
 - **Spaces:** Separate work from personal life. Each space has its own tabs, color and icon.
 - **Saved tabs:** A saved site stays in the sidebar after you close it in the browser. One click brings it back.
 - **Tab clean-up:** Close duplicate tabs in one click, reopen closed tabs, or pick several to save, move or close together.
-- **Tab suspension:** Free memory by suspending tabs you are not using, with a different time for each space, folder and your favorites if you like. Tabs playing sound or in a call are left alone.
+- **Tab suspension:** Free memory by suspending tabs you are not using, with a different time for each space and folder if you like. Tabs playing sound or in a call are left alone.
 - **Quick search:** Find tabs, saved sites and web results from one bar, with suggestions.
+- **Folders and icons:** Open folders downwards or to the side. Show a symbol on the folder or alone as a thin line icon, in any color.
+- **Easy settings:** Layouts shown as drawings, a live preview, a search box and a button to reset everything without losing sites.
 - **Themes:** 24 ready-made themes with solid and gradient backgrounds, your own saved themes, any color, fonts and text size, all with a live preview. Give each space its own theme, or switch between day and night.
 - **Favorites like a space:** Show your Safari folders as large sections with their own color and icon, next to your space or on their own.
 - **List styles:** Classic, Clean, Colorful or Projects, or choose icon backgrounds, folder lines, titles, selection, corners and favorites per row.
@@ -78,7 +80,7 @@ Yes. Right-click a space or a folder, choose Suspend after and pick a time or Ne
 
 ### Can I use only my Safari bookmarks in the sidebar?
 
-Yes. Connect your Safari favorites, then in Settings choose to show only the favorites. You can also display them like a space, with a large colored title for each folder, and set a suspend time for each one. The app only reads your Safari bookmarks and never changes them.
+Yes. Connect your Safari favorites, then in Settings choose to show only the favorites. You can also display them like a space, with a large colored title for each folder. The app only reads your Safari bookmarks and never changes them.
 
 ### Can I change how the sidebar looks?
 

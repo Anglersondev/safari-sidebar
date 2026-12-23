@@ -560,5 +560,30 @@ Več možnosti
 Pokaži barvo na trenutnem zavihku
 Ko je izklopljeno, je označen nevtralno.
 
+Mape
+Mape v Priljubljenih
+Mape prostora
+Prostori in mape…
+Barva, ikona in zaustavitev
+Kliknite ikono, da spremenite barvo in sliko. Čas velja za zaustavitev zavihkov.
+Kaj prikazati iz priljubljenih v Safariju.
+Pokaži
+
+Na mapi
+Samo ikona
+Postavitev priljubljenih
+Izberite po sličici. Predogled ob strani se takoj spremeni.
+Ikona map
+Velja za mape, za katere ste izbrali simbol.
+Iskanje po nastavitvah
+Počisti iskanje
+Ni zadetkov
+Ponastavi vse
+Videz in delovanje vrstice se vrneta na začetek. Strani, mape, ikone in izbrane barve ostanejo.
+Ponastaviti vse?
+
+Kopiraj v prostor
+Kopirano v %1
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

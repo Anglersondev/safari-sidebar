@@ -180,6 +180,7 @@ struct PainelDeIcone: View {
     @StateObject private var modelo = IconesModelo()
     @FocusState private var digitando: Bool
     let alvo: Enfeitado
+    var naBarra = true
 
     private var atual: (nome: String, cor: String?, simbolo: String?)? {
         switch alvo {
@@ -209,7 +210,7 @@ struct PainelDeIcone: View {
                 HStack(spacing: 9) {
                     Group {
                         if let pasta, let v = store.pasta(pasta) { IconeDePasta(vista: v, aberta: true, tamanho: 17) }
-                        else { SpaceIcon(symbol: a.simbolo ?? "square.stack", size: 17, tint: Color(hex: a.cor ?? ""), filled: true) }
+                        else { SpaceIcon(symbol: a.simbolo ?? "square.stack", size: 18, tint: a.cor.flatMap { $0.isEmpty ? nil : Color(hex: $0) } ?? .primary) }
                     }.frame(width: 26, height: 24)
                     Text(a.nome).font(.system(size: 13.5, weight: .semibold)).lineLimit(1)
                     Spacer(minLength: 0)
@@ -243,7 +244,7 @@ struct PainelDeIcone: View {
             grade
         }
         .padding(12).frame(width: 316)
-        .onAppear { DispatchQueue.main.async { SidebarController.shared.focusForTyping(); digitando = true } }
+        .onAppear { DispatchQueue.main.async { if naBarra { SidebarController.shared.focusForTyping() }; digitando = true } }
     }
 
     private func cores(_ atual: String?) -> some View {
@@ -281,7 +282,7 @@ struct PainelDeIcone: View {
                 }
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 8), spacing: 2) {
                     ForEach(itens, id: \.self) { e in
-                        Celula(simbolo: modelo.grupo == .recentes && !busca ? e : Icones.comTom(e, modelo.tom), marcado: atual?.simbolo == e) { mudar(simbolo: $0) }
+                        Celula(simbolo: modelo.grupo == .recentes && !busca ? e : Icones.comTom(e, modelo.tom), marcado: atual?.simbolo == e, cor: atual?.cor) { mudar(simbolo: $0) }
                     }
                 }
             }
@@ -291,11 +292,11 @@ struct PainelDeIcone: View {
     }
 
     private struct Celula: View {
-        let simbolo: String, marcado: Bool
+        let simbolo: String, marcado: Bool, cor: String?
         let acao: (String) -> Void
         @Local private var hover = false
         var body: some View {
-            SpaceIcon(symbol: simbolo, size: SpaceIcon.isEmoji(simbolo) ? 21 : 18, tint: .primary.opacity(0.8), filled: true)
+            SpaceIcon(symbol: simbolo, size: SpaceIcon.isEmoji(simbolo) ? 21 : 19, tint: cor.flatMap { $0.isEmpty ? nil : Color(hex: $0) } ?? .primary.opacity(0.85))
                 .frame(maxWidth: .infinity).frame(height: 33)
                 .background(Color.primary.opacity(marcado ? 0.16 : hover ? 0.09 : 0), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                 .onHover { hover = $0 }

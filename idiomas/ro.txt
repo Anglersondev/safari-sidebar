@@ -560,5 +560,30 @@ Mai multe opțiuni
 Arată culoare pe fila curentă
 Când este oprit, e marcată într-un ton neutru.
 
+Dosare
+Dosarele din Favorite
+Dosarele spațiului
+Spații și dosare…
+Culoare, pictogramă și suspendare
+Faceți clic pe pictogramă pentru a schimba culoarea și desenul. Timpul este cel de suspendare a filelor.
+Ce se arată din favoritele Safari.
+Arată
+
+Pe dosar
+Doar pictograma
+Aspectul favoritelor
+Alegeți după desen. Previzualizarea alăturată se schimbă imediat.
+Pictograma dosarelor
+Se aplică dosarelor pentru care ați ales un simbol.
+Căutați în setări
+Ștergeți căutarea
+Nimic găsit
+Resetați tot
+Aspectul și funcționarea barei revin la început. Site-urile, dosarele, pictogramele și culorile alese rămân.
+Resetați tot?
+
+Copiază în spațiu
+Copiat în %1
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

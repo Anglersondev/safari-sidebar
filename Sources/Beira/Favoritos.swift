@@ -64,7 +64,6 @@ struct PastaFavoritos: View {
             // O aviso de que é preciso atualizar fica no menu; aqui, só um ponto.
             if Prefs.favoritosDoSafari && safari.semAcesso { Circle().fill(.orange).frame(width: 6, height: 6).help(T("Os favoritos do Safari mudaram")) }
             Spacer(minLength: 0)
-            if let t = store.suspender(.safari(PastaRef.dosFavoritos)), !botoes { SeloSuspender(segundos: t) }
             // Menos ícones quando o título é comprido, para ele nunca ser cortado.
             ViewThatFits(in: .horizontal) {
                 ForEach([4, 3, 2], id: \.self) { n in
@@ -96,7 +95,6 @@ struct PastaFavoritos: View {
     @ViewBuilder private func menu(_ links: [Link]) -> some View {
         Button(T("Adicionar aos favoritos")) { state.favoritarAtual() }
         if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
-        MenuDosFavoritos(links: links)
         opcoes
         Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false; Prefs.mostrarEspaco = true } }
     }
@@ -107,6 +105,7 @@ struct PastaFavoritos: View {
             ForEach(FavoritosComo.allCases) { Label($0.nome, systemImage: $0.simbolo).tag($0) }
         }
         .pickerStyle(.inline).labelsHidden()
+        if como == .lista { AbrirNosFavoritos() }
         if Prefs.favoritosDoSafari {
             Menu(T("Favoritos do Safari")) {
                 // O que está marcado aparece aqui; desmarcar não mexe no Safari.
@@ -124,7 +123,7 @@ struct PastaFavoritos: View {
             }
             Button(safari.semAcesso ? T("Os favoritos do Safari mudaram") + " · " + T("Atualizar") : T("Atualizar")) { Task { if await !safari.ler() { safari.conectar() } } }
         } else { Button(T("Importar do Safari…")) { safari.conectar() } }
-        Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
+        Button(T("Ajustes…")) { SettingsWindow.shared.show(.pastas) }
     }
 
     /// A seta aponta para baixo com a pasta aberta e, ao lado, para onde a lista abre.
@@ -156,14 +155,13 @@ struct ConteudoDosFavoritos: View {
     }
 }
 
-/// Tempo de suspensão dos links soltos nos Favoritos e suspender já os que estão abertos.
-struct MenuDosFavoritos: View {
-    @EnvironmentObject var store: Store
-    @EnvironmentObject var state: AppState
-    let links: [Link]
+/// A mesma escolha no "..." dos Favoritos, das pastas deles e na janela de Ajustes.
+struct AbrirNosFavoritos: View {
+    @AppStorage("favoritosAbrem") private var abrir = PastaAoClicar.baixo
     var body: some View {
-        Button(T("Suspender as abas abertas")) { state.suspender(links) }
-        MenuSuspender(atual: store.suspender(.safari(PastaRef.dosFavoritos))) { store.setSuspender(.safari(PastaRef.dosFavoritos), $0) }
+        Picker(T("Pastas dos Favoritos"), selection: $abrir) {
+            ForEach(PastaAoClicar.allCases) { Text($0.nome).tag($0) }
+        }
     }
 }
 
@@ -210,6 +208,7 @@ struct FavoritosComoEspaco: View {
         Picker(T("Favoritos"), selection: $como.animation(Theme.spring)) {
             ForEach(FavoritosComo.allCases) { Label($0.nome, systemImage: $0.simbolo).tag($0) }
         }
+        AbrirNosFavoritos()
         if Prefs.favoritosDoSafari {
             if store.temOcultos { Button(T("Mostrar todos de novo")) { withAnimation(Theme.spring) { store.mostrarOcultos() } } }
             Button(T("Atualizar")) { Task { if await !safari.ler() { safari.conectar() } } }
@@ -250,15 +249,12 @@ struct FavoritosComoEspaco: View {
             }
         }
 
-        @ViewBuilder private func menu(_ links: [Link], _ tempo: Int?) -> some View {
+        @ViewBuilder private func menu(_ links: [Link]) -> some View {
             if raiz { Button(T("Adicionar aos favoritos")) { state.favoritarAtual() } }
             if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
             MenuCorEIcone(alvo: .pasta(ref), cor: vista.cor, area: area) { c in store.enfeitar(ref) { $0.cor = c } }
-            if raiz {
-                MenuDosFavoritos(links: links)
-            } else {
-                Button(T("Suspender as abas abertas")) { state.suspender(links) }
-                MenuSuspender(atual: tempo) { store.setSuspender(ref, $0) }
+            if !raiz {
+                if Prefs.espacoVisivel { Button(T("Copiar para o espaço")) { state.guardar([.pasta(ref)]) } }
                 Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(ref.id) } }
             }
             Divider()
@@ -266,11 +262,11 @@ struct FavoritosComoEspaco: View {
         }
 
         private var titulo: some View {
-            let links = itens.compactMap(\.link), tempo = store.suspender(ref)
+            let links = itens.compactMap(\.link)
             return HStack(spacing: 10) {
                 Group {
                     if let s = vista.simbolo {
-                        SpaceIcon(symbol: s, size: 14, tint: cor, filled: true)
+                        SpaceIcon(symbol: s, size: 15, tint: cor)
                     } else if raiz {
                         Image(systemName: "star.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(cor)
                     } else {
@@ -283,7 +279,6 @@ struct FavoritosComoEspaco: View {
                 Spacer(minLength: hover ? 40 : 14)
                 if !hover {
                     HStack(spacing: 8) {
-                        if let tempo { SeloSuspender(segundos: tempo) }
                         if !aberta && !links.isEmpty { Text("\(links.count)").font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.tertiary) }
                     }
                     .padding(.trailing, 16)
@@ -295,7 +290,7 @@ struct FavoritosComoEspaco: View {
             .botao { withAnimation(Theme.spring) { alternar() } }
             .overlay(alignment: .trailing) {
                 HStack(spacing: 1) {
-                    BotaoMais { menu(links, tempo) }.opacity(hover ? 1 : 0).allowsHitTesting(hover)
+                    BotaoMais { menu(links) }.opacity(hover ? 1 : 0).allowsHitTesting(hover)
                     Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
                         .rotationEffect(.degrees(aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0)).frame(width: 20)
                         .allowsHitTesting(false)
@@ -305,7 +300,7 @@ struct FavoritosComoEspaco: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
             .animation(.easeOut(duration: 0.12), value: hover)
             .onHover { hover = $0 }
-            .contextMenu { menu(links, tempo) }
+            .contextMenu { menu(links) }
             .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
         }
     }

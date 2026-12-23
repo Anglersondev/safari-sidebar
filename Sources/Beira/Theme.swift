@@ -318,11 +318,21 @@ extension String {
 }
 
 /// Ícone de espaço: aceita emoji (estilo Zen) ou nome de SF Symbol.
+extension Color {
+    var escura: Bool { (NSColor(self).usingColorSpace(.sRGB)?.brightnessComponent ?? 1) < 0.4 }
+}
+
+/// Como o desenho escolhido aparece numa pasta: gravado nela ou sozinho no lugar dela.
+enum EstiloIcone: String, CaseIterable, Identifiable {
+    case pasta, sozinho
+    var id: String { rawValue }
+    var nome: String { switch self { case .pasta: T("Na pasta"); case .sozinho: T("Só o ícone") } }
+}
+
 struct SpaceIcon: View {
     let symbol: String
     var size: CGFloat = 13
     var tint: Color = .secondary
-    var filled = false
 
     static func isEmoji(_ s: String) -> Bool {
         // Os nomes dos símbolos do sistema são só ASCII; todo emoji, até "1️⃣", tem algo além disso.
@@ -336,8 +346,8 @@ struct SpaceIcon: View {
         if Self.isEmoji(symbol) {
             Text(symbol).font(.system(size: size))
         } else {
-            Image(systemName: filled ? Self.cheio(symbol) : symbol)
-                .font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(tint)
+            // Traço fino, como na lateral do Finder.
+            Image(systemName: symbol).font(.system(size: size * 0.95, weight: .regular)).foregroundStyle(tint)
         }
     }
 }

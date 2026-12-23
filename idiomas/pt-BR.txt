@@ -560,5 +560,30 @@ Mais opções
 Mostrar cor na aba atual
 Desligado, ela fica marcada em um tom neutro.
 
+Pastas
+Pastas dos Favoritos
+Pastas do espaço
+Espaços e pastas…
+Cor, ícone e suspensão
+Clique no ícone para mudar a cor e o desenho. O tempo é o de suspender as abas.
+O que mostrar dos Favoritos do Safari.
+Mostrar
+
+Na pasta
+Só o ícone
+Jeito dos favoritos
+Escolha pelo desenho. A prévia ao lado mostra na hora.
+Ícone das pastas
+Vale para as pastas em que você escolheu um desenho.
+Buscar nos Ajustes
+Limpar a busca
+Nada encontrado
+Voltar tudo ao padrão
+A aparência e o jeito da barra voltam ao começo. Sites, pastas, ícones e cores que você escolheu ficam.
+Voltar tudo ao padrão?
+
+Copiar para o espaço
+Copiado para %1
+
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.
