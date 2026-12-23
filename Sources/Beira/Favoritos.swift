@@ -83,28 +83,22 @@ struct PastaFavoritos: View {
         }
         // Por cima do botão, e sempre montados: um menu que some junto com o mouse perderia a escolha.
         .overlay(alignment: .trailing) {
-            HStack(spacing: 2) {
-                Menu {
-                    opcoes
-                } label: {
-                    Image(systemName: como.simbolo).font(.system(size: 11, weight: .medium)).frame(width: 25, height: 25)
-                }
-                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary).help(como.nome)
-                IconButton("plus", size: 11, help: T("Adicionar aos favoritos")) { state.favoritarAtual() }
-            }
+            BotaoMais { menu(links) }
             .padding(.trailing, 27)
             .opacity(botoes ? 1 : 0).allowsHitTesting(botoes)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
         .onHover { if aoLado && (aoPassar || !$0) { FavoritosAoLado.shared.mouse($0, .favoritos, area) } }
-        .contextMenu {
-            Button(T("Adicionar aos favoritos")) { state.favoritarAtual() }
-            if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
-            MenuDosFavoritos(links: links)
-            opcoes
-            Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false; Prefs.mostrarEspaco = true } }
-        }
+        .contextMenu { menu(links) }
         .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+    }
+
+    @ViewBuilder private func menu(_ links: [Link]) -> some View {
+        Button(T("Adicionar aos favoritos")) { state.favoritarAtual() }
+        if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
+        MenuDosFavoritos(links: links)
+        opcoes
+        Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false; Prefs.mostrarEspaco = true } }
     }
 
     @ViewBuilder private var opcoes: some View {
@@ -256,6 +250,21 @@ struct FavoritosComoEspaco: View {
             }
         }
 
+        @ViewBuilder private func menu(_ links: [Link], _ tempo: Int?) -> some View {
+            if raiz { Button(T("Adicionar aos favoritos")) { state.favoritarAtual() } }
+            if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
+            MenuCorEIcone(alvo: .pasta(ref), cor: vista.cor, area: area) { c in store.enfeitar(ref) { $0.cor = c } }
+            if raiz {
+                MenuDosFavoritos(links: links)
+            } else {
+                Button(T("Suspender as abas abertas")) { state.suspender(links) }
+                MenuSuspender(atual: tempo) { store.setSuspender(ref, $0) }
+                Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(ref.id) } }
+            }
+            Divider()
+            opcoes
+        }
+
         private var titulo: some View {
             let links = itens.compactMap(\.link), tempo = store.suspender(ref)
             return HStack(spacing: 10) {
@@ -271,7 +280,7 @@ struct FavoritosComoEspaco: View {
                 .frame(width: 26, height: 26)
                 .background(cor.opacity(fundoIcones ? 0.2 : 0), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                 Nome(vista.nome).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
-                Spacer(minLength: hover ? 62 : 14)
+                Spacer(minLength: hover ? 40 : 14)
                 if !hover {
                     HStack(spacing: 8) {
                         if let tempo { SeloSuspender(segundos: tempo) }
@@ -286,11 +295,7 @@ struct FavoritosComoEspaco: View {
             .botao { withAnimation(Theme.spring) { alternar() } }
             .overlay(alignment: .trailing) {
                 HStack(spacing: 1) {
-                    Group {
-                        if raiz { IconButton("plus", size: 11, help: T("Adicionar aos favoritos")) { state.favoritarAtual() } }
-                        IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(.pasta(ref)), area) }
-                    }
-                    .opacity(hover ? 1 : 0).allowsHitTesting(hover)
+                    BotaoMais { menu(links, tempo) }.opacity(hover ? 1 : 0).allowsHitTesting(hover)
                     Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
                         .rotationEffect(.degrees(aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0)).frame(width: 20)
                         .allowsHitTesting(false)
@@ -300,25 +305,13 @@ struct FavoritosComoEspaco: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
             .animation(.easeOut(duration: 0.12), value: hover)
             .onHover { hover = $0 }
-            .contextMenu {
-                if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
-                MenuCorEIcone(alvo: .pasta(ref), cor: vista.cor, area: area) { c in store.enfeitar(ref) { $0.cor = c } }
-                if raiz {
-                    MenuDosFavoritos(links: links)
-                } else {
-                    Button(T("Suspender as abas abertas")) { state.suspender(links) }
-                    MenuSuspender(atual: tempo) { store.setSuspender(ref, $0) }
-                    Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(ref.id) } }
-                }
-                Divider()
-                opcoes
-            }
+            .contextMenu { menu(links, tempo) }
             .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
         }
     }
 }
 
-private struct FundoNeutro: View {
+struct FundoNeutro: View {
     let mouse: Bool
     @Environment(\.colorScheme) private var cs
     var body: some View {
@@ -604,11 +597,12 @@ struct FavoriteTile: View {
     @Local private var alvo = false
     @AppStorage("fundoIcones") private var fundoIcones = false
     @AppStorage("destaque") private var destaque = ""
+    @AppStorage("corNaAba") private var corNaAba = false
 
     var body: some View {
         let active = state.activeURL?.urlKey == link.url.urlKey
         let open = !state.liveMatches(link).isEmpty
-        let tint = Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)
+        let tint = Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba)
         let pastel = Color(hex: Theme.corDoSite(link.url))
         return Favicon(url: link.url, size: 18)
             .opacity(open || active ? 1 : 0.7)
@@ -616,7 +610,7 @@ struct FavoriteTile: View {
             .frame(maxWidth: .infinity).frame(height: 44)
             .background {
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
-                    .fill(active ? AnyShapeStyle(tint.opacity(cs == .dark ? 0.28 : 0.22))
+                    .fill(active ? AnyShapeStyle(corNaAba ? tint.opacity(cs == .dark ? 0.28 : 0.22) : Theme.fill(.selected, cs))
                           : fundoIcones ? AnyShapeStyle(pastel.opacity(hover ? 0.3 : 0.18)) : AnyShapeStyle(Theme.fill(hover ? .tileHover : .tile, cs)))
             }
             .overlay {

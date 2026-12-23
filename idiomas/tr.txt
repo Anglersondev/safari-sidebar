@@ -556,5 +556,9 @@ Klasör satırı rengi
 Varsayılana dön
 Varsayılan simge
 
+Daha fazla seçenek
+Geçerli sekmede renk göster
+Kapalıyken nötr bir tonla işaretlenir.
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

@@ -556,5 +556,9 @@ Màu hàng thư mục
 Về mặc định
 Biểu tượng mặc định
 
+Tùy chọn khác
+Hiện màu trên thẻ hiện tại
+Khi tắt, thẻ được đánh dấu bằng tông trung tính.
+
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

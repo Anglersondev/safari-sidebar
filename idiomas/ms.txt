@@ -556,5 +556,9 @@ Warna baris folder
 Kembali ke lalai
 Ikon lalai
 
+Lagi pilihan
+Tunjukkan warna pada tab semasa
+Apabila dimatikan, tab ditanda dengan ton neutral.
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

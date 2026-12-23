@@ -556,5 +556,9 @@ Warna baris folder
 Kembali ke default
 Ikon default
 
+Opsi lainnya
+Tampilkan warna pada tab saat ini
+Jika mati, tab ditandai dengan nada netral.
+
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

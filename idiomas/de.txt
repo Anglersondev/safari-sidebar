@@ -556,5 +556,9 @@ Farbe der Ordnerzeile
 Zurück zum Standard
 Standardsymbol
 
+Weitere Optionen
+Farbe beim aktuellen Tab anzeigen
+Wenn aus, wird er neutral hervorgehoben.
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

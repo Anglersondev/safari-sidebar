@@ -556,5 +556,9 @@ Farba riadka priečinka
 Späť na predvolené
 Predvolená ikona
 
+Ďalšie možnosti
+Zobraziť farbu na aktuálnej karte
+Keď je vypnuté, je označená neutrálne.
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

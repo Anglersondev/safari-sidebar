@@ -35,6 +35,8 @@ enum Prefs {
     @Ajuste("favoritosComo") static var favoritosComo: FavoritosComo = .icones
     /// A parte do espaço (nome, pastas e sites salvos). Sem os favoritos, ela aparece de qualquer jeito.
     @Ajuste("mostrarEspaco") static var mostrarEspaco = true
+    /// A aba atual colorida: de fábrica ela é neutra.
+    @Ajuste("corNaAba") static var corNaAba = false
     static var espacoVisivel: Bool { mostrarEspaco || !mostrarFavoritos }
     /// Mostra também os favoritos do próprio Safari, com as pastas dele.
     @Ajuste("favoritosDoSafari") static var favoritosDoSafari = false

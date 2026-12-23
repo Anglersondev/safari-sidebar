@@ -556,5 +556,9 @@ A mappasor színe
 Vissza az alapértelmezettre
 Alapértelmezett ikon
 
+További beállítások
+Szín megjelenítése az aktuális lapon
+Kikapcsolva semleges árnyalattal jelöli.
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

@@ -256,7 +256,7 @@ struct PainelDeIcone: View {
                     .accessibilityLabel(NSColor(hex: h).map { AXNameFromColor($0.cgColor) } ?? h).accessibilityAddTraits(sim ? .isSelected : [])
             }
             Circle().fill(AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)).frame(width: 20, height: 20).padding(3)
-                .botao { SeletorCor.shared.abrir(atual ?? Theme.cores[0]) { mudar(cor: $0) } }
+                .botao { SeletorCor.shared.abrir(atual.flatMap { $0.isEmpty ? nil : $0 } ?? Theme.cores[0]) { mudar(cor: $0) } }
                 .help(T("Outra cor…")).accessibilityLabel(T("Outra cor…"))
         }
     }

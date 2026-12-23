@@ -556,5 +556,9 @@ Kleur op de maprij
 Terug naar standaard
 Standaardsymbool
 
+Meer opties
+Kleur tonen op het huidige tabblad
+Als dit uit staat, wordt het neutraal gemarkeerd.
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

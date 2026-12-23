@@ -51,6 +51,7 @@ private struct ConteudoDaBarrinha: View {
     @AppStorage("corTextoFaixa") private var corPropria = ""
     @AppStorage("corTexto") private var corDaAberta = ""
     @AppStorage("destaque") private var destaque = ""
+    @AppStorage("corNaAba") private var corNaAba = false
     /// Com fundo próprio, a letra da barra aberta podia sumir nele: aí vale a automática.
     private var corTexto: String { !corPropria.isEmpty ? corPropria : corFaixa.isEmpty ? corDaAberta : "" }
     @AppStorage("fonte") private var fonte = ""
@@ -127,7 +128,7 @@ private struct ConteudoDaBarrinha: View {
                     // Só o ícone: a bola do Safari. Com o nome, um cartão que abraça os dois.
                     let f = RoundedRectangle(cornerRadius: nomes ? 9 : 24, style: nomes ? .continuous : .circular)
                     f.fill(cs == .dark ? Color.black.opacity(0.18) : .white)
-                        .overlay(f.fill(Color(hex: destaque.isEmpty ? store.active.colorHex : destaque).opacity(cs == .dark ? 0.38 : 0.26)))
+                        .overlay(f.fill(Color(hex: destaque.isEmpty ? store.active.colorHex : destaque).opacity(corNaAba ? (cs == .dark ? 0.38 : 0.26) : 0)))
                         .overlay(f.strokeBorder(Self.veu(cs, escuro: 0.19, claro: 0.063), lineWidth: 1))
                         .frame(width: nomes ? nil : lado + 18, height: nomes ? nil : lado + 18)
                         .padding(.vertical, nomes ? -5 : 0)

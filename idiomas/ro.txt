@@ -556,5 +556,9 @@ Culoarea rândului de dosar
 Revino la implicit
 Pictogramă implicită
 
+Mai multe opțiuni
+Arată culoare pe fila curentă
+Când este oprit, e marcată într-un ton neutru.
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

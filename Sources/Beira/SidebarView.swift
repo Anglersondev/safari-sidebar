@@ -157,13 +157,16 @@ struct SidebarView: View {
                         SeletorCor.shared.abrir(Prefs.corFundo) { Prefs.corFundo = $0; Aparencia.aplicarTodos() }
                     }
                     Divider()
-                    Picker(T("Destaque"), selection: Binding(
-                        get: { Prefs.destaque },
-                        set: { Prefs.destaque = $0 })) {
-                        Text(T("Cor do espaço")).tag("")
-                        ForEach(Theme.palette, id: \.hex) { Text(T($0.name)).tag($0.hex) }
+                    Toggle(T("Mostrar cor na aba atual"), isOn: Binding(get: { Prefs.corNaAba }, set: { Prefs.corNaAba = $0 }))
+                    if Prefs.corNaAba {
+                        Picker(T("Destaque"), selection: Binding(
+                            get: { Prefs.destaque },
+                            set: { Prefs.destaque = $0 })) {
+                            Text(T("Cor do espaço")).tag("")
+                            ForEach(Theme.palette, id: \.hex) { Text(T($0.name)).tag($0.hex) }
+                        }
+                        Button(T("Outra cor…")) { SeletorCor.shared.abrir(Prefs.destaque) { Prefs.destaque = $0 } }
                     }
-                    Button(T("Outra cor…")) { SeletorCor.shared.abrir(Prefs.destaque) { Prefs.destaque = $0 } }
                     Divider()
                     Button(T("Mais opções de cor…")) { SettingsWindow.shared.show(.aparencia) }
                 }
@@ -273,7 +276,7 @@ struct SpaceTitle: View {
             } else {
                 Nome(store.active.name).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
             }
-            Spacer(minLength: hover ? 114 : 14)
+            Spacer(minLength: hover ? 40 : 14)
             if !hover && !editando {
                 HStack(spacing: 8) {
                     if let t = store.active.suspender { SeloSuspender(segundos: t) }
@@ -283,21 +286,13 @@ struct SpaceTitle: View {
             }
         }
         .padding(.horizontal, 6).frame(height: 40)
-        .background { FundoDaCor(cor: Color(hex: store.active.colorHex), mouse: hover) }
+        .background { if store.active.colorHex.isEmpty { FundoNeutro(mouse: hover) } else { FundoDaCor(cor: Color(hex: store.active.colorHex), mouse: hover) } }
         .botao(!editando) { if !vazio { withAnimation(Theme.spring) { store.alternarEspaco() } } }
         .overlay(alignment: .trailing) {
             HStack(spacing: 1) {
-                // Sempre montados: um menu que some junto com o mouse perderia a escolha.
-                Group {
-                    IconButton("pin", size: 11, help: T("Salvar a aba atual") + " (\(HotKeys.smartSave.label))") { state.smartSave() }
-                    IconButton("folder.badge.plus", size: 11, help: T("Nova pasta")) { state.novaPasta() }
-                    IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(.espaco(store.active.id)), area) }
-                    Menu { SpaceMenu(space: store.active, area: area) } label: {
-                        Image(systemName: "ellipsis").font(.system(size: 11, weight: .medium)).frame(width: 25, height: 25)
-                    }
-                    .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
-                }
-                .opacity(hover && !editando ? 1 : 0).allowsHitTesting(hover && !editando)
+                // Sempre montado: um menu que some junto com o mouse perderia a escolha.
+                BotaoMais { SpaceMenu(space: store.active, area: area) }
+                    .opacity(hover && !editando ? 1 : 0).allowsHitTesting(hover && !editando)
                 Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
                     .rotationEffect(.degrees(fechado ? 0 : Idioma.direcao == .rightToLeft ? -90 : 90)).frame(width: 20)
                     .opacity(vazio ? 0 : 1).allowsHitTesting(false)
@@ -317,12 +312,15 @@ struct SpaceMenu: View {
     let space: Space
     let area: CGRect
     var body: some View {
+        Button(T("Salvar a aba atual")) { state.selectSpace(space.id); state.smartSave() }
+        Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
         Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
+        Divider()
         MenuCorEIcone(alvo: .espaco(space.id), cor: space.colorHex, area: area) { c in store.setSpace(space.id, color: c ?? Space.corPadrao) }
         MenuDoTema(space: space)
+        Divider()
         MenuSuspender(atual: space.suspender) { store.setSuspender(space: space.id, $0) }
         Button(T("Suspender as abas abertas")) { state.suspender(space.links.filter { !$0.isTrashed && !$0.pinned }) }
-        Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
         if Prefs.mostrarFavoritos && Prefs.espacoVisivel {
             Button(T("Mostrar só os favoritos")) { withAnimation(Theme.spring) { Prefs.mostrarEspaco = false } }
         }
@@ -468,6 +466,7 @@ struct LinkRow: View {
     @Environment(\.colorScheme) private var cs
     @Environment(\.daLista) private var daLista
     @AppStorage("destaque") private var destaque = ""
+    @AppStorage("corNaAba") private var corNaAba = false
     let link: Link
     var altura = Theme.rowHeight
     var aoAbrir: () -> Void = {}
@@ -484,7 +483,7 @@ struct LinkRow: View {
             // Suspensa: quase igual a uma aba aberta, como no Zen, só um pouco mais apagada.
             Favicon(url: link.url, size: 16)
                 .opacity(open || daLista ? 1 : 0.7)
-                .modifier(BolinhaDeAberto(aberto: open, cor: Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)))
+                .modifier(BolinhaDeAberto(aberto: open, cor: Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba)))
                 .frame(width: 18)
                 .modifier(FundoDoIcone(url: link.url))
             if state.editingID == link.id {
@@ -710,6 +709,19 @@ struct TrashView: View {
 
 // MARK: - Peças pequenas
 
+/// O único botão das linhas: tudo o que dá para fazer ali fica dentro dele.
+struct BotaoMais<Opcoes: View>: View {
+    @ViewBuilder let opcoes: () -> Opcoes
+
+    var body: some View {
+        Menu { opcoes() } label: {
+            Image(systemName: "ellipsis").font(.system(size: 11, weight: .medium)).frame(width: 25, height: 25)
+        }
+        .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
+        .help(T("Mais opções")).accessibilityLabel(T("Mais opções"))
+    }
+}
+
 struct IconButton: View {
     let symbol: String; let size: CGFloat; let help: String; let action: () -> Void
     @Local private var hover = false
@@ -761,6 +773,8 @@ struct InlineRename: View {
 
 extension Color {
     init(hex: String) {
+        // Sem cor escolhida é cinza, nunca preto.
+        if hex.isEmpty { self = .gray; return }
         var v: UInt64 = 0
         Scanner(string: hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))).scanHexInt64(&v)
         self.init(red: Double((v >> 16) & 0xFF) / 255, green: Double((v >> 8) & 0xFF) / 255, blue: Double(v & 0xFF) / 255)

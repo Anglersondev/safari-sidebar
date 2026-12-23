@@ -42,6 +42,7 @@ See [Install](#install) if macOS shows a warning.
 - **Four list styles** (Classic, Clean, Colorful and Projects), with colored icon backgrounds, lines inside folders, uppercase titles, three selection shapes, corner shapes and up to six favorites per row.
 - **Safer backups.** A copy before anything is deleted, plus weekly and monthly copies.
 - **Folder colors** now fill the whole row, always or only on hover, including emoji folders and folders from your Safari bookmarks. Every color has a **Back to default** option.
+- **Calm by default.** No color until you pick one, a neutral mark on the current tab (color is one switch away) and a single **…** button on each row.
 - **Tab clean-up.** Reopen closed tabs, close duplicate tabs, or pick several tabs to save, move or close together.
 - **A theme for each space**, and a light theme by day with a dark one at night.
 - **Import from Chrome and Arc.** Bring your bookmarks, folders and Arc spaces.

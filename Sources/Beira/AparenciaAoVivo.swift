@@ -7,7 +7,7 @@ import SwiftUI
 @MainActor
 final class Rascunho: ObservableObject {
     static let shared = Rascunho()
-    nonisolated static let chaves = ["fundo", "corFundo", "intensidade", "destaque", "corPastas", "fonte", "tamanhoTexto", "linhas", "cantos", "corTexto", "corFundo2", "fundoIcones", "linhasNasPastas", "selecao", "titulosMaiusculos", "favoritosPorLinha", "corNasPastas",
+    nonisolated static let chaves = ["fundo", "corFundo", "intensidade", "destaque", "corPastas", "fonte", "tamanhoTexto", "linhas", "cantos", "corTexto", "corFundo2", "fundoIcones", "linhasNasPastas", "selecao", "titulosMaiusculos", "favoritosPorLinha", "corNasPastas", "corNaAba",
                                      "corFaixa", "corTextoFaixa", "fonteFaixa", "tamanhoTextoFaixa", "tamanhoIcones", "nomesNaFaixa",
                                      "corLista", "opacidadeLista", "corTextoLista", "fonteLista", "tamanhoTextoLista"]
     private static let guardado = "aparenciaAntes"

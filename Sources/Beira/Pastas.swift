@@ -206,7 +206,7 @@ struct MenuCorEIcone: View {
                 }
             }
             Divider()
-            Button(T("Outra cor…")) { SeletorCor.shared.abrir(cor ?? Theme.palette[0].hex) { mudarCor($0) } }
+            Button(T("Outra cor…")) { SeletorCor.shared.abrir(cor.flatMap { $0.isEmpty ? nil : $0 } ?? Theme.palette[0].hex) { mudarCor($0) } }
         }
     }
 
@@ -308,7 +308,7 @@ struct NoDePasta: View {
                 .padding(.trailing, 20)
             } else {
                 nome(v)
-                // Com o mouse em cima, a paleta ocupa o lugar do tempo.
+                // Com o mouse em cima, o botão ocupa o lugar do tempo.
                 Spacer(minLength: hover ? 40 : 14)
             }
         }
@@ -318,10 +318,8 @@ struct NoDePasta: View {
         }
         .overlay(alignment: .trailing) {
             HStack(spacing: 0) {
-                if hover && !(minha != nil && state.editingID == minha) {
-                    IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) {
-                        FavoritosAoLado.shared.alternar(.icone(.pasta(ref)), lista.pai == nil ? area : FavoritosAoLado.shared.area)
-                    }
+                if !(minha != nil && state.editingID == minha) {
+                    BotaoMais { opcoesDaPasta(v) }.opacity(hover ? 1 : 0).allowsHitTesting(hover)
                 }
                 Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
                     .rotationEffect(.degrees(v.aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0))
@@ -339,11 +337,18 @@ struct NoDePasta: View {
             if (aoPassar && aoClicar == .lado) || !$0 { lista.mouse($0 && !v.aberta, .pasta(ref), area) }
         }
         .dropDestination(for: Solto.self) { itens, _ in soltar(itens) } isTargeted: { targeted = $0 && minha != nil }
-        .contextMenu {
+        .contextMenu { opcoesDaPasta(v) }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// As mesmas no botão \"...\" e no botão direito.
+    @ViewBuilder private func opcoesDaPasta(_ v: PastaVista) -> some View {
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }
-            Button(T("Suspender as abas abertas")) { state.suspender(store.itens(ref).compactMap(\.link)) }
-            MenuSuspender(atual: store.suspender(ref)) { store.setSuspender(ref, $0) }
+            Divider()
             MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: lista.pai == nil ? area : FavoritosAoLado.shared.area) { c in store.enfeitar(ref) { $0.cor = c } }
+            MenuSuspender(atual: store.suspender(ref)) { store.setSuspender(ref, $0) }
+            Button(T("Suspender as abas abertas")) { state.suspender(store.itens(ref).compactMap(\.link)) }
+            Divider()
             if let id = minha {
                 Button(T("Renomear")) { state.editingID = id }
                 Button(T("Nova subpasta")) {
@@ -360,8 +365,6 @@ struct NoDePasta: View {
                 Divider()
                 Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(id) } }
             }
-        }
-        .accessibilityElement(children: .combine)
     }
 
     private func nome(_ v: PastaVista) -> some View { Nome(v.nome).font(daLista ? .lista(13.5, .semibold) : .barra(13.5, .medium)) }

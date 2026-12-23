@@ -556,5 +556,9 @@ Color a la fila de les carpetes
 Torna al predeterminat
 Icona predeterminada
 
+Més opcions
+Mostra color a la pestanya actual
+Desactivat, es marca amb un to neutre.
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

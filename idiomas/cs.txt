@@ -556,5 +556,9 @@ Barva řádku složky
 Zpět na výchozí
 Výchozí ikona
 
+Další možnosti
+Zobrazit barvu na aktuálním panelu
+Když je vypnuto, je označen neutrálně.
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

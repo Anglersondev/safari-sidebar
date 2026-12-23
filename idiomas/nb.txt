@@ -556,5 +556,9 @@ Farge på mapperaden
 Tilbake til standard
 Standardsymbol
 
+Flere valg
+Vis farge på gjeldende fane
+Når den er av, markeres den nøytralt.
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

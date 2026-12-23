@@ -675,6 +675,8 @@ struct AbaAparencia: View {
     @AppStorage("corTexto") private var corTexto = ""
     @AppStorage("meusTemas") private var meusTemas = Data()
     @AppStorage("corFundo2") private var corFundo2 = ""
+    @AppStorage("corNaAba") private var corNaAba = false
+    @Local private var maisOpcoes = false
     @Local private var fontes: [String] = []
 
     var body: some View {
@@ -695,75 +697,21 @@ struct AbaAparencia: View {
                 }
             }
         }
-        SecaoDoEstilo()
-        Secao(T("Texto")) {
-            Linha("textformat", T("Fonte"), direita: {
-                Picker(T("Fonte"), selection: $fonte) {
-                    Text(T("Do sistema")).tag("")
-                    Text(T("Arredondada")).tag("redonda"); Text(T("Clássica, de livro")).tag("serifa"); Text(T("De máquina de escrever")).tag("mono")
-                    Divider()
-                    ForEach(fontes, id: \.self) { Text($0).tag($0) }
-                }.labelsHidden().frame(maxWidth: 210).fixedSize()
-            })
-            Separador()
-            Linha("textformat.size", T("Tamanho do texto"), baixo: {
-                BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.3, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
-            })
-            Separador()
-            Linha("arrow.up.and.down", T("Altura das linhas"), direita: {
-                Picker(T("Altura das linhas"), selection: $linhas) {
-                    ForEach(AlturaDasLinhas.allCases) { Text($0.nome).tag($0) }
-                }.pickerStyle(.segmented).labelsHidden().fixedSize()
-            })
-            Separador()
-            Linha("character", T("Cor do texto"), direita: {
-                Amostras(nome: T("Cor do texto"), cores: CoresProntas.texto.map { (T($0.nome), $0.hex) }, hex: $corTexto)
-            })
-        }
-        .onAppear {
-            Rascunho.shared.comecar()
-            // A fonte escolhida entra mesmo que tenha sido removida do Mac, para o menu não ficar vazio.
-            let l = NSFontManager.shared.availableFontFamilies.filter { !$0.hasPrefix(".") }
-            fontes = ["", "redonda", "serifa", "mono"].contains(fonte) || l.contains(fonte) ? l : [fonte] + l
-        }
-        Secao(T("Fundo")) {
-            Linha("drop", T("Tipo de fundo"), T("Vidro deixa ver o que está atrás. Sólido é uma cor lisa."), direita: {
-                Picker(T("Tipo de fundo"), selection: $fundo) {
-                    Text(T("Vidro")).tag(Fundo.vidro); Text(T("Sólido")).tag(Fundo.solido)
-                }.pickerStyle(.segmented).labelsHidden().fixedSize()
-            })
-            Separador()
-            Linha("paintpalette", T("Cor do fundo"), T("Escolha uma pronta ou qualquer cor."), direita: {
-                Amostras(nome: T("Cor do fundo"), cores: CoresProntas.fundo.map { (T($0.nome), $0.hex) }, hex: $corFundo)
-            })
-            if !corFundo.isEmpty {
-                Separador()
-                Linha("square.fill.on.square.fill", T("Segunda cor (degradê)"), direita: {
-                    Amostras(nome: T("Segunda cor (degradê)"), cores: [(T("Nenhuma"), "")] + CoresProntas.fundo.filter { !$0.hex.isEmpty }.map { (T($0.nome), $0.hex) }, hex: $corFundo2, marcaVazio: "–")
-                })
-            }
-            if fundo == .vidro && !corFundo.isEmpty {
-                Separador()
-                Linha("circle.lefthalf.filled", T("Intensidade da cor"), baixo: {
-                    BarraValor(rotulo: T("Intensidade da cor"), valor: $intensidade, faixa: 0.05...0.95, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
-                })
-            }
-        }
-        .onChange(of: fundo) { Aparencia.aplicarTodos() }
-        .onChange(of: corFundo) { Aparencia.aplicarTodos() }
-        .onChange(of: corFundo2) { Aparencia.aplicarTodos() }
-        .onChange(of: intensidade) { Aparencia.aplicarTodos() }
-        SecaoDasListas(fontes: fontes)
-        SecaoDaFaixa(fontes: fontes)
         Secao(T("Cores")) {
             Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
-                Amostras(nome: T("Cor do espaço"), cores: Theme.palette.map { (T($0.name), $0.hex) }, hex: Binding(
-                    get: { store.active.colorHex }, set: { Rascunho.shared.pintarEspaco(store.active.id, $0) }), padrao: Space.corPadrao)
+                Amostras(nome: T("Cor do espaço"), cores: [(T("Nenhuma"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: Binding(
+                    get: { store.active.colorHex }, set: { Rascunho.shared.pintarEspaco(store.active.id, $0) }), marcaVazio: "–", padrao: Space.corPadrao)
             })
             Separador()
-            Linha("sparkles", T("Destaque"), direita: {
-                Amostras(nome: T("Destaque"), cores: [(T("Cor do espaço"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: $destaque, vazio: Color(hex: store.active.colorHex))
+            Linha("macwindow", T("Mostrar cor na aba atual"), T("Desligado, ela fica marcada em um tom neutro."), direita: {
+                Pilula(nome: T("Mostrar cor na aba atual"), ligado: $corNaAba)
             })
+            if corNaAba {
+                Separador()
+                Linha("sparkles", T("Destaque"), direita: {
+                    Amostras(nome: T("Destaque"), cores: [(T("Cor do espaço"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: $destaque, vazio: Color(hex: store.active.colorHex))
+                })
+            }
             Separador()
             Linha("folder", T("Cor das pastas"), direita: {
                 Amostras(nome: T("Cor das pastas"), cores: [(T("Padrão"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: $corPastas, vazio: Color(hex: Theme.azulDasPastas))
@@ -772,6 +720,77 @@ struct AbaAparencia: View {
             Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
                 Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; corFundo2 = ""; intensidade = 0.35; destaque = ""; corPastas = ""; corTexto = ""; Rascunho.shared.pintarEspaco(store.active.id, Space.corPadrao) }
             })
+        }
+        .onAppear {
+            Rascunho.shared.comecar()
+            // A fonte escolhida entra mesmo que tenha sido removida do Mac, para o menu não ficar vazio.
+            let l = NSFontManager.shared.availableFontFamilies.filter { !$0.hasPrefix(".") }
+            fontes = ["", "redonda", "serifa", "mono"].contains(fonte) || l.contains(fonte) ? l : [fonte] + l
+        }
+        Button { withAnimation(Theme.spring) { maisOpcoes.toggle() } } label: {
+            HStack(spacing: 8) {
+                Text(T("Mais opções")).font(.system(size: 19, weight: .semibold))
+                Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).rotationEffect(.degrees(maisOpcoes ? 90 : 0))
+                Spacer()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        if maisOpcoes {
+            SecaoDoEstilo()
+            Secao(T("Texto")) {
+                Linha("textformat", T("Fonte"), direita: {
+                    Picker(T("Fonte"), selection: $fonte) {
+                        Text(T("Do sistema")).tag("")
+                        Text(T("Arredondada")).tag("redonda"); Text(T("Clássica, de livro")).tag("serifa"); Text(T("De máquina de escrever")).tag("mono")
+                        Divider()
+                        ForEach(fontes, id: \.self) { Text($0).tag($0) }
+                    }.labelsHidden().frame(maxWidth: 210).fixedSize()
+                })
+                Separador()
+                Linha("textformat.size", T("Tamanho do texto"), baixo: {
+                    BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.3, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
+                })
+                Separador()
+                Linha("arrow.up.and.down", T("Altura das linhas"), direita: {
+                    Picker(T("Altura das linhas"), selection: $linhas) {
+                        ForEach(AlturaDasLinhas.allCases) { Text($0.nome).tag($0) }
+                    }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                })
+                Separador()
+                Linha("character", T("Cor do texto"), direita: {
+                    Amostras(nome: T("Cor do texto"), cores: CoresProntas.texto.map { (T($0.nome), $0.hex) }, hex: $corTexto)
+                })
+            }
+            Secao(T("Fundo")) {
+                Linha("drop", T("Tipo de fundo"), T("Vidro deixa ver o que está atrás. Sólido é uma cor lisa."), direita: {
+                    Picker(T("Tipo de fundo"), selection: $fundo) {
+                        Text(T("Vidro")).tag(Fundo.vidro); Text(T("Sólido")).tag(Fundo.solido)
+                    }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                })
+                Separador()
+                Linha("paintpalette", T("Cor do fundo"), T("Escolha uma pronta ou qualquer cor."), direita: {
+                    Amostras(nome: T("Cor do fundo"), cores: CoresProntas.fundo.map { (T($0.nome), $0.hex) }, hex: $corFundo)
+                })
+                if !corFundo.isEmpty {
+                    Separador()
+                    Linha("square.fill.on.square.fill", T("Segunda cor (degradê)"), direita: {
+                        Amostras(nome: T("Segunda cor (degradê)"), cores: [(T("Nenhuma"), "")] + CoresProntas.fundo.filter { !$0.hex.isEmpty }.map { (T($0.nome), $0.hex) }, hex: $corFundo2, marcaVazio: "–")
+                    })
+                }
+                if fundo == .vidro && !corFundo.isEmpty {
+                    Separador()
+                    Linha("circle.lefthalf.filled", T("Intensidade da cor"), baixo: {
+                        BarraValor(rotulo: T("Intensidade da cor"), valor: $intensidade, faixa: 0.05...0.95, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
+                    })
+                }
+            }
+            .onChange(of: fundo) { Aparencia.aplicarTodos() }
+            .onChange(of: corFundo) { Aparencia.aplicarTodos() }
+            .onChange(of: corFundo2) { Aparencia.aplicarTodos() }
+            .onChange(of: intensidade) { Aparencia.aplicarTodos() }
+            SecaoDasListas(fontes: fontes)
+            SecaoDaFaixa(fontes: fontes)
         }
     }
 }

@@ -183,7 +183,7 @@ final class Store: ObservableObject {
     @discardableResult
     func addSpace(name: String) -> Space {
         let n = library.spaces.count
-        var s = Space(name: name, colorHex: Theme.palette[n % Theme.palette.count].hex,
+        var s = Space(name: name,
                       symbol: Theme.emojis[n % Theme.emojis.count])
         s.ordem = (library.spaces.compactMap(\.ordem).max() ?? 0) + 1
         library.spaces.append(s)
@@ -526,7 +526,7 @@ enum SSBImporter {
         return file.spaces.map { s in
             var ids: [String: UUID] = [:]
             for f in s.folders ?? [] { ids[f.id] = UUID() }
-            var space = Space(name: s.space_name ?? T("Importado"), colorHex: s.color_hex ?? "#0A84FF")
+            var space = Space(name: s.space_name ?? T("Importado"), colorHex: s.color_hex ?? Space.corPadrao)
             space.folders = (s.folders ?? []).map { f in
                 Folder(id: ids[f.id]!, name: f.name, parentID: f.parent_id.flatMap { ids[$0] }, order: f.order ?? 0)
             }

@@ -160,6 +160,7 @@ enum Snapshot {
         store.save(title: "Hacker News", url: "https://news.ycombinator.com", folder: g.id); store.save(title: "Booking", url: "https://www.booking.com", folder: h.id)
         let casa = store.active.id
         store.renameSpace(casa, to: "Personal"); store.setSpace(casa, color: "#9D7BFF", symbol: "🏡")
+        store.setSpace(store.library.spaces[0].id, color: "#9D7BFF")
         for (n, i, c) in [("Work", "💼", "#5E8BFF"), ("Study", "📚", "#3DC98A")] { let e = store.addSpace(name: n); store.setSpace(e.id, color: c, symbol: i) }
         store.selectSpace(casa)
         func abas(_ l: [(String, String)]) { s.liveTabs = l.enumerated().map { LiveTab(browser: .safari, window: 1, index: $0 + 1, title: $1.0, url: $1.1, active: $0 == 0) } }

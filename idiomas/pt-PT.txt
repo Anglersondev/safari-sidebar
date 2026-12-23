@@ -556,5 +556,9 @@ Cor na linha das pastas
 Repor a predefinição
 Ícone predefinido
 
+Mais opções
+Mostrar cor no separador atual
+Desligado, fica marcado num tom neutro.
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

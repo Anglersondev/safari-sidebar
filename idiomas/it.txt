@@ -556,5 +556,9 @@ Colore sulla riga delle cartelle
 Torna al predefinito
 Icona predefinita
 
+Altre opzioni
+Mostra il colore sul pannello attuale
+Se disattivato, è evidenziato con un tono neutro.
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

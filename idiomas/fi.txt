@@ -556,5 +556,9 @@ Kansiorivin väri
 Palauta oletus
 Oletuskuvake
 
+Lisää valintoja
+Näytä väri nykyisessä välilehdessä
+Pois päältä se merkitään neutraalilla sävyllä.
+
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

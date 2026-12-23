@@ -23,9 +23,10 @@ struct Enfeite: Codable, Equatable {
 struct Space: Codable, Identifiable, Equatable {
     var id = UUID()
     var name: String
-    var colorHex: String = "#0A84FF"
-    /// A cor de fábrica: é para onde "Voltar ao padrão" leva um espaço.
-    static let corPadrao = "#9D7BFF"
+    /// Vazio = sem cor: a linha e a aba atual ficam neutras, como nos Favoritos.
+    var colorHex: String = Space.corPadrao
+    /// De fábrica não há cor: é para onde "Voltar ao padrão" leva um espaço.
+    static let corPadrao = ""
     var symbol: String = "square.stack"
     var folders: [Folder] = []
     var links: [Link] = []

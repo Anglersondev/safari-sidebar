@@ -556,5 +556,9 @@ Folder row color
 Back to default
 Default icon
 
+More options
+Show color on the current tab
+When off, it is marked in a neutral tone.
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

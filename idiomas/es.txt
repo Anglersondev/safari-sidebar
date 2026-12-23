@@ -556,5 +556,9 @@ Color en la fila de las carpetas
 Volver al predeterminado
 Icono predeterminado
 
+Más opciones
+Mostrar color en la pestaña actual
+Si está desactivado, se marca en un tono neutro.
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

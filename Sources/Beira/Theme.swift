@@ -11,6 +11,11 @@ enum Theme {
     static let cores = palette.map(\.hex) + ["#FF5A5F", "#FF7A2F", "#FFD23F", "#A4D65E", "#4FD1B5", "#4BB4F9", "#5B5BD6", "#B07D56", "#30343C"]
     static let azulDasPastas = "#3E9BFF"
 
+    /// A cor de quem marca a aba atual: cinza, a não ser que a pessoa peça cor.
+    static func marcaDaAba(_ destaque: String, _ espaco: String, comCor: Bool) -> Color {
+        comCor ? Color(hex: destaque.isEmpty ? espaco : destaque) : Color.primary.opacity(0.55)
+    }
+
     static let emojis = ["😴", "🏠", "💼", "📚", "🎮", "✈️", "🌿", "🎵", "⭐️", "❤️", "🛒", "🎓", "🍕", "🔥", "🧠", "🏝️"]
 
     enum Surface { case tile, tileHover, hover, selected, field }
@@ -215,7 +220,7 @@ struct SpaceBackground: View {
     @Environment(\.colorScheme) private var cs
 
     var body: some View {
-        let c = Color(hex: hex)
+        let c = hex.isEmpty ? Color.clear : Color(hex: hex)
         let dark = cs == .dark
         // Estilo Zen: o próprio vidro do macOS, com só um sopro da cor do espaço no topo.
         LinearGradient(colors: [c.opacity(dark ? 0.07 : 0.08), .clear], startPoint: .top, endPoint: .center)
@@ -258,6 +263,7 @@ struct SurfaceRow: ViewModifier {
     var margem: CGFloat = 9
     @Local private var hover = false
     @AppStorage("destaque") private var destaque = ""
+    @AppStorage("corNaAba") private var corNaAba = false
     @AppStorage("selecao") private var selecao = Selecao.cartao
     @ObservedObject private var store = Store.shared
     @Environment(\.colorScheme) private var cs
@@ -269,13 +275,13 @@ struct SurfaceRow: ViewModifier {
                 if let tinta { FundoDaCor(cor: tinta, destacado: targeted, mouse: hover) }
             }
             .background {
-                // A aba atual leva a cor de destaque escolhida; sem escolha, um toque da cor do espaço.
-                let marca = Color(hex: destaque.isEmpty ? store.active.colorHex : destaque), cartao = selecao == .cartao
+                // A aba atual é neutra; com "Mostrar cor na aba atual", leva o destaque ou a cor do espaço.
+                let marca = Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba), cartao = selecao == .cartao
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .fill(selected ? (cartao ? Theme.fill(.selected, cs) : selecao == .suave ? Color.primary.opacity(0.09) : marca.opacity(0.14))
                           : targeted ? Color.accentColor.opacity(0.3) : Theme.fill(.hover, cs))
                     .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
-                        .fill(marca.opacity(selected && cartao ? (cs == .dark ? 0.38 : 0.26) : 0)))
+                        .fill(marca.opacity(selected && cartao && corNaAba ? (cs == .dark ? 0.38 : 0.26) : 0)))
                     .overlay(alignment: .leading) {
                         if selected && selecao == .barra { Capsule().fill(marca).frame(width: 3).padding(.vertical, 7) }
                     }
