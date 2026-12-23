@@ -541,5 +541,17 @@ A doua culoare (degradeu)
 Niciuna
 Favorite pe rând
 
+Ca un spațiu
+La trecerea cu mouse-ul
+Suspendă filele deschise
+Spațiul este din nou vizibil
+Arată spațiul
+Arată doar favoritele
+Nu se șterge nimic: se schimbă doar ce vezi.
+Favorite și spațiu
+Doar favoritele
+Doar spațiul
+Culoarea rândului de dosar
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

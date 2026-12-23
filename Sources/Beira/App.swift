@@ -111,8 +111,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         for u in urls where u.scheme == "safari-sidebar" {
             let items = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems ?? []
             if let link = items.first(where: { $0.name == "url" })?.value {
-                Store.shared.save(title: items.first(where: { $0.name == "title" })?.value ?? link, url: link)
-                AppState.shared.show(T("Salvo em %1", Store.shared.active.name))
+                let titulo = items.first(where: { $0.name == "title" })?.value ?? link
+                if Prefs.espacoVisivel {
+                    Store.shared.save(title: titulo, url: link)
+                    AppState.shared.show(T("Salvo em %1", Store.shared.active.name))
+                } else if Store.shared.favoritar(title: titulo, url: link) != nil {
+                    AppState.shared.show(T("Salvo em %1", T("Favoritos")))
+                }
             }
         }
     }

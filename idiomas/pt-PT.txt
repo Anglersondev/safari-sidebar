@@ -541,5 +541,17 @@ Segunda cor (degradê)
 Nenhuma
 Favoritos por linha
 
+Igual a um espaço
+Ao passar o rato
+Suspender os separadores abertos
+O espaço voltou a aparecer
+Mostrar o espaço
+Mostrar só os favoritos
+Nada é apagado: é só o que fica à vista.
+Favoritos e espaço
+Só os favoritos
+Só o espaço
+Cor na linha das pastas
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

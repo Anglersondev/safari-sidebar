@@ -541,5 +541,17 @@ Drugi kolor (gradient)
 Brak
 Ulubione w wierszu
 
+Jak przestrzeń
+Po najechaniu myszą
+Uśpij otwarte karty
+Przestrzeń znów jest widoczna
+Pokaż przestrzeń
+Pokaż tylko ulubione
+Nic nie jest usuwane: zmienia się tylko widok.
+Ulubione i przestrzeń
+Tylko ulubione
+Tylko przestrzeń
+Kolor wiersza folderu
+
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

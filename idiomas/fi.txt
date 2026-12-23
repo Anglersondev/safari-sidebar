@@ -541,5 +541,17 @@ Toinen väri (liukuväri)
 Ei mitään
 Suosikkeja rivillä
 
+Kuten tila
+Osoitettaessa
+Keskeytä avoimet välilehdet
+Tila on taas näkyvissä
+Näytä tila
+Näytä vain suosikit
+Mitään ei poisteta: vain näkymä muuttuu.
+Suosikit ja tila
+Vain suosikit
+Vain tila
+Kansiorivin väri
+
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

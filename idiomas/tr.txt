@@ -541,5 +541,17 @@ Büyük harfli başlıklar
 Yok
 Satır başına favori
 
+Bir alan gibi
+Üzerine gelince
+Açık sekmeleri askıya al
+Alan yeniden görünüyor
+Alanı göster
+Yalnızca favorileri göster
+Hiçbir şey silinmez: yalnızca görünen değişir.
+Favoriler ve alan
+Yalnızca favoriler
+Yalnızca alan
+Klasör satırı rengi
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

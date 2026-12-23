@@ -21,7 +21,8 @@ private enum Ficha: Equatable {
         switch self {
         case .espaco(let s): (s.suspender == nil ? 0 : 1) + (s.visual?.cor2 == nil ? 0 : 1)
         case .pasta(let f, _): f.suspender == nil ? 0 : 1
-        case .site, .enfeite: 0
+        case .enfeite(let e): e.suspender == nil ? 0 : 1
+        case .site: 0
         }
     }
 
@@ -44,7 +45,7 @@ private func fichas(_ b: Library) -> [String: Ficha] {
         for f in s.folders { var f = f; f.collapsed = false; r[f.id.uuidString] = .pasta(f, s.id) }
         for l in s.links { var l = l; l.lastOpenedAt = nil; l.scrollY = nil; l.midia = nil; r[l.id.uuidString] = .site(l, s.id) }
     }
-    for (k, e) in b.pastasDoSafari ?? [:] where e.cor != nil || e.simbolo != nil || e.oculto != nil || e.solta != nil {
+    for (k, e) in b.pastasDoSafari ?? [:] where e.cor != nil || e.simbolo != nil || e.oculto != nil || e.solta != nil || e.suspender != nil {
         var e = e; e.aberta = nil; r["safari/" + k] = .enfeite(e)
     }
     return r

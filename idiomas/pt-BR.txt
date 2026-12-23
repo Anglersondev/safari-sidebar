@@ -541,5 +541,17 @@ Segunda cor (degradê)
 Nenhuma
 Favoritos por linha
 
+Igual a um espaço
+Ao passar o mouse
+Suspender as abas abertas
+O espaço voltou a aparecer
+Mostrar o espaço
+Mostrar só os favoritos
+Nada é apagado: é só o que fica à vista.
+Favoritos e espaço
+Só os favoritos
+Só o espaço
+Cor na linha das pastas
+
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

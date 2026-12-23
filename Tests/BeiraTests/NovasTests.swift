@@ -75,6 +75,29 @@ struct NovasTests {
         #expect(antes?.spaces[0].folders.count == 1 && antes?.guardados == 2)
     }
 
+    @Test func suspenderNosFavoritos() {
+        let link = { (id: String, u: String) in ItemDoSafari(id: id, titulo: u, url: u) }
+        let safari = [link("1", "https://solto.com"),
+                      ItemDoSafari(id: "work", titulo: "Work", filhos: [link("2", "https://work.com"),
+                          ItemDoSafari(id: "sites", titulo: "Sites", filhos: [link("3", "https://sites.com")])])]
+        var e = ["favoritos": Enfeite(suspender: 300), "work": Enfeite(suspender: 1800)]
+        var meu = Space(name: "A"); meu.links = [Link(title: "p", url: "https://meu.com", pinned: true)]
+        let tempo = { (u: String) in MemoriaLeve.tempoDoLugar(u, em: [meu], espaco: meu.id, enfeites: e, safari: safari) }
+        #expect(tempo("https://solto.com") == 300 && tempo("https://meu.com") == 300 && tempo("https://work.com") == 1800)
+        #expect(tempo("https://sites.com") == nil && tempo("https://fora.com") == nil)   // a subpasta tem o próprio tempo
+        e["sites"] = Enfeite(solta: true)   // sem a pasta, os links contam como os de Work
+        #expect(tempo("https://sites.com") == 1800)
+        e["work"] = Enfeite(oculto: true, suspender: 1800)
+        #expect(tempo("https://work.com") == nil)
+    }
+
+    @Test func tempoDaPastaDoSafariViajaNaSincronia() {
+        var meu = Library(); meu.pastasDoSafari = ["work": Enfeite(suspender: 0)]
+        var eu = Copia(biblioteca: Library()); eu.carimbar(meu)
+        var outra = Library(); outra.spaces = []
+        #expect(Copia(biblioteca: outra).juntar([eu.paraFora]).biblioteca.pastasDoSafari?["work"]?.suspender == 0)
+    }
+
     @Test func ritmoCaiParado() {
         #expect(Ritmo.memoria(navegadorNaFrente: true, poupando: false) == 5 && Ritmo.memoria(navegadorNaFrente: false, poupando: false) == 30)
         #expect(Ritmo.memoria(navegadorNaFrente: false, poupando: true) == 60)

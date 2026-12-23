@@ -87,6 +87,7 @@ extension AppState {
     func salvarEscolhidas(emPasta: Bool) {
         let l = abasEscolhidas
         var pasta: Folder?
+        mostrarEspaco()
         withAnimation(Theme.spring) {
             if store.espacoFechado { store.alternarEspaco() }
             if emPasta { pasta = store.addFolder(name: T("Nova pasta")) }

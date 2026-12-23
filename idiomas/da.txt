@@ -541,5 +541,17 @@ Anden farve (forløb)
 Ingen
 Favoritter pr. række
 
+Som et rum
+Når musen holdes over
+Sæt åbne faner på pause
+Rummet vises igen
+Vis rummet
+Vis kun favoritter
+Intet slettes: det ændrer kun, hvad du ser.
+Favoritter og rum
+Kun favoritter
+Kun rummet
+Farve på mapperækken
+
 {app} læser browserens åbne faner for at vise dem, arkivere den aktuelle side og skifte fane. Intet forlader din Mac.
 {app} opbevarer dine områder og arkiverede websteder i dit iCloud Drive.

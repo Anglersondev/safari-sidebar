@@ -33,6 +33,9 @@ enum Prefs {
     /// Pasta de favoritos na barra e na barrinha. Oculta, os favoritos continuam na biblioteca.
     @Ajuste("mostrarFavoritos") static var mostrarFavoritos = true
     @Ajuste("favoritosComo") static var favoritosComo: FavoritosComo = .icones
+    /// A parte do espaço (nome, pastas e sites salvos). Sem os favoritos, ela aparece de qualquer jeito.
+    @Ajuste("mostrarEspaco") static var mostrarEspaco = true
+    static var espacoVisivel: Bool { mostrarEspaco || !mostrarFavoritos }
     /// Mostra também os favoritos do próprio Safari, com as pastas dele.
     @Ajuste("favoritosDoSafari") static var favoritosDoSafari = false
     /// Passar o mouse numa pasta fechada mostra o que tem nela, ao lado da barra.
@@ -124,13 +127,14 @@ enum AbrirFavorito: String, CaseIterable, Identifiable {
 
 /// Como a pasta de favoritos mostra os sites: ícones ou lista dentro da barra, ou uma lista que abre ao lado.
 enum FavoritosComo: String, CaseIterable, Identifiable {
-    case icones, lista, lado
+    case icones, lista, lado, espaco
     var id: String { rawValue }
     var nome: String {
         switch self {
         case .icones: T("Ícones")
         case .lista: T("Lista")
         case .lado: T("Abrir ao lado")
+        case .espaco: T("Igual a um espaço")
         }
     }
     var simbolo: String {
@@ -138,6 +142,7 @@ enum FavoritosComo: String, CaseIterable, Identifiable {
         case .icones: "square.grid.2x2"
         case .lista: "list.bullet"
         case .lado: Prefs.side == .left ? "rectangle.righthalf.inset.filled" : "rectangle.lefthalf.inset.filled"
+        case .espaco: "list.bullet.indent"
         }
     }
 }
@@ -281,8 +286,8 @@ final class AppState: ObservableObject {
 
     /// Abas abertas que não estão salvas no espaço atual (aparecem abaixo da divisória).
     var unsavedTabs: [LiveTab] {
-        // Favoritos ocultos não escondem a aba aberta: ela volta para a lista.
-        let daqui = store.active.links.filter { !$0.isTrashed && !$0.pinned }
+        // Favoritos ocultos não escondem a aba aberta: ela volta para a lista. O mesmo com o espaço oculto.
+        let daqui = Prefs.espacoVisivel ? store.active.links.filter { !$0.isTrashed && !$0.pinned } : []
         let saved = Set((daqui + (Prefs.mostrarFavoritos ? store.pinned : [])).map { $0.url.urlKey })
         return abasDaqui.filter { !saved.contains($0.url.urlKey) }
     }
@@ -344,7 +349,12 @@ final class AppState: ObservableObject {
     }
 
     func suspendAllSaved() {
-        let saved = Set(store.library.spaces.flatMap(\.links).filter { !$0.isTrashed }.map { $0.url.urlKey })
+        suspender(store.library.spaces.flatMap(\.links).filter { !$0.isTrashed })
+    }
+
+    /// Suspende na hora as abas abertas destes links (de uma pasta, por exemplo), sem tirá-los de onde estão.
+    func suspender(_ links: [Link]) {
+        let saved = Set(links.map { $0.url.urlKey })
         Task {
             let all = await BrowserBridge.liveTabs(Browser.running)
             let ml = MemoriaLeve.shared
@@ -353,6 +363,7 @@ final class AppState: ObservableObject {
             var n = 0
             for t in alvos.sorted(by: { ($0.window, $0.index) > ($1.window, $1.index) }) where await ml.executar(t, modo: .susp, manual: false) { n += 1 }
             show(n == 0 ? T("Nenhuma aba salva aberta para suspender") : T("Abas suspensas: %1", n))
+            await refreshTabs()
         }
     }
 
@@ -410,7 +421,15 @@ final class AppState: ObservableObject {
         Toast.shared.show(message)
     }
 
+    /// Algo vai para o espaço: ele precisa estar à vista.
+    func mostrarEspaco() {
+        guard !Prefs.espacoVisivel else { return }
+        Prefs.mostrarEspaco = true
+        show(T("O espaço voltou a aparecer"))
+    }
+
     func smartSave() {
+        if !Prefs.espacoVisivel { return favoritarAtual() }
         guard let b = BrowserBridge.preferred else { return show(T("Abra um navegador para salvar a página")) }
         Task {
             guard let tab = await BrowserBridge.currentTab(b) else { return show(T("Não consegui ler a aba do %1", b.name)) }
@@ -485,6 +504,7 @@ final class AppState: ObservableObject {
                 if let id, let alvo { store.guardar(id, noLugarDe: alvo) }
                 ok = true
             }
+            if ok { mostrarEspaco() }
             if ok && store.espacoFechado { store.alternarEspaco() }
         }
         if novo { show(T("Salvo em %1", store.active.name)) }
@@ -492,6 +512,7 @@ final class AppState: ObservableObject {
     }
 
     func novaPasta() {
+        mostrarEspaco()
         withAnimation(Theme.spring) {
             showTrash = false
             if store.espacoFechado { store.alternarEspaco() }
@@ -564,6 +585,7 @@ final class AppState: ObservableObject {
 
     func saveAllTabs() {
         guard let b = BrowserBridge.preferred else { return show(T("Nenhum navegador aberto")) }
+        mostrarEspaco()
         Task {
             let tabs = await BrowserBridge.liveTabs([b])
             guard !tabs.isEmpty else { return show(T("Nenhuma aba encontrada")) }

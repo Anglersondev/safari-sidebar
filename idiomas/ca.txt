@@ -541,5 +541,17 @@ Segon color (degradat)
 Cap
 Preferits per fila
 
+Com un espai
+En passar el ratolí
+Suspèn les pestanyes obertes
+L’espai torna a ser visible
+Mostra l’espai
+Mostra només els preferits
+No s’elimina res: només canvia el que es veu.
+Preferits i espai
+Només els preferits
+Només l’espai
+Color a la fila de les carpetes
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

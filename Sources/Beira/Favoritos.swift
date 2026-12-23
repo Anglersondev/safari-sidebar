@@ -64,6 +64,7 @@ struct PastaFavoritos: View {
             // O aviso de que é preciso atualizar fica no menu; aqui, só um ponto.
             if Prefs.favoritosDoSafari && safari.semAcesso { Circle().fill(.orange).frame(width: 6, height: 6).help(T("Os favoritos do Safari mudaram")) }
             Spacer(minLength: 0)
+            if let t = store.suspender(.safari(PastaRef.dosFavoritos)), !botoes { SeloSuspender(segundos: t) }
             // Menos ícones quando o título é comprido, para ele nunca ser cortado.
             ViewThatFits(in: .horizontal) {
                 ForEach([4, 3, 2], id: \.self) { n in
@@ -99,8 +100,9 @@ struct PastaFavoritos: View {
         .contextMenu {
             Button(T("Adicionar aos favoritos")) { state.favoritarAtual() }
             if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
+            MenuDosFavoritos(links: links)
             opcoes
-            Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false } }
+            Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false; Prefs.mostrarEspaco = true } }
         }
         .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
     }
@@ -157,6 +159,170 @@ struct ConteudoDosFavoritos: View {
                 }
             }
         }
+    }
+}
+
+/// Tempo de suspensão dos links soltos nos Favoritos e suspender já os que estão abertos.
+struct MenuDosFavoritos: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var state: AppState
+    let links: [Link]
+    var body: some View {
+        Button(T("Suspender as abas abertas")) { state.suspender(links) }
+        MenuSuspender(atual: store.suspender(.safari(PastaRef.dosFavoritos))) { store.setSuspender(.safari(PastaRef.dosFavoritos), $0) }
+    }
+}
+
+/// Os favoritos desenhados como um espaço: os soltos sob o título "Favoritos" e cada pasta com o seu título grande.
+struct FavoritosComoEspaco: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var state: AppState
+    @ObservedObject private var safari = FavoritosDoSafari.shared
+    @AppStorage("destaque") private var destaque = ""
+    @AppStorage("mostrarFavoritos") private var mostrar = true
+    @AppStorage("favoritosComo") private var como = FavoritosComo.espaco
+    @Local private var alvo = false
+
+    var body: some View {
+        let itens = store.favoritos
+        let soltos = itens.compactMap(\.link), pastas = itens.compactMap { i -> PastaRef? in if case .pasta(let p) = i { p } else { nil } }
+        let dosFavoritos = PastaRef.safari(PastaRef.dosFavoritos)
+        VStack(alignment: .leading, spacing: 6) {
+            if !soltos.isEmpty || pastas.isEmpty, let v = store.pasta(dosFavoritos) {
+                Secao(ref: dosFavoritos, vista: v, aberta: v.aberta, itens: soltos.map(ItemDePasta.link), opcoes: AnyView(opcoes)) {
+                    store.alternarFavoritos()
+                }
+            }
+            ForEach(pastas, id: \.self) { p in
+                if let v = store.pasta(p) {
+                    // Uma pasta principal começa aberta, como um espaço.
+                    let aberta = store.library.pastasDoSafari?[p.id]?.aberta ?? true
+                    Secao(ref: p, vista: v, aberta: aberta, itens: store.itens(p), opcoes: AnyView(opcoes)) {
+                        store.enfeitar(p) { $0.aberta = !aberta }
+                    }
+                }
+            }
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(Color(hex: destaque.isEmpty ? store.active.colorHex : destaque), lineWidth: 2)
+                .opacity(alvo ? 1 : 0).allowsHitTesting(false)
+        }
+        .dropDestination(for: Solto.self) { itens, _ in state.favoritar(itens) } isTargeted: { alvo = $0 }
+        .onAppear { FavoritosAoLado.shared.fechar() }
+    }
+
+    @ViewBuilder private var opcoes: some View {
+        Button(T("Adicionar aos favoritos")) { state.favoritarAtual() }
+        Picker(T("Favoritos"), selection: $como.animation(Theme.spring)) {
+            ForEach(FavoritosComo.allCases) { Label($0.nome, systemImage: $0.simbolo).tag($0) }
+        }
+        if Prefs.favoritosDoSafari {
+            if store.temOcultos { Button(T("Mostrar todos de novo")) { withAnimation(Theme.spring) { store.mostrarOcultos() } } }
+            Button(T("Atualizar")) { Task { if await !safari.ler() { safari.conectar() } } }
+        } else { Button(T("Importar do Safari…")) { safari.conectar() } }
+        Button(T("Ocultar os favoritos")) { withAnimation(Theme.spring) { mostrar = false; Prefs.mostrarEspaco = true } }
+    }
+
+    private struct Secao: View {
+        @EnvironmentObject var store: Store
+        @EnvironmentObject var state: AppState
+        @AppStorage("titulosMaiusculos") private var maiusculas = false
+        @AppStorage("fundoIcones") private var fundoIcones = false
+        @AppStorage("destaque") private var destaque = ""
+        let ref: PastaRef
+        let vista: PastaVista
+        let aberta: Bool
+        let itens: [ItemDePasta]
+        let opcoes: AnyView
+        let alternar: () -> Void
+        @Local private var hover = false
+        @Local private var area = CGRect.zero
+
+        private var raiz: Bool { ref.id == PastaRef.dosFavoritos }
+        private var cor: Color { Color(hex: vista.cor ?? (destaque.isEmpty ? store.active.colorHex : destaque)) }
+
+        var body: some View {
+            VStack(alignment: .leading, spacing: 2) {
+                titulo
+                if aberta {
+                    VStack(alignment: .leading, spacing: 1) {
+                        if raiz && itens.isEmpty { FavoritosVazios() }
+                        ListaDeItens(itens: itens, altura: Theme.rowHeight - 4)
+                    }
+                    .padding(.leading, 19)
+                    .overlay(alignment: .leading) { Capsule().fill(cor.opacity(0.45)).frame(width: 1.5).padding(.leading, 15).padding(.vertical, 5) }
+                    .transition(.opacity.combined(with: .offset(y: -6)))
+                }
+            }
+        }
+
+        private var titulo: some View {
+            let links = itens.compactMap(\.link), tempo = store.suspender(ref)
+            return HStack(spacing: 10) {
+                Group {
+                    if let s = vista.simbolo {
+                        SpaceIcon(symbol: s, size: 14, tint: cor, filled: true)
+                    } else if raiz {
+                        Image(systemName: "star.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(cor)
+                    } else {
+                        IconeDePasta(vista: vista, aberta: aberta, tamanho: 14)
+                    }
+                }
+                .frame(width: 26, height: 26)
+                .background(cor.opacity(fundoIcones ? 0.2 : 0), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                Nome(vista.nome).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
+                Spacer(minLength: hover ? 62 : 14)
+                if !hover {
+                    HStack(spacing: 8) {
+                        if let tempo { SeloSuspender(segundos: tempo) }
+                        if !aberta && !links.isEmpty { Text("\(links.count)").font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.tertiary) }
+                    }
+                    .padding(.trailing, 16)
+                }
+            }
+            .padding(.horizontal, 6).frame(height: 40)
+            // Sem cor escolhida, só o fundo de quando o mouse está em cima.
+            .background { if let c = vista.cor { FundoDaCor(cor: Color(hex: c), mouse: hover) } else { FundoNeutro(mouse: hover) } }
+            .botao { withAnimation(Theme.spring) { alternar() } }
+            .overlay(alignment: .trailing) {
+                HStack(spacing: 1) {
+                    Group {
+                        if raiz { IconButton("plus", size: 11, help: T("Adicionar aos favoritos")) { state.favoritarAtual() } }
+                        IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(.pasta(ref)), area) }
+                    }
+                    .opacity(hover ? 1 : 0).allowsHitTesting(hover)
+                    Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
+                        .rotationEffect(.degrees(aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0)).frame(width: 20)
+                        .allowsHitTesting(false)
+                }
+                .padding(.trailing, 5)
+            }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
+            .animation(.easeOut(duration: 0.12), value: hover)
+            .onHover { hover = $0 }
+            .contextMenu {
+                if !links.isEmpty { Button(T("Abrir todos os links")) { links.forEach(state.open) } }
+                MenuCorEIcone(alvo: .pasta(ref), cor: vista.cor, area: area) { c in store.enfeitar(ref) { $0.cor = c } }
+                if raiz {
+                    MenuDosFavoritos(links: links)
+                } else {
+                    Button(T("Suspender as abas abertas")) { state.suspender(links) }
+                    MenuSuspender(atual: tempo) { store.setSuspender(ref, $0) }
+                    Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(ref.id) } }
+                }
+                Divider()
+                opcoes
+            }
+            .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+        }
+    }
+}
+
+private struct FundoNeutro: View {
+    let mouse: Bool
+    @Environment(\.colorScheme) private var cs
+    var body: some View {
+        RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).fill(Theme.fill(.hover, cs)).opacity(mouse ? 1 : 0)
     }
 }
 

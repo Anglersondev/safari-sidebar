@@ -4,7 +4,9 @@
 
 ### New
 
-- A suspend time for each space and each folder, from the right-click menu.
+- A suspend time for each space, each folder and your favorites, including Safari bookmark folders, and a command to suspend the open ones right away.
+- Favorites shown like a space, and a choice to show favorites, the space or both.
+- Folder colors on the whole row, always or only on hover.
 - Twelve more themes, including gradient backgrounds, and your own saved themes.
 - Four list styles, with colored icon backgrounds, folder lines, uppercase titles, selection shapes, corner shapes and favorites per row.
 - A backup before anything is deleted, plus weekly and monthly copies.
@@ -23,7 +25,8 @@
 - The current tab and the current space use the color of the space, and a small dot marks saved sites that are open.
 - Long names fade out at the end, and tabs slide in and out.
 - Cleaner Settings, without repeated labels.
-- Folder colors show behind emoji icons, including folders from Safari bookmarks.
+- No more colored squares behind emoji icons, unless you use the style with icon backgrounds.
+- With "Open below" chosen, folders no longer pop up to the side on hover.
 
 ## 1.0 (December 22, 2026)
 

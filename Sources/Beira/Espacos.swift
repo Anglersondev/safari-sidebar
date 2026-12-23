@@ -102,7 +102,7 @@ extension AppState {
             case .pasta: continue
             }
         }
-        if ok { show(T("Movido para %1", e.name)) }
+        if ok { mostrarEspaco(); show(T("Movido para %1", e.name)) }
         return ok
     }
 

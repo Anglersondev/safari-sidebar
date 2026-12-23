@@ -541,5 +541,17 @@ Második szín (átmenet)
 Nincs
 Kedvencek soronként
 
+Mint egy tér
+Rámutatáskor
+Nyitott lapok felfüggesztése
+A tér újra látható
+A tér megjelenítése
+Csak a kedvencek megjelenítése
+Semmi sem törlődik: csak a látvány változik.
+Kedvencek és tér
+Csak a kedvencek
+Csak a tér
+A mappasor színe
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

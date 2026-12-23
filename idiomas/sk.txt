@@ -541,5 +541,17 @@ Druhá farba (prechod)
 Žiadna
 Obľúbené na riadok
 
+Ako priestor
+Po prejdení myšou
+Uspať otvorené karty
+Priestor je opäť viditeľný
+Zobraziť priestor
+Zobraziť len obľúbené
+Nič sa nemaže: mení sa len to, čo vidíte.
+Obľúbené a priestor
+Len obľúbené
+Len priestor
+Farba riadka priečinka
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

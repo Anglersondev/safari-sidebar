@@ -541,5 +541,17 @@ Segundo color (degradado)
 Ninguno
 Favoritos por fila
 
+Como un espacio
+Al pasar el ratón
+Suspender las pestañas abiertas
+El espacio volvió a aparecer
+Mostrar el espacio
+Mostrar solo los favoritos
+No se borra nada: solo cambia lo que se ve.
+Favoritos y espacio
+Solo los favoritos
+Solo el espacio
+Color en la fila de las carpetas
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

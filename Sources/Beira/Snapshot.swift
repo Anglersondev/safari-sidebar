@@ -149,7 +149,7 @@ enum Snapshot {
         BrowserBridge.lastBrowser = .safari; BrowserBridge.snapshotMode = true; escala = 2
         Prefs.placement = .attached; Prefs.mostrarEndereco = false
         // A rodada anterior deixa os ajustes dela gravados na cópia de teste.
-        Estilo.classico.usar(); Tema.prontos[0].usar(); Prefs.favoritosComo = .icones; Prefs.mostrarFavoritos = true
+        Estilo.classico.usar(); Tema.prontos[0].usar(); Prefs.favoritosComo = .icones; Prefs.mostrarFavoritos = true; Prefs.mostrarEspaco = true; Prefs.favoritosDoSafari = false
         for (t, u) in [("YouTube", "https://www.youtube.com"), ("GitHub", "https://github.com"), ("Figma", "https://www.figma.com"), ("Wikipedia", "https://www.wikipedia.org"),
                        ("Spotify", "https://open.spotify.com"), ("Notion", "https://www.notion.so")] { store.favoritar(title: t, url: u) }
         let f = store.addFolder(name: "Design"), g = store.addFolder(name: "Reading list"), h = store.addFolder(name: "Travel")
@@ -181,6 +181,27 @@ enum Snapshot {
         store.setSuspender(space: casa, nil); for p in [f, g, h] { store.setSuspender(folder: p.id, nil) }
         for l in store.active.links where l.url.contains("google.com") { store.trash(l.id) }
         store.emptyTrash()
+
+        // Os favoritos do Safari, desenhados como um espaço, com e sem o espaço embaixo.
+        func site(_ t: String, _ u: String) -> ItemDoSafari { ItemDoSafari(id: UUID().uuidString, titulo: t, url: u) }
+        FavoritosDoSafari.shared.exemplo([ItemDoSafari(id: "work", titulo: "Work", filhos: [
+            ItemDoSafari(id: "uteis", titulo: "Useful sites", filhos: [site("Google Drive", "https://drive.google.com"), site("DeepL", "https://www.deepl.com")]),
+            ItemDoSafari(id: "clients", titulo: "Clients", filhos: [site("Linear", "https://linear.app")]),
+            ItemDoSafari(id: "bank", titulo: "Banking", filhos: [site("Wise", "https://wise.com")])])])
+        Prefs.favoritosDoSafari = true
+        store.enfeitar(.safari("work")) { $0.cor = "#5E8BFF"; $0.simbolo = "💼"; $0.aberta = true }
+        store.enfeitar(.safari("uteis")) { $0.cor = "#57C785"; $0.aberta = true; $0.suspender = 900 }
+        store.enfeitar(.safari("clients")) { $0.cor = "#E8894A"; $0.simbolo = "🤝"; $0.aberta = false }
+        store.enfeitar(.safari("bank")) { $0.cor = "#9D7BFF"; $0.simbolo = "🏦"; $0.aberta = false }
+        let soltos = store.pinned
+        for l in soltos { store.guardar(l.id) }
+        Prefs.favoritosComo = .espaco
+        barra("aquece", .aqua, 660); RunLoop.current.run(until: Date().addingTimeInterval(5))
+        barra("favorites-light", .aqua, 660); barra("favorites-dark", .darkAqua, 660)
+        Prefs.mostrarEspaco = false; barra("favorites-only", .aqua, 660); Prefs.mostrarEspaco = true
+        for l in soltos { store.favoritar(l.id) }
+        FavoritosDoSafari.shared.exemplo([]); Prefs.favoritosDoSafari = false; Prefs.favoritosComo = .icones
+        store.library.pastasDoSafari = nil
 
         // Arrumar as abas: repetidas, várias escolhidas e o relógio das fechadas.
         Prefs.mostrarFavoritos = false

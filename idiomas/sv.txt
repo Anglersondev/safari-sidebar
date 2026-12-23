@@ -541,5 +541,17 @@ Andra färg (toning)
 Ingen
 Favoriter per rad
 
+Som ett utrymme
+När pekaren hålls över
+Pausa öppna flikar
+Utrymmet visas igen
+Visa utrymmet
+Visa bara favoriter
+Inget raderas: det ändrar bara vad du ser.
+Favoriter och utrymme
+Bara favoriter
+Bara utrymmet
+Färg på mappraden
+
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
 {app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.

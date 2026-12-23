@@ -414,10 +414,21 @@ private struct AjustesDosFavoritos: View {
     @AppStorage("pastaAoPassar") private var aoPassar = true
     @AppStorage("pastaAoClicar") private var aoClicarNaPasta = PastaAoClicar.lado
     @AppStorage("abrirFavorito") private var abrir = AbrirFavorito.aberta
+    @AppStorage("mostrarEspaco") private var mostrarEspaco = true
     @Local private var passos = false
 
     var body: some View {
         Secao(T("Favoritos")) {
+            Linha("sidebar.squares.left", T("O que aparece na barra"), T("Nada é apagado: é só o que fica à vista."), direita: {
+                Picker(T("O que aparece na barra"), selection: Binding(
+                    get: { !mostrar ? 2 : mostrarEspaco ? 0 : 1 },
+                    set: { n in withAnimation(Theme.spring) { mostrar = n != 2; mostrarEspaco = n != 1 } })) {
+                    Text(T("Favoritos e espaço")).tag(0)
+                    Text(T("Só os favoritos")).tag(1)
+                    Text(T("Só o espaço")).tag(2)
+                }.labelsHidden().fixedSize()
+            })
+            Separador()
             Linha("star", T("Mostrar os favoritos"), T("Ocultos, eles continuam guardados."), direita: {
                 HStack(spacing: 12) {
                     if mostrar {
@@ -456,10 +467,12 @@ private struct AjustesDosFavoritos: View {
                     ForEach(PastaAoClicar.allCases) { Text($0.nome).tag($0) }
                 }.labelsHidden().fixedSize()
             })
-            Separador()
-            Linha("cursorarrow.rays", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado, sem clicar."), direita: {
-                Pilula(nome: T("Abrir pastas ao passar o mouse"), ligado: $aoPassar)
-            })
+            if aoClicarNaPasta == .lado {
+                Separador()
+                Linha("cursorarrow.rays", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado, sem clicar."), direita: {
+                    Pilula(nome: T("Abrir pastas ao passar o mouse"), ligado: $aoPassar)
+                })
+            }
             Separador()
             Linha("cursorarrow.click", T("Ao clicar num favorito"), direita: {
                 Picker(T("Ao clicar num favorito"), selection: $abrir) {
@@ -762,12 +775,19 @@ private struct SecaoDoEstilo: View {
     @AppStorage("titulosMaiusculos") private var maiusculas = false
     @AppStorage("cantos") private var cantos = Cantos.suaves
     @AppStorage("favoritosPorLinha") private var porLinha = 3
+    @AppStorage("corNasPastas") private var cor = CorNasPastas.sempre
 
     var body: some View {
         Secao(T("Estilo")) {
             Linha("wand.and.stars", T("Estilo"), direita: {
                 Picker(T("Estilo"), selection: Binding(get: { Estilo.usado() }, set: { $0?.usar() })) {
                     ForEach(Estilo.allCases) { Text($0.nome).tag(Optional($0)) }
+                }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            })
+            Separador()
+            Linha("paintbrush", T("Cor na linha das pastas"), direita: {
+                Picker(T("Cor na linha das pastas"), selection: $cor) {
+                    ForEach(CorNasPastas.allCases) { Text($0.nome).tag($0) }
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
             })
             Separador()

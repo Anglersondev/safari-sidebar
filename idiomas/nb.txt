@@ -541,5 +541,17 @@ Andre farge (overgang)
 Ingen
 Favoritter per rad
 
+Som et område
+Ved pekeren over
+Sett åpne faner på vent
+Området vises igjen
+Vis området
+Vis bare favoritter
+Ingenting slettes: det endrer bare hva du ser.
+Favoritter og område
+Bare favoritter
+Bare området
+Farge på mapperaden
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

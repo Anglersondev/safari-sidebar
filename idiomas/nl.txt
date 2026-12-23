@@ -541,5 +541,17 @@ Tweede kleur (verloop)
 Geen
 Favorieten per rij
 
+Zoals een ruimte
+Bij aanwijzen
+Open tabbladen onderbreken
+De ruimte is weer zichtbaar
+Ruimte tonen
+Alleen favorieten tonen
+Er wordt niets verwijderd: alleen de weergave verandert.
+Favorieten en ruimte
+Alleen favorieten
+Alleen ruimte
+Kleur op de maprij
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

@@ -541,5 +541,17 @@ Druga boja (preljev)
 Nijedna
 Favoriti po retku
 
+Poput prostora
+Prelaskom miša
+Obustavi otvorene kartice
+Prostor je opet vidljiv
+Prikaži prostor
+Prikaži samo favorite
+Ništa se ne briše: mijenja se samo prikaz.
+Favoriti i prostor
+Samo favoriti
+Samo prostor
+Boja retka mape
+
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
 {app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

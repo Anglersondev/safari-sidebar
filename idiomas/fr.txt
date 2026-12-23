@@ -541,5 +541,17 @@ Deuxième couleur (dégradé)
 Aucune
 Favoris par ligne
 
+Comme un espace
+Au survol
+Suspendre les onglets ouverts
+L’espace est de nouveau affiché
+Afficher l’espace
+Afficher uniquement les favoris
+Rien n’est supprimé : seul l’affichage change.
+Favoris et espace
+Favoris seulement
+Espace seulement
+Couleur sur la ligne des dossiers
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

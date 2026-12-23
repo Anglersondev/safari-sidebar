@@ -541,5 +541,17 @@ Zweite Farbe (Verlauf)
 Keine
 Favoriten pro Zeile
 
+Wie ein Space
+Beim Darüberfahren
+Offene Tabs anhalten
+Der Space wird wieder angezeigt
+Space anzeigen
+Nur Favoriten anzeigen
+Nichts wird gelöscht: Es ändert sich nur die Ansicht.
+Favoriten und Space
+Nur Favoriten
+Nur Space
+Farbe der Ordnerzeile
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

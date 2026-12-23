@@ -541,5 +541,17 @@ Secondo colore (sfumatura)
 Nessuno
 Preferiti per riga
 
+Come uno spazio
+Al passaggio del mouse
+Sospendi i pannelli aperti
+Lo spazio è di nuovo visibile
+Mostra lo spazio
+Mostra solo i preferiti
+Non si elimina nulla: cambia solo ciò che vedi.
+Preferiti e spazio
+Solo i preferiti
+Solo lo spazio
+Colore sulla riga delle cartelle
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

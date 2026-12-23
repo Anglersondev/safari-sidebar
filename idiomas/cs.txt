@@ -541,5 +541,17 @@ Druhá barva (přechod)
 Žádná
 Oblíbené na řádek
 
+Jako prostor
+Po najetí myší
+Uspat otevřené panely
+Prostor je zase vidět
+Zobrazit prostor
+Zobrazit jen oblíbené
+Nic se nemaže: mění se jen to, co vidíte.
+Oblíbené a prostor
+Jen oblíbené
+Jen prostor
+Barva řádku složky
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

@@ -541,5 +541,17 @@ Màu thứ hai (chuyển màu)
 Không
 Số mục yêu thích mỗi hàng
 
+Giống một không gian
+Khi rê chuột
+Tạm ngưng các thẻ đang mở
+Không gian đã hiện lại
+Hiện không gian
+Chỉ hiện mục ưa thích
+Không xóa gì cả: chỉ thay đổi phần hiển thị.
+Mục ưa thích và không gian
+Chỉ mục ưa thích
+Chỉ không gian
+Màu hàng thư mục
+
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

@@ -228,8 +228,31 @@ struct SpaceBackground: View {
 }
 
 /// Fundo de uma linha: transparente, hover sutil, pílula branca quando selecionada.
+enum CorNasPastas: String, CaseIterable, Identifiable {
+    case sempre, passar
+    var id: String { rawValue }
+    var nome: String { switch self { case .sempre: T("Sempre visível"); case .passar: T("Ao passar o mouse") } }
+}
+
+/// O fundo suave de uma linha com cor própria (pasta ou título): sempre à vista ou só com o mouse em cima.
+struct FundoDaCor: View {
+    let cor: Color
+    var destacado = false
+    var mouse = false
+    @AppStorage("corNasPastas") private var quando = CorNasPastas.sempre
+    @Environment(\.colorScheme) private var cs
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+            .fill(cor.opacity((cs == .dark ? 0.24 : 0.17) + (destacado ? 0.2 : mouse ? 0.09 : 0)))
+            .opacity(quando == .sempre || mouse || destacado ? 1 : 0)
+    }
+}
+
 struct SurfaceRow: ViewModifier {
     var selected = false
+    /// Cor da pasta: toma o lugar do fundo cinza.
+    var tinta: Color?
     var targeted = false
     var height: CGFloat = Theme.rowHeight
     var margem: CGFloat = 9
@@ -243,6 +266,9 @@ struct SurfaceRow: ViewModifier {
         content
             .padding(.horizontal, margem).frame(height: height)
             .background {
+                if let tinta { FundoDaCor(cor: tinta, destacado: targeted, mouse: hover) }
+            }
+            .background {
                 // A aba atual leva a cor de destaque escolhida; sem escolha, um toque da cor do espaço.
                 let marca = Color(hex: destaque.isEmpty ? store.active.colorHex : destaque), cartao = selecao == .cartao
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
@@ -253,7 +279,7 @@ struct SurfaceRow: ViewModifier {
                     .overlay(alignment: .leading) {
                         if selected && selecao == .barra { Capsule().fill(marca).frame(width: 3).padding(.vertical, 7) }
                     }
-                    .opacity(selected || targeted || hover ? 1 : 0)
+                    .opacity(tinta != nil ? 0 : selected || targeted || hover ? 1 : 0)
                     .shadow(color: .black.opacity(selected && cartao ? (cs == .dark ? 0.25 : 0.08) : 0), radius: 2, y: 1)
             }
             .contentShape(Rectangle())
@@ -263,8 +289,8 @@ struct SurfaceRow: ViewModifier {
 }
 
 extension View {
-    func surfaceRow(selected: Bool = false, targeted: Bool = false, height: CGFloat = Theme.rowHeight, margem: CGFloat = 9) -> some View {
-        modifier(SurfaceRow(selected: selected, targeted: targeted, height: height, margem: margem))
+    func surfaceRow(selected: Bool = false, targeted: Bool = false, height: CGFloat = Theme.rowHeight, margem: CGFloat = 9, tinta: Color? = nil) -> some View {
+        modifier(SurfaceRow(selected: selected, tinta: tinta, targeted: targeted, height: height, margem: margem))
     }
     /// Para linhas com clique, arrasto ou botões próprios: `miolo` antes deles, e `surfaceRow(margem: 0)` por fora de tudo,
     /// que assim percebe o mouse também em cima dos botões.

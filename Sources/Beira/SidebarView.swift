@@ -9,6 +9,8 @@ struct SidebarView: View {
     @AppStorage("mostrarSetas") private var mostrarSetas = true
     @AppStorage("mostrarEndereco") private var mostrarEndereco = false
     @AppStorage("mostrarDownloads") private var mostrarDownloads = true
+    @AppStorage("mostrarEspaco") private var mostrarEspaco = true
+    @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
     @Local private var soltandoAqui = false
 
     var body: some View {
@@ -28,7 +30,8 @@ struct SidebarView: View {
                     .padding(.horizontal, 8).padding(.bottom, 8)
                     .contextMenu { Button(T("Ocultar daqui")) { withAnimation(Theme.spring) { mostrarEndereco = false } } }
             }
-            if mostrarFavoritos {
+            // Igual a um espaço, os favoritos rolam junto com o resto.
+            if mostrarFavoritos && favoritosComo != .espaco {
                 PastaFavoritos()
                     .padding(.horizontal, 8).padding(.bottom, 8)
             }
@@ -37,7 +40,10 @@ struct SidebarView: View {
                     if state.showTrash {
                         TrashView(open: $state.showTrash)
                     } else {
-                        spaceContent
+                        VStack(spacing: 8) {
+                            if mostrarFavoritos && favoritosComo == .espaco { FavoritosComoEspaco() }
+                            spaceContent
+                        }
                     }
                 }
                 .padding(.horizontal, 8).padding(.bottom, 12)
@@ -83,6 +89,7 @@ struct SidebarView: View {
 
     private var spaceContent: some View {
         VStack(alignment: .leading, spacing: 2) {
+            if mostrarEspaco || !mostrarFavoritos {
             VStack(alignment: .leading, spacing: 2) {
                 SpaceTitle()
                 if !store.espacoFechado {
@@ -103,6 +110,7 @@ struct SidebarView: View {
                     .opacity(soltandoAqui ? 1 : 0).allowsHitTesting(false).animation(.easeOut(duration: 0.12), value: soltandoAqui)
             }
             .dropDestination(for: Solto.self) { itens, _ in state.guardar(itens) } isTargeted: { soltandoAqui = $0 }
+            }
             TodaySeparator()
             NewTabRow()
             AvisoDasAbas()
@@ -126,6 +134,9 @@ struct SidebarView: View {
                     ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) }
                 }
                 Toggle(T("Mostrar os favoritos"), isOn: $mostrarFavoritos.animation(Theme.spring))
+                Toggle(T("Mostrar o espaço"), isOn: Binding(
+                    get: { mostrarEspaco || !mostrarFavoritos },
+                    set: { v in withAnimation(Theme.spring) { mostrarEspaco = v; if !v { mostrarFavoritos = true } } }))
                 Button(state.showTrash ? T("Fechar lixeira") : T("Lixeira") + (store.trashed.isEmpty ? "" : " (\(store.trashed.count))")) {
                     withAnimation(.easeOut(duration: 0.15)) { state.showTrash.toggle() }
                 }
@@ -242,6 +253,7 @@ struct AddressPill: View {
 /// O nome do espaço. Clicar recolhe ou mostra os sites salvos nele; o que for solto aqui fica salvo.
 struct SpaceTitle: View {
     @AppStorage("titulosMaiusculos") private var maiusculas = false
+    @AppStorage("fundoIcones") private var fundoIcones = false
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
@@ -255,7 +267,7 @@ struct SpaceTitle: View {
             // A pasta principal: ícone num quadrado da cor do espaço e nome em negrito.
             SpaceIcon(symbol: store.active.symbol, size: 14, tint: Color(hex: store.active.colorHex), filled: true)
                 .frame(width: 26, height: 26)
-                .background(Color(hex: store.active.colorHex).opacity(0.2), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .background(Color(hex: store.active.colorHex).opacity(fundoIcones ? 0.2 : 0), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
             if editando {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
@@ -271,7 +283,7 @@ struct SpaceTitle: View {
             }
         }
         .padding(.horizontal, 6).frame(height: 40)
-        .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+        .background { FundoDaCor(cor: Color(hex: store.active.colorHex), mouse: hover) }
         .botao(!editando) { if !vazio { withAnimation(Theme.spring) { store.alternarEspaco() } } }
         .overlay(alignment: .trailing) {
             HStack(spacing: 1) {
@@ -308,7 +320,11 @@ struct SpaceMenu: View {
         MenuCorEIcone(alvo: .espaco(space.id), cor: space.colorHex, area: area) { c in store.setSpace(space.id, color: c) }
         MenuDoTema(space: space)
         MenuSuspender(atual: space.suspender) { store.setSuspender(space: space.id, $0) }
+        Button(T("Suspender as abas abertas")) { state.suspender(space.links.filter { !$0.isTrashed && !$0.pinned }) }
         Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
+        if Prefs.mostrarFavoritos && Prefs.espacoVisivel {
+            Button(T("Mostrar só os favoritos")) { withAnimation(Theme.spring) { Prefs.mostrarEspaco = false } }
+        }
         if store.library.spaces.count > 1 {
             Divider()
             Button(T("Apagar espaço"), role: .destructive) { state.apagarEspaco(space) }
@@ -521,13 +537,14 @@ struct LinkMenu: View {
         if store.tem(link.id) {
             if mostrarFavoritos {
                 Button(link.pinned ? T("Remover dos favoritos") : T("Adicionar aos favoritos")) {
+                    if link.pinned { state.mostrarEspaco() }
                     withAnimation(Theme.spring) { if link.pinned { store.guardar(link.id) } else { store.favoritar(link.id) } }
                 }
             }
             Menu(T("Mover para")) {
-                Button(T("Sem pasta")) { store.guardar(link.id) }
+                Button(T("Sem pasta")) { state.mostrarEspaco(); store.guardar(link.id) }
                 ForEach(store.active.folders) { f in
-                    Button(f.name) { store.guardar(link.id, pasta: f.id) }
+                    Button(f.name) { state.mostrarEspaco(); store.guardar(link.id, pasta: f.id) }
                 }
             }
             // Em ícones o nome não aparece, então não há onde digitar.
@@ -539,7 +556,9 @@ struct LinkMenu: View {
             Button(T("Mover para a lixeira"), role: .destructive) { withAnimation(Theme.spring) { store.trash(link.id) } }
         } else {
             // Um favorito do Safari: dá para guardar aqui ou tirar da barra. No Safari ele continua.
-            Button(T("Salvar no espaço")) { if store.save(title: link.title, url: link.url) != nil { state.show(T("Salvo em %1", store.active.name)) } }
+            if Prefs.espacoVisivel {
+                Button(T("Salvar no espaço")) { if store.save(title: link.title, url: link.url) != nil { state.show(T("Salvo em %1", store.active.name)) } }
+            }
             Divider()
             Button(T("Remover dos favoritos")) { withAnimation(Theme.spring) { store.ocultar(link.id.uuidString) } }
         }
@@ -621,6 +640,8 @@ struct TabRow: View {
 
     /// Uma aba só aparece aqui sendo favorita quando os favoritos estão ocultos: salvar a traz para a lista.
     private func salvar() -> Bool {
+        // Só com os favoritos na barra, é neles que a aba fica.
+        if !Prefs.espacoVisivel { return store.favoritar(title: tab.title, url: tab.url) != nil }
         guard let l = store.save(title: tab.title, url: tab.url) else { return false }
         if l.pinned { store.guardar(l.id) }
         return true
@@ -654,7 +675,7 @@ struct ParkedRow: View {
         .help(T("Suspensa") + " · \(link.url)")
         .contextMenu {
             Button(T("Reabrir")) { state.reopen(link) }
-            Button(T("Salvar no espaço")) { store.unpark(link.id); _ = store.save(title: link.title, url: link.url) }
+            Button(T("Salvar no espaço")) { state.mostrarEspaco(); store.unpark(link.id); _ = store.save(title: link.title, url: link.url) }
             MemoriaMenu(url: link.url)
             Button(T("Descartar"), role: .destructive) { store.unpark(link.id) }
         }

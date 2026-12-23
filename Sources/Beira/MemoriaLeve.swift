@@ -130,21 +130,37 @@ final class MemoriaLeve: ObservableObject {
     private func tempoDoLugar(_ url: String) -> Int? {
         let app = AppState.shared
         let espaco = app.liveTabs.first { $0.url == url }.flatMap(app.espaco(de:)) ?? Store.shared.active.id
-        return Self.tempoDoLugar(url, em: Store.shared.library.spaces, espaco: espaco)
+        let biblioteca = Store.shared.library
+        return Self.tempoDoLugar(url, em: biblioteca.spaces, espaco: espaco, enfeites: biblioteca.pastasDoSafari ?? [:], safari: FavoritosDoSafari.shared.itens)
     }
 
-    /// O tempo do espaço vale só para os links soltos nele, e o da pasta só para os links dela.
-    /// Vale primeiro o espaço da aba. Salvo em dois lugares com tempos diferentes, fica o que suspende mais tarde.
-    nonisolated static func tempoDoLugar(_ url: String, em espacos: [Space], espaco: UUID?) -> Int? {
-        guard espacos.contains(where: { $0.suspender != nil || $0.folders.contains { $0.suspender != nil } }) else { return nil }
+    /// O tempo do espaço vale só para os links soltos nele, o da pasta só para os links dela, e o dos Favoritos
+    /// só para os soltos neles. Vale primeiro o espaço da aba. Em dois lugares, fica o que suspende mais tarde.
+    nonisolated static func tempoDoLugar(_ url: String, em espacos: [Space], espaco: UUID?,
+                                         enfeites: [String: Enfeite] = [:], safari: [ItemDoSafari] = []) -> Int? {
+        let nosEspacos = espacos.contains { $0.suspender != nil || $0.folders.contains { $0.suspender != nil } }
+        let nosDoSafari = enfeites.values.contains { $0.suspender != nil }
+        guard nosEspacos || nosDoSafari else { return nil }
         let chave = url.urlKey
         let achados = espacos.map { s in (s, s.links.filter { !$0.isTrashed && !$0.pinned && $0.url.urlKey == chave }) }.filter { !$0.1.isEmpty }
         let daqui = achados.filter { $0.0.id == espaco }
-        let tempos = (daqui.isEmpty ? achados : daqui).flatMap { s, links in
+        var tempos = (daqui.isEmpty ? achados : daqui).flatMap { s, links in
             links.compactMap { l -> Int? in
                 if let pasta = l.folderID { return s.folders.first { $0.id == pasta }?.suspender }
                 return s.suspender
             }
+        }
+        if nosDoSafari {
+            let solto = enfeites[PastaRef.dosFavoritos]?.suspender
+            if let solto, espacos.contains(where: { $0.links.contains { $0.pinned && !$0.isTrashed && $0.url.urlKey == chave } }) { tempos.append(solto) }
+            // Como aparece na barra: sem o que foi tirado, e o conteúdo de uma pasta solta vale como o do lugar em que está.
+            func procurar(_ itens: [ItemDoSafari], _ tempo: Int?) {
+                for i in itens where enfeites[i.chave]?.oculto != true {
+                    if let filhos = i.filhos { procurar(filhos, enfeites[i.id]?.solta == true ? tempo : enfeites[i.id]?.suspender) }
+                    else if let tempo, i.url?.urlKey == chave { tempos.append(tempo) }
+                }
+            }
+            procurar(safari, solto)
         }
         return tempos.contains(0) ? 0 : tempos.max()
     }

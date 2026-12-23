@@ -16,6 +16,8 @@ struct Enfeite: Codable, Equatable {
     var oculto: Bool?
     /// Sem a pasta: o que tem nela aparece direto na lista em que ela estaria.
     var solta: Bool?
+    /// "Suspender após" dos links desta pasta do Safari (ou dos soltos nos Favoritos).
+    var suspender: Int?
 }
 
 struct Space: Codable, Identifiable, Equatable {

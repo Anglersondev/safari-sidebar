@@ -541,5 +541,17 @@ Second color (gradient)
 None
 Favorites per row
 
+Like a space
+On hover
+Suspend open tabs
+The space is showing again
+Show the space
+Show only favorites
+Nothing is deleted: it only changes what you see.
+Favorites and space
+Favorites only
+Space only
+Folder row color
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

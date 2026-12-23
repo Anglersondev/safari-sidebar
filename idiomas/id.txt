@@ -541,5 +541,17 @@ Warna kedua (gradasi)
 Tidak ada
 Favorit per baris
 
+Seperti ruang
+Saat diarahkan kursor
+Tangguhkan tab yang terbuka
+Ruang ditampilkan lagi
+Tampilkan ruang
+Tampilkan hanya favorit
+Tidak ada yang dihapus: hanya tampilan yang berubah.
+Favorit dan ruang
+Hanya favorit
+Hanya ruang
+Warna baris folder
+
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

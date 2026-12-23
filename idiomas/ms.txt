@@ -541,5 +541,17 @@ Warna kedua (kecerunan)
 Tiada
 Kegemaran setiap baris
 
+Seperti ruang
+Apabila dituding
+Gantung tab yang dibuka
+Ruang dipaparkan semula
+Tunjukkan ruang
+Tunjukkan kegemaran sahaja
+Tiada apa dipadam: hanya paparan berubah.
+Kegemaran dan ruang
+Kegemaran sahaja
+Ruang sahaja
+Warna baris folder
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

@@ -541,5 +541,17 @@ Druga barva (preliv)
 Brez
 Priljubljeni na vrstico
 
+Kot prostor
+Ob premiku miške nadenj
+Zaustavi odprte zavihke
+Prostor je znova viden
+Pokaži prostor
+Pokaži samo priljubljene
+Nič se ne izbriše: spremeni se le prikaz.
+Priljubljeni in prostor
+Samo priljubljeni
+Samo prostor
+Barva vrstice mape
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.
