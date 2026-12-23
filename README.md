@@ -12,6 +12,9 @@
 
 </div>
 
+> [!NOTE]
+> **You may run into bugs.** If you do, please [tell us what happened](https://github.com/Anglersondev/safari-sidebar/issues). Experienced with Swift or macOS? [Help improve the code](CONTRIBUTING.md).
+
 Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in one tidy column next to the browser window. If you like the vertical tabs and spaces of Arc or Zen but want to stay in Safari, this app is for you. It is a native Mac app written in Swift, with no third-party libraries.
 
 | | |
@@ -148,6 +151,14 @@ Yes, it is free to download from GitHub. Donations are optional and help keep th
 
 The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off.
 
+### Does Safari Sidebar have bugs?
+
+You may run into some. If you do, open an issue on GitHub and say what happened, which macOS version you use and how to repeat it.
+
+### Can I contribute to the code?
+
+Yes. Experienced Swift and macOS developers are welcome to fix bugs, test on different Macs, review code and improve translations. The contributing guide on GitHub explains how to start.
+
 ### Why does macOS show a warning when I open it?
 
 The app is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway.
@@ -163,6 +174,12 @@ cd safari-sidebar
 swift test        # runs the tests
 ./empacotar.sh    # creates the .dmg installer
 ```
+
+## Contributing
+
+Experienced Swift and macOS developers are very welcome. You can help by fixing bugs, testing on different Macs and macOS versions, reviewing code or improving translations.
+
+Start with the [contributing guide](CONTRIBUTING.md), then pick an [open issue](https://github.com/Anglersondev/safari-sidebar/issues) or open a new one with your idea.
 
 ## Help and feedback
 

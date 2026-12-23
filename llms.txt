@@ -31,6 +31,7 @@
 - [Download](https://github.com/Anglersondev/safari-sidebar/releases/latest): latest release
 - [Source code and README](https://github.com/Anglersondev/safari-sidebar)
 - [Report a problem](https://github.com/Anglersondev/safari-sidebar/issues)
+- [Contribute to the code](https://github.com/Anglersondev/safari-sidebar/blob/main/CONTRIBUTING.md)
 
 ## FAQ
 
@@ -65,6 +66,14 @@ Yes, it is free to download from GitHub. Donations are optional and help keep th
 ### Is it private?
 
 The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off.
+
+### Does Safari Sidebar have bugs?
+
+You may run into some. If you do, open an issue on GitHub and say what happened, which macOS version you use and how to repeat it.
+
+### Can I contribute to the code?
+
+Yes. Experienced Swift and macOS developers are welcome to fix bugs, test on different Macs, review code and improve translations. The contributing guide on GitHub explains how to start.
 
 ### Why does macOS show a warning when I open it?
 

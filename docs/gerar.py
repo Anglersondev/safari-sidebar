@@ -21,6 +21,8 @@ FAQ = [
     ("Which browsers does it support?", "Safari is the main focus. The sidebar can also list tabs from Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc."),
     ("Is it free?", "Yes, it is free to download from GitHub. Donations are optional and help keep the project active."),
     ("Is it private?", "The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off."),
+    ("Does Safari Sidebar have bugs?", "You may run into some. If you do, open an issue on GitHub and say what happened, which macOS version you use and how to repeat it."),
+    ("Can I contribute to the code?", "Yes. Experienced Swift and macOS developers are welcome to fix bugs, test on different Macs, review code and improve translations. The contributing guide on GitHub explains how to start."),
     ("Why does macOS show a warning when I open it?", "The app is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway."),
 ]
 RECURSOS = [
@@ -93,7 +95,8 @@ pagina("index.html", "Safari Sidebar: vertical tabs and spaces for Safari on Mac
 <h2>Use less memory in Safari</h2><p>Light Memory shows your heaviest tabs and can suspend the ones you are not using. A suspended tab closes in the browser, stays in the sidebar and opens again with one click.</p>
 <img src="screenshots/light-memory.png" width="1640" height="1280" loading="lazy" alt="Light Memory settings with the heaviest Safari tabs and tab suspension"><p class="s">Sample sites and sample numbers.</p>
 <h2 id="install">How to install Safari Sidebar</h2><ol><li>Download <strong>Safari-Sidebar-Installer.dmg</strong> from the <a href="{BAIXAR}">latest release</a> and open it.</li><li>Double-click <strong>Install Safari Sidebar</strong> and follow the steps on screen.</li><li>If macOS blocks it, open System Settings, choose Privacy &amp; Security and click <strong>Open Anyway</strong>.</li></ol>
-<h2 id="faq">Frequently asked questions</h2>{faq(FAQ)}""", [APP, faq_ld(FAQ, SITE)])
+<h2 id="faq">Frequently asked questions</h2>{faq(FAQ)}
+<h2 id="contribute">Help improve Safari Sidebar</h2><p>You may run into bugs. If you do, <a href="{REPO}/issues">tell us what happened</a>. If you have experience with Swift or macOS, your help with the code is very welcome.</p><p><a class="b" href="{REPO}/blob/main/CONTRIBUTING.md">Contribute on GitHub</a></p>""", [APP, faq_ld(FAQ, SITE)])
 
 GUIA = SITE + "safari-vertical-tabs-mac.html"
 FAQ_GUIA = [
@@ -147,6 +150,7 @@ resumo_ia = f"""# Safari Sidebar
 - [Download]({BAIXAR}): latest release
 - [Source code and README]({REPO})
 - [Report a problem]({REPO}/issues)
+- [Contribute to the code]({REPO}/blob/main/CONTRIBUTING.md)
 
 ## FAQ
 
