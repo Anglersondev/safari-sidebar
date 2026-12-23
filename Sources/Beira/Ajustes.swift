@@ -542,7 +542,7 @@ struct AbaBarra: View {
     @AppStorage("autoEsconder") private var autoEsconder = true
     @AppStorage("fixaOculta") private var fixaOculta = false
     @AppStorage("mostrarEmTelaCheia") private var mostrarEmTelaCheia = false
-    @AppStorage("sumirAoMover") private var sumirAoMover = false
+    @AppStorage("sumirAoMover") private var sumirAoMover = true
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     @AppStorage("mostrarEndereco") private var mostrarEndereco = false
     @AppStorage("mostrarSetas") private var mostrarSetas = true

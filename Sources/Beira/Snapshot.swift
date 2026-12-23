@@ -142,6 +142,69 @@ enum Snapshot {
         print("snapshots em \(dir)")
     }
 
+    /// `--snapshot <pasta> --vitrine`: as telas do README e do site, com dados de exemplo, no dobro do tamanho. Ver docs/prints.sh.
+    static func vitrine(to dir: String) {
+        _ = NSApplication.shared
+        let store = Store.shared, s = AppState.shared
+        BrowserBridge.lastBrowser = .safari; BrowserBridge.snapshotMode = true; escala = 2
+        Prefs.placement = .attached; Prefs.mostrarEndereco = false
+        // A rodada anterior deixa os ajustes dela gravados na cópia de teste.
+        Tema.prontos[0].usar(); Prefs.favoritosComo = .icones; Prefs.mostrarFavoritos = true
+        for (t, u) in [("YouTube", "https://www.youtube.com"), ("GitHub", "https://github.com"), ("Figma", "https://www.figma.com"), ("Wikipedia", "https://www.wikipedia.org"),
+                       ("Spotify", "https://open.spotify.com"), ("Notion", "https://www.notion.so")] { store.favoritar(title: t, url: u) }
+        let f = store.addFolder(name: "Design"), g = store.addFolder(name: "Reading list"), h = store.addFolder(name: "Travel")
+        store.enfeitar(.minha(f.id)) { $0.cor = "#5E8BFF"; $0.aberta = true }
+        store.enfeitar(.minha(g.id)) { $0.cor = "#57C785"; $0.aberta = false }
+        store.enfeitar(.minha(h.id)) { $0.simbolo = "✈️"; $0.aberta = false }
+        store.save(title: "Dribbble", url: "https://dribbble.com", folder: f.id); store.save(title: "Apple Design Resources", url: "https://developer.apple.com/design/resources/", folder: f.id)
+        store.save(title: "Hacker News", url: "https://news.ycombinator.com", folder: g.id); store.save(title: "Booking", url: "https://www.booking.com", folder: h.id)
+        let casa = store.active.id
+        store.renameSpace(casa, to: "Personal"); store.setSpace(casa, color: "#9D7BFF", symbol: "🏡")
+        for (n, i, c) in [("Work", "💼", "#5E8BFF"), ("Study", "📚", "#3DC98A")] { let e = store.addSpace(name: n); store.setSpace(e.id, color: c, symbol: i) }
+        store.selectSpace(casa)
+        func abas(_ l: [(String, String)]) { s.liveTabs = l.enumerated().map { LiveTab(browser: .safari, window: 1, index: $0 + 1, title: $1.0, url: $1.1, active: $0 == 0) } }
+        let web = [("WebKit", "https://webkit.org"), ("MDN Web Docs", "https://developer.mozilla.org"), ("Stack Overflow", "https://stackoverflow.com")]
+        func barra(_ n: String, _ a: NSAppearance.Name, _ alto: CGFloat) {
+            NSApp.appearance = NSAppearance(named: a)
+            render(SidebarView().modifier(CorDoTexto()).environmentObject(s).environmentObject(store), size: NSSize(width: 248, height: alto), to: "\(dir)/\(n).png", appearance: a)
+        }
+        abas(web)
+        // Os ícones dos sites chegam pela internet: espera todos antes da primeira foto.
+        barra("aquece", .aqua, 690); RunLoop.current.run(until: Date().addingTimeInterval(8))
+        barra("light", .aqua, 660); barra("dark", .darkAqua, 660)
+
+        // Arrumar as abas: repetidas, várias escolhidas e o relógio das fechadas.
+        Prefs.mostrarFavoritos = false
+        s.fechadas = [Fechada(titulo: "Hacker News", url: "https://news.ycombinator.com")]
+        abas([web[0], web[1], web[2], ("GitHub", "https://github.com"), ("Stack Overflow", web[2].1), ("Wikipedia", "https://www.wikipedia.org")])
+        barra("duplicates", .aqua, 610)
+        s.escolhidas = [-2, -3, -5]; barra("select", .darkAqua, 610); s.escolhidas = []
+        s.fechadas = []; Prefs.mostrarFavoritos = true; abas(web)
+
+        let m = CommandModel(); m.novaAba = true; m.query = "weather"
+        m.sugestoes = ["weather today", "weather tomorrow", "weather this weekend", "weather radar", "weather new york"]
+        NSApp.appearance = NSAppearance(named: .aqua)
+        render(CommandView(model: m).environmentObject(store), size: NSSize(width: 640, height: min(CGFloat(m.items.count) * 48 + 16, 330) + 88), to: "\(dir)/search.png", appearance: .aqua)
+        for aba in [AbaAjustes.aparencia, .geral, .memoria, .atalhos, .sobre] {
+            AjustesModelo.shared.aba = aba
+            render(AjustesView().environmentObject(s).environmentObject(store), size: SettingsWindow.tamanho(aba), to: "\(dir)/settings-\(aba.rawValue).png", appearance: .aqua)
+        }
+        // Um tema em cada espaço.
+        for (e, n, t, a) in [(store.library.spaces[0], "personal", "Rosa", NSAppearance.Name.aqua), (store.library.spaces[1], "work", "Azul-noite", .darkAqua), (store.library.spaces[2], "study", "Floresta", .darkAqua)] {
+            store.selectSpace(e.id); Tema.prontos.first { $0.nome == t }!.usar()
+            if n != "personal" {
+                for (t, u) in n == "work" ? [("Linear", "https://linear.app"), ("Slack", "https://slack.com"), ("Trello", "https://trello.com")] : [("Khan Academy", "https://www.khanacademy.org"), ("Coursera", "https://www.coursera.org"), ("Duolingo", "https://www.duolingo.com")] { store.save(title: t, url: u) }
+                barra("aquece", a, 660); RunLoop.current.run(until: Date().addingTimeInterval(4))
+            }
+            barra("space-\(n)", a, 660)
+        }
+        store.selectSpace(casa); Prefs.favoritosComo = .lista
+        for (n, t) in Tema.prontos.enumerated() { t.usar(); barra("theme-\(n)", [1, 2, 3, 4, 5, 11].contains(n) ? .darkAqua : .aqua, 660) }
+        print("vitrine em \(dir)")
+    }
+
+    private static var escala: CGFloat = 1
+
     private static func render<V: View>(_ view: V, size: NSSize, to path: String, appearance: NSAppearance.Name) {
         let panel = makeGlassPanel(size: size) { view }
         panel.appearance = NSAppearance(named: appearance)
@@ -155,7 +218,11 @@ enum Snapshot {
         panel.orderFrontRegardless()
         RunLoop.current.run(until: Date().addingTimeInterval(1.5)) // deixa favicons e layout carregarem
         host.layoutSubtreeIfNeeded()
-        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
+        let b = host.bounds
+        guard let rep = escala == 1 ? host.bitmapImageRepForCachingDisplay(in: b)
+            : NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(b.width * escala), pixelsHigh: Int(b.height * escala), bitsPerSample: 8, samplesPerPixel: 4,
+                               hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return }
+        rep.size = b.size
         host.cacheDisplay(in: host.bounds, to: rep)
         try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
         panel.orderOut(nil)

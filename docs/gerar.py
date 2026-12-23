@@ -7,20 +7,24 @@ RAIZ = os.path.dirname(AQUI)
 SITE = "https://anglersondev.github.io/safari-sidebar/"
 REPO = "https://github.com/Anglersondev/safari-sidebar"
 BAIXAR = REPO + "/releases/latest"
+VERSAO = re.search(r"CFBundleShortVersionString</key><string>([^<]+)", open(os.path.join(RAIZ, "Resources/Info.plist"), encoding="utf-8").read())[1]
 HOJE = datetime.date.today().isoformat()
 
 RESUMO = ("Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, "
-          "favorites, spaces and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon "
+          "favorites, spaces, themes and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon "
           "and Intel Macs, and is available in 35 languages.")
 FAQ = [
     ("What is Safari Sidebar?", RESUMO),
     ("Does Safari have vertical tabs on Mac?", "Yes. Apple added built-in vertical tabs with macOS 27.3. Safari Sidebar is a separate app for people who also want folders with colors and icons, spaces, saved tabs, themes and tab suspension in the same column. It is built for macOS 14 or later."),
-    ("How do I get Arc-style spaces in Safari?", "Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color and icon, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions."),
+    ("How do I get Arc-style spaces in Safari?", "Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color, icon and, if you like, its own theme, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions."),
     ("Is Safari Sidebar a Safari extension?", "No. It is a separate Mac app that works alongside Safari, so there is nothing to turn on in Safari's extension settings."),
+    ("How do I close duplicate tabs in Safari?", "Open the sidebar. When the same page is open more than once, Safari Sidebar shows how many copies there are, and Close copies closes them. The tab you are using stays open, and the closed ones can be reopened from the clock next to New tab."),
+    ("How do I reopen a closed tab in Safari?", "In Safari Sidebar, press Option, Shift, Command and T, or click the clock next to New tab to see the last tabs you closed and pick one."),
+    ("Can I move my bookmarks from Chrome or Arc to Safari Sidebar?", "Yes. Go to Settings, then General, and choose to bring favorites from Chrome or Arc. Folders come along, Arc spaces become spaces, and sites you already saved are not added again. Nothing changes in the other browser."),
     ("Can it reduce Safari memory usage?", "Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on. Lightening tabs without closing them saves much less."),
     ("Which browsers does it support?", "Safari is the main focus. The sidebar can also list tabs from Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc."),
     ("Is it free?", "Yes, it is free to download from GitHub. Donations are optional and help keep the project active."),
-    ("Is it private?", "The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off."),
+    ("Is it private?", "The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, search suggestions send what you type to your chosen search engine unless you turn them off, and once a day it asks GitHub if there is a new version, which you can also turn off."),
     ("Does Safari Sidebar have bugs?", "You may run into some. If you do, open an issue on GitHub and say what happened, which macOS version you use and how to repeat it."),
     ("Can I contribute to the code?", "Yes. Experienced Swift and macOS developers are welcome to fix bugs, test on different Macs, review code and improve translations. The contributing guide on GitHub explains how to start."),
     ("Why does macOS show a warning when I open it?", "The app is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway."),
@@ -30,9 +34,12 @@ RECURSOS = [
     ("Folders and favorites", "Keep sites as icons or a list, in folders with their own color and icon. Your existing Safari bookmarks can show up too."),
     ("Spaces", "Separate work from personal life. Each space has its own tabs, color and icon."),
     ("Saved tabs", "A saved site stays in the sidebar after you close it in the browser. One click brings it back."),
+    ("Tab clean-up", "Close duplicate tabs in one click, reopen closed tabs, or pick several to save, move or close together."),
     ("Tab suspension", "Free memory by suspending tabs you are not using. Tabs playing sound or in a call are left alone."),
     ("Quick search", "Find tabs, saved sites and web results from one bar, with suggestions."),
-    ("Themes", "12 ready-made themes, any color, your fonts and text size, all with a live preview."),
+    ("Themes", "12 ready-made themes, any color, your fonts and text size, all with a live preview. Give each space its own theme, or switch between day and night."),
+    ("Import from Chrome and Arc", "Bring your bookmarks, folders and Arc spaces with one click, without duplicates."),
+    ("Your own shortcuts", "Change the main keyboard shortcuts to the keys you prefer."),
     ("iCloud sync", "Optional sync between your Macs, plus a daily backup of your library."),
 ]
 CSS = """:root{color-scheme:light dark;--f:#fff;--t:#16181d;--m:#565d6b;--l:#dfe3ea;--p:#f5f6f9;--a:#6a3fa0;--b:#6a3fa0}
@@ -51,9 +58,9 @@ e = html.escape
 AUTOR = {"@type": "Person", "name": "Anglerson", "url": "https://anglerson.com.br"}
 APP = {"@type": "SoftwareApplication", "@id": SITE + "#app", "name": "Safari Sidebar", "description": RESUMO, "url": SITE,
        "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Browser tab manager", "operatingSystem": "macOS 14 or later",
-       "processorRequirements": "Apple silicon or Intel", "softwareVersion": "1.0", "releaseNotes": REPO + "/releases/tag/v1.0", "downloadUrl": BAIXAR,
+       "processorRequirements": "Apple silicon or Intel", "softwareVersion": VERSAO, "releaseNotes": f"{REPO}/releases/tag/v{VERSAO}", "dateModified": HOJE, "downloadUrl": BAIXAR,
        "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": SITE + "icon.png",
-       "screenshot": [SITE + "screenshots/" + f for f in ("hero.jpg", "appearance.png", "light-memory.png", "search.png")],
+       "screenshot": [SITE + "screenshots/" + f for f in ("hero.jpg", "tab-cleanup.jpg", "spaces.jpg", "appearance.png", "light-memory.png", "search.png")],
        "featureList": [n for n, _ in RECURSOS], "sameAs": [REPO], "author": AUTOR}
 
 
@@ -85,13 +92,18 @@ def faq_ld(itens, url):
 
 
 pagina("index.html", "Safari Sidebar: vertical tabs and spaces for Safari on Mac",
-       "Free Mac app that adds a sidebar to Safari with vertical tabs, folders, favorites, spaces and tab suspension. For macOS 14 or later.",
+       "Free Mac app that adds vertical tabs, folders, spaces and themes to Safari. Close duplicate tabs, suspend unused ones and import from Chrome or Arc.",
        f"""<h1>Vertical tabs, folders and spaces for Safari on Mac</h1><p class="lead">{e(RESUMO)}</p>
-<a class="b" href="{BAIXAR}">Download for Mac</a> <a href="{REPO}">View on GitHub</a><p class="s">Free. macOS 14 or later.</p>
-<img src="screenshots/hero.jpg" width="2000" height="1083" alt="Safari Sidebar for Mac with vertical tabs, folders, favorites and spaces in dark, light and pink themes" fetchpriority="high">
+<a class="b" href="{BAIXAR}">Download for Mac</a> <a href="{REPO}">View on GitHub</a><p class="s">Version {VERSAO}. Free. macOS 14 or later. <a href="#new">See what is new</a></p>
+<img src="screenshots/hero.jpg" width="2400" height="1300" alt="Safari Sidebar for Mac with vertical tabs, folders, favorites and spaces in dark, light and pink themes" fetchpriority="high">
 <h2 id="features">What Safari Sidebar does</h2><div class="g">{"".join(f"<div><h3>{e(n)}</h3><p>{e(t)}</p></div>" for n, t in RECURSOS)}</div>
+<h2 id="new">What is new in version {VERSAO}</h2><ul><li>Reopen closed tabs, close duplicate tabs and pick several tabs at once.</li><li>A theme for each space, and a light theme by day with a dark one at night.</li><li>Import from Chrome and Arc, with folders and spaces.</li><li>Your own keyboard shortcuts.</li><li>Less work in the background, and a sidebar that steps aside while you move the window.</li></ul><p><a href="{REPO}/blob/main/CHANGELOG.md">Read the full changelog</a></p>
+<h2>Close duplicate Safari tabs and clean up the rest</h2><p>The sidebar tells you when the same page is open twice and closes the copies for you. Command-click to pick several tabs, then save, move or close them together.</p>
+<img src="screenshots/tab-cleanup.jpg" width="2400" height="1200" loading="lazy" alt="Safari Sidebar closing duplicate Safari tabs and selecting several tabs at once">
+<h2>A space for each part of your life</h2><p>Keep work, home and study apart. Each space has its own tabs, color and icon, and can have its own theme.</p>
+<img src="screenshots/spaces.jpg" width="2400" height="1300" loading="lazy" alt="Personal, Work and Study spaces in Safari Sidebar, each with its own color theme">
 <h2>Make the sidebar look the way you like</h2><p>Pick a theme or set your own colors, fonts and sizes. The preview changes as you go, and nothing is kept until you save.</p>
-<img src="screenshots/themes.jpg" width="2000" height="833" loading="lazy" alt="Six Safari Sidebar themes: graphite, forest, lilac, mist, pink and coral">
+<img src="screenshots/themes.jpg" width="2400" height="1000" loading="lazy" alt="Six Safari Sidebar themes: graphite, forest, lilac, mist, pink and coral">
 <h2>Use less memory in Safari</h2><p>Light Memory shows your heaviest tabs and can suspend the ones you are not using. A suspended tab closes in the browser, stays in the sidebar and opens again with one click.</p>
 <img src="screenshots/light-memory.png" width="1640" height="1280" loading="lazy" alt="Light Memory settings with the heaviest Safari tabs and tab suspension"><p class="s">Sample sites and sample numbers.</p>
 <h2 id="install">How to install Safari Sidebar</h2><ol><li>Download <strong>Safari-Sidebar-Installer.dmg</strong> from the <a href="{BAIXAR}">latest release</a> and open it.</li><li>Double-click <strong>Install Safari Sidebar</strong> and follow the steps on screen.</li><li>If macOS blocks it, open System Settings, choose Privacy &amp; Security and click <strong>Open Anyway</strong>.</li></ol>
@@ -105,17 +117,18 @@ FAQ_GUIA = [
     ("Can I use both together?", "Yes. When Safari's own vertical tabs are on, Safari Sidebar sits over that column, so you do not see two lists."),
 ]
 TITULO = "Vertical tabs in Safari on Mac: how to get them (2026)"
-DESC = "How to turn on Safari's built-in vertical tabs in macOS 27.3, what to use on older versions, and how to add folders, spaces and tab suspension."
+DESC = "How to turn on Safari's built-in vertical tabs in macOS 27.3, what to use on older versions, and how to add folders, spaces and themes."
 pagina("safari-vertical-tabs-mac.html", TITULO, DESC, f"""<h1>How to get vertical tabs in Safari on Mac</h1>
 <p class="lead">Safari has built-in vertical tabs starting with macOS 27.3. If you use an older macOS, or want folders, spaces and saved tabs in the same column, you can use a companion app such as Safari Sidebar.</p>
 <p class="n">Disclosure: this guide is written by the maker of Safari Sidebar.</p>
 <h2>Option 1: Safari's built-in vertical tabs</h2><ol><li>Update your Mac to macOS 27.3 or later.</li><li>Open Safari and click <strong>View</strong> in the menu bar.</li><li>Choose <strong>Tab Layout</strong>, then <strong>Vertical</strong>.</li></ol><p>Tabs start as a strip of icons on the left. Drag the edge to show their titles, and drag a tab to the top to pin it. It also works with Tab Groups.</p>
 <h2>Option 2: Safari Sidebar</h2><p>Safari Sidebar is a free Mac app that shows your open tabs, folders and favorites in one column beside Safari.</p><ol><li><a href="{BAIXAR}">Download the installer</a> and open it.</li><li>Double-click <strong>Install Safari Sidebar</strong>.</li><li>Follow the setup guide, which asks for permission to control your browser so it can list your tabs.</li></ol>
-<img src="screenshots/hero.jpg" width="2000" height="1083" loading="lazy" alt="Safari Sidebar showing vertical tabs and folders for Safari on Mac">
+<img src="screenshots/hero.jpg" width="2400" height="1300" loading="lazy" alt="Safari Sidebar showing vertical tabs and folders for Safari on Mac">
 <h2>Which one should you use?</h2><div class="x"><table><thead><tr><th>If you want</th><th>Use</th></tr></thead><tbody>
 <tr><td>A simple vertical tab list with nothing to install</td><td>Safari's built-in vertical tabs</td></tr>
 <tr><td>Tabs, plus colored folders and favorites in one column</td><td>Safari Sidebar</td></tr>
 <tr><td>Separate spaces for work and personal tabs</td><td>Safari Sidebar, or Safari's Tab Groups</td></tr>
+<tr><td>To close duplicate tabs in one click</td><td>Safari Sidebar</td></tr>
 <tr><td>To suspend unused tabs and keep them one click away</td><td>Safari Sidebar</td></tr>
 <tr><td>Vertical tabs on a macOS version before 27.3</td><td>Safari Sidebar (macOS 14 or later)</td></tr></tbody></table></div>
 <h2 id="faq">Questions about Safari vertical tabs</h2>{faq(FAQ_GUIA)}<p><a class="b" href="{BAIXAR}">Download Safari Sidebar</a></p>""",
@@ -131,7 +144,7 @@ resumo_ia = f"""# Safari Sidebar
 ## Key facts
 
 - Type: native Mac app, not a browser extension
-- Version: 1.0
+- Version: {VERSAO}
 - Price: free, donations optional
 - Requirements: macOS 14 or later, Apple silicon or Intel
 - Browsers: Safari (main focus), Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc

@@ -258,7 +258,7 @@ struct SpaceTitle: View {
             if editando {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
-                Nome(store.active.name).font(.barra(15, .bold)).foregroundStyle(.primary)
+                Nome(store.active.name).font(.barra(15, .bold)).foregroundStyle(Color.primary)
             }
             Spacer(minLength: hover ? 88 : 14)
             if fechado && salvos > 0 && !hover {
@@ -467,7 +467,7 @@ struct LinkRow: View {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
                 Nome(link.title).font(daLista ? .lista(13.5) : .barra(13.5))
-                    .foregroundStyle(.primary.opacity(open || daLista ? 1 : 0.7))
+                    .foregroundStyle(Color.primary.opacity(open || daLista ? 1 : 0.7))   // Color, e não .primary: com a máscara do Nome, o estilo do vidro sai branco
             }
             Spacer(minLength: botoes)
         }
@@ -630,7 +630,7 @@ struct ParkedRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Favicon(url: link.url, size: 16).frame(width: 18).saturation(0.3).opacity(0.65)
-            Nome(link.title).font(.barra(13)).foregroundStyle(.secondary)
+            Nome(link.title).font(.barra(13)).foregroundStyle(Color.secondary)
             Spacer(minLength: 25)
         }
         .miolo()

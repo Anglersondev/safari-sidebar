@@ -48,7 +48,7 @@ enum Prefs {
     @Ajuste("mostrarEndereco") static var mostrarEndereco = false
     @Ajuste("mostrarDownloads") static var mostrarDownloads = true
     /// Some enquanto a janela do navegador anda e volta no lugar: nenhuma tremida, em troca de sair de vista.
-    @Ajuste("sumirAoMover") static var sumirAoMover = false
+    @Ajuste("sumirAoMover") static var sumirAoMover = true
     @Ajuste("iconesRecentes") static var iconesRecentes: [String] = []
     @Ajuste("tomDePele") static var tomDePele = 0
     @Ajuste("abrirFavorito") static var abrirFavorito: AbrirFavorito = .aberta

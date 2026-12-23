@@ -11,7 +11,9 @@ enum BeiraMain {
         if !CommandLine.arguments.contains("--snapshot") { Idioma.alinharSistema() }
         let app = NSApplication.shared
         if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > i + 1 {
-            MainActor.assumeIsolated { Snapshot.run(to: CommandLine.arguments[i + 1]) }
+            MainActor.assumeIsolated {
+                if CommandLine.arguments.contains("--vitrine") { Snapshot.vitrine(to: CommandLine.arguments[i + 1]) } else { Snapshot.run(to: CommandLine.arguments[i + 1]) }
+            }
             return
         }
         let delegate = AppDelegate()

@@ -1,11 +1,11 @@
 # Safari Sidebar
 
-> Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+> Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces, themes and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
 
 ## Key facts
 
 - Type: native Mac app, not a browser extension
-- Version: 1.0
+- Version: 1.1
 - Price: free, donations optional
 - Requirements: macOS 14 or later, Apple silicon or Intel
 - Browsers: Safari (main focus), Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc
@@ -19,9 +19,12 @@
 - **Folders and favorites:** Keep sites as icons or a list, in folders with their own color and icon. Your existing Safari bookmarks can show up too.
 - **Spaces:** Separate work from personal life. Each space has its own tabs, color and icon.
 - **Saved tabs:** A saved site stays in the sidebar after you close it in the browser. One click brings it back.
+- **Tab clean-up:** Close duplicate tabs in one click, reopen closed tabs, or pick several to save, move or close together.
 - **Tab suspension:** Free memory by suspending tabs you are not using. Tabs playing sound or in a call are left alone.
 - **Quick search:** Find tabs, saved sites and web results from one bar, with suggestions.
-- **Themes:** 12 ready-made themes, any color, your fonts and text size, all with a live preview.
+- **Themes:** 12 ready-made themes, any color, your fonts and text size, all with a live preview. Give each space its own theme, or switch between day and night.
+- **Import from Chrome and Arc:** Bring your bookmarks, folders and Arc spaces with one click, without duplicates.
+- **Your own shortcuts:** Change the main keyboard shortcuts to the keys you prefer.
 - **iCloud sync:** Optional sync between your Macs, plus a daily backup of your library.
 
 ## Links
@@ -37,7 +40,7 @@
 
 ### What is Safari Sidebar?
 
-Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces, themes and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
 
 ### Does Safari have vertical tabs on Mac?
 
@@ -45,11 +48,23 @@ Yes. Apple added built-in vertical tabs with macOS 27.3. Safari Sidebar is a sep
 
 ### How do I get Arc-style spaces in Safari?
 
-Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color and icon, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions.
+Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color, icon and, if you like, its own theme, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions.
 
 ### Is Safari Sidebar a Safari extension?
 
 No. It is a separate Mac app that works alongside Safari, so there is nothing to turn on in Safari's extension settings.
+
+### How do I close duplicate tabs in Safari?
+
+Open the sidebar. When the same page is open more than once, Safari Sidebar shows how many copies there are, and Close copies closes them. The tab you are using stays open, and the closed ones can be reopened from the clock next to New tab.
+
+### How do I reopen a closed tab in Safari?
+
+In Safari Sidebar, press Option, Shift, Command and T, or click the clock next to New tab to see the last tabs you closed and pick one.
+
+### Can I move my bookmarks from Chrome or Arc to Safari Sidebar?
+
+Yes. Go to Settings, then General, and choose to bring favorites from Chrome or Arc. Folders come along, Arc spaces become spaces, and sites you already saved are not added again. Nothing changes in the other browser.
 
 ### Can it reduce Safari memory usage?
 
@@ -65,7 +80,7 @@ Yes, it is free to download from GitHub. Donations are optional and help keep th
 
 ### Is it private?
 
-The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off.
+The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, search suggestions send what you type to your chosen search engine unless you turn them off, and once a day it asks GitHub if there is a new version, which you can also turn off.
 
 ### Does Safari Sidebar have bugs?
 

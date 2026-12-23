@@ -1042,7 +1042,7 @@ final class SidebarController {
         guard visible, Prefs.placement == .attached, let n = attachedWindow, let win = Self.quadroDaJanela(n) else { return pararElo() }
         if win != janelaAtual {
             andouEm = CACurrentMediaTime()
-            if Prefs.sumirAoMover && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0; fundoDaFaixa.alfa(0) }
+            if Prefs.sumirAoMover && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0; fundoDaFaixa.alfa(0); vigia?.cancel(); vigia = nil }   // fora de vista, um quadro de atraso não importa
             if guardada == nil { guardada = (lerCobertura(), lerBarra()) }
             posicionar(win)
             CATransaction.flush()

@@ -1,8 +1,6 @@
 # Changelog
 
-## Next version (not released yet)
-
-These changes are in the source code. The download on the releases page does not have them yet.
+## 1.1 (December 23, 2026)
 
 ### New
 
@@ -16,12 +14,12 @@ These changes are in the source code. The download on the releases page does not
 
 ### Better
 
-- The sidebar follows the window more closely while you move it.
+- The sidebar steps aside while you move the browser window and comes back when you let go, so it no longer trembles. You can turn this off in Settings > Sidebar.
 - Less work in the background: the app checks less often when nothing changes, when another app is in front and when the battery is low.
 - The current tab and the current space use the color of the space, and a small dot marks saved sites that are open.
 - Long names fade out at the end, and tabs slide in and out.
 - Cleaner Settings, without repeated labels.
 
-## 1.0
+## 1.0 (December 22, 2026)
 
 First version.

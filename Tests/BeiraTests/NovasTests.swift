@@ -173,3 +173,14 @@ extension NovasTests {
         #expect(s.scrollerStyle == .overlay)
     }
 }
+
+extension NovasTests {
+    /// De fábrica a barra some enquanto a janela anda; quem desligou continua com ela desligada.
+    @Test func someAoMoverDeFabrica() {
+        let d = UserDefaults.standard
+        d.removeObject(forKey: "sumirAoMover"); defer { d.removeObject(forKey: "sumirAoMover") }
+        #expect(Prefs.sumirAoMover)
+        d.set(false, forKey: "sumirAoMover")
+        #expect(!Prefs.sumirAoMover)
+    }
+}

@@ -2,9 +2,9 @@
 
 # Safari Sidebar: vertical tabs for Safari on Mac
 
-**A free, lightweight Mac app that adds vertical tabs, folders, favorites, spaces and tab suspension to Safari.**
+**A free, lightweight Mac app that adds vertical tabs, folders, spaces, themes and tab suspension to Safari.**
 
-[**Download for Mac**](https://github.com/Anglersondev/safari-sidebar/releases/latest) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Vertical tabs guide](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html) · [Buy me a coffee](https://pixgg.com/Anglerson)
+[**Download for Mac**](https://github.com/Anglersondev/safari-sidebar/releases/latest) · [Website](https://anglersondev.github.io/safari-sidebar/) · [What’s new](#whats-new-in-11) · [Vertical tabs guide](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html) · [Buy me a coffee](https://pixgg.com/Anglerson)
 
 ![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-blue) ![Apple silicon and Intel](https://img.shields.io/badge/Apple%20silicon%20%26%20Intel-universal-lightgrey) ![35 languages](https://img.shields.io/badge/languages-35-green)
 
@@ -24,7 +24,7 @@ Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in
 | **Works on** | macOS 14 or later, Apple silicon and Intel |
 | **Browsers** | Safari first, plus Chrome, Brave, Edge, Vivaldi and Arc |
 | **Languages** | 35 |
-| **Version** | 1.0 |
+| **Version** | [1.1](CHANGELOG.md) |
 
 ## Get started
 
@@ -34,6 +34,18 @@ Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in
 
 See [Install](#install) if macOS shows a warning.
 
+## What's new in 1.1
+
+- **Tab clean-up.** Reopen closed tabs, close duplicate tabs, or pick several tabs to save, move or close together.
+- **A theme for each space**, and a light theme by day with a dark one at night.
+- **Import from Chrome and Arc.** Bring your bookmarks, folders and Arc spaces.
+- **Your own keyboard shortcuts.**
+- **Lighter and steadier.** Less work in the background, and the sidebar steps aside while you move the window.
+
+See everything in the [changelog](CHANGELOG.md).
+
+<img src="docs/screenshots/tab-cleanup.jpg" alt="Safari Sidebar closing duplicate Safari tabs and selecting several tabs at once on Mac" width="100%">
+
 ## Features
 
 - **Vertical tabs for Safari.** See, switch and close your open tabs from the sidebar.
@@ -41,13 +53,21 @@ See [Install](#install) if macOS shows a warning.
 - **Spaces.** Separate work from personal life. Each space has its own tabs, color and icon.
 - **Saved tabs.** A saved site stays in the sidebar even after you close it in the browser. One click brings it back.
 - **Light Memory.** Lightens tabs you are not looking at, and can suspend unused tabs to free up memory. Tabs playing sound or in a call are left alone.
+- **Tab clean-up.** Close duplicate Safari tabs in one click, reopen the ones you closed, or pick several with ⌘-click to save, move or close together.
 - **Quick search.** Search tabs, saved sites and the web from one bar, with suggestions from your search engine.
-- **Make it yours.** 12 ready-made themes, any color, fonts, text size and row height, all with a live preview.
+- **Make it yours.** 12 ready-made themes, any color, fonts, text size and row height, all with a live preview. Each space can have its own theme, and themes can switch between day and night.
 - **Collapsible.** Shrink the sidebar to a slim strip of icons when you need the room.
+- **Import from Chrome and Arc.** Bookmarks, folders and Arc spaces come in with one click, without duplicates.
+- **Your own shortcuts.** Change the main keyboard shortcuts in Settings.
+- **Light on your Mac.** The app checks less often when nothing changes, when another app is in front and when the battery is low.
 - **iCloud sync and backups.** Optional sync between your Macs, plus a daily backup of your library.
 - **35 languages.** The app follows the language of your Mac.
 
 ## Screenshots
+
+### A theme for each space
+
+<img src="docs/screenshots/spaces.jpg" alt="Three Safari Sidebar spaces, Personal, Work and Study, each with its own color theme" width="100%">
 
 ### Themes for every taste
 
@@ -76,6 +96,7 @@ macOS 27.3 added vertical tabs to Safari itself. Both can be used together.
 | A simple vertical tab list with nothing to install | Safari's built-in vertical tabs |
 | Tabs, colored folders and favorites in one column | Safari Sidebar |
 | Separate spaces for work and personal tabs | Safari Sidebar, or Safari's Tab Groups |
+| To close duplicate tabs in one click | Safari Sidebar |
 | To suspend unused tabs and keep them one click away | Safari Sidebar |
 | Vertical tabs on a macOS version before 27.3 | Safari Sidebar (macOS 14 or later) |
 
@@ -101,10 +122,15 @@ To uninstall, go to **Settings > General > Uninstall**.
 | Search tabs and sites | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>K</kbd> |
 | Save the current tab | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>S</kbd> |
 | Save all tabs | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>T</kbd> |
+| Reopen the last closed tab | <kbd>⇧</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>T</kbd> |
 | Copy the current link | <kbd>⇧</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>C</kbd> |
 | Light Memory for this tab | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>R</kbd> |
 | Suspend this tab now | <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>S</kbd> |
 | Go to a space | <kbd>⌃</kbd> <kbd>1</kbd> to <kbd>9</kbd> |
+
+You can change these keys in **Settings > Shortcuts**, except the ones for spaces.
+
+<img src="docs/screenshots/shortcuts.png" alt="Safari Sidebar settings with customizable keyboard shortcuts for Safari tabs" width="70%">
 
 ## Supported browsers
 
@@ -115,13 +141,14 @@ Safari is the main focus and gets the most testing. The sidebar can also list ta
 - No analytics, no tracking and no account.
 - Your library stays on your Mac, and in your own iCloud Drive if you turn on sync.
 - The app contacts the sites you save to load their icons.
+- Once a day the app asks GitHub if there is a new version. It sends nothing about you, and you can turn it off in **Settings > About**.
 - With search suggestions on, what you type in the search bar goes to your chosen search engine. You can turn this off in **Settings > General**.
 
 ## FAQ
 
 ### What is Safari Sidebar?
 
-Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces, themes and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
 
 ### Does Safari have vertical tabs on Mac?
 
@@ -129,11 +156,23 @@ Yes. Apple added built-in vertical tabs with macOS 27.3. Safari Sidebar is a sep
 
 ### How do I get Arc-style spaces in Safari?
 
-Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color and icon, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions.
+Install Safari Sidebar and create a space for each part of your life, such as Work and Personal. Each space keeps its own tabs, color, icon and, if you like, its own theme, and you switch with Control and a number from 1 to 9. You keep using Safari, with your passwords and extensions.
 
 ### Is Safari Sidebar a Safari extension?
 
 No. It is a separate Mac app that works alongside Safari, so there is nothing to turn on in Safari's extension settings.
+
+### How do I close duplicate tabs in Safari?
+
+Open the sidebar. When the same page is open more than once, Safari Sidebar shows how many copies there are, and Close copies closes them. The tab you are using stays open, and the closed ones can be reopened from the clock next to New tab.
+
+### How do I reopen a closed tab in Safari?
+
+In Safari Sidebar, press Option, Shift, Command and T, or click the clock next to New tab to see the last tabs you closed and pick one.
+
+### Can I move my bookmarks from Chrome or Arc to Safari Sidebar?
+
+Yes. Go to Settings, then General, and choose to bring favorites from Chrome or Arc. Folders come along, Arc spaces become spaces, and sites you already saved are not added again. Nothing changes in the other browser.
 
 ### Can it reduce Safari memory usage?
 
@@ -149,7 +188,7 @@ Yes, it is free to download from GitHub. Donations are optional and help keep th
 
 ### Is it private?
 
-The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off.
+The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, search suggestions send what you type to your chosen search engine unless you turn them off, and once a day it asks GitHub if there is a new version, which you can also turn off.
 
 ### Does Safari Sidebar have bugs?
 

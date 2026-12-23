@@ -23,7 +23,7 @@ struct AbaSobre: View {
             Separador()
             Linha("cup.and.saucer", T("Doe um café"), T("Sua doação ajuda a manter o projeto ativo."), direita: {
                 Button { NSWorkspace.shared.open(Sobre.doacao) } label: {
-                    Label(T("Doar"), systemImage: "heart.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+                    Label(T("Doar"), systemImage: "gift.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 16).frame(height: 32)
                         .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(hex: "#C2410C")))
                         .contentShape(Rectangle())
