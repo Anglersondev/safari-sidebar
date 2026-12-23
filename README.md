@@ -6,14 +6,11 @@
 
 [**Download for Mac**](https://github.com/Anglersondev/safari-sidebar/releases/latest) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Vertical tabs guide](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html) · [Buy me a coffee](https://pixgg.com/Anglerson)
 
-![Beta](https://img.shields.io/badge/status-beta-orange) ![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-blue) ![Apple silicon and Intel](https://img.shields.io/badge/Apple%20silicon%20%26%20Intel-universal-lightgrey) ![35 languages](https://img.shields.io/badge/languages-35-green)
+![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-blue) ![Apple silicon and Intel](https://img.shields.io/badge/Apple%20silicon%20%26%20Intel-universal-lightgrey) ![35 languages](https://img.shields.io/badge/languages-35-green)
 
 <img src="docs/screenshots/hero.jpg" alt="Safari Sidebar for Mac showing vertical tabs, folders, favorites and spaces in dark, light and pink themes" width="100%">
 
 </div>
-
-> [!WARNING]
-> **This is a beta version.** It works day to day, but you may find bugs, and things can change between versions. Please [report any problem here](https://github.com/Anglersondev/safari-sidebar/issues).
 
 Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in one tidy column next to the browser window. If you like the vertical tabs and spaces of Arc or Zen but want to stay in Safari, this app is for you. It is a native Mac app written in Swift, with no third-party libraries.
 
@@ -24,7 +21,7 @@ Safari Sidebar is a Mac app that puts your Safari tabs, bookmarks and folders in
 | **Works on** | macOS 14 or later, Apple silicon and Intel |
 | **Browsers** | Safari first, plus Chrome, Brave, Edge, Vivaldi and Arc |
 | **Languages** | 35 |
-| **Status** | Beta |
+| **Version** | 1.0 |
 
 ## Get started
 
@@ -85,7 +82,7 @@ Read the full guide: [How to get vertical tabs in Safari on Mac](https://anglers
 
 1. Download **Safari-Sidebar-Installer.dmg** from the [latest release](https://github.com/Anglersondev/safari-sidebar/releases/latest) and open it.
 2. Double-click **Install Safari Sidebar** and follow the steps on screen.
-3. If macOS blocks it, open **System Settings > Privacy & Security** and click **Open Anyway**. You see this warning because the beta is not notarized by Apple yet.
+3. If macOS blocks it, open **System Settings > Privacy & Security** and click **Open Anyway**. You see this warning because the app is not notarized by Apple yet.
 
 **Requirements:** macOS 14 Sonoma or later, on Apple silicon or Intel.
 
@@ -121,7 +118,7 @@ Safari is the main focus and gets the most testing. The sidebar can also list ta
 
 ### What is Safari Sidebar?
 
-Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app in beta, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
 
 ### Does Safari have vertical tabs on Mac?
 
@@ -145,7 +142,7 @@ Safari is the main focus. The sidebar can also list tabs from Safari Technology 
 
 ### Is it free?
 
-Yes, the beta is free to download from GitHub. Donations are optional and help keep the project active.
+Yes, it is free to download from GitHub. Donations are optional and help keep the project active.
 
 ### Is it private?
 
@@ -153,7 +150,7 @@ The app has no analytics, tracking or account. Your library stays on your Mac, a
 
 ### Why does macOS show a warning when I open it?
 
-The beta is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway.
+The app is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway.
 
 ## Build from source
 
@@ -166,6 +163,10 @@ cd safari-sidebar
 swift test        # runs the tests
 ./empacotar.sh    # creates the .dmg installer
 ```
+
+## Help and feedback
+
+Found a problem or have an idea? [Open an issue](https://github.com/Anglersondev/safari-sidebar/issues).
 
 ## Support the project
 

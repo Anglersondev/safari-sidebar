@@ -10,7 +10,7 @@ BAIXAR = REPO + "/releases/latest"
 HOJE = datetime.date.today().isoformat()
 
 RESUMO = ("Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, "
-          "favorites, spaces and tab suspension. It is a native Swift app in beta, runs on macOS 14 or later on Apple silicon "
+          "favorites, spaces and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon "
           "and Intel Macs, and is available in 35 languages.")
 FAQ = [
     ("What is Safari Sidebar?", RESUMO),
@@ -19,9 +19,9 @@ FAQ = [
     ("Is Safari Sidebar a Safari extension?", "No. It is a separate Mac app that works alongside Safari, so there is nothing to turn on in Safari's extension settings."),
     ("Can it reduce Safari memory usage?", "Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on. Lightening tabs without closing them saves much less."),
     ("Which browsers does it support?", "Safari is the main focus. The sidebar can also list tabs from Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc."),
-    ("Is it free?", "Yes, the beta is free to download from GitHub. Donations are optional and help keep the project active."),
+    ("Is it free?", "Yes, it is free to download from GitHub. Donations are optional and help keep the project active."),
     ("Is it private?", "The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, and search suggestions send what you type to your chosen search engine unless you turn them off."),
-    ("Why does macOS show a warning when I open it?", "The beta is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway."),
+    ("Why does macOS show a warning when I open it?", "The app is not notarized by Apple yet. If macOS blocks it, open System Settings, choose Privacy & Security and click Open Anyway."),
 ]
 RECURSOS = [
     ("Vertical tabs", "See, switch and close your open Safari tabs from one column."),
@@ -85,7 +85,7 @@ def faq_ld(itens, url):
 pagina("index.html", "Safari Sidebar: vertical tabs and spaces for Safari on Mac",
        "Free Mac app that adds a sidebar to Safari with vertical tabs, folders, favorites, spaces and tab suspension. For macOS 14 or later.",
        f"""<h1>Vertical tabs, folders and spaces for Safari on Mac</h1><p class="lead">{e(RESUMO)}</p>
-<a class="b" href="{BAIXAR}">Download for Mac</a> <a href="{REPO}">View on GitHub</a><p class="s">Beta version. Free. macOS 14 or later.</p>
+<a class="b" href="{BAIXAR}">Download for Mac</a> <a href="{REPO}">View on GitHub</a><p class="s">Free. macOS 14 or later.</p>
 <img src="screenshots/hero.jpg" width="2000" height="1083" alt="Safari Sidebar for Mac with vertical tabs, folders, favorites and spaces in dark, light and pink themes" fetchpriority="high">
 <h2 id="features">What Safari Sidebar does</h2><div class="g">{"".join(f"<div><h3>{e(n)}</h3><p>{e(t)}</p></div>" for n, t in RECURSOS)}</div>
 <h2>Make the sidebar look the way you like</h2><p>Pick a theme or set your own colors, fonts and sizes. The preview changes as you go, and nothing is kept until you save.</p>
@@ -107,7 +107,7 @@ pagina("safari-vertical-tabs-mac.html", TITULO, DESC, f"""<h1>How to get vertica
 <p class="lead">Safari has built-in vertical tabs starting with macOS 27.3. If you use an older macOS, or want folders, spaces and saved tabs in the same column, you can use a companion app such as Safari Sidebar.</p>
 <p class="n">Disclosure: this guide is written by the maker of Safari Sidebar.</p>
 <h2>Option 1: Safari's built-in vertical tabs</h2><ol><li>Update your Mac to macOS 27.3 or later.</li><li>Open Safari and click <strong>View</strong> in the menu bar.</li><li>Choose <strong>Tab Layout</strong>, then <strong>Vertical</strong>.</li></ol><p>Tabs start as a strip of icons on the left. Drag the edge to show their titles, and drag a tab to the top to pin it. It also works with Tab Groups.</p>
-<h2>Option 2: Safari Sidebar</h2><p>Safari Sidebar is a free Mac app, currently in beta, that shows your open tabs, folders and favorites in one column beside Safari.</p><ol><li><a href="{BAIXAR}">Download the installer</a> and open it.</li><li>Double-click <strong>Install Safari Sidebar</strong>.</li><li>Follow the setup guide, which asks for permission to control your browser so it can list your tabs.</li></ol>
+<h2>Option 2: Safari Sidebar</h2><p>Safari Sidebar is a free Mac app that shows your open tabs, folders and favorites in one column beside Safari.</p><ol><li><a href="{BAIXAR}">Download the installer</a> and open it.</li><li>Double-click <strong>Install Safari Sidebar</strong>.</li><li>Follow the setup guide, which asks for permission to control your browser so it can list your tabs.</li></ol>
 <img src="screenshots/hero.jpg" width="2000" height="1083" loading="lazy" alt="Safari Sidebar showing vertical tabs and folders for Safari on Mac">
 <h2>Which one should you use?</h2><div class="x"><table><thead><tr><th>If you want</th><th>Use</th></tr></thead><tbody>
 <tr><td>A simple vertical tab list with nothing to install</td><td>Safari's built-in vertical tabs</td></tr>
@@ -128,7 +128,7 @@ resumo_ia = f"""# Safari Sidebar
 ## Key facts
 
 - Type: native Mac app, not a browser extension
-- Status: beta, version 1.0
+- Version: 1.0
 - Price: free, donations optional
 - Requirements: macOS 14 or later, Apple silicon or Intel
 - Browsers: Safari (main focus), Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc
