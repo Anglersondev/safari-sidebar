@@ -16,6 +16,15 @@ private enum Ficha: Equatable {
     case espaco(Space), pasta(Folder, UUID), site(Link, UUID), enfeite(Enfeite)
 
     /// Desempate igual em todos os Macs, para duas mudanças no mesmo milissegundo.
+    /// Campos que versões antigas do app não conhecem. No empate, fica quem os tem, para não sumirem.
+    var novos: Int {
+        switch self {
+        case .espaco(let s): (s.suspender == nil ? 0 : 1) + (s.visual?.cor2 == nil ? 0 : 1)
+        case .pasta(let f, _): f.suspender == nil ? 0 : 1
+        case .site, .enfeite: 0
+        }
+    }
+
     var texto: String {
         func j<T: Encodable>(_ v: T) -> String { (try? Store.encoder.encode(v)).map { String(decoding: $0, as: UTF8.self) } ?? "" }
         return switch self {
@@ -62,7 +71,7 @@ extension Copia {
             fora.merge(c.apagados) { max($0, $1) }
             for (k, f) in fichas(c.biblioteca) {
                 let m = c.marcas[k] ?? 0
-                if let a = melhor[k], a.marca > m || (a.marca == m && (a.ficha == f || a.ficha.texto >= f.texto)) { continue }
+                if let a = melhor[k], a.marca > m || (a.marca == m && (a.ficha.novos > f.novos || (a.ficha.novos == f.novos && (a.ficha == f || a.ficha.texto >= f.texto)))) { continue }
                 melhor[k] = (f, m)
             }
         }
@@ -139,5 +148,8 @@ extension Copia {
 
 extension Library {
     /// Como o app nasce: um espaço, sem nada guardado.
+    /// Quantos sites e pastas estão guardados, fora a lixeira.
+    var guardados: Int { spaces.reduce(0) { $0 + $1.folders.count + $1.links.count { !$0.isTrashed } } }
+
     var virgem: Bool { spaces.count == 1 && spaces[0].links.isEmpty && spaces[0].folders.isEmpty && (spaces[0].parked ?? []).isEmpty }
 }

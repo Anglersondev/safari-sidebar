@@ -121,9 +121,32 @@ final class MemoriaLeve: ObservableObject {
     private func site(_ host: String) -> RegraSite { config.sites[host] ?? RegraSite() }
     private func aba(_ url: String) -> RegraSite? { naAba(url) ? config.abas[url] : nil }
 
+    /// Do mais específico para o geral: esta aba, este site, o espaço ou a pasta onde está salvo, os Ajustes.
     func tempo(_ url: String) -> Int {
         let h = Self.host(url)
-        return aba(url)?.tempo ?? site(h).tempo ?? tempoPadrao(url)
+        return aba(url)?.tempo ?? site(h).tempo ?? tempoDoLugar(url) ?? tempoPadrao(url)
+    }
+
+    private func tempoDoLugar(_ url: String) -> Int? {
+        let app = AppState.shared
+        let espaco = app.liveTabs.first { $0.url == url }.flatMap(app.espaco(de:)) ?? Store.shared.active.id
+        return Self.tempoDoLugar(url, em: Store.shared.library.spaces, espaco: espaco)
+    }
+
+    /// O tempo do espaço vale só para os links soltos nele, e o da pasta só para os links dela.
+    /// Vale primeiro o espaço da aba. Salvo em dois lugares com tempos diferentes, fica o que suspende mais tarde.
+    nonisolated static func tempoDoLugar(_ url: String, em espacos: [Space], espaco: UUID?) -> Int? {
+        guard espacos.contains(where: { $0.suspender != nil || $0.folders.contains { $0.suspender != nil } }) else { return nil }
+        let chave = url.urlKey
+        let achados = espacos.map { s in (s, s.links.filter { !$0.isTrashed && !$0.pinned && $0.url.urlKey == chave }) }.filter { !$0.1.isEmpty }
+        let daqui = achados.filter { $0.0.id == espaco }
+        let tempos = (daqui.isEmpty ? achados : daqui).flatMap { s, links in
+            links.compactMap { l -> Int? in
+                if let pasta = l.folderID { return s.folders.first { $0.id == pasta }?.suspender }
+                return s.suspender
+            }
+        }
+        return tempos.contains(0) ? 0 : tempos.max()
     }
     func nivel(_ url: String) -> Int {
         let h = Self.host(url)

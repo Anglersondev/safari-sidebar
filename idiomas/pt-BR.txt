@@ -67,7 +67,7 @@ Ligue o iCloud Drive nos Ajustes do Mac.
 O Mac não deixou usar o iCloud Drive.
 Não coletamos nada. Tudo fica nos seus Macs e no seu iCloud.
 Cópia de segurança
-Uma cópia por dia. Ficam guardadas as 10 últimas.
+Uma cópia por dia e outra antes de apagar. Ficam as 10 últimas, mais uma por semana e por mês.
 Restaurar…
 Desfazer a restauração
 Biblioteca restaurada
@@ -504,6 +504,42 @@ Claro de dia, escuro à noite
 Troca junto com o Mac.
 Tema do dia
 Tema da noite
+
+Preto
+Oceano
+Vinho
+Menta
+Lavanda
+Pêssego
+Cantos
+Retos
+Suaves
+Redondos
+Guardar como meu tema
+Meu tema %1
+Apagar tema
+
+Aurora
+Entardecer
+Lagoa
+Neon
+Neve
+Papel
+Estilo
+Clássico
+Limpo
+Colorido
+Projetos
+Fundo colorido nos ícones
+Linhas dentro das pastas
+Item selecionado
+Cartão
+Suave
+Barra
+Títulos em maiúsculas
+Segunda cor (degradê)
+Nenhuma
+Favoritos por linha
 
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

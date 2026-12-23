@@ -201,6 +201,7 @@ struct RaizDaBarra: View {
     @AppStorage("fonte") private var fonte = ""
     @AppStorage("tamanhoTexto") private var tamanhoTexto = 1.0
     @AppStorage("linhas") private var linhas = AlturaDasLinhas.normal
+    @AppStorage("cantos") private var cantos = Cantos.suaves
     @AppStorage("fonteLista") private var fonteLista = ""
     @AppStorage("tamanhoTextoLista") private var tamanhoTextoLista = 1.0
 
@@ -209,7 +210,7 @@ struct RaizDaBarra: View {
             // Recolhida há um tempo, a barra inteira sai da memória; volta quando o mouse chega.
             if !state.mini || state.montada {
                 SidebarView()
-                    .id("\(fonte) \(tamanhoTexto) \(linhas) \(fonteLista) \(tamanhoTextoLista)")
+                    .id("\(fonte) \(tamanhoTexto) \(linhas) \(cantos) \(fonteLista) \(tamanhoTextoLista)")
                     .modifier(CorDoTexto())
                     .environment(\.layoutDirection, Idioma.direcao)
                     .frame(width: state.larguraCheia)

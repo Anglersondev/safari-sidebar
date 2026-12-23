@@ -15,6 +15,7 @@ enum Solto: Transferable, Hashable {
 /// Favoritos no topo da barra: ícones ou lista ali mesmo, ou uma linha que abre tudo ao lado.
 /// Traz os guardados aqui e, se a pessoa quiser, os do próprio Safari com as pastas dele.
 struct PastaFavoritos: View {
+    @AppStorage("titulosMaiusculos") private var maiusculas = false
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @ObservedObject private var safari = FavoritosDoSafari.shared
@@ -58,7 +59,7 @@ struct PastaFavoritos: View {
         let links = itens.compactMap(\.link), botoes = hover || itens.isEmpty
         return HStack(spacing: 9) {
             if aoLado { EstrelaFavoritos(cor: cor) }
-            Text(T("Favoritos")).font(.barra(aoLado ? 13.5 : 12.5, .semibold)).lineLimit(1).layoutPriority(1)
+            Text(T("Favoritos")).font(.barra(maiusculas ? 11 : aoLado ? 13.5 : 12.5, .semibold)).textCase(maiusculas ? .uppercase : nil).lineLimit(1).layoutPriority(1)
                 .foregroundStyle(aoLado ? .primary : .secondary)
             // O aviso de que é preciso atualizar fica no menu; aqui, só um ponto.
             if Prefs.favoritosDoSafari && safari.semAcesso { Circle().fill(.orange).frame(width: 6, height: 6).help(T("Os favoritos do Safari mudaram")) }
@@ -176,7 +177,7 @@ private struct FavoritosVazios: View {
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 10).padding(.vertical, 12).frame(maxWidth: .infinity)
             .overlay {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .strokeBorder(.primary.opacity(0.16), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
             }
     }
@@ -390,8 +391,10 @@ final class FavoritosAoLado: NSObject, NSPopoverDelegate {
 struct FavoritesGrid: View {
     let links: [Link]
 
+    @AppStorage("favoritosPorLinha") private var porLinha = 3
+
     var body: some View {
-        let colunas = links.count <= 2 ? max(links.count, 1) : 3
+        let colunas = links.count <= 2 ? max(links.count, 1) : min(max(porLinha, 3), 6)
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: colunas), spacing: 6) {
             ForEach(Array(links.enumerated()), id: \.element.id) { i, link in
                 FavoriteTile(link: link, number: i + 1)
@@ -414,7 +417,7 @@ struct FavoriteRow: View {
         LinkRow(link: link, altura: altura, aoAbrir: aoAbrir)
             // Soltar em cima: fica no lugar deste, como nos ícones. Os do Safari seguem a ordem dele.
             .overlay {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
                     .strokeBorder(Color(hex: destaque.isEmpty ? store.active.colorHex : destaque), lineWidth: 2)
                     .opacity(alvo ? 1 : 0).allowsHitTesting(false)
             }
@@ -433,23 +436,27 @@ struct FavoriteTile: View {
     @Local private var hover = false
     @Local private var pressed = false
     @Local private var alvo = false
+    @AppStorage("fundoIcones") private var fundoIcones = false
     @AppStorage("destaque") private var destaque = ""
 
     var body: some View {
         let active = state.activeURL?.urlKey == link.url.urlKey
         let open = !state.liveMatches(link).isEmpty
         let tint = Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)
-        Favicon(url: link.url, size: 18)
+        let pastel = Color(hex: Theme.corDoSite(link.url))
+        return Favicon(url: link.url, size: 18)
             .opacity(open || active ? 1 : 0.7)
             .modifier(BolinhaDeAberto(aberto: open, cor: tint))
             .frame(maxWidth: .infinity).frame(height: 44)
             .background {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(active ? AnyShapeStyle(tint.opacity(cs == .dark ? 0.28 : 0.22)) : AnyShapeStyle(Theme.fill(hover ? .tileHover : .tile, cs)))
+                RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                    .fill(active ? AnyShapeStyle(tint.opacity(cs == .dark ? 0.28 : 0.22))
+                          : fundoIcones ? AnyShapeStyle(pastel.opacity(hover ? 0.3 : 0.18)) : AnyShapeStyle(Theme.fill(hover ? .tileHover : .tile, cs)))
             }
             .overlay {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .strokeBorder(tint.opacity(0.9), lineWidth: 2).opacity(active || alvo ? 1 : 0)
+                RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
+                    .strokeBorder(active || alvo ? tint.opacity(0.9) : pastel.opacity(0.45), lineWidth: active || alvo ? 2 : 1)
+                    .opacity(active || alvo || fundoIcones ? 1 : 0)
             }
             .overlay(alignment: .topTrailing) {
                 if hover && number <= 9 {

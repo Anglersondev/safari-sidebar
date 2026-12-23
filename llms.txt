@@ -1,6 +1,6 @@
 # Safari Sidebar
 
-> Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces, themes and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+> Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces, themes and tab suspension that you can set for each space and folder. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
 
 ## Key facts
 
@@ -20,12 +20,13 @@
 - **Spaces:** Separate work from personal life. Each space has its own tabs, color and icon.
 - **Saved tabs:** A saved site stays in the sidebar after you close it in the browser. One click brings it back.
 - **Tab clean-up:** Close duplicate tabs in one click, reopen closed tabs, or pick several to save, move or close together.
-- **Tab suspension:** Free memory by suspending tabs you are not using. Tabs playing sound or in a call are left alone.
+- **Tab suspension:** Free memory by suspending tabs you are not using, with a different time for each space and folder if you like. Tabs playing sound or in a call are left alone.
 - **Quick search:** Find tabs, saved sites and web results from one bar, with suggestions.
-- **Themes:** 12 ready-made themes, any color, your fonts and text size, all with a live preview. Give each space its own theme, or switch between day and night.
+- **Themes:** 24 ready-made themes with solid and gradient backgrounds, your own saved themes, any color, fonts and text size, all with a live preview. Give each space its own theme, or switch between day and night.
+- **List styles:** Classic, Clean, Colorful or Projects, or choose icon backgrounds, folder lines, titles, selection, corners and favorites per row.
 - **Import from Chrome and Arc:** Bring your bookmarks, folders and Arc spaces with one click, without duplicates.
 - **Your own shortcuts:** Change the main keyboard shortcuts to the keys you prefer.
-- **iCloud sync:** Optional sync between your Macs, plus a daily backup of your library.
+- **iCloud sync and backups:** Optional sync between your Macs. A backup every day and before anything is deleted, with weekly and monthly copies.
 
 ## Links
 
@@ -40,7 +41,7 @@
 
 ### What is Safari Sidebar?
 
-Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces, themes and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
+Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, favorites, spaces, themes and tab suspension that you can set for each space and folder. It is a native Swift app, runs on macOS 14 or later on Apple silicon and Intel Macs, and is available in 35 languages.
 
 ### Does Safari have vertical tabs on Mac?
 
@@ -68,7 +69,19 @@ Yes. Go to Settings, then General, and choose to bring favorites from Chrome or 
 
 ### Can it reduce Safari memory usage?
 
-Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on. Lightening tabs without closing them saves much less.
+Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on, for everything or only for the spaces and folders you choose. Lightening tabs without closing them saves much less.
+
+### Can I set a different suspend time for each space or folder?
+
+Yes. Right-click a space or a folder, choose Suspend after and pick a time or Never. A space time applies to the sites saved directly in it, and a folder time applies to the sites in that folder. Anything you do not set follows your general setting. Tabs playing sound, in a call or with unsent text are left alone.
+
+### Can I change how the sidebar looks?
+
+Yes. There are 24 ready-made themes, including gradient ones, and you can save your own look as a theme. Four list styles change icon backgrounds, folder lines, titles and how the current tab is marked, and each of these can also be set on its own.
+
+### Will I lose my saved sites?
+
+The app keeps a backup of your library every day and another before anything is deleted: the last 10, plus weekly and monthly copies. With iCloud sync on, backups are also stored in your iCloud Drive. Deleted sites stay in the app's trash for 30 days. No backup is a full guarantee, so export your library now and then.
 
 ### Which browsers does it support?
 

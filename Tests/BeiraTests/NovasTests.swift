@@ -10,6 +10,71 @@ struct NovasTests {
     func tempStore() -> Store { Store(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)) }
     func aba(_ i: Int, _ u: String, _ ativa: Bool = false) -> LiveTab { LiveTab(browser: .safari, window: 1, index: i, title: u, url: u, active: ativa) }
 
+    @Test func suspenderPorEspacoEPasta() {
+        let pasta = UUID(), sub = UUID()
+        var s = Space(name: "Work")
+        s.folders = [Folder(id: pasta, name: "A"), Folder(id: sub, name: "B", parentID: pasta)]
+        s.links = [Link(title: "solto", url: "https://solto.com"), Link(title: "pasta", url: "https://pasta.com", folderID: pasta),
+                   Link(title: "sub", url: "https://sub.com", folderID: sub)]
+        func t(_ u: String, _ l: [Space], _ e: UUID? = nil) -> Int? { MemoriaLeve.tempoDoLugar(u, em: l, espaco: e ?? s.id) }
+        #expect(t("https://solto.com", [s]) == nil)
+        // O do espaço não passa para as pastas.
+        s.suspender = 300
+        #expect(t("https://solto.com/", [s]) == 300 && t("https://pasta.com", [s]) == nil && t("https://sub.com", [s]) == nil)
+        // O da pasta vale só para os links dela, não para a subpasta nem para os soltos.
+        s.folders[0].suspender = 60
+        #expect(t("https://pasta.com", [s]) == 60 && t("https://sub.com", [s]) == nil && t("https://solto.com", [s]) == 300)
+        #expect(t("https://outro.com", [s]) == nil)
+        // Em dois espaços, vale o da aba; sem estar nele, "Nunca" ganha.
+        var p = Space(name: "Home"); p.links = [Link(title: "solto", url: "https://solto.com")]; p.suspender = 0
+        #expect(t("https://solto.com", [s, p]) == 300 && t("https://solto.com", [s, p], p.id) == 0 && t("https://solto.com", [s, p], UUID()) == 0)
+    }
+
+    @Test func meusTemasGuardamEApagam() {
+        let d = UserDefaults(suiteName: "beira-temas-\(UUID().uuidString)")!
+        var v = Visual(Tema.prontos[1]); v.texto = "#FF0000"; v.usar(d)
+        #expect(!Tema.prontos.contains { $0.igual(v) })
+        Tema.guardarAtual(d); Tema.guardarAtual(d)
+        let meus = Tema.meus(d.data(forKey: Tema.chaveDosMeus))
+        #expect(meus.map(\.meu) == [1, 2] && meus[0].igual(v) && Visual(meus[0]) == v)
+        Tema.apagar(1, d)
+        #expect(Tema.meus(d.data(forKey: Tema.chaveDosMeus)).map(\.meu) == [2])
+    }
+
+    @Test func estilosEDegrade() {
+        let d = UserDefaults(suiteName: "beira-estilos-\(UUID().uuidString)")!
+        #expect(Estilo.usado(d) == .classico)
+        for e in Estilo.allCases { e.usar(d); #expect(Estilo.usado(d) == e) }
+        d.set(true, forKey: "titulosMaiusculos"); d.set("cartao", forKey: "selecao")
+        #expect(Estilo.usado(d) == nil)
+        let aurora = Tema.prontos.first { $0.nome == "Aurora" }!
+        Visual(aurora).usar(d)
+        #expect(Visual(d) == Visual(aurora) && Visual(d).cor2 == aurora.cor2)
+        Visual(Tema.prontos[1]).usar(d)
+        #expect(Visual(d).cor2 == nil)
+    }
+
+    @Test func copiasAntigasFicamPorSemanaEPorMes() {
+        let dia = { (d: Int) in Calendar.current.date(byAdding: .day, value: -d, to: Date(timeIntervalSince1970: 1_800_000_000))! }
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        let nomes = (0..<400).map { "library-\(f.string(from: dia($0))).json" }
+        let ficam = nomes.filter { !Store.sobrando(nomes).contains($0) }
+        #expect(Array(ficam.prefix(10)) == Array(nomes.prefix(10)) && (24...30).contains(ficam.count))
+        let horas = (0..<20).map { String(format: "library-2027-01-01-1200%02d.json", 59 - $0) }
+        #expect(Store.sobrando(horas) == Array(horas.suffix(5)))
+    }
+
+    @Test func apagarGuardaUmaCopiaAntes() {
+        let s = tempStore(), copias = s.directory.appendingPathComponent("Backups")
+        let p = s.addFolder(name: "A")
+        s.save(title: "X", url: "https://x.com", folder: p.id)
+        s.deleteFolder(p.id)
+        let feitas = Store.backups(em: copias).filter { $0.deletingPathExtension().lastPathComponent.count > 18 }
+        #expect(feitas.count == 1)
+        let antes = try? Store.decoder.decode(Library.self, from: Data(contentsOf: feitas[0]))
+        #expect(antes?.spaces[0].folders.count == 1 && antes?.guardados == 2)
+    }
+
     @Test func ritmoCaiParado() {
         #expect(Ritmo.memoria(navegadorNaFrente: true, poupando: false) == 5 && Ritmo.memoria(navegadorNaFrente: false, poupando: false) == 30)
         #expect(Ritmo.memoria(navegadorNaFrente: false, poupando: true) == 60)

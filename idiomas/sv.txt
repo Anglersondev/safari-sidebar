@@ -67,7 +67,7 @@ Slå på iCloud Drive i datorns inställningar.
 Datorn tillät inte åtkomst till iCloud Drive.
 Ingen telemetri. Allt stannar på dina Mac-datorer och i din iCloud.
 Säkerhetskopia
-En kopia per dag. De 10 senaste sparas.
+En kopia varje dag och en till innan något raderas. De 10 senaste sparas, plus en per vecka och månad.
 Återställ…
 Ångra återställning
 Biblioteket återställt
@@ -504,6 +504,42 @@ Ljust på dagen, mörkt på natten
 Växlar tillsammans med datorn.
 Tema för dagen
 Tema för natten
+
+Svart
+Hav
+Vinröd
+Mynta
+Lavendel
+Persika
+Hörn
+Raka
+Mjuka
+Runda
+Spara som mitt tema
+Mitt tema %1
+Radera tema
+
+Aurora
+Solnedgång
+Lagun
+Neon
+Snö
+Papper
+Stil
+Klassisk
+Ren
+Färgglad
+Projekt
+Färgad bakgrund bakom symboler
+Linjer i mappar
+Markerat objekt
+Kort
+Mjuk
+Stapel
+Versala rubriker
+Andra färg (toning)
+Ingen
+Favoriter per rad
 
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
 {app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.

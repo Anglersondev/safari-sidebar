@@ -96,7 +96,11 @@ final class Nuvem: ObservableObject {
         for n in novas { vistos[n.nome] = n.data }
         if mudou || !junta.mesmo(que: g.copia) { g.enviada = false }
         g.copia = junta
-        if junta.biblioteca != store.library { store.library = junta.biblioteca }
+        if junta.biblioteca != store.library {
+            // O que outro Mac apagou some daqui também: antes, fica uma cópia.
+            if junta.biblioteca.guardados < store.library.guardados { store.copiaAntesDeApagar() }
+            store.library = junta.biblioteca
+        }
 
         if !g.enviada {
             guardar(g)

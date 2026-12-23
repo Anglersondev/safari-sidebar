@@ -67,7 +67,7 @@ Activa l’iCloud Drive a la configuració del Mac.
 El Mac no ha permès utilitzar l’iCloud Drive.
 Sense telemetria. Tot es queda als teus Mac i al teu iCloud.
 Còpia de seguretat
-Una còpia al dia. Es conserven les 10 últimes.
+Una còpia al dia i una altra abans d’eliminar. Es guarden les 10 últimes, més una per setmana i per mes.
 Restaurar…
 Desfer la restauració
 Biblioteca restaurada
@@ -504,6 +504,42 @@ Clar de dia, fosc de nit
 Canvia juntament amb el Mac.
 Tema de dia
 Tema de nit
+
+Negre
+Oceà
+Vi
+Menta
+Lavanda
+Préssec
+Cantonades
+Rectes
+Suaus
+Rodones
+Desa com el meu tema
+El meu tema %1
+Elimina el tema
+
+Aurora
+Capvespre
+Llacuna
+Neó
+Neu
+Paper
+Estil
+Clàssic
+Net
+Acolorit
+Projectes
+Fons de color a les icones
+Línies dins les carpetes
+Element seleccionat
+Targeta
+Suau
+Barra
+Títols en majúscules
+Segon color (degradat)
+Cap
+Preferits per fila
 
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

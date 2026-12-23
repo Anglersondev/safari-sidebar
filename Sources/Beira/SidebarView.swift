@@ -241,6 +241,7 @@ struct AddressPill: View {
 
 /// O nome do espaço. Clicar recolhe ou mostra os sites salvos nele; o que for solto aqui fica salvo.
 struct SpaceTitle: View {
+    @AppStorage("titulosMaiusculos") private var maiusculas = false
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
@@ -258,11 +259,15 @@ struct SpaceTitle: View {
             if editando {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
-                Nome(store.active.name).font(.barra(15, .bold)).foregroundStyle(Color.primary)
+                Nome(store.active.name).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
             }
             Spacer(minLength: hover ? 88 : 14)
-            if fechado && salvos > 0 && !hover {
-                Text("\(salvos)").font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.tertiary).padding(.trailing, 16)
+            if !hover && !editando {
+                HStack(spacing: 8) {
+                    if let t = store.active.suspender { SeloSuspender(segundos: t) }
+                    if fechado && salvos > 0 { Text("\(salvos)").font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.tertiary) }
+                }
+                .padding(.trailing, 16)
             }
         }
         .padding(.horizontal, 6).frame(height: 40)
@@ -302,6 +307,7 @@ struct SpaceMenu: View {
         Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
         MenuCorEIcone(alvo: .espaco(space.id), cor: space.colorHex, area: area) { c in store.setSpace(space.id, color: c) }
         MenuDoTema(space: space)
+        MenuSuspender(atual: space.suspender) { store.setSuspender(space: space.id, $0) }
         Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
         if store.library.spaces.count > 1 {
             Divider()
@@ -463,6 +469,7 @@ struct LinkRow: View {
                 .opacity(open || daLista ? 1 : 0.7)
                 .modifier(BolinhaDeAberto(aberto: open, cor: Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)))
                 .frame(width: 18)
+                .modifier(FundoDoIcone(url: link.url))
             if state.editingID == link.id {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
@@ -555,7 +562,7 @@ struct TabRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            if state.escolhidas.isEmpty { Favicon(url: tab.url, size: 16).frame(width: 18) } else {
+            if state.escolhidas.isEmpty { Favicon(url: tab.url, size: 16).frame(width: 18).modifier(FundoDoIcone(url: tab.url)) } else {
                 Image(systemName: escolhida ? "checkmark.circle.fill" : "circle").font(.system(size: 15))
                     .foregroundStyle(escolhida ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.tertiary)).frame(width: 18)
             }
@@ -629,7 +636,7 @@ struct ParkedRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Favicon(url: link.url, size: 16).frame(width: 18).saturation(0.3).opacity(0.65)
+            Favicon(url: link.url, size: 16).frame(width: 18).modifier(FundoDoIcone(url: link.url)).saturation(0.3).opacity(0.65)
             Nome(link.title).font(.barra(13)).foregroundStyle(Color.secondary)
             Spacer(minLength: 25)
         }

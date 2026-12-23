@@ -67,7 +67,7 @@ Activa iCloud Drive en los Ajustes del Mac.
 El Mac no ha permitido usar iCloud Drive.
 No recopilamos nada. Todo se queda en tus Mac y en tu iCloud.
 Copia de seguridad
-Una copia al día. Se conservan las 10 últimas.
+Una copia al día y otra antes de eliminar. Se guardan las 10 últimas, más una por semana y por mes.
 Restaurar…
 Deshacer la restauración
 Biblioteca restaurada
@@ -504,6 +504,42 @@ Claro de día, oscuro de noche
 Cambia junto con el Mac.
 Tema de día
 Tema de noche
+
+Negro
+Océano
+Vino
+Menta
+Lavanda
+Melocotón
+Esquinas
+Rectas
+Suaves
+Redondas
+Guardar como mi tema
+Mi tema %1
+Eliminar tema
+
+Aurora
+Atardecer
+Laguna
+Neón
+Nieve
+Papel
+Estilo
+Clásico
+Limpio
+Colorido
+Proyectos
+Fondo de color en los iconos
+Líneas dentro de las carpetas
+Elemento seleccionado
+Tarjeta
+Suave
+Barra
+Títulos en mayúsculas
+Segundo color (degradado)
+Ninguno
+Favoritos por fila
 
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

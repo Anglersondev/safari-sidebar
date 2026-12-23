@@ -67,7 +67,7 @@ Mac’in ayarlarında iCloud Drive’ı açın.
 Mac, iCloud Drive kullanımına izin vermedi.
 Telemetri yok. Her şey Mac’lerinizde ve iCloud’unuzda kalır.
 Yedek
-Günde bir kopya. Son 10 kopya saklanır.
+Her gün bir kopya, silmeden önce bir tane daha. Son 10 kopya ile haftada ve ayda birer tane saklanır.
 Geri Yükle…
 Geri yüklemeyi geri al
 Arşiv geri yüklendi
@@ -504,6 +504,42 @@ Gündüz açık, gece koyu
 Mac ile birlikte değişir.
 Gündüz teması
 Gece teması
+
+Siyah
+Okyanus
+Şarap
+Nane
+Lavanta
+Şeftali
+Köşeler
+Keskin
+Yumuşak
+Yuvarlak
+Temam olarak kaydet
+Temam %1
+Temayı sil
+
+Kutup ışığı
+Gün batımı
+Lagün
+Neon
+Kar
+Kâğıt
+Stil
+Klasik
+Sade
+Renkli
+Projeler
+Renkli simge arka planı
+Klasör içi çizgiler
+Seçili öğe
+Kart
+Yumuşak
+Çubuk
+Büyük harfli başlıklar
+İkinci renk (geçiş)
+Yok
+Satır başına favori
 
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

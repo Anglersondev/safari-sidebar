@@ -67,7 +67,7 @@ Slå på iCloud Drive i innstillingene på Macen.
 Macen ga ikke tilgang til iCloud Drive.
 Ingen telemetri. Alt blir på Macene dine og i din iCloud.
 Sikkerhetskopi
-Én kopi om dagen. De siste 10 beholdes.
+En kopi hver dag og en til før noe slettes. De 10 siste beholdes, pluss én per uke og måned.
 Gjenopprett …
 Angre gjenoppretting
 Biblioteket er gjenopprettet
@@ -504,6 +504,42 @@ Lyst om dagen, mørkt om natten
 Bytter sammen med Macen.
 Tema om dagen
 Tema om natten
+
+Svart
+Hav
+Vinrød
+Mynte
+Lavendel
+Fersken
+Hjørner
+Skarpe
+Myke
+Runde
+Arkiver som mitt tema
+Mitt tema %1
+Slett tema
+
+Aurora
+Solnedgang
+Lagune
+Neon
+Snø
+Papir
+Stil
+Klassisk
+Ren
+Fargerik
+Prosjekter
+Farget bakgrunn bak symboler
+Linjer i mapper
+Valgt objekt
+Kort
+Myk
+Stolpe
+Titler med store bokstaver
+Andre farge (overgang)
+Ingen
+Favoritter per rad
 
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

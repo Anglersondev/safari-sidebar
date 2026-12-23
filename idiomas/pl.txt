@@ -67,7 +67,7 @@ Włącz iCloud Drive w ustawieniach Maca.
 Mac nie zezwolił na dostęp do iCloud Drive.
 Bez telemetrii. Wszystko zostaje na Twoich Macach i w Twoim iCloud.
 Kopia zapasowa
-Jedna kopia dziennie. Przechowywanych jest 10 ostatnich.
+Kopia codziennie i kolejna przed usunięciem. Zostaje 10 ostatnich oraz po jednej z tygodnia i miesiąca.
 Przywróć…
 Cofnij przywracanie
 Przywrócono bibliotekę
@@ -504,6 +504,42 @@ Jasny w dzień, ciemny w nocy
 Zmienia się razem z Makiem.
 Motyw na dzień
 Motyw na noc
+
+Czarny
+Ocean
+Wino
+Mięta
+Lawenda
+Brzoskwinia
+Narożniki
+Proste
+Łagodne
+Okrągłe
+Zachowaj jako mój motyw
+Mój motyw %1
+Usuń motyw
+
+Zorza
+Zmierzch
+Laguna
+Neon
+Śnieg
+Papier
+Styl
+Klasyczny
+Czysty
+Kolorowy
+Projekty
+Kolorowe tło ikon
+Linie w folderach
+Wybrana pozycja
+Karta
+Łagodne
+Pasek
+Tytuły wielkimi literami
+Drugi kolor (gradient)
+Brak
+Ulubione w wierszu
 
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

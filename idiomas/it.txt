@@ -67,7 +67,7 @@ Attiva iCloud Drive nelle impostazioni del Mac.
 Il Mac non ha consentito l’uso di iCloud Drive.
 Nessuna telemetria. Tutto resta sui tuoi Mac e nel tuo iCloud.
 Backup
-Una copia al giorno. Vengono conservate le ultime 10.
+Una copia al giorno e un’altra prima di eliminare. Restano le ultime 10, più una per settimana e per mese.
 Ripristina…
 Annulla ripristino
 Libreria ripristinata
@@ -504,6 +504,42 @@ Chiaro di giorno, scuro di notte
 Cambia insieme al Mac.
 Tema del giorno
 Tema della notte
+
+Nero
+Oceano
+Vino
+Menta
+Lavanda
+Pesca
+Angoli
+Squadrati
+Morbidi
+Tondi
+Salva come mio tema
+Il mio tema %1
+Elimina tema
+
+Aurora
+Tramonto
+Laguna
+Neon
+Neve
+Carta
+Stile
+Classico
+Pulito
+Colorato
+Progetti
+Sfondo colorato delle icone
+Linee nelle cartelle
+Elemento selezionato
+Scheda
+Morbido
+Barra
+Titoli in maiuscolo
+Secondo colore (sfumatura)
+Nessuno
+Preferiti per riga
 
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

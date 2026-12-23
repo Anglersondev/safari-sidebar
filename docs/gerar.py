@@ -11,7 +11,7 @@ VERSAO = re.search(r"CFBundleShortVersionString</key><string>([^<]+)", open(os.p
 HOJE = datetime.date.today().isoformat()
 
 RESUMO = ("Safari Sidebar is a free, lightweight Mac app that adds a sidebar next to Safari with vertical tabs, folders, "
-          "favorites, spaces, themes and tab suspension. It is a native Swift app, runs on macOS 14 or later on Apple silicon "
+          "favorites, spaces, themes and tab suspension that you can set for each space and folder. It is a native Swift app, runs on macOS 14 or later on Apple silicon "
           "and Intel Macs, and is available in 35 languages.")
 FAQ = [
     ("What is Safari Sidebar?", RESUMO),
@@ -21,7 +21,10 @@ FAQ = [
     ("How do I close duplicate tabs in Safari?", "Open the sidebar. When the same page is open more than once, Safari Sidebar shows how many copies there are, and Close copies closes them. The tab you are using stays open, and the closed ones can be reopened from the clock next to New tab."),
     ("How do I reopen a closed tab in Safari?", "In Safari Sidebar, press Option, Shift, Command and T, or click the clock next to New tab to see the last tabs you closed and pick one."),
     ("Can I move my bookmarks from Chrome or Arc to Safari Sidebar?", "Yes. Go to Settings, then General, and choose to bring favorites from Chrome or Arc. Folders come along, Arc spaces become spaces, and sites you already saved are not added again. Nothing changes in the other browser."),
-    ("Can it reduce Safari memory usage?", "Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on. Lightening tabs without closing them saves much less."),
+    ("Can it reduce Safari memory usage?", "Yes, mostly by suspending tabs. Suspending closes a tab in the browser and keeps it in the sidebar, so its memory is freed, and one click opens it again. Automatic suspension is off until you turn it on, for everything or only for the spaces and folders you choose. Lightening tabs without closing them saves much less."),
+    ("Can I set a different suspend time for each space or folder?", "Yes. Right-click a space or a folder, choose Suspend after and pick a time or Never. A space time applies to the sites saved directly in it, and a folder time applies to the sites in that folder. Anything you do not set follows your general setting. Tabs playing sound, in a call or with unsent text are left alone."),
+    ("Can I change how the sidebar looks?", "Yes. There are 24 ready-made themes, including gradient ones, and you can save your own look as a theme. Four list styles change icon backgrounds, folder lines, titles and how the current tab is marked, and each of these can also be set on its own."),
+    ("Will I lose my saved sites?", "The app keeps a backup of your library every day and another before anything is deleted: the last 10, plus weekly and monthly copies. With iCloud sync on, backups are also stored in your iCloud Drive. Deleted sites stay in the app's trash for 30 days. No backup is a full guarantee, so export your library now and then."),
     ("Which browsers does it support?", "Safari is the main focus. The sidebar can also list tabs from Safari Technology Preview, Google Chrome, Brave, Microsoft Edge, Vivaldi and Arc."),
     ("Is it free?", "Yes, it is free to download from GitHub. Donations are optional and help keep the project active."),
     ("Is it private?", "The app has no analytics, tracking or account. Your library stays on your Mac, and in your own iCloud Drive if you turn on sync. It contacts the sites you save to load their icons, search suggestions send what you type to your chosen search engine unless you turn them off, and once a day it asks GitHub if there is a new version, which you can also turn off."),
@@ -35,12 +38,13 @@ RECURSOS = [
     ("Spaces", "Separate work from personal life. Each space has its own tabs, color and icon."),
     ("Saved tabs", "A saved site stays in the sidebar after you close it in the browser. One click brings it back."),
     ("Tab clean-up", "Close duplicate tabs in one click, reopen closed tabs, or pick several to save, move or close together."),
-    ("Tab suspension", "Free memory by suspending tabs you are not using. Tabs playing sound or in a call are left alone."),
+    ("Tab suspension", "Free memory by suspending tabs you are not using, with a different time for each space and folder if you like. Tabs playing sound or in a call are left alone."),
     ("Quick search", "Find tabs, saved sites and web results from one bar, with suggestions."),
-    ("Themes", "12 ready-made themes, any color, your fonts and text size, all with a live preview. Give each space its own theme, or switch between day and night."),
+    ("Themes", "24 ready-made themes with solid and gradient backgrounds, your own saved themes, any color, fonts and text size, all with a live preview. Give each space its own theme, or switch between day and night."),
+    ("List styles", "Classic, Clean, Colorful or Projects, or choose icon backgrounds, folder lines, titles, selection, corners and favorites per row."),
     ("Import from Chrome and Arc", "Bring your bookmarks, folders and Arc spaces with one click, without duplicates."),
     ("Your own shortcuts", "Change the main keyboard shortcuts to the keys you prefer."),
-    ("iCloud sync", "Optional sync between your Macs, plus a daily backup of your library."),
+    ("iCloud sync and backups", "Optional sync between your Macs. A backup every day and before anything is deleted, with weekly and monthly copies."),
 ]
 CSS = """:root{color-scheme:light dark;--f:#fff;--t:#16181d;--m:#565d6b;--l:#dfe3ea;--p:#f5f6f9;--a:#6a3fa0;--b:#6a3fa0}
 @media(prefers-color-scheme:dark){:root{--f:#15161a;--t:#f1f2f5;--m:#a9afbc;--l:#2d3038;--p:#1d1f25;--a:#c9a8f5}}
@@ -60,7 +64,7 @@ APP = {"@type": "SoftwareApplication", "@id": SITE + "#app", "name": "Safari Sid
        "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Browser tab manager", "operatingSystem": "macOS 14 or later",
        "processorRequirements": "Apple silicon or Intel", "softwareVersion": VERSAO, "releaseNotes": f"{REPO}/releases/tag/v{VERSAO}", "dateModified": HOJE, "downloadUrl": BAIXAR,
        "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": SITE + "icon.png",
-       "screenshot": [SITE + "screenshots/" + f for f in ("hero.jpg", "tab-cleanup.jpg", "spaces.jpg", "appearance.png", "light-memory.png", "search.png")],
+       "screenshot": [SITE + "screenshots/" + f for f in ("hero.jpg", "suspend.jpg", "styles.jpg", "themes.jpg", "tab-cleanup.jpg", "spaces.jpg", "appearance.png", "light-memory.png", "search.png")],
        "featureList": [n for n, _ in RECURSOS], "sameAs": [REPO], "author": AUTOR}
 
 
@@ -92,18 +96,22 @@ def faq_ld(itens, url):
 
 
 pagina("index.html", "Safari Sidebar: vertical tabs and spaces for Safari on Mac",
-       "Free Mac app that adds vertical tabs, folders, spaces and themes to Safari. Close duplicate tabs, suspend unused ones and import from Chrome or Arc.",
+       "Free Mac app with vertical tabs, folders and spaces for Safari. Suspend tabs per folder or space, pick from 24 themes and import from Chrome or Arc.",
        f"""<h1>Vertical tabs, folders and spaces for Safari on Mac</h1><p class="lead">{e(RESUMO)}</p>
 <a class="b" href="{BAIXAR}">Download for Mac</a> <a href="{REPO}">View on GitHub</a><p class="s">Version {VERSAO}. Free. macOS 14 or later. <a href="#new">See what is new</a></p>
 <img src="screenshots/hero.jpg" width="2400" height="1300" alt="Safari Sidebar for Mac with vertical tabs, folders, favorites and spaces in dark, light and pink themes" fetchpriority="high">
 <h2 id="features">What Safari Sidebar does</h2><div class="g">{"".join(f"<div><h3>{e(n)}</h3><p>{e(t)}</p></div>" for n, t in RECURSOS)}</div>
-<h2 id="new">What is new in version {VERSAO}</h2><ul><li>Reopen closed tabs, close duplicate tabs and pick several tabs at once.</li><li>A theme for each space, and a light theme by day with a dark one at night.</li><li>Import from Chrome and Arc, with folders and spaces.</li><li>Your own keyboard shortcuts.</li><li>Less work in the background, and a sidebar that steps aside while you move the window.</li></ul><p><a href="{REPO}/blob/main/CHANGELOG.md">Read the full changelog</a></p>
+<h2 id="new">What is new in version {VERSAO}</h2><ul><li>Suspend tabs on a different schedule for each space and folder.</li><li>24 themes, including gradient ones, your own saved themes and four list styles.</li><li>Safer backups, with a copy before anything is deleted.</li><li>Reopen closed tabs, close duplicate tabs and pick several tabs at once.</li><li>A theme for each space, and a light theme by day with a dark one at night.</li><li>Import from Chrome and Arc, with folders and spaces.</li><li>Your own keyboard shortcuts.</li><li>Less work in the background, and a sidebar that steps aside while you move the window.</li></ul><p><a href="{REPO}/blob/main/CHANGELOG.md">Read the full changelog</a></p>
+<h2>Suspend Safari tabs on your own schedule</h2><p>Right-click a space or a folder and choose when its saved sites are suspended. A space time applies to the sites saved directly in it, and a folder time to the sites in that folder. Everything else follows your general setting.</p>
+<img src="screenshots/suspend.jpg" width="2400" height="1300" loading="lazy" alt="Safari Sidebar with a different tab suspension time on a space and on each folder">
 <h2>Close duplicate Safari tabs and clean up the rest</h2><p>The sidebar tells you when the same page is open twice and closes the copies for you. Command-click to pick several tabs, then save, move or close them together.</p>
 <img src="screenshots/tab-cleanup.jpg" width="2400" height="1200" loading="lazy" alt="Safari Sidebar closing duplicate Safari tabs and selecting several tabs at once">
 <h2>A space for each part of your life</h2><p>Keep work, home and study apart. Each space has its own tabs, color and icon, and can have its own theme.</p>
 <img src="screenshots/spaces.jpg" width="2400" height="1300" loading="lazy" alt="Personal, Work and Study spaces in Safari Sidebar, each with its own color theme">
 <h2>Make the sidebar look the way you like</h2><p>Pick a theme or set your own colors, fonts and sizes. The preview changes as you go, and nothing is kept until you save.</p>
-<img src="screenshots/themes.jpg" width="2400" height="1000" loading="lazy" alt="Six Safari Sidebar themes: graphite, forest, lilac, mist, pink and coral">
+<img src="screenshots/themes.jpg" width="2400" height="1850" loading="lazy" alt="Twelve Safari Sidebar themes, from graphite and forest to aurora, sunset, lagoon and neon">
+<h2>Four list styles, or your own mix</h2><p>Choose Classic, Clean, Colorful or Projects, or set icon backgrounds, folder lines, titles, the selected item, corners and favorites per row one by one.</p>
+<img src="screenshots/styles.jpg" width="2400" height="1300" loading="lazy" alt="Classic, Clean, Colorful and Projects list styles in Safari Sidebar">
 <h2>Use less memory in Safari</h2><p>Light Memory shows your heaviest tabs and can suspend the ones you are not using. A suspended tab closes in the browser, stays in the sidebar and opens again with one click.</p>
 <img src="screenshots/light-memory.png" width="1640" height="1280" loading="lazy" alt="Light Memory settings with the heaviest Safari tabs and tab suspension"><p class="s">Sample sites and sample numbers.</p>
 <h2 id="install">How to install Safari Sidebar</h2><ol><li>Download <strong>Safari-Sidebar-Installer.dmg</strong> from the <a href="{BAIXAR}">latest release</a> and open it.</li><li>Double-click <strong>Install Safari Sidebar</strong> and follow the steps on screen.</li><li>If macOS blocks it, open System Settings, choose Privacy &amp; Security and click <strong>Open Anyway</strong>.</li></ol>

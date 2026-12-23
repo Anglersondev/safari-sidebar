@@ -67,7 +67,7 @@ Aktiviere iCloud Drive in den Einstellungen des Mac.
 Der Mac hat den Zugriff auf iCloud Drive nicht erlaubt.
 Keine Telemetrie. Alles bleibt auf deinen Macs und in deiner iCloud.
 Backup
-Eine Kopie pro Tag. Die letzten 10 bleiben erhalten.
+Jeden Tag eine Kopie und eine weitere vor dem Löschen. Die letzten 10 bleiben, dazu eine pro Woche und Monat.
 Zurücksetzen …
 Zurücksetzen widerrufen
 Bibliothek zurückgesetzt
@@ -504,6 +504,42 @@ Tagsüber hell, nachts dunkel
 Wechselt zusammen mit dem Mac.
 Design für den Tag
 Design für die Nacht
+
+Schwarz
+Ozean
+Weinrot
+Minze
+Lavendel
+Pfirsich
+Ecken
+Eckig
+Sanft
+Rund
+Als mein Design sichern
+Mein Design %1
+Design löschen
+
+Aurora
+Abendrot
+Lagune
+Neon
+Schnee
+Papier
+Stil
+Klassisch
+Schlicht
+Bunt
+Projekte
+Farbiger Symbolhintergrund
+Linien in Ordnern
+Ausgewähltes Objekt
+Karte
+Sanft
+Balken
+Titel in Großbuchstaben
+Zweite Farbe (Verlauf)
+Keine
+Favoriten pro Zeile
 
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

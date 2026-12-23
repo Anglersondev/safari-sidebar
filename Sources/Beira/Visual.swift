@@ -5,26 +5,29 @@ import SwiftUI
 /// O que um tema muda: fundo, cor, força da cor, destaque, pastas e cor do texto.
 struct Visual: Codable, Equatable {
     var fundo = Fundo.vidro.rawValue, cor = "", intensidade = 0.35, destaque = "", pastas = "", texto = ""
+    /// Segunda cor do degradê. Opcional: o que já estava guardado não tem.
+    var cor2: String?
 
-    init(_ t: Tema) { fundo = t.fundo.rawValue; cor = t.cor; intensidade = t.intensidade; destaque = t.destaque; pastas = t.pastas }
+    init(_ t: Tema) { fundo = t.fundo.rawValue; cor = t.cor; intensidade = t.intensidade; destaque = t.destaque; pastas = t.pastas; texto = t.texto; cor2 = t.cor2.isEmpty ? nil : t.cor2 }
 
     /// O que está valendo agora.
     init(_ d: UserDefaults = .standard) {
         fundo = d.string(forKey: "fundo") ?? fundo; cor = d.string(forKey: "corFundo") ?? cor
         intensidade = d.object(forKey: "intensidade") as? Double ?? intensidade
         destaque = d.string(forKey: "destaque") ?? destaque; pastas = d.string(forKey: "corPastas") ?? pastas; texto = d.string(forKey: "corTexto") ?? texto
+        cor2 = d.string(forKey: "corFundo2").flatMap { $0.isEmpty ? nil : $0 }
     }
 
     func usar(_ d: UserDefaults = .standard) {
         d.set(fundo, forKey: "fundo"); d.set(cor, forKey: "corFundo"); d.set(intensidade, forKey: "intensidade")
-        d.set(destaque, forKey: "destaque"); d.set(pastas, forKey: "corPastas"); d.set(texto, forKey: "corTexto")
+        d.set(destaque, forKey: "destaque"); d.set(pastas, forKey: "corPastas"); d.set(texto, forKey: "corTexto"); d.set(cor2 ?? "", forKey: "corFundo2")
     }
 
     /// O tema pronto de onde ele veio, se a pessoa não mudou nada depois.
     var tema: Tema? {
-        Tema.prontos.first {
+        Tema.todos.first { $0.igual(self) } ?? Tema.prontos.first {
             $0.fundo.rawValue == fundo && $0.cor.caseInsensitiveCompare(cor) == .orderedSame && $0.destaque.caseInsensitiveCompare(destaque) == .orderedSame
-                && $0.pastas.caseInsensitiveCompare(pastas) == .orderedSame
+                && $0.pastas.caseInsensitiveCompare(pastas) == .orderedSame && $0.cor2.caseInsensitiveCompare(cor2 ?? "") == .orderedSame
         }
     }
 }
@@ -143,9 +146,9 @@ struct MenuDoTema: View {
         Menu(T("Tema deste espaço")) {
             Picker(T("Tema deste espaço"), selection: Binding(
                 get: { space.visual.map { $0.tema?.nome ?? "*" } ?? "" },
-                set: { n in if n != "*" { Visuais.shared.escolher(Tema.prontos.first { $0.nome == n }.map(Visual.init), espaco: space.id) } })) {
+                set: { n in if n != "*" { Visuais.shared.escolher(Tema.todos.first { $0.nome == n }.map(Visual.init), espaco: space.id) } })) {
                 Text(T("Igual aos outros espaços")).tag("")
-                ForEach(Tema.prontos) { Text(T($0.nome)).tag($0.nome) }
+                ForEach(Tema.todos) { Text($0.titulo).tag($0.nome) }
                 if let v = space.visual, v.tema == nil { Text(T("Do seu jeito")).tag("*") }
             }.pickerStyle(.inline).labelsHidden()
         }
@@ -178,8 +181,8 @@ struct OndeValeOTema: View {
 
     private func escolha(_ nome: String, _ o: Visuais.Dono) -> some View {
         let atual = visuais.ler(o).tema
-        return Picker(nome, selection: Binding(get: { atual?.nome ?? "*" }, set: { n in if let t = Tema.prontos.first(where: { $0.nome == n }) { visuais.escolher(t, para: o) } })) {
-            ForEach(Tema.prontos) { Text(T($0.nome)).tag($0.nome) }
+        return Picker(nome, selection: Binding(get: { atual?.nome ?? "*" }, set: { n in if let t = Tema.todos.first(where: { $0.nome == n }) { visuais.escolher(t, para: o) } })) {
+            ForEach(Tema.todos) { Text($0.titulo).tag($0.nome) }
             if atual == nil { Text(T("Do seu jeito")).tag("*") }
         }.labelsHidden().fixedSize()
     }

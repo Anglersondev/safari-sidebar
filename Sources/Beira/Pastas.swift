@@ -109,7 +109,10 @@ struct IconeDePasta: View {
 
     var body: some View {
         if let s = vista.simbolo, SpaceIcon.isEmoji(s) {
+            // Emoji não muda de cor: a cor escolhida vai no fundo, como no ícone do espaço.
             SpaceIcon(symbol: s, size: tamanho + 1)
+                .frame(width: tamanho * 1.6, height: tamanho * 1.6)
+                .background(vista.cor.map { Color(hex: $0).opacity(0.32) } ?? .clear, in: RoundedRectangle(cornerRadius: tamanho * 0.42, style: .continuous))
         } else {
             DesenhoDePasta(cor: Color(hex: vista.cor ?? (padrao.isEmpty ? Theme.azulDasPastas : padrao)), aberta: aberta ?? vista.aberta, altura: tamanho * 1.22, simbolo: vista.simbolo)
         }
@@ -198,12 +201,42 @@ struct MenuCorEIcone: View {
     }
 }
 
+/// "Suspender após" só deste espaço ou desta pasta, no botão direito.
+struct MenuSuspender: View {
+    let atual: Int?
+    let mudar: (Int?) -> Void
+
+    var body: some View {
+        Picker(T("Suspender após"), selection: Binding(get: { atual ?? -1 }, set: { mudar($0 < 0 ? nil : $0) })) {
+            Text(T("Padrão")).tag(-1)
+            Text(T("Nunca")).tag(0)
+            ForEach(MemoriaLeve.tempos, id: \.self) { Text(MemoriaLeve.fmt($0)).tag($0) }
+        }
+    }
+}
+
+/// Lembra, na linha do espaço ou da pasta, que ali o tempo é outro.
+struct SeloSuspender: View {
+    let segundos: Int
+
+    var body: some View {
+        HStack(spacing: 3) {
+            Image(systemName: "moon.zzz").font(.system(size: 9, weight: .semibold))
+            Text(segundos == 0 ? T("Nunca") : MemoriaLeve.fmt(segundos)).font(.system(size: 10, weight: .medium)).monospacedDigit()
+        }
+        .foregroundStyle(.tertiary).lineLimit(1).fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(T("Suspender após") + " " + (segundos == 0 ? T("Nunca") : MemoriaLeve.fmt(segundos)))
+    }
+}
+
 /// Uma pasta e, aberta, o que tem nela. Clicar ou passar o mouse mostra ao lado; a seta abre embaixo.
 struct NoDePasta: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @ObservedObject private var safari = FavoritosDoSafari.shared
     @AppStorage("pastaAoPassar") private var aoPassar = true
+    @AppStorage("linhasNasPastas") private var linhas = false
     @AppStorage("pastaAoClicar") private var aoClicar = PastaAoClicar.lado
     @Environment(\.daLista) private var daLista
     let ref: PastaRef
@@ -223,6 +256,9 @@ struct NoDePasta: View {
                         ListaDeItens(itens: store.itens(ref), altura: altura, lista: lista, aoAbrir: aoAbrir)
                     }
                     .padding(.leading, 14)
+                    .overlay(alignment: .leading) {
+                        if linhas { Capsule().fill(.primary.opacity(0.18)).frame(width: 1.5).padding(.leading, 9).padding(.vertical, 5) }
+                    }
                     .transition(.opacity.combined(with: .offset(y: -6)))
                 }
             }
@@ -242,6 +278,9 @@ struct NoDePasta: View {
                 Nome(v.nome).font(daLista ? .lista(13.5, .semibold) : .barra(13.5, .medium))
             }
             Spacer(minLength: 14)
+            if let t = minha.flatMap({ id in store.active.folders.first { $0.id == id }?.suspender }) {
+                SeloSuspender(segundos: t).padding(.trailing, 26)
+            }
         }
         .miolo(altura)
         .pegavel(minha == nil || state.editingID != minha, item: { state.arrasto(.pasta(ref)) }) {
@@ -263,6 +302,7 @@ struct NoDePasta: View {
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }
             MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: lista.pai == nil ? area : FavoritosAoLado.shared.area) { c in store.enfeitar(ref) { $0.cor = c } }
             if let id = minha {
+                MenuSuspender(atual: store.active.folders.first { $0.id == id }?.suspender) { store.setSuspender(folder: id, $0) }
                 Button(T("Renomear")) { state.editingID = id }
                 Button(T("Nova subpasta")) {
                     // Aberta, para o nome da nova aparecer e poder ser digitado.

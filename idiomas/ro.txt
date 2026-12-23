@@ -67,7 +67,7 @@ Activează iCloud Drive în configurările Mac-ului.
 Mac-ul nu a permis utilizarea iCloud Drive.
 Fără telemetrie. Totul rămâne pe Mac-urile tale și în iCloud-ul tău.
 Backup
-O copie pe zi. Se păstrează ultimele 10.
+O copie în fiecare zi și încă una înainte de ștergere. Se păstrează ultimele 10, plus una pe săptămână și pe lună.
 Restaurează…
 Anulează restaurarea
 Bibliotecă restaurată
@@ -504,6 +504,42 @@ Luminos ziua, întunecat noaptea
 Se schimbă odată cu Mac-ul.
 Tema de zi
 Tema de noapte
+
+Negru
+Ocean
+Vin
+Mentă
+Lavandă
+Piersică
+Colțuri
+Drepte
+Line
+Rotunde
+Salvează ca tema mea
+Tema mea %1
+Șterge tema
+
+Auroră
+Apus
+Lagună
+Neon
+Zăpadă
+Hârtie
+Stil
+Clasic
+Curat
+Colorat
+Proiecte
+Fundal colorat la pictograme
+Linii în dosare
+Element selectat
+Card
+Lin
+Bară
+Titluri cu majuscule
+A doua culoare (degradeu)
+Niciuna
+Favorite pe rând
 
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

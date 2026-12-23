@@ -67,7 +67,7 @@ Hãy bật iCloud Drive trong cài đặt của máy Mac.
 Máy Mac không cho phép dùng iCloud Drive.
 Không thu thập dữ liệu. Mọi thứ ở lại trên các máy Mac và iCloud của bạn.
 Bản sao lưu
-Mỗi ngày một bản sao. Giữ lại 10 bản gần nhất.
+Mỗi ngày một bản sao và thêm một bản trước khi xóa. Giữ 10 bản gần nhất, cùng một bản mỗi tuần và mỗi tháng.
 Khôi phục…
 Hoàn tác khôi phục
 Đã khôi phục thư viện
@@ -504,6 +504,42 @@ Sáng ban ngày, tối ban đêm
 Thay đổi cùng máy Mac.
 Chủ đề ban ngày
 Chủ đề ban đêm
+
+Đen
+Đại dương
+Rượu vang
+Bạc hà
+Oải hương
+Đào
+Góc
+Vuông
+Mềm
+Tròn
+Lưu làm chủ đề của tôi
+Chủ đề của tôi %1
+Xóa chủ đề
+
+Cực quang
+Hoàng hôn
+Phá
+Neon
+Tuyết
+Giấy
+Kiểu
+Cổ điển
+Gọn gàng
+Nhiều màu
+Dự án
+Nền màu cho biểu tượng
+Đường kẻ trong thư mục
+Mục đang chọn
+Thẻ
+Mềm
+Thanh
+Tiêu đề viết hoa
+Màu thứ hai (chuyển màu)
+Không
+Số mục yêu thích mỗi hàng
 
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

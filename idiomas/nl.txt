@@ -67,7 +67,7 @@ Schakel iCloud Drive in bij de instellingen van de Mac.
 De Mac gaf geen toegang tot iCloud Drive.
 Geen telemetrie. Alles blijft op je Macs en in je iCloud.
 Reservekopie
-Eén kopie per dag. De laatste 10 worden bewaard.
+Elke dag een kopie en nog een vóór het verwijderen. De laatste 10 blijven, plus één per week en per maand.
 Herstel…
 Maak herstel ongedaan
 Bibliotheek hersteld
@@ -504,6 +504,42 @@ Overdag licht, ’s nachts donker
 Wisselt mee met de Mac.
 Thema voor overdag
 Thema voor ’s nachts
+
+Zwart
+Oceaan
+Wijnrood
+Munt
+Lavendel
+Perzik
+Hoeken
+Recht
+Zacht
+Rond
+Bewaren als mijn thema
+Mijn thema %1
+Thema verwijderen
+
+Aurora
+Zonsondergang
+Lagune
+Neon
+Sneeuw
+Papier
+Stijl
+Klassiek
+Strak
+Kleurrijk
+Projecten
+Gekleurde achtergrond bij symbolen
+Lijnen in mappen
+Geselecteerd onderdeel
+Kaart
+Zacht
+Balk
+Titels in hoofdletters
+Tweede kleur (verloop)
+Geen
+Favorieten per rij
 
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

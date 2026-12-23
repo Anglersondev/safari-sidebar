@@ -35,6 +35,8 @@ struct Space: Codable, Identifiable, Equatable {
     var ordem: Int?
     /// Tema só deste espaço (nil = igual aos outros).
     var visual: Visual?
+    /// "Suspender após" dos links soltos no espaço, em segundos (0 = nunca; nil = igual ao geral). Não passa para as pastas.
+    var suspender: Int?
 }
 
 extension Space {
@@ -57,6 +59,8 @@ struct Folder: Codable, Identifiable, Equatable {
     var collapsed = false
     var colorHex: String?
     var symbol: String?
+    /// "Suspender após" dos links desta pasta (0 = nunca; nil = igual ao geral). Não passa para as subpastas.
+    var suspender: Int?
 }
 
 struct Link: Codable, Identifiable, Equatable {

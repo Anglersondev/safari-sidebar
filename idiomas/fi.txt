@@ -67,7 +67,7 @@ Ota iCloud Drive käyttöön Macin asetuksissa.
 Mac ei sallinut iCloud Driven käyttöä.
 Ei telemetriaa. Kaikki pysyy Maceillasi ja iCloudissasi.
 Varmuuskopio
-Yksi kopio päivässä. 10 viimeisintä säilytetään.
+Kopio joka päivä ja toinen ennen poistamista. 10 viimeisintä säilytetään sekä yksi viikolta ja kuukaudelta.
 Palauta…
 Kumoa palautus
 Kirjasto palautettu
@@ -504,6 +504,42 @@ Päivällä vaalea, yöllä tumma
 Vaihtuu Macin mukana.
 Päiväteema
 Yöteema
+
+Musta
+Valtameri
+Viini
+Minttu
+Laventeli
+Persikka
+Kulmat
+Terävät
+Pehmeät
+Pyöreät
+Tallenna omaksi teemaksi
+Oma teema %1
+Poista teema
+
+Aurora
+Auringonlasku
+Laguuni
+Neon
+Lumi
+Paperi
+Tyyli
+Klassinen
+Selkeä
+Värikäs
+Projektit
+Värilliset kuvaketaustat
+Viivat kansioissa
+Valittu kohde
+Kortti
+Pehmeä
+Palkki
+Isot kirjaimet otsikoissa
+Toinen väri (liukuväri)
+Ei mitään
+Suosikkeja rivillä
 
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

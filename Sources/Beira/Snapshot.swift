@@ -149,13 +149,13 @@ enum Snapshot {
         BrowserBridge.lastBrowser = .safari; BrowserBridge.snapshotMode = true; escala = 2
         Prefs.placement = .attached; Prefs.mostrarEndereco = false
         // A rodada anterior deixa os ajustes dela gravados na cópia de teste.
-        Tema.prontos[0].usar(); Prefs.favoritosComo = .icones; Prefs.mostrarFavoritos = true
+        Estilo.classico.usar(); Tema.prontos[0].usar(); Prefs.favoritosComo = .icones; Prefs.mostrarFavoritos = true
         for (t, u) in [("YouTube", "https://www.youtube.com"), ("GitHub", "https://github.com"), ("Figma", "https://www.figma.com"), ("Wikipedia", "https://www.wikipedia.org"),
                        ("Spotify", "https://open.spotify.com"), ("Notion", "https://www.notion.so")] { store.favoritar(title: t, url: u) }
         let f = store.addFolder(name: "Design"), g = store.addFolder(name: "Reading list"), h = store.addFolder(name: "Travel")
         store.enfeitar(.minha(f.id)) { $0.cor = "#5E8BFF"; $0.aberta = true }
         store.enfeitar(.minha(g.id)) { $0.cor = "#57C785"; $0.aberta = false }
-        store.enfeitar(.minha(h.id)) { $0.simbolo = "✈️"; $0.aberta = false }
+        store.enfeitar(.minha(h.id)) { $0.simbolo = "✈️"; $0.cor = "#E8894A"; $0.aberta = false }
         store.save(title: "Dribbble", url: "https://dribbble.com", folder: f.id); store.save(title: "Apple Design Resources", url: "https://developer.apple.com/design/resources/", folder: f.id)
         store.save(title: "Hacker News", url: "https://news.ycombinator.com", folder: g.id); store.save(title: "Booking", url: "https://www.booking.com", folder: h.id)
         let casa = store.active.id
@@ -172,6 +172,15 @@ enum Snapshot {
         // Os ícones dos sites chegam pela internet: espera todos antes da primeira foto.
         barra("aquece", .aqua, 690); RunLoop.current.run(until: Date().addingTimeInterval(8))
         barra("light", .aqua, 660); barra("dark", .darkAqua, 660)
+
+        // "Suspender após" próprio do espaço e de cada pasta.
+        store.setSuspender(space: casa, 1800); store.setSuspender(folder: f.id, 300); store.setSuspender(folder: g.id, 3600); store.setSuspender(folder: h.id, 0)
+        store.save(title: "Gmail", url: "https://mail.google.com"); store.save(title: "Google Calendar", url: "https://calendar.google.com")
+        RunLoop.current.run(until: Date().addingTimeInterval(4))
+        barra("suspend-light", .aqua, 660); barra("suspend-dark", .darkAqua, 660)
+        store.setSuspender(space: casa, nil); for p in [f, g, h] { store.setSuspender(folder: p.id, nil) }
+        for l in store.active.links where l.url.contains("google.com") { store.trash(l.id) }
+        store.emptyTrash()
 
         // Arrumar as abas: repetidas, várias escolhidas e o relógio das fechadas.
         Prefs.mostrarFavoritos = false
@@ -199,7 +208,12 @@ enum Snapshot {
             barra("space-\(n)", a, 660)
         }
         store.selectSpace(casa); Prefs.favoritosComo = .lista
-        for (n, t) in Tema.prontos.enumerated() { t.usar(); barra("theme-\(n)", [1, 2, 3, 4, 5, 11].contains(n) ? .darkAqua : .aqua, 660) }
+        for (n, t) in Tema.prontos.enumerated() { t.usar(); barra("theme-\(n)", [1, 2, 3, 4, 5, 11, 12, 13, 14, 18, 21].contains(n) ? .darkAqua : .aqua, 660) }
+        // Os estilos prontos, cada um num tema.
+        for (e, t) in zip(Estilo.allCases, ["Névoa", "Papel", "Neve", "Neve"]) {
+            Tema.prontos.first { $0.nome == t }!.usar(); e.usar(); barra("style-\(e.rawValue)", .aqua, 660)
+        }
+        Estilo.classico.usar()
         print("vitrine em \(dir)")
     }
 

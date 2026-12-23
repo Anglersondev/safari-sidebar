@@ -4,6 +4,10 @@
 
 ### New
 
+- A suspend time for each space and each folder, from the right-click menu.
+- Twelve more themes, including gradient backgrounds, and your own saved themes.
+- Four list styles, with colored icon backgrounds, folder lines, uppercase titles, selection shapes, corner shapes and favorites per row.
+- A backup before anything is deleted, plus weekly and monthly copies.
 - Reopen closed tabs, from a list or with ⇧⌥⌘T.
 - Notice when the same page is open twice, with one click to close the copies.
 - Pick several tabs (⌘-click or ⇧-click) to save, move or close them together.
@@ -19,6 +23,7 @@
 - The current tab and the current space use the color of the space, and a small dot marks saved sites that are open.
 - Long names fade out at the end, and tabs slide in and out.
 - Cleaner Settings, without repeated labels.
+- Folder colors show behind emoji icons, including folders from Safari bookmarks.
 
 ## 1.0 (December 22, 2026)
 

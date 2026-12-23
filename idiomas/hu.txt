@@ -67,7 +67,7 @@ Kapcsold be az iCloud Drive-ot a Mac beállításaiban.
 A Mac nem engedélyezte az iCloud Drive használatát.
 Nincs telemetria. Minden a Macjeiden és az iCloudodban marad.
 Biztonsági mentés
-Naponta egy másolat. Az utolsó 10 marad meg.
+Naponta egy másolat, és törlés előtt még egy. Az utolsó 10 megmarad, plusz hetente és havonta egy.
 Visszaállítás…
 Visszaállítás visszavonása
 Könyvtár visszaállítva
@@ -504,6 +504,42 @@ Nappal világos, éjjel sötét
 A Mackel együtt vált.
 Nappali téma
 Éjszakai téma
+
+Fekete
+Óceán
+Bor
+Menta
+Levendula
+Barack
+Sarkok
+Szögletes
+Lágy
+Kerek
+Mentés saját témaként
+Saját témám %1
+Téma törlése
+
+Sarki fény
+Naplemente
+Lagúna
+Neon
+Hó
+Papír
+Stílus
+Klasszikus
+Letisztult
+Színes
+Projektek
+Színes ikonháttér
+Vonalak a mappákban
+Kijelölt elem
+Kártya
+Lágy
+Sáv
+Nagybetűs címek
+Második szín (átmenet)
+Nincs
+Kedvencek soronként
 
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

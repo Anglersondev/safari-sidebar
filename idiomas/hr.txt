@@ -67,7 +67,7 @@ Uključite iCloud Drive u postavkama Maca.
 Mac nije dopustio korištenje iCloud Drivea.
 Bez telemetrije. Sve ostaje na vašim Macovima i na vašem iCloudu.
 Sigurnosna kopija
-Jedna kopija dnevno. Čuva se posljednjih 10.
+Kopija svaki dan i još jedna prije brisanja. Čuva se zadnjih 10 te po jedna tjedno i mjesečno.
 Vrati…
 Poništi vraćanje
 Medijateka vraćena
@@ -504,6 +504,42 @@ Danju svijetlo, noću tamno
 Mijenja se zajedno s Macom.
 Dnevna tema
 Noćna tema
+
+Crna
+Ocean
+Vinska
+Menta
+Lavanda
+Breskva
+Kutovi
+Ravni
+Blagi
+Obli
+Spremi kao moju temu
+Moja tema %1
+Obriši temu
+
+Zora
+Suton
+Laguna
+Neon
+Snijeg
+Papir
+Stil
+Klasični
+Čisti
+Šareni
+Projekti
+Pozadina ikona u boji
+Crte u mapama
+Odabrana stavka
+Kartica
+Blago
+Traka
+Naslovi velikim slovima
+Druga boja (preljev)
+Nijedna
+Favoriti po retku
 
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
 {app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

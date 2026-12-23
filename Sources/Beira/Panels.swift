@@ -289,11 +289,24 @@ final class FundoDaFaixa {
 /// Fundo pintado com cor dinâmica (acompanha claro/escuro sem reabrir a janela).
 final class Tinta: NSView {
     var cor: NSColor = .clear { didSet { needsDisplay = true } }
+    /// Com uma segunda cor, o fundo vai em degradê: a primeira em cima, esta embaixo.
+    var cor2: NSColor? { didSet { needsDisplay = true } }
+    private var degrade: CAGradientLayer?
     override var wantsUpdateLayer: Bool { true }
     override init(frame: NSRect) { super.init(frame: frame); wantsLayer = true }
     required init?(coder: NSCoder) { fatalError() }
     override func updateLayer() {
-        effectiveAppearance.performAsCurrentDrawingAppearance { layer?.backgroundColor = cor.cgColor }
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            layer?.backgroundColor = cor2 == nil ? cor.cgColor : nil
+            guard let cor2 else { degrade?.removeFromSuperlayer(); degrade = nil; return }
+            let g = degrade ?? CAGradientLayer()
+            if degrade == nil {
+                g.startPoint = CGPoint(x: 0.5, y: 0); g.endPoint = CGPoint(x: 0.5, y: 1)   // de baixo para cima
+                g.frame = bounds; g.autoresizingMask = [.layerWidthSizable, .layerHeightSizable]
+                layer?.addSublayer(g); degrade = g
+            }
+            g.colors = [cor2.cgColor, cor.cgColor]
+        }
     }
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }
@@ -334,6 +347,7 @@ enum Aparencia {
         } else {
             tinta.cor = cor?.withAlphaComponent(forca) ?? .clear
         }
+        tinta.cor2 = cor == nil ? nil : NSColor(hex: Prefs.corFundo2)?.withAlphaComponent(forca)
         panel.appearance = esquemaForcado.flatMap { NSAppearance(named: $0 == .dark ? .darkAqua : .aqua) }
         tinta.needsDisplay = true
     }

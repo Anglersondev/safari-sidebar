@@ -67,7 +67,7 @@ Turn on iCloud Drive in your Mac’s settings.
 Your Mac didn’t allow access to iCloud Drive.
 We collect nothing. Everything stays on your Macs and in your iCloud.
 Backup copy
-One copy a day. The last 10 are kept.
+A copy every day and another before deleting. The last 10 are kept, plus one per week and per month.
 Restore…
 Undo restore
 Library restored
@@ -504,6 +504,42 @@ Light by day, dark at night
 Switches along with your Mac.
 Day theme
 Night theme
+
+Black
+Ocean
+Wine
+Mint
+Lavender
+Peach
+Corners
+Square
+Soft
+Round
+Save as my theme
+My theme %1
+Delete theme
+
+Aurora
+Sunset
+Lagoon
+Neon
+Snow
+Paper
+Style
+Classic
+Clean
+Colorful
+Projects
+Colored icon backgrounds
+Lines inside folders
+Selected item
+Card
+Soft
+Bar
+Uppercase titles
+Second color (gradient)
+None
+Favorites per row
 
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

@@ -67,7 +67,7 @@ Zapněte iCloud Drive v nastavení Macu.
 Mac nepovolil přístup k iCloud Drivu.
 Žádná telemetrie. Vše zůstává na vašich Macích a na vašem iCloudu.
 Záloha
-Jedna kopie denně. Uchovává se posledních 10.
+Kopie každý den a další před smazáním. Zůstává 10 posledních a k tomu jedna za týden a za měsíc.
 Obnovit…
 Vrátit obnovení
 Knihovna obnovena
@@ -504,6 +504,42 @@ Ve dne světlý, v noci tmavý
 Mění se společně s Macem.
 Motiv na den
 Motiv na noc
+
+Černá
+Oceán
+Vínová
+Máta
+Levandule
+Broskev
+Rohy
+Ostré
+Jemné
+Kulaté
+Uložit jako můj motiv
+Můj motiv %1
+Smazat motiv
+
+Polární záře
+Soumrak
+Laguna
+Neon
+Sníh
+Papír
+Styl
+Klasický
+Čistý
+Barevný
+Projekty
+Barevné pozadí ikon
+Linky ve složkách
+Vybraná položka
+Karta
+Jemné
+Pruh
+Nadpisy velkými písmeny
+Druhá barva (přechod)
+Žádná
+Oblíbené na řádek
 
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

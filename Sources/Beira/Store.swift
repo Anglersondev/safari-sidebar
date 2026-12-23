@@ -73,7 +73,7 @@ final class Store: ObservableObject {
         Self.backup(library, em: backupDir)
     }
 
-    /// Um backup por dia, mantém os 10 mais recentes.
+    /// Um backup por dia. Ficam os 10 mais recentes e, dos mais antigos, um por semana (8) e um por mês (12).
     nonisolated static func backup(_ b: Library, em pasta: URL) {
         try? FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true)
         let day = ISO8601DateFormatter.string(from: Date(), timeZone: .current, formatOptions: [.withFullDate])
@@ -81,14 +81,54 @@ final class Store: ObservableObject {
         if !FileManager.default.fileExists(atPath: target.path), let data = try? encoder.encode(b) {
             try? data.write(to: target, options: .atomic)
         }
-        for old in backups(em: pasta).dropFirst(10) { try? FileManager.default.removeItem(at: old) }
+        let todos = backups(em: pasta), sai = Set(sobrando(todos.map(\.lastPathComponent)))
+        for old in todos where sai.contains(old.lastPathComponent) { try? FileManager.default.removeItem(at: old) }
+    }
+
+    /// Os nomes que podem sair, dados do mais novo para o mais antigo. Cópias feitas antes de apagar têm hora no nome
+    /// e conta própria (as 15 últimas); elas nunca empurram para fora as de cada dia.
+    nonisolated static func sobrando(_ nomes: [String]) -> [String] {
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        let calendario = Calendar(identifier: .iso8601)
+        var sai: [String] = [], doDia = 0, comHora = 0, semanas = Set<String>(), meses = Set<String>()
+        for n in nomes {
+            let miolo = n.dropFirst(8).dropLast(5)
+            if miolo.count > 10 { comHora += 1; if comHora > 15 { sai.append(n) }; continue }
+            guard let d = f.date(from: String(miolo)) else { continue }   // nome que não é nosso fica
+            doDia += 1
+            if doDia <= 10 { continue }
+            let c = calendario.dateComponents([.weekOfYear, .yearForWeekOfYear], from: d)
+            let semana = "\(c.yearForWeekOfYear ?? 0)-\(c.weekOfYear ?? 0)", mes = String(miolo.prefix(7))
+            let porSemana = !semanas.contains(semana) && semanas.count < 8, porMes = !meses.contains(mes) && meses.count < 12
+            if porSemana { semanas.insert(semana) }
+            if porMes { meses.insert(mes) }
+            if !porSemana && !porMes { sai.append(n) }
+        }
+        return sai
+    }
+
+    /// Uma cópia na hora, antes de algo ser apagado (aqui ou por outro Mac). Com o iCloud ligado, vai para lá também.
+    func copiaAntesDeApagar() {
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd-HHmmss"
+        let nome = "library-\(f.string(from: Date())).json"
+        var pastas = [backupDir]
+        if self === Store.shared && Prefs.nuvem { pastas.append(Nuvem.shared.pastaDeBackups) }
+        var fora = library
+        for s in fora.spaces.indices { fora.spaces[s].parked = nil }
+        guard let data = try? Self.encoder.encode(fora) else { return }
+        for p in pastas {
+            try? FileManager.default.createDirectory(at: p, withIntermediateDirectories: true)
+            // Duas exclusões no mesmo segundo: vale a primeira cópia, que tem tudo.
+            let alvo = p.appendingPathComponent(nome)
+            if !FileManager.default.fileExists(atPath: alvo.path) { try? data.write(to: alvo, options: .atomic) }
+        }
     }
 
     /// Do mais novo para o mais antigo.
     nonisolated static func backups(em pasta: URL) -> [URL] {
         ((try? FileManager.default.contentsOfDirectory(at: pasta, includingPropertiesForKeys: nil)) ?? [])
             .filter { $0.lastPathComponent.hasPrefix("library-") && $0.pathExtension == "json" }
-            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+            .sorted { $0.deletingPathExtension().lastPathComponent > $1.deletingPathExtension().lastPathComponent }
     }
 
     /// Os backups deste Mac e os do iCloud, um por dia.
@@ -96,7 +136,7 @@ final class Store: ObservableObject {
         var dias = Set<String>()
         return (Self.backups(em: backupDir) + (Prefs.nuvem ? Self.backups(em: Nuvem.shared.pastaDeBackups) : []))
             .filter { dias.insert($0.lastPathComponent).inserted }
-            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+            .sorted { $0.deletingPathExtension().lastPathComponent > $1.deletingPathExtension().lastPathComponent }
     }
 
     private var antesDeRestaurar: URL { directory.appendingPathComponent("antes-de-restaurar.json") }
@@ -165,6 +205,17 @@ final class Store: ObservableObject {
         if let symbol { library.spaces[i].symbol = symbol }
     }
 
+    func setSuspender(space id: UUID, _ segundos: Int?) {
+        guard let i = library.spaces.firstIndex(where: { $0.id == id }) else { return }
+        library.spaces[i].suspender = segundos
+    }
+
+    func setSuspender(folder id: UUID, _ segundos: Int?) {
+        for i in library.spaces.indices {
+            if let f = library.spaces[i].folders.firstIndex(where: { $0.id == id }) { library.spaces[i].folders[f].suspender = segundos; return }
+        }
+    }
+
     func setVisual(_ id: UUID, _ v: Visual?) {
         guard let i = library.spaces.firstIndex(where: { $0.id == id }), library.spaces[i].visual != v else { return }
         library.spaces[i].visual = v
@@ -177,6 +228,7 @@ final class Store: ObservableObject {
 
     func deleteSpace(_ id: UUID) {
         guard library.spaces.count > 1, let s = library.spaces.first(where: { $0.id == id }) else { return }
+        if !s.links.isEmpty || !s.folders.isEmpty { copiaAntesDeApagar() }
         library.spaces.removeAll { $0.id == id }
         // Os favoritos são de todos os espaços: não vão embora com este.
         library.spaces[0].links += s.links.filter { $0.pinned && !$0.isTrashed }.map { var l = $0; l.folderID = nil; return l }
@@ -270,7 +322,11 @@ final class Store: ObservableObject {
 
     func trash(_ id: UUID) { update(id) { $0.deletedAt = Date(); $0.pinned = false } }
     func restore(_ id: UUID) { update(id) { $0.deletedAt = nil } }
-    func emptyTrash() { library.spaces[activeIndex].links.removeAll(where: \.isTrashed) }
+    func emptyTrash() {
+        guard active.links.contains(where: \.isTrashed) else { return }
+        copiaAntesDeApagar()
+        library.spaces[activeIndex].links.removeAll(where: \.isTrashed)
+    }
     func markOpened(_ id: UUID) { update(id) { $0.lastOpenedAt = Date(); $0.midia = nil } }   // o ponto do vídeo vale uma vez só
 
     /// Os favoritos são os mesmos em todos os espaços, como no Arc.
@@ -372,6 +428,7 @@ final class Store: ObservableObject {
             for f in library.spaces[i].folders where f.parentID.map(doomed.contains) == true { doomed.insert(f.id) }
             grew = doomed.count > before
         }
+        if library.spaces[i].links.contains(where: { $0.folderID.map(doomed.contains) == true }) { copiaAntesDeApagar() }
         let now = Date()
         for l in library.spaces[i].links.indices where library.spaces[i].links[l].folderID.map(doomed.contains) == true {
             // Um favorito que veio desta pasta continua nos favoritos.

@@ -15,6 +15,12 @@ enum Theme {
 
     enum Surface { case tile, tileHover, hover, selected, field }
 
+    /// A cor pastel de cada site: a mesma a cada abertura.
+    static func corDoSite(_ url: String) -> String {
+        let h = URL(string: url)?.host?.replacingOccurrences(of: "www.", with: "") ?? url
+        return palette[h.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) % 997 } % (palette.count - 1)].hex   // sem o grafite
+    }
+
     static func fill(_ s: Surface, _ cs: ColorScheme) -> Color {
         let dark = cs == .dark
         switch s {
@@ -28,7 +34,8 @@ enum Theme {
 
     /// Conforme a altura escolhida nos Ajustes; com letra maior, a linha cresce junto.
     static var rowHeight: CGFloat { (Prefs.linhas.altura * max(1, CGFloat(Prefs.tamanhoTexto))).rounded() }
-    static let radius: CGFloat = 10
+    /// Cantos das linhas e dos quadrinhos, como a pessoa escolheu nos Ajustes.
+    static var radius: CGFloat { Prefs.cantos.raio }
     static let spring = Animation.spring(response: 0.34, dampingFraction: 0.86)
 }
 
@@ -56,11 +63,76 @@ enum AlturaDasLinhas: String, CaseIterable, Identifiable {
     var nome: String { switch self { case .compacta: T("Compacta"); case .normal: T("Normal"); case .ampla: T("Ampla") } }
 }
 
+enum Cantos: String, CaseIterable, Identifiable {
+    case retos, suaves, redondos
+    var id: String { rawValue }
+    var raio: CGFloat { switch self { case .retos: 3; case .suaves: 10; case .redondos: 18 } }
+    var nome: String { switch self { case .retos: T("Retos"); case .suaves: T("Suaves"); case .redondos: T("Redondos") } }
+}
+
+/// Como fica marcada a aba em que a pessoa está.
+enum Selecao: String, CaseIterable, Identifiable {
+    case cartao, suave, barra
+    var id: String { rawValue }
+    var nome: String { switch self { case .cartao: T("Cartão"); case .suave: T("Suave"); case .barra: T("Barra") } }
+}
+
+/// Conjuntos prontos das peças do desenho da lista. As cores são dos temas.
+enum Estilo: String, CaseIterable, Identifiable {
+    case classico, limpo, colorido, projetos
+    var id: String { rawValue }
+    var nome: String { switch self { case .classico: T("Clássico"); case .limpo: T("Limpo"); case .colorido: T("Colorido"); case .projetos: T("Projetos") } }
+
+    struct Pecas: Equatable { var icones = false, linhas = false, selecao = Selecao.cartao, maiusculas = false, cantos = Cantos.suaves }
+    var pecas: Pecas {
+        switch self {
+        case .classico: Pecas()
+        case .limpo: Pecas(selecao: .suave)
+        case .colorido: Pecas(icones: true, linhas: true, selecao: .suave)
+        case .projetos: Pecas(linhas: true, selecao: .barra, maiusculas: true, cantos: .retos)
+        }
+    }
+
+    static func usado(_ d: UserDefaults = .standard) -> Estilo? {
+        let p = Pecas(icones: d.bool(forKey: "fundoIcones"), linhas: d.bool(forKey: "linhasNasPastas"),
+                      selecao: d.string(forKey: "selecao").flatMap(Selecao.init) ?? .cartao,
+                      maiusculas: d.bool(forKey: "titulosMaiusculos"), cantos: d.string(forKey: "cantos").flatMap(Cantos.init) ?? .suaves)
+        return allCases.first { $0.pecas == p }
+    }
+
+    func usar(_ d: UserDefaults = .standard) {
+        let p = pecas
+        d.set(p.icones, forKey: "fundoIcones"); d.set(p.linhas, forKey: "linhasNasPastas"); d.set(p.selecao.rawValue, forKey: "selecao")
+        d.set(p.maiusculas, forKey: "titulosMaiusculos"); d.set(p.cantos.rawValue, forKey: "cantos")
+    }
+}
+
+/// O quadrinho pastel atrás do ícone de um site, para quem liga. Não muda o tamanho da linha.
+struct FundoDoIcone: ViewModifier {
+    let url: String
+    @AppStorage("fundoIcones") private var ligado = false
+
+    func body(content: Content) -> some View {
+        content.background {
+            if ligado {
+                let c = Color(hex: Theme.corDoSite(url)), f = RoundedRectangle(cornerRadius: min(Theme.radius, 8), style: .continuous)
+                f.fill(c.opacity(0.2)).overlay(f.strokeBorder(c.opacity(0.5), lineWidth: 1)).frame(width: 25, height: 25)
+            }
+        }
+    }
+}
+
 /// Um visual pronto: fundo, destaque e cor das pastas de uma vez.
 struct Tema: Identifiable, Equatable {
     let nome: String, fundo: Fundo, cor: String, destaque: String, pastas: String
+    /// Segunda cor: o fundo vai em degradê de uma à outra. Vazio = liso.
+    var cor2 = ""
     var intensidade = 0.8
+    var texto = ""
+    /// Número de um tema que a pessoa guardou; nil = pronto.
+    var meu: Int?
     var id: String { nome }
+    var titulo: String { meu.map { T("Meu tema %1", $0) } ?? T(nome) }
 
     static let prontos = [
         Tema(nome: "Do sistema", fundo: .vidro, cor: "", destaque: "", pastas: "", intensidade: 0.35),
@@ -75,16 +147,62 @@ struct Tema: Identifiable, Equatable {
         Tema(nome: "Água", fundo: .solido, cor: "#DDF3F2", destaque: "#1FA6B8", pastas: "#2EC4D6"),
         Tema(nome: "Coral", fundo: .solido, cor: "#FFE9E0", destaque: "#FF7F5C", pastas: "#FF8A65"),
         Tema(nome: "Âmbar", fundo: .solido, cor: "#2A2418", destaque: "#F6B73C", pastas: "#F6B73C"),
+        Tema(nome: "Preto", fundo: .solido, cor: "#101012", destaque: "#8FB4FF", pastas: "#5E8BFF"),
+        Tema(nome: "Oceano", fundo: .solido, cor: "#0F3B4C", destaque: "#4FD1B5", pastas: "#2EC4D6"),
+        Tema(nome: "Vinho", fundo: .solido, cor: "#3A1C2B", destaque: "#FF8FBB", pastas: "#C2577F"),
+        Tema(nome: "Menta", fundo: .solido, cor: "#E3F4E8", destaque: "#2FA36B", pastas: "#3DC98A"),
+        Tema(nome: "Lavanda", fundo: .solido, cor: "#EEE9FB", destaque: "#8B6BE8", pastas: "#9D7BFF"),
+        Tema(nome: "Pêssego", fundo: .solido, cor: "#FFEBD9", destaque: "#E9804A", pastas: "#F2A26B"),
+        Tema(nome: "Aurora", fundo: .solido, cor: "#15213F", destaque: "#8FB4FF", pastas: "#9D7BFF", cor2: "#43205A"),
+        Tema(nome: "Entardecer", fundo: .solido, cor: "#FFE8D6", destaque: "#FF6FA8", pastas: "#FF8A65", cor2: "#F4D9F2"),
+        Tema(nome: "Lagoa", fundo: .solido, cor: "#DDF5EE", destaque: "#1FA6B8", pastas: "#3DC98A", cor2: "#DAE6FC"),
+        Tema(nome: "Neon", fundo: .solido, cor: "#14101F", destaque: "#4FD1B5", pastas: "#FF6FA8", cor2: "#0C333F"),
+        Tema(nome: "Neve", fundo: .solido, cor: "#FFFFFF", destaque: "#5E8BFF", pastas: "#5E8BFF"),
+        Tema(nome: "Papel", fundo: .solido, cor: "#F7F5F0", destaque: "#57575C", pastas: "#8C93A3"),
     ]
+
+    // MARK: Os temas que a pessoa guardou
+
+    struct Guardado: Codable { var numero: Int; var visual: Visual }
+    static let chaveDosMeus = "meusTemas"
+
+    static func guardados(_ dados: Data?) -> [Guardado] { dados.flatMap { try? JSONDecoder().decode([Guardado].self, from: $0) } ?? [] }
+
+    static func meus(_ dados: Data?) -> [Tema] {
+        guardados(dados).map { g in
+            let v = g.visual
+            return Tema(nome: "meu-\(g.numero)", fundo: Fundo(rawValue: v.fundo) ?? .vidro, cor: v.cor, destaque: v.destaque, pastas: v.pastas,
+                        cor2: v.cor2 ?? "", intensidade: v.intensidade, texto: v.texto, meu: g.numero)
+        }
+    }
+
+    static var todos: [Tema] { prontos + meus(UserDefaults.standard.data(forKey: chaveDosMeus)) }
+
+    /// Mesmo desenho na tela (a força da cor não conta).
+    func igual(_ v: Visual) -> Bool {
+        fundo.rawValue == v.fundo && cor.caseInsensitiveCompare(v.cor) == .orderedSame && destaque.caseInsensitiveCompare(v.destaque) == .orderedSame
+            && pastas.caseInsensitiveCompare(v.pastas) == .orderedSame && cor2.caseInsensitiveCompare(v.cor2 ?? "") == .orderedSame && texto.caseInsensitiveCompare(v.texto) == .orderedSame
+    }
+
+    static func guardarAtual(_ d: UserDefaults = .standard) {
+        var l = guardados(d.data(forKey: chaveDosMeus))
+        l.append(Guardado(numero: (l.map(\.numero).max() ?? 0) + 1, visual: Visual(d)))
+        d.set(try? JSONEncoder().encode(l), forKey: chaveDosMeus)
+    }
+
+    static func apagar(_ numero: Int, _ d: UserDefaults = .standard) {
+        d.set(try? JSONEncoder().encode(guardados(d.data(forKey: chaveDosMeus)).filter { $0.numero != numero }), forKey: chaveDosMeus)
+    }
 
     var emUso: Bool {
         Prefs.fundo == fundo && Prefs.corFundo.caseInsensitiveCompare(cor) == .orderedSame
             && Prefs.destaque.caseInsensitiveCompare(destaque) == .orderedSame && Prefs.corPastas.caseInsensitiveCompare(pastas) == .orderedSame
+            && Prefs.corFundo2.caseInsensitiveCompare(cor2) == .orderedSame
     }
 
     @MainActor func usar() {
-        Prefs.fundo = fundo; Prefs.corFundo = cor; Prefs.destaque = destaque; Prefs.corPastas = pastas; Prefs.intensidade = intensidade
-        Prefs.corTexto = ""   // uma cor escolhida para outro fundo podia sumir neste
+        Prefs.fundo = fundo; Prefs.corFundo = cor; Prefs.corFundo2 = cor2; Prefs.destaque = destaque; Prefs.corPastas = pastas; Prefs.intensidade = intensidade
+        Prefs.corTexto = texto   // nos prontos, vazio: uma cor escolhida para outro fundo podia sumir
         Aparencia.aplicarTodos()
         AppState.shared.objectWillChange.send()
     }
@@ -117,6 +235,7 @@ struct SurfaceRow: ViewModifier {
     var margem: CGFloat = 9
     @Local private var hover = false
     @AppStorage("destaque") private var destaque = ""
+    @AppStorage("selecao") private var selecao = Selecao.cartao
     @ObservedObject private var store = Store.shared
     @Environment(\.colorScheme) private var cs
 
@@ -124,13 +243,18 @@ struct SurfaceRow: ViewModifier {
         content
             .padding(.horizontal, margem).frame(height: height)
             .background {
+                // A aba atual leva a cor de destaque escolhida; sem escolha, um toque da cor do espaço.
+                let marca = Color(hex: destaque.isEmpty ? store.active.colorHex : destaque), cartao = selecao == .cartao
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
-                    .fill(selected ? Theme.fill(.selected, cs) : targeted ? Color.accentColor.opacity(0.3) : Theme.fill(.hover, cs))
-                    // A aba atual leva a cor de destaque escolhida; sem escolha, um toque da cor do espaço.
+                    .fill(selected ? (cartao ? Theme.fill(.selected, cs) : selecao == .suave ? Color.primary.opacity(0.09) : marca.opacity(0.14))
+                          : targeted ? Color.accentColor.opacity(0.3) : Theme.fill(.hover, cs))
                     .overlay(RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
-                        .fill(Color(hex: destaque.isEmpty ? store.active.colorHex : destaque).opacity(selected ? (cs == .dark ? 0.38 : 0.26) : 0)))
+                        .fill(marca.opacity(selected && cartao ? (cs == .dark ? 0.38 : 0.26) : 0)))
+                    .overlay(alignment: .leading) {
+                        if selected && selecao == .barra { Capsule().fill(marca).frame(width: 3).padding(.vertical, 7) }
+                    }
                     .opacity(selected || targeted || hover ? 1 : 0)
-                    .shadow(color: .black.opacity(selected ? (cs == .dark ? 0.25 : 0.08) : 0), radius: 2, y: 1)
+                    .shadow(color: .black.opacity(selected && cartao ? (cs == .dark ? 0.25 : 0.08) : 0), radius: 2, y: 1)
             }
             .contentShape(Rectangle())
             .onHover { hover = $0 }

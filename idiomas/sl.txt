@@ -67,7 +67,7 @@ Vklopite iCloud Drive v nastavitvah Maca.
 Mac ni dovolil uporabe iCloud Drive.
 Brez telemetrije. Vse ostane na vaših Macih in v vašem iCloudu.
 Varnostna kopija
-Ena kopija na dan. Ohrani se zadnjih 10.
+Kopija vsak dan in še ena pred brisanjem. Ohrani se zadnjih 10 ter po ena na teden in mesec.
 Povrni …
 Razveljavi povrnitev
 Knjižnica povrnjena
@@ -504,6 +504,42 @@ Podnevi svetlo, ponoči temno
 Zamenja se skupaj z Macom.
 Dnevna tema
 Nočna tema
+
+Črna
+Ocean
+Vinska
+Meta
+Sivka
+Breskev
+Robovi
+Ostri
+Mehki
+Okrogli
+Shrani kot mojo temo
+Moja tema %1
+Izbriši temo
+
+Zarja
+Sončni zahod
+Laguna
+Neon
+Sneg
+Papir
+Slog
+Klasičen
+Čist
+Barvit
+Projekti
+Barvno ozadje ikon
+Črte v mapah
+Izbrani element
+Kartica
+Mehko
+Vrstica
+Naslovi z velikimi črkami
+Druga barva (preliv)
+Brez
+Priljubljeni na vrstico
 
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

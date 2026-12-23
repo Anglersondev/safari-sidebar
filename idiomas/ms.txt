@@ -67,7 +67,7 @@ Hidupkan iCloud Drive dalam seting Mac.
 Mac tidak membenarkan penggunaan iCloud Drive.
 Tiada telemetri. Semuanya kekal pada Mac dan iCloud anda.
 Sandaran
-Satu salinan sehari. 10 yang terakhir disimpan.
+Satu salinan setiap hari dan satu lagi sebelum memadam. 10 terakhir disimpan, serta satu setiap minggu dan bulan.
 Pulihkan…
 Buat asal pemulihan
 Pustaka dipulihkan
@@ -504,6 +504,42 @@ Cerah pada siang hari, gelap pada malam hari
 Bertukar bersama Mac.
 Tema siang
 Tema malam
+
+Hitam
+Lautan
+Wain
+Pudina
+Lavender
+Pic
+Penjuru
+Tajam
+Lembut
+Bulat
+Simpan sebagai tema saya
+Tema saya %1
+Padam tema
+
+Aurora
+Senja
+Lagun
+Neon
+Salji
+Kertas
+Gaya
+Klasik
+Kemas
+Berwarna-warni
+Projek
+Latar ikon berwarna
+Garisan dalam folder
+Item dipilih
+Kad
+Lembut
+Bar
+Tajuk huruf besar
+Warna kedua (kecerunan)
+Tiada
+Kegemaran setiap baris
 
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

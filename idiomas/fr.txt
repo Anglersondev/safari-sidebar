@@ -67,7 +67,7 @@ Activez iCloud Drive dans les réglages du Mac.
 Le Mac n’a pas autorisé l’accès à iCloud Drive.
 Aucune télémétrie. Tout reste sur vos Mac et dans votre iCloud.
 Sauvegarde
-Une copie par jour. Les 10 dernières sont conservées.
+Une copie par jour et une autre avant de supprimer. Les 10 dernières sont gardées, plus une par semaine et par mois.
 Rétablir…
 Annuler le rétablissement
 Bibliothèque rétablie
@@ -504,6 +504,42 @@ Clair le jour, sombre la nuit
 Change en même temps que le Mac.
 Thème de jour
 Thème de nuit
+
+Noir
+Océan
+Lie de vin
+Menthe
+Lavande
+Pêche
+Coins
+Droits
+Doux
+Ronds
+Enregistrer comme mon thème
+Mon thème %1
+Supprimer le thème
+
+Aurore
+Crépuscule
+Lagon
+Néon
+Neige
+Papier
+Style
+Classique
+Épuré
+Coloré
+Projets
+Fond coloré des icônes
+Lignes dans les dossiers
+Élément sélectionné
+Carte
+Doux
+Barre
+Titres en majuscules
+Deuxième couleur (dégradé)
+Aucune
+Favoris par ligne
 
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

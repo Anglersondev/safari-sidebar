@@ -303,6 +303,8 @@ struct Amostras: View {
     let cores: [(nome: String, hex: String)]
     @Binding var hex: String
     var vazio = Color(nsColor: .windowBackgroundColor)
+    /// A letra da bolinha sem cor: "A" de automático.
+    var marcaVazio = "A"
 
     private func igual(_ h: String) -> Bool { h.caseInsensitiveCompare(hex) == .orderedSame }
 
@@ -325,7 +327,7 @@ struct Amostras: View {
         Button(action: acao) {
             Circle().fill(cor).frame(width: 22, height: 22)
                 .overlay(Circle().strokeBorder(Color.primary.opacity(0.22)))
-                .overlay { if auto { Text("A").font(.system(size: 11, weight: .bold)).foregroundStyle(.white).shadow(radius: 1) } }
+                .overlay { if auto { Text(marcaVazio).font(.system(size: 11, weight: .bold)).foregroundStyle(.white).shadow(radius: 1) } }
                 .padding(3).overlay(Circle().strokeBorder(Color.accentColor, lineWidth: 2).opacity(sim ? 1 : 0))
                 .contentShape(Circle())
         }
@@ -503,7 +505,7 @@ private struct AjustesDaNuvem: View {
                 }
             })
             Separador()
-            Linha("clock.arrow.circlepath", T("Cópia de segurança"), T("Uma cópia por dia. Ficam guardadas as 10 últimas."), direita: {
+            Linha("clock.arrow.circlepath", T("Cópia de segurança"), T("Uma cópia por dia e outra antes de apagar. Ficam as 10 últimas, mais uma por semana e por mês."), direita: {
                 Menu(T("Restaurar…")) {
                     if Store.shared.podeDesfazer {
                         Button(T("Desfazer a restauração")) { fazer { try Store.shared.desfazerRestauracao() } }
@@ -526,8 +528,8 @@ private struct AjustesDaNuvem: View {
     /// library-2026-12-21.json, na data do idioma da pessoa.
     private static func dia(_ u: URL) -> String {
         let d = String(u.deletingPathExtension().lastPathComponent.dropFirst(8))
-        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
-        return f.date(from: d)?.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: Idioma.locale)) ?? d
+        let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = d.count > 10 ? "yyyy-MM-dd-HHmmss" : "yyyy-MM-dd"
+        return f.date(from: d)?.formatted(Date.FormatStyle(date: .long, time: d.count > 10 ? .shortened : .omitted, locale: Idioma.locale)) ?? d
     }
 }
 
@@ -649,16 +651,29 @@ struct AbaAparencia: View {
     @AppStorage("linhas") private var linhas = AlturaDasLinhas.normal
     @ObservedObject private var store = Store.shared
     @AppStorage("corTexto") private var corTexto = ""
+    @AppStorage("meusTemas") private var meusTemas = Data()
+    @AppStorage("corFundo2") private var corFundo2 = ""
     @Local private var fontes: [String] = []
 
     var body: some View {
         OndeValeOTema()
         VStack(alignment: .leading, spacing: 10) {
-            Text(T("Temas prontos")).font(.system(size: 19, weight: .semibold))
+            HStack {
+                Text(T("Temas prontos")).font(.system(size: 19, weight: .semibold))
+                Spacer()
+                Button(T("Guardar como meu tema")) { Tema.guardarAtual() }
+                    .disabled((Tema.prontos + Tema.meus(meusTemas)).contains { $0.igual(Visual()) })
+            }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: 10) {
                 ForEach(Tema.prontos) { CartaoDeTema(tema: $0) }
+                ForEach(Tema.meus(meusTemas)) { t in
+                    CartaoDeTema(tema: t).contextMenu {
+                        Button(T("Apagar tema"), role: .destructive) { t.meu.map { Tema.apagar($0) } }
+                    }
+                }
             }
         }
+        SecaoDoEstilo()
         Secao(T("Texto")) {
             Linha("textformat", T("Fonte"), direita: {
                 Picker(T("Fonte"), selection: $fonte) {
@@ -699,6 +714,12 @@ struct AbaAparencia: View {
             Linha("paintpalette", T("Cor do fundo"), T("Escolha uma pronta ou qualquer cor."), direita: {
                 Amostras(nome: T("Cor do fundo"), cores: CoresProntas.fundo.map { (T($0.nome), $0.hex) }, hex: $corFundo)
             })
+            if !corFundo.isEmpty {
+                Separador()
+                Linha("square.fill.on.square.fill", T("Segunda cor (degradê)"), direita: {
+                    Amostras(nome: T("Segunda cor (degradê)"), cores: [(T("Nenhuma"), "")] + CoresProntas.fundo.filter { !$0.hex.isEmpty }.map { (T($0.nome), $0.hex) }, hex: $corFundo2, marcaVazio: "–")
+                })
+            }
             if fundo == .vidro && !corFundo.isEmpty {
                 Separador()
                 Linha("circle.lefthalf.filled", T("Intensidade da cor"), baixo: {
@@ -708,6 +729,7 @@ struct AbaAparencia: View {
         }
         .onChange(of: fundo) { Aparencia.aplicarTodos() }
         .onChange(of: corFundo) { Aparencia.aplicarTodos() }
+        .onChange(of: corFundo2) { Aparencia.aplicarTodos() }
         .onChange(of: intensidade) { Aparencia.aplicarTodos() }
         SecaoDasListas(fontes: fontes)
         SecaoDaFaixa(fontes: fontes)
@@ -726,7 +748,51 @@ struct AbaAparencia: View {
             })
             Separador()
             Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
-                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; intensidade = 0.35; destaque = ""; corPastas = ""; corTexto = "" }
+                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; corFundo2 = ""; intensidade = 0.35; destaque = ""; corPastas = ""; corTexto = "" }
+            })
+        }
+    }
+}
+
+/// Como as linhas, os ícones e os títulos são desenhados: um estilo pronto ou peça por peça.
+private struct SecaoDoEstilo: View {
+    @AppStorage("fundoIcones") private var icones = false
+    @AppStorage("linhasNasPastas") private var linhas = false
+    @AppStorage("selecao") private var selecao = Selecao.cartao
+    @AppStorage("titulosMaiusculos") private var maiusculas = false
+    @AppStorage("cantos") private var cantos = Cantos.suaves
+    @AppStorage("favoritosPorLinha") private var porLinha = 3
+
+    var body: some View {
+        Secao(T("Estilo")) {
+            Linha("wand.and.stars", T("Estilo"), direita: {
+                Picker(T("Estilo"), selection: Binding(get: { Estilo.usado() }, set: { $0?.usar() })) {
+                    ForEach(Estilo.allCases) { Text($0.nome).tag(Optional($0)) }
+                }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            })
+            Separador()
+            Linha("app.badge", T("Fundo colorido nos ícones"), direita: { Pilula(nome: T("Fundo colorido nos ícones"), ligado: $icones) })
+            Separador()
+            Linha("list.bullet.indent", T("Linhas dentro das pastas"), direita: { Pilula(nome: T("Linhas dentro das pastas"), ligado: $linhas) })
+            Separador()
+            Linha("textformat.size.larger", T("Títulos em maiúsculas"), direita: { Pilula(nome: T("Títulos em maiúsculas"), ligado: $maiusculas) })
+            Separador()
+            Linha("rectangle.inset.filled", T("Item selecionado"), direita: {
+                Picker(T("Item selecionado"), selection: $selecao) {
+                    ForEach(Selecao.allCases) { Text($0.nome).tag($0) }
+                }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            })
+            Separador()
+            Linha("square.on.circle", T("Cantos"), direita: {
+                Picker(T("Cantos"), selection: $cantos) {
+                    ForEach(Cantos.allCases) { Text($0.nome).tag($0) }
+                }.pickerStyle(.segmented).labelsHidden().fixedSize()
+            })
+            Separador()
+            Linha("square.grid.3x2", T("Favoritos por linha"), direita: {
+                Picker(T("Favoritos por linha"), selection: $porLinha) {
+                    ForEach(3...6, id: \.self) { Text("\($0)").tag($0) }
+                }.pickerStyle(.segmented).labelsHidden().fixedSize()
             })
         }
     }
@@ -860,14 +926,15 @@ private struct CartaoDeTema: View {
                     Capsule().fill(traco.opacity(0.25)).frame(height: 5).padding(.trailing, 18)
                 }
                 .padding(10).frame(maxWidth: .infinity).frame(height: 66)
-                .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color(nsColor: fundo)))
+                .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(LinearGradient(
+                    colors: [Color(nsColor: fundo), tema.cor2.isEmpty ? Color(nsColor: fundo) : Color(hex: tema.cor2)], startPoint: .top, endPoint: .bottom)))
                 .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Color.primary.opacity(0.14)))
                 .padding(3).overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 2).opacity(sim ? 1 : 0))
-                Text(T(tema.nome)).font(.system(size: 11.5, weight: sim ? .semibold : .regular)).lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(sim ? .primary : .secondary)
+                Text(tema.titulo).font(.system(size: 11.5, weight: sim ? .semibold : .regular)).lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(sim ? .primary : .secondary)
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).accessibilityLabel(T(tema.nome)).accessibilityAddTraits(sim ? .isSelected : [])
+        .buttonStyle(.plain).accessibilityLabel(tema.titulo).accessibilityAddTraits(sim ? .isSelected : [])
     }
 }
 

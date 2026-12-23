@@ -67,7 +67,7 @@ Slå iCloud Drive til i indstillingerne på din Mac.
 Din Mac gav ikke adgang til iCloud Drive.
 Ingen telemetri. Alt bliver på dine Mac-computere og i din iCloud.
 Sikkerhedskopi
-En kopi om dagen. De seneste 10 gemmes.
+En kopi hver dag og en mere, før noget slettes. De seneste 10 gemmes, plus en pr. uge og måned.
 Gendan…
 Fortryd gendannelse
 Biblioteket er gendannet
@@ -504,6 +504,42 @@ Lyst om dagen, mørkt om natten
 Skifter sammen med din Mac.
 Tema om dagen
 Tema om natten
+
+Sort
+Hav
+Vinrød
+Mynte
+Lavendel
+Fersken
+Hjørner
+Skarpe
+Bløde
+Runde
+Gem som mit tema
+Mit tema %1
+Slet tema
+
+Aurora
+Solnedgang
+Lagune
+Neon
+Sne
+Papir
+Stil
+Klassisk
+Enkel
+Farverig
+Projekter
+Farvet baggrund bag symboler
+Linjer i mapper
+Valgt emne
+Kort
+Blød
+Bjælke
+Titler med store bogstaver
+Anden farve (forløb)
+Ingen
+Favoritter pr. række
 
 {app} læser browserens åbne faner for at vise dem, arkivere den aktuelle side og skifte fane. Intet forlader din Mac.
 {app} opbevarer dine områder og arkiverede websteder i dit iCloud Drive.
