@@ -98,6 +98,8 @@ enum Prefs {
     @Ajuste("corTextoLista") static var corTextoLista = ""
     @Ajuste("fonteLista") static var fonteLista = ""
     @Ajuste("tamanhoTextoLista") static var tamanhoTextoLista = 1.0
+    /// Pergunta uma vez por dia ao GitHub se saiu versão nova.
+    @Ajuste("avisarVersao") static var avisarVersao = true
 }
 
 enum PastaAoClicar: String, CaseIterable, Identifiable {
@@ -159,6 +161,13 @@ final class AppState: ObservableObject {
 
     @Published var liveTabs: [LiveTab] = []
     @Published var toast: String?
+    /// As últimas abas fechadas, a mais nova primeiro.
+    @Published var fechadas: [Fechada] = []
+    /// Endereços repetidos que a pessoa disse para deixar assim.
+    @Published var repetidasIgnoradas: Set<String> = []
+    /// Abas escolhidas para fechar, salvar ou mover juntas, pelo número de cada uma.
+    @Published var escolhidas: Set<Int> = []
+    var ultimaEscolhida: Int?
     @Published var idioma = Idioma.codigo
     @Published var editingID: UUID?
     @Published var filter = ""
@@ -196,8 +205,31 @@ final class AppState: ObservableObject {
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refreshTabs()
-                try? await Task.sleep(for: .seconds(Prefs.placement == .attached ? 1.2 : 3))
+                guard let self, !Task.isCancelled else { return }
+                let t = Ritmo.abas(grudada: Prefs.placement == .attached, calma: Date().timeIntervalSince(self.agitadaEm), poupando: Ritmo.poupando)
+                self.devagarDesde = Prefs.placement == .attached && t > 1.2 ? Date() : nil
+                try? await Task.sleep(for: .seconds(t))
             }
+        }
+    }
+
+    /// Última mudança nas abas, ou última vez que a pessoa mexeu no mouse.
+    private var agitadaEm = Date()
+    /// Esperando mais do que o normal pela próxima leitura das abas.
+    private var devagarDesde: Date?
+
+    /// Mouse andando ou clicando: as abas voltam a ser lidas no ritmo normal.
+    func pessoaMexeu(clicou: Bool = false) {
+        agitadaEm = Date()
+        guard pollTask != nil, let d = devagarDesde, clicou || Date().timeIntervalSince(d) > 1.2 else { return }
+        devagarDesde = nil
+        stopPolling()
+        pollTask = Task { [weak self] in
+            // Um clique abre ou fecha a aba um instante depois.
+            if clicou { try? await Task.sleep(for: .milliseconds(300)) }
+            guard !Task.isCancelled else { return }
+            self?.pollTask = nil
+            self?.startPolling()
         }
     }
 
@@ -224,10 +256,15 @@ final class AppState: ObservableObject {
         } else {
             tabs = await BrowserBridge.liveTabs(Browser.running)
         }
-        let antes = historico.abas.map(\.espaco)
+        let antes = historico.abas.map(\.espaco), numeros = historico.abas.map(\.id)
         let passo = historico.acompanhar(tabs.map(\.url), janela: tabs.first?.browser.isSafari == true && Prefs.placement == .attached ? BrowserBridge.janelaDaFrente : nil, ativa: tabs.firstIndex { $0.active && $0.window == 1 }, espaco: store.active.id)
         FavoritosDoSafari.shared.conferir()
-        if tabs != liveTabs { liveTabs = tabs } else if antes != historico.abas.map(\.espaco) { objectWillChange.send() }
+        if !historico.fechadas.isEmpty { lembrarFechadas(historico.fechadas, titulos: liveTabs) }
+        if tabs != liveTabs {
+            agitadaEm = Date()
+            trocarAbas(tabs, antes: numeros)
+            if !escolhidas.isEmpty { escolhidas.formIntersection(historico.abas.map(\.id)) }
+        } else if antes != historico.abas.map(\.espaco) { objectWillChange.send() }
         seguir(passo)
         if Date().timeIntervalSince(gravouAbas) > 30 { gravouAbas = Date(); lembrarAbas() }
     }
@@ -336,6 +373,7 @@ final class AppState: ObservableObject {
         guard let to = spaces.firstIndex(where: { $0.id == id }), id != store.active.id else { return }
         spaceDirection = to > store.activeIndex ? 1 : -1
         editingID = nil
+        escolhidas = []; ultimaEscolhida = nil
         withAnimation(Theme.spring) { store.selectSpace(id) }
         guard comAba else { return }
         trocouEm = Date()

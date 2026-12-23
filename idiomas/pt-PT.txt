@@ -462,5 +462,48 @@ Objetos
 Símbolos
 Bandeiras
 
+Ainda não há separadores fechados
+Escolhidos: %1
+Guardar numa pasta nova
+Fechar os escolhidos
+Repetidos: %1
+Fechar cópias
+Limpar a lista
+Clique num atalho e prima as teclas novas. Esc cancela.
+Voltar a %1
+Prima as teclas…
+Use ⌘ ou ⌃ juntamente com outra tecla.
+Já é o atalho de “%1”.
+Outra app já usa essas teclas.
+Reabrir separador fechado
+Nova versão: %1
+Descarregar
+Avisar quando sair uma nova versão
+Pergunta ao GitHub uma vez por dia. Não envia nada sobre si.
+Procurar nova versão
+Procurar
+A procurar…
+Já tem a versão mais recente.
+Não foi possível verificar agora. Tente mais tarde.
+Não foi possível ler os favoritos do %1
+Nenhum favorito encontrado no %1
+Tudo o que há no %1 já está aqui
+De outro navegador
+Os sites e as pastas entram em espaços novos. Nada muda no outro navegador.
+Trazer os favoritos do %1
+Não encontrado neste Mac
+Retirar da escolha
+Escolher vários
+Tema deste espaço
+Igual aos outros espaços
+À sua maneira
+Quando usar cada tema
+Tema só para este espaço: %1
+O que escolher aqui em baixo vale só para ele.
+Claro de dia, escuro à noite
+Muda juntamente com o Mac.
+Tema do dia
+Tema da noite
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

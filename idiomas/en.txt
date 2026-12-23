@@ -462,5 +462,48 @@ Objects
 Symbols
 Flags
 
+No closed tabs yet
+Selected: %1
+Save to a new folder
+Close selected tabs
+Duplicates: %1
+Close copies
+Clear the list
+Click a shortcut and press the new keys. Esc cancels.
+Reset to %1
+Press the keys…
+Use ⌘ or ⌃ together with another key.
+Already the shortcut for “%1”.
+Another app already uses these keys.
+Reopen closed tab
+New version: %1
+Download
+Tell me when a new version is out
+Asks GitHub once a day. Sends nothing about you.
+Check for a new version
+Check
+Checking…
+You have the latest version.
+Couldn’t check right now. Try again later.
+Couldn’t read the favorites from %1
+No favorites found in %1
+Everything in %1 is already here
+From another browser
+Sites and folders go into new spaces. Nothing changes in the other browser.
+Bring favorites from %1
+Not found on this Mac
+Remove from selection
+Select several
+Theme for this space
+Same as the other spaces
+Your own
+When to use each theme
+Theme just for this space: %1
+What you choose below applies only to it.
+Light by day, dark at night
+Switches along with your Mac.
+Day theme
+Night theme
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

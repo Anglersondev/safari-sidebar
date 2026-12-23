@@ -213,13 +213,27 @@ final class MemoriaLeve: ObservableObject {
         }
     }
 
-    // MARK: Motor (o script usa um temporizador por aba; aqui uma passada a cada 5 s cobre todas)
+    // MARK: Motor (o script usa um temporizador por aba; aqui uma passada cobre todas, no ritmo de `Ritmo.memoria`)
 
     func start() {
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { _ = Task { await self?.tick() } }
+        marcar()
+        guard olho == nil else { return }
+        // O navegador voltou para a frente: não espera o fim da pausa longa.
+        olho = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { if Self.navegadorNaFrente { self?.marcar() } }
         }
+    }
+
+    private var olho: NSObjectProtocol?
+    private static var navegadorNaFrente: Bool { NSWorkspace.shared.frontmostApplication?.bundleIdentifier.flatMap(Browser.init(rawValue:)) != nil }
+
+    private func marcar() {
+        timer?.invalidate()
+        let t = Ritmo.memoria(navegadorNaFrente: Self.navegadorNaFrente, poupando: Ritmo.poupando)
+        timer = Timer.scheduledTimer(withTimeInterval: t, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { _ = Task { await self?.tick(); self?.marcar() } }
+        }
+        timer?.tolerance = t / 10
     }
 
     private var rodando = false

@@ -462,5 +462,48 @@ Predmeti
 Simboli
 Zastave
 
+Još nema zatvorenih kartica
+Odabrano: %1
+Spremi u novu mapu
+Zatvori odabrane
+Ponovljeno: %1
+Zatvori kopije
+Očisti popis
+Kliknite prečac i pritisnite nove tipke. Esc poništava.
+Vrati na %1
+Pritisnite tipke…
+Koristite ⌘ ili ⌃ zajedno s drugom tipkom.
+To je već prečac za „%1”.
+Druga aplikacija već koristi te tipke.
+Ponovno otvori zatvorenu karticu
+Nova verzija: %1
+Preuzmi
+Obavijesti me o novoj verziji
+Pita GitHub jednom dnevno. Ne šalje ništa o vama.
+Potraži novu verziju
+Potraži
+Traženje…
+Imate najnoviju verziju.
+Trenutačno nije moguće provjeriti. Pokušajte kasnije.
+Nije moguće pročitati favorite iz %1
+Nema favorita u %1
+Sve iz %1 već je ovdje
+Iz drugog preglednika
+Stranice i mape idu u nove prostore. U drugom pregledniku ništa se ne mijenja.
+Donesi favorite iz %1
+Nije pronađeno na ovom Macu
+Ukloni iz odabira
+Odaberi više
+Tema ovog prostora
+Isto kao ostali prostori
+Na vaš način
+Kada koristiti koju temu
+Tema samo za ovaj prostor: %1
+Ono što odaberete ispod vrijedi samo za njega.
+Danju svijetlo, noću tamno
+Mijenja se zajedno s Macom.
+Dnevna tema
+Noćna tema
+
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
 {app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

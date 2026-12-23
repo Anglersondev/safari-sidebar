@@ -462,5 +462,48 @@ Objek
 Simbol
 Bendera
 
+Belum ada tab yang ditutup
+Dipilih: %1
+Simpan dalam folder baru
+Tutup yang dipilih
+Berulang: %1
+Tutup salinan
+Kosongkan senarai
+Klik pintasan dan tekan kekunci baharu. Esc membatalkan.
+Kembali ke %1
+Tekan kekunci…
+Gunakan ⌘ atau ⌃ bersama kekunci lain.
+Sudah menjadi pintasan untuk “%1”.
+App lain sudah menggunakan kekunci itu.
+Buka semula tab yang ditutup
+Versi baharu: %1
+Muat turun
+Beritahu apabila ada versi baharu
+Bertanya kepada GitHub sekali sehari. Tidak menghantar apa-apa tentang anda.
+Cari versi baharu
+Cari
+Mencari…
+Anda sudah ada versi terbaharu.
+Tidak dapat menyemak sekarang. Cuba lagi nanti.
+Tidak dapat membaca kegemaran daripada %1
+Tiada kegemaran ditemui dalam %1
+Semua yang ada dalam %1 sudah ada di sini
+Daripada pelayar lain
+Laman dan folder masuk ke ruang baharu. Tiada apa-apa berubah dalam pelayar lain.
+Bawa kegemaran daripada %1
+Tidak ditemui pada Mac ini
+Keluarkan daripada pilihan
+Pilih beberapa
+Tema ruang ini
+Sama seperti ruang lain
+Cara anda sendiri
+Bila menggunakan setiap tema
+Tema untuk ruang ini sahaja: %1
+Pilihan anda di bawah hanya untuk ruang ini.
+Cerah pada siang hari, gelap pada malam hari
+Bertukar bersama Mac.
+Tema siang
+Tema malam
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

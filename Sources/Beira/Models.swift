@@ -33,6 +33,8 @@ struct Space: Codable, Identifiable, Equatable {
     var fechado: Bool?
     /// Lugar entre os espaços, igual em todos os Macs.
     var ordem: Int?
+    /// Tema só deste espaço (nil = igual aos outros).
+    var visual: Visual?
 }
 
 extension Space {

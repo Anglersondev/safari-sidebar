@@ -462,5 +462,48 @@ Nesneler
 Semboller
 Bayraklar
 
+Henüz kapatılan sekme yok
+Seçilen: %1
+Yeni bir klasöre kaydet
+Seçilenleri kapat
+Yinelenen: %1
+Kopyaları kapat
+Listeyi temizle
+Bir kestirmeyi tıklayın ve yeni tuşlara basın. Esc vazgeçer.
+%1 kestirmesine dön
+Tuşlara basın…
+⌘ veya ⌃ tuşunu başka bir tuşla birlikte kullanın.
+Zaten “%1” için kullanılıyor.
+Bu tuşları başka bir uygulama kullanıyor.
+Kapatılan sekmeyi yeniden aç
+Yeni sürüm: %1
+İndir
+Yeni sürüm çıkınca haber ver
+Günde bir kez GitHub’a sorar. Sizinle ilgili hiçbir şey göndermez.
+Yeni sürüm ara
+Ara
+Aranıyor…
+En yeni sürümü kullanıyorsunuz.
+Şu anda denetlenemedi. Daha sonra yeniden deneyin.
+%1 favorileri okunamadı
+%1 içinde favori bulunamadı
+%1 içindeki her şey zaten burada
+Başka bir tarayıcıdan
+Siteler ve klasörler yeni alanlara eklenir. Diğer tarayıcıda hiçbir şey değişmez.
+%1 favorilerini getir
+Bu Mac’te bulunamadı
+Seçimden çıkar
+Birkaç tane seç
+Bu alanın teması
+Diğer alanlarla aynı
+Size özel
+Hangi tema ne zaman kullanılsın
+Yalnızca bu alan için tema: %1
+Aşağıda seçtikleriniz yalnızca bu alan için geçerlidir.
+Gündüz açık, gece koyu
+Mac ile birlikte değişir.
+Gündüz teması
+Gece teması
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

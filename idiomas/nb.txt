@@ -462,5 +462,48 @@ Gjenstander
 Tegn
 Flagg
 
+Ingen lukkede faner ennå
+Valgt: %1
+Arkiver i en ny mappe
+Lukk de valgte
+Duplikater: %1
+Lukk kopier
+Tøm listen
+Klikk på en snarvei og trykk på de nye tastene. Esc avbryter.
+Tilbake til %1
+Trykk på tastene…
+Bruk ⌘ eller ⌃ sammen med en annen tast.
+Er allerede snarveien for «%1».
+En annen app bruker allerede disse tastene.
+Åpne lukket fane igjen
+Ny versjon: %1
+Last ned
+Si fra når det kommer en ny versjon
+Spør GitHub én gang om dagen. Sender ingenting om deg.
+Se etter ny versjon
+Søk
+Søker…
+Du har den nyeste versjonen.
+Kunne ikke sjekke nå. Prøv igjen senere.
+Kunne ikke lese favorittene fra %1
+Fant ingen favoritter i %1
+Alt i %1 er allerede her
+Fra en annen nettleser
+Nettsteder og mapper legges i nye områder. Ingenting endres i den andre nettleseren.
+Hent favoritter fra %1
+Ikke funnet på denne Macen
+Fjern fra utvalget
+Velg flere
+Tema for dette området
+Samme som de andre områdene
+På din måte
+Når hvert tema brukes
+Tema bare for dette området: %1
+Det du velger nedenfor, gjelder bare her.
+Lyst om dagen, mørkt om natten
+Bytter sammen med Macen.
+Tema om dagen
+Tema om natten
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

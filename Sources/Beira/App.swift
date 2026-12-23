@@ -73,16 +73,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MemoriaLeve.shared.start()
         AppState.shared.ajustarAtalhos()
         Nuvem.shared.comecar()
+        Visuais.shared.comecar()
+        Novidade.shared.comecar()
 
         let hk = HotKeys.shared
-        hk.register(HotKeys.toggleSidebar) { SidebarController.shared.toggle() }
-        hk.register(HotKeys.commandPanel) { CommandPanelController.shared.toggle() }
-        hk.register(HotKeys.smartSave) { AppState.shared.smartSave() }
-        hk.register(HotKeys.smartCopy) { AppState.shared.smartCopy() }
-        hk.register(HotKeys.saveAllTabs) { AppState.shared.saveAllTabs() }
+        hk.register(.barra) { SidebarController.shared.toggle() }
+        hk.register(.busca) { CommandPanelController.shared.toggle() }
+        hk.register(.salvar) { AppState.shared.smartSave() }
+        hk.register(.copiar) { AppState.shared.smartCopy() }
+        hk.register(.salvarTodas) { AppState.shared.saveAllTabs() }
+        hk.register(.reabrir) { AppState.shared.reabrirFechada() }
         // Mesmos atalhos do script: ⌃⌥R abre o painel, ⌃⌥S suspende a aba agora.
-        hk.register(HotKeys.memoriaPainel) { MemoriaPanelController.shared.toggle() }
-        hk.register(HotKeys.suspenderAgora) { MemoriaLeve.shared.suspenderAgora() }
+        hk.register(.memoria) { MemoriaPanelController.shared.toggle() }
+        hk.register(.suspender) { MemoriaLeve.shared.suspenderAgora() }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: Idioma.app)
@@ -91,7 +94,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// O do topo da tela e o do ícone da barra de menus.
-    private func montarMenus() {
+    func montarMenus() {
         NSApp.mainMenu = MenuPrincipal.montar(arquivo: ligado ? { [weak self] in self?.acoes(em: $0) } : nil)
         statusItem?.menu = buildMenu()
     }
@@ -113,17 +116,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func acoes(em m: NSMenu) {
-        func add(_ title: String, _ key: String = "", _ mods: NSEvent.ModifierFlags = [.command, .option], _ action: @escaping () -> Void) {
-            let item = ClosureMenuItem(title: title, keyEquivalent: key, action: action)
-            item.keyEquivalentModifierMask = mods
+        func add(_ title: String, _ atalho: Atalho? = nil, _ action: @escaping () -> Void) {
+            let t = atalho?.combo.noMenu
+            let item = ClosureMenuItem(title: title, keyEquivalent: t?.tecla ?? "", action: action)
+            item.keyEquivalentModifierMask = t?.mods ?? []
             m.addItem(item)
         }
-        add(T("Mostrar barra lateral"), "b") { SidebarController.shared.show(focus: true) }
-        add(T("Buscar abas e sites"), "k") { CommandPanelController.shared.show() }
+        add(T("Mostrar barra lateral"), .barra) { SidebarController.shared.show(focus: true) }
+        add(T("Buscar abas e sites"), .busca) { CommandPanelController.shared.show() }
         m.addItem(.separator())
-        add(T("Salvar a aba atual"), "s") { AppState.shared.smartSave() }
-        add(T("Copiar o link atual"), "c", [.command, .option, .shift]) { AppState.shared.smartCopy() }
-        add(T("Salvar todas as abas"), "t") { AppState.shared.saveAllTabs() }
+        add(T("Salvar a aba atual"), .salvar) { AppState.shared.smartSave() }
+        add(T("Copiar o link atual"), .copiar) { AppState.shared.smartCopy() }
+        add(T("Salvar todas as abas"), .salvarTodas) { AppState.shared.saveAllTabs() }
+        add(T("Reabrir aba fechada"), .reabrir) { AppState.shared.reabrirFechada() }
         m.addItem(.separator())
         add(T("Importar cópia de segurança…")) { AppState.shared.importBackup() }
         add(T("Exportar biblioteca…")) { AppState.shared.exportLibrary() }

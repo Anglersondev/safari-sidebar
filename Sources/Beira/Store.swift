@@ -165,6 +165,11 @@ final class Store: ObservableObject {
         if let symbol { library.spaces[i].symbol = symbol }
     }
 
+    func setVisual(_ id: UUID, _ v: Visual?) {
+        guard let i = library.spaces.firstIndex(where: { $0.id == id }), library.spaces[i].visual != v else { return }
+        library.spaces[i].visual = v
+    }
+
     func renameSpace(_ id: UUID, to name: String) {
         guard let i = library.spaces.firstIndex(where: { $0.id == id }), !name.isEmpty else { return }
         library.spaces[i].name = name

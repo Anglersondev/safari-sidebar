@@ -23,6 +23,8 @@ struct Historico {
     }
 
     private(set) var abas: [Trilha] = []
+    /// Endereços das abas que a última leitura mostrou terem sido fechadas nesta mesma janela.
+    private(set) var fechadas: [String] = []
     /// De abas que saíram da vista (outra janela na frente): voltam quando a aba reaparecer.
     private var guardadas: [Trilha] = []
     private var proxima = 0
@@ -65,6 +67,7 @@ struct Historico {
                 novas[i] = Trilha(id: proxima, urls: [urls[i]], desde: agora, espaco: (outra ? lembradas[urls[i]] : nil) ?? espaco, janela: janela)
             }
         }
+        fechadas = mesma ? velhas.compactMap { $0?.atual } : []
         guardadas = (guardadas + velhas.compactMap { $0 }).suffix(150)
         abas = novas.compactMap { $0 }
 

@@ -462,5 +462,48 @@ Esineet
 Symbolit
 Liput
 
+Ei vielä suljettuja välilehtiä
+Valittu: %1
+Tallenna uuteen kansioon
+Sulje valitut
+Toistuvia: %1
+Sulje kopiot
+Tyhjennä luettelo
+Klikkaa pikakomentoa ja paina uusia näppäimiä. Esc kumoaa.
+Palauta: %1
+Paina näppäimiä…
+Käytä ⌘- tai ⌃-näppäintä toisen näppäimen kanssa.
+On jo pikakomento toiminnolle ”%1”.
+Toinen appi käyttää jo näitä näppäimiä.
+Avaa suljettu välilehti uudelleen
+Uusi versio: %1
+Lataa
+Ilmoita uudesta versiosta
+Kysyy GitHubilta kerran päivässä. Ei lähetä sinusta mitään.
+Etsi uutta versiota
+Etsi
+Etsitään…
+Sinulla on uusin versio.
+Tarkistus ei onnistunut nyt. Yritä myöhemmin.
+Suosikkeja ei voitu lukea: %1
+Suosikkeja ei löytynyt: %1
+Kaikki on jo täällä: %1
+Toisesta selaimesta
+Sivustot ja kansiot tulevat uusiin tiloihin. Toisessa selaimessa ei muutu mikään.
+Tuo suosikit: %1
+Ei löytynyt tästä Macista
+Poista valinnasta
+Valitse useita
+Tämän tilan teema
+Sama kuin muissa tiloissa
+Oma tyyli
+Milloin mitäkin teemaa käytetään
+Teema vain tälle tilalle: %1
+Alla tekemäsi valinnat koskevat vain sitä.
+Päivällä vaalea, yöllä tumma
+Vaihtuu Macin mukana.
+Päiväteema
+Yöteema
+
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

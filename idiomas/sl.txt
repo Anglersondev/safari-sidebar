@@ -462,5 +462,48 @@ Predmeti
 Simboli
 Zastave
 
+Ni še zaprtih zavihkov
+Izbrano: %1
+Shrani v novo mapo
+Zapri izbrane
+Podvojeno: %1
+Zapri kopije
+Počisti seznam
+Kliknite bližnjico in pritisnite nove tipke. Esc prekliče.
+Nazaj na %1
+Pritisnite tipke…
+Uporabite ⌘ ali ⌃ skupaj z drugo tipko.
+To je že bližnjica za »%1«.
+Te tipke že uporablja druga aplikacija.
+Znova odpri zaprt zavihek
+Nova različica: %1
+Prenesi
+Obvesti me o novi različici
+Enkrat na dan vpraša GitHub. O vas ne pošlje ničesar.
+Poišči novo različico
+Poišči
+Iskanje …
+Imate najnovejšo različico.
+Zdaj ni bilo mogoče preveriti. Poskusite pozneje.
+Priljubljenih iz %1 ni bilo mogoče prebrati
+V %1 ni priljubljenih
+Vse iz %1 je že tukaj
+Iz drugega brskalnika
+Mesta in mape gredo v nove prostore. V drugem brskalniku se nič ne spremeni.
+Prenesi priljubljene iz %1
+Ni najdeno v tem Macu
+Odstrani iz izbora
+Izberi več
+Tema tega prostora
+Enako kot drugi prostori
+Po vaše
+Kdaj uporabiti katero temo
+Tema samo za ta prostor: %1
+Kar izberete spodaj, velja samo zanj.
+Podnevi svetlo, ponoči temno
+Zamenja se skupaj z Macom.
+Dnevna tema
+Nočna tema
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

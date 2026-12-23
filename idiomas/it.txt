@@ -462,5 +462,48 @@ Oggetti
 Simboli
 Bandiere
 
+Ancora nessun pannello chiuso
+Selezionati: %1
+Salva in una nuova cartella
+Chiudi i selezionati
+Doppioni: %1
+Chiudi le copie
+Svuota l’elenco
+Fai clic su una scorciatoia e premi i nuovi tasti. Esc annulla.
+Torna a %1
+Premi i tasti…
+Usa ⌘ o ⌃ insieme a un altro tasto.
+È già la scorciatoia di “%1”.
+Un’altra app usa già questi tasti.
+Riapri pannello chiuso
+Nuova versione: %1
+Scarica
+Avvisami quando esce una nuova versione
+Chiede a GitHub una volta al giorno. Non invia nulla su di te.
+Cerca una nuova versione
+Cerca
+Ricerca in corso…
+Hai già la versione più recente.
+Impossibile controllare ora. Riprova più tardi.
+Impossibile leggere i preferiti di %1
+Nessun preferito trovato in %1
+Tutto ciò che c’è in %1 è già qui
+Da un altro browser
+Siti e cartelle entrano in nuovi spazi. Nell’altro browser non cambia nulla.
+Porta qui i preferiti di %1
+Non trovato su questo Mac
+Togli dalla selezione
+Seleziona più pannelli
+Tema di questo spazio
+Come gli altri spazi
+A modo tuo
+Quando usare ogni tema
+Tema solo per questo spazio: %1
+Ciò che scegli qui sotto vale solo per questo spazio.
+Chiaro di giorno, scuro di notte
+Cambia insieme al Mac.
+Tema del giorno
+Tema della notte
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

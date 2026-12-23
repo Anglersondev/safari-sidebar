@@ -462,5 +462,48 @@ Predmety
 Symboly
 Vlajky
 
+Zatiaľ žiadne zatvorené taby
+Vybrané: %1
+Uložiť do nového priečinka
+Zatvoriť vybrané
+Opakované: %1
+Zatvoriť kópie
+Vymazať zoznam
+Kliknite na skratku a stlačte nové klávesy. Esc zruší.
+Vrátiť na %1
+Stlačte klávesy…
+Použite ⌘ alebo ⌃ spolu s iným klávesom.
+Už je to skratka pre „%1“.
+Tieto klávesy už používa iná aplikácia.
+Znovu otvoriť zatvorený tab
+Nová verzia: %1
+Stiahnuť
+Upozorniť na novú verziu
+Pýta sa GitHubu raz denne. Neposiela nič o vás.
+Vyhľadať novú verziu
+Vyhľadať
+Hľadá sa…
+Máte najnovšiu verziu.
+Teraz sa to nepodarilo overiť. Skúste to neskôr.
+Obľúbené z %1 sa nepodarilo načítať
+V %1 sa nenašli žiadne obľúbené
+Všetko z %1 už tu je
+Z iného prehliadača
+Stránky a priečinky prídu do nových priestorov. V druhom prehliadači sa nič nezmení.
+Preniesť obľúbené z %1
+Na tomto Macu sa nenašlo
+Odobrať z výberu
+Vybrať viaceré
+Motív tohto priestoru
+Rovnaký ako ostatné priestory
+Podľa vás
+Kedy použiť ktorý motív
+Motív len pre tento priestor: %1
+Čo vyberiete nižšie, platí len preň.
+Cez deň svetlý, v noci tmavý
+Mení sa spolu s Macom.
+Motív na deň
+Motív na noc
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

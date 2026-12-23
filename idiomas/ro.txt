@@ -462,5 +462,48 @@ Obiecte
 Simboluri
 Steaguri
 
+Încă nu există file închise
+Alese: %1
+Salvează într-un dosar nou
+Închide filele alese
+Duplicate: %1
+Închide copiile
+Golește lista
+Dă clic pe o scurtătură și apasă tastele noi. Esc anulează.
+Revino la %1
+Apasă tastele…
+Folosește ⌘ sau ⌃ împreună cu altă tastă.
+Este deja scurtătura pentru „%1”.
+Altă aplicație folosește deja aceste taste.
+Redeschide fila închisă
+Versiune nouă: %1
+Descarcă
+Anunță-mă când apare o versiune nouă
+Întreabă GitHub o dată pe zi. Nu trimite nimic despre tine.
+Caută o versiune nouă
+Caută
+Se caută…
+Ai deja cea mai nouă versiune.
+Nu s-a putut verifica acum. Încearcă mai târziu.
+Nu s-au putut citi favoritele din %1
+Nu s-a găsit niciun favorit în %1
+Tot ce este în %1 se află deja aici
+Din alt browser
+Site-urile și dosarele intră în spații noi. Nimic nu se schimbă în celălalt browser.
+Adu favoritele din %1
+Nu a fost găsit pe acest Mac
+Scoate din selecție
+Alege mai multe
+Tema acestui spațiu
+La fel ca celelalte spații
+În felul tău
+Când se folosește fiecare temă
+Temă doar pentru acest spațiu: %1
+Ce alegi mai jos este valabil doar pentru el.
+Luminos ziua, întunecat noaptea
+Se schimbă odată cu Mac-ul.
+Tema de zi
+Tema de noapte
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

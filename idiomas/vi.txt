@@ -462,5 +462,48 @@ Du lịch và địa điểm
 Ký hiệu
 Cờ
 
+Chưa có tab nào đã đóng
+Đã chọn: %1
+Lưu vào thư mục mới
+Đóng các tab đã chọn
+Trùng lặp: %1
+Đóng bản sao
+Xóa danh sách
+Bấm vào một phím tắt rồi nhấn các phím mới. Esc để hủy.
+Trở về %1
+Nhấn các phím…
+Dùng ⌘ hoặc ⌃ cùng với một phím khác.
+Đã là phím tắt của “%1”.
+Ứng dụng khác đã dùng các phím này.
+Mở lại tab đã đóng
+Phiên bản mới: %1
+Tải về
+Báo khi có phiên bản mới
+Hỏi GitHub mỗi ngày một lần. Không gửi gì về bạn.
+Tìm phiên bản mới
+Tìm
+Đang tìm…
+Bạn đang có phiên bản mới nhất.
+Hiện không kiểm tra được. Hãy thử lại sau.
+Không đọc được mục ưa thích của %1
+Không tìm thấy mục ưa thích nào trong %1
+Mọi thứ trong %1 đã có ở đây
+Từ trình duyệt khác
+Các trang và thư mục sẽ vào không gian mới. Không có gì thay đổi ở trình duyệt kia.
+Lấy mục ưa thích từ %1
+Không tìm thấy trên máy Mac này
+Bỏ khỏi lựa chọn
+Chọn nhiều tab
+Chủ đề của không gian này
+Giống các không gian khác
+Theo ý bạn
+Khi nào dùng từng chủ đề
+Chủ đề riêng cho không gian này: %1
+Những gì bạn chọn bên dưới chỉ áp dụng cho không gian này.
+Sáng ban ngày, tối ban đêm
+Thay đổi cùng máy Mac.
+Chủ đề ban ngày
+Chủ đề ban đêm
+
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

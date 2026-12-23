@@ -462,5 +462,48 @@ Objectes
 Símbols
 Banderes
 
+Encara no hi ha pestanyes tancades
+Triades: %1
+Desa en una carpeta nova
+Tanca les triades
+Repetides: %1
+Tanca les còpies
+Buida la llista
+Fes clic en una drecera i prem les tecles noves. Esc cancel·la.
+Torna a %1
+Prem les tecles…
+Fes servir ⌘ o ⌃ juntament amb una altra tecla.
+Ja és la drecera de “%1”.
+Una altra app ja fa servir aquestes tecles.
+Torna a obrir la pestanya tancada
+Versió nova: %1
+Baixa
+Avisa’m quan surti una versió nova
+Pregunta a GitHub un cop al dia. No envia res sobre tu.
+Cerca una versió nova
+Cerca
+S’està cercant…
+Ja tens la versió més recent.
+Ara no s’ha pogut comprovar. Torna-ho a provar més tard.
+No s’han pogut llegir els favorits de %1
+No s’ha trobat cap favorit a %1
+Tot el que hi ha a %1 ja és aquí
+Des d’un altre navegador
+Els llocs i les carpetes van a espais nous. No canvia res a l’altre navegador.
+Porta els favorits de %1
+No s’ha trobat en aquest Mac
+Treu de la selecció
+Tria’n diverses
+Tema d’aquest espai
+Igual que els altres espais
+A la teva manera
+Quan fer servir cada tema
+Tema només per a aquest espai: %1
+El que triïs aquí sota només val per a ell.
+Clar de dia, fosc de nit
+Canvia juntament amb el Mac.
+Tema de dia
+Tema de nit
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

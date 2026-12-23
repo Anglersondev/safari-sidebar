@@ -45,6 +45,7 @@ struct SidebarView: View {
             .scrollIndicators(.never)
             // Do nome do espaço até a linha, solto fica salvo; daí para baixo são as abas.
             .dropDestination(for: Solto.self) { itens, _ in state.soltarNasAbas(itens) }
+            AvisoDeVersao()
             bottomBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -104,6 +105,7 @@ struct SidebarView: View {
             .dropDestination(for: Solto.self) { itens, _ in state.guardar(itens) } isTargeted: { soltandoAqui = $0 }
             TodaySeparator()
             NewTabRow()
+            AvisoDasAbas()
             LiveTabsList()
         }
         .id(store.active.id)
@@ -256,7 +258,7 @@ struct SpaceTitle: View {
             if editando {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
-                Text(store.active.name).font(.barra(15, .bold)).foregroundStyle(.primary).lineLimit(1)
+                Nome(store.active.name).font(.barra(15, .bold)).foregroundStyle(.primary)
             }
             Spacer(minLength: hover ? 88 : 14)
             if fechado && salvos > 0 && !hover {
@@ -299,6 +301,7 @@ struct SpaceMenu: View {
     var body: some View {
         Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
         MenuCorEIcone(alvo: .espaco(space.id), cor: space.colorHex, area: area) { c in store.setSpace(space.id, color: c) }
+        MenuDoTema(space: space)
         Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
         if store.library.spaces.count > 1 {
             Divider()
@@ -322,16 +325,20 @@ struct SpaceDot: View {
         let active = space.id == store.active.id
         Group {
             if lado >= 20 || active {
-                SpaceIcon(symbol: space.symbol, size: 13, tint: active ? Color(hex: space.colorHex) : .secondary, filled: active)
+                SpaceIcon(symbol: space.symbol, size: active ? 15 : 14, tint: active ? Color(hex: space.colorHex) : .secondary, filled: active)
             } else {
                 Circle().fill(Color(hex: space.colorHex)).frame(width: 6, height: 6)
             }
         }
-            .grayscale(active || hover ? 0 : 0.6)
-            .opacity(active || hover ? 1 : 0.55)
+            .grayscale(active || hover ? 0 : 0.35)
+            .opacity(active || hover ? 1 : 0.75)
             .frame(width: lado, height: 28)
             .background {
-                Circle().fill(Theme.fill(.hover, cs)).opacity(hover || alvo ? 1 : 0)
+                let f = RoundedRectangle(cornerRadius: 9, style: .continuous)
+                // O espaço aberto fica num fundo da própria cor; os outros só mostram algo com o mouse em cima.
+                f.fill(active ? Color(hex: space.colorHex).opacity(cs == .dark ? 0.38 : 0.26) : Theme.fill(.hover, cs)).opacity(active || hover || alvo ? 1 : 0)
+                    .overlay(f.strokeBorder(Color(hex: space.colorHex).opacity(active ? 0.55 : 0), lineWidth: 1))
+                    .padding(.horizontal, 1)
             }
             .scaleEffect(active ? 1 : hover ? 1.08 : 1)
             .animation(Theme.spring, value: active)
@@ -368,12 +375,22 @@ struct NewTabRow: View {
         .foregroundStyle(state.arrastando ? .primary : .secondary)
         .miolo()
         .pegavel { Buscador.abrirNovaAba() }
+        .overlay(alignment: .trailing) {
+            if !state.fechadas.isEmpty && !state.arrastando {
+                Menu { MenuDasFechadas() } label: {
+                    Image(systemName: "clock.arrow.circlepath").font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary).frame(width: 26, height: 26)
+                }
+                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
+                .help(T("Reabrir aba fechada") + " (\(HotKeys.reabrir.label))").padding(.trailing, 5)
+            }
+        }
         .surfaceRow(margem: 0)
         .overlay {
             RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(.primary.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                 .opacity(state.arrastando ? 1 : 0).allowsHitTesting(false)
         }
         .contextMenu {
+            if !state.fechadas.isEmpty { Menu(T("Reabrir aba fechada")) { MenuDasFechadas() }; Divider() }
             EscolhaDaNovaAba().pickerStyle(.inline)
             Divider()
             EscolhaDoBuscador().pickerStyle(.inline)
@@ -403,8 +420,8 @@ struct LiveTabsList: View {
             .background(Theme.fill(.tile, cs), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .padding(.top, 4)
         } else {
-            ForEach(state.unsavedTabs) { TabRow(tab: $0) }
-            ForEach(Store.shared.parked) { ParkedRow(link: $0) }
+            ForEach(state.comNumero(state.unsavedTabs)) { TabRow(tab: $0.aba, numero: $0.id).transition(.deslizando) }
+            ForEach(Store.shared.parked) { ParkedRow(link: $0).transition(.deslizando) }
         }
     }
 }
@@ -427,6 +444,7 @@ struct LinkRow: View {
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     @Environment(\.daLista) private var daLista
+    @AppStorage("destaque") private var destaque = ""
     let link: Link
     var altura = Theme.rowHeight
     var aoAbrir: () -> Void = {}
@@ -441,13 +459,15 @@ struct LinkRow: View {
         let front = state.activeURL?.urlKey == link.url.urlKey
         HStack(spacing: 12) {
             // Suspensa: quase igual a uma aba aberta, como no Zen, só um pouco mais apagada.
-            Favicon(url: link.url, size: 16).frame(width: 18)
-                .opacity(open || daLista ? 1 : 0.8)
+            Favicon(url: link.url, size: 16)
+                .opacity(open || daLista ? 1 : 0.7)
+                .modifier(BolinhaDeAberto(aberto: open, cor: Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)))
+                .frame(width: 18)
             if state.editingID == link.id {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
-                Text(link.title).font(daLista ? .lista(13.5) : .barra(13.5)).lineLimit(1).truncationMode(.tail)
-                    .foregroundStyle(.primary.opacity(open || daLista ? 1 : 0.78))
+                Nome(link.title).font(daLista ? .lista(13.5) : .barra(13.5))
+                    .foregroundStyle(.primary.opacity(open || daLista ? 1 : 0.7))
             }
             Spacer(minLength: botoes)
         }
@@ -524,20 +544,26 @@ struct TabRow: View {
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     let tab: LiveTab
+    /// A mesma aba tem sempre o mesmo número, mesmo mudando de lugar.
+    var numero = -1
     @Local private var hover = false
     @Local private var folha = false
     @Local private var botoes: CGFloat = 0
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
+    private var escolhida: Bool { state.escolhidas.contains(numero) }
     private var isFront: Bool { tab.active && tab.window == 1 && tab.browser == BrowserBridge.preferred }
 
     var body: some View {
         HStack(spacing: 12) {
-            Favicon(url: tab.url, size: 16).frame(width: 18)
-            Text(tab.title).font(.barra(13.5)).lineLimit(1)
+            if state.escolhidas.isEmpty { Favicon(url: tab.url, size: 16).frame(width: 18) } else {
+                Image(systemName: escolhida ? "checkmark.circle.fill" : "circle").font(.system(size: 15))
+                    .foregroundStyle(escolhida ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.tertiary)).frame(width: 18)
+            }
+            Nome(tab.title).font(.barra(13.5))
             Spacer(minLength: botoes)
         }
         .miolo()
-        .pegavel(item: { state.arrasto(.site(tab.url), url: tab.url) }) { BrowserBridge.focus(tab) }
+        .pegavel(item: { state.arrasto(.site(tab.url), url: tab.url) }) { state.clicar(tab, numero: numero) }
         .botoesDaLinha($botoes) {
             if (hover || folha) && tab.url.hasPrefix("http") {
                 MemoriaBotao(url: tab.url, aberto: $folha)
@@ -557,10 +583,12 @@ struct TabRow: View {
                 .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba"))
             }
         }
-        .surfaceRow(selected: isFront, margem: 0)
+        .surfaceRow(selected: isFront && !escolhida, targeted: escolhida, margem: 0)
+        .accessibilityAddTraits(escolhida ? .isSelected : [])
         .onHover { hover = $0 }
         .help(tab.url)
         .contextMenu {
+            Button(escolhida ? T("Tirar da escolha") : T("Escolher várias")) { state.escolher(numero) }
             Button(T("Salvar no espaço")) { _ = salvar() }
             Button(T("Salvar e suspender")) {
                 if salvar() {
@@ -602,7 +630,7 @@ struct ParkedRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Favicon(url: link.url, size: 16).frame(width: 18).saturation(0.3).opacity(0.65)
-            Text(link.title).font(.barra(13)).lineLimit(1).foregroundStyle(.secondary)
+            Nome(link.title).font(.barra(13)).foregroundStyle(.secondary)
             Spacer(minLength: 25)
         }
         .miolo()

@@ -462,5 +462,48 @@ Przedmioty
 Symbole
 Flagi
 
+Nie ma jeszcze zamkniętych kart
+Wybrane: %1
+Zachowaj w nowym folderze
+Zamknij wybrane
+Powtórzone: %1
+Zamknij kopie
+Wyczyść listę
+Kliknij skrót i naciśnij nowe klawisze. Esc anuluje.
+Wróć do %1
+Naciśnij klawisze…
+Użyj ⌘ lub ⌃ razem z innym klawiszem.
+To już skrót dla „%1”.
+Inna aplikacja używa już tych klawiszy.
+Otwórz ponownie zamkniętą kartę
+Nowa wersja: %1
+Pobierz
+Powiadom, gdy wyjdzie nowa wersja
+Pyta GitHub raz dziennie. Nie wysyła niczego o Tobie.
+Szukaj nowej wersji
+Szukaj
+Szukanie…
+Masz najnowszą wersję.
+Nie udało się teraz sprawdzić. Spróbuj później.
+Nie udało się odczytać ulubionych z %1
+Nie znaleziono ulubionych w %1
+Wszystko z %1 już tu jest
+Z innej przeglądarki
+Witryny i foldery trafiają do nowych przestrzeni. W innej przeglądarce nic się nie zmienia.
+Przenieś ulubione z %1
+Nie znaleziono na tym Macu
+Usuń z wybranych
+Wybierz kilka
+Motyw tej przestrzeni
+Taki jak w innych przestrzeniach
+Po swojemu
+Kiedy używać każdego motywu
+Motyw tylko dla tej przestrzeni: %1
+To, co wybierzesz poniżej, dotyczy tylko jej.
+Jasny w dzień, ciemny w nocy
+Zmienia się razem z Makiem.
+Motyw na dzień
+Motyw na noc
+
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

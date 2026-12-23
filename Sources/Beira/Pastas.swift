@@ -239,7 +239,7 @@ struct NoDePasta: View {
             if let id = minha, state.editingID == id {
                 InlineRename(initial: v.nome) { store.renameFolder(id, to: $0) }
             } else {
-                Text(v.nome).font(daLista ? .lista(13.5, .semibold) : .barra(13.5, .medium)).lineLimit(1)
+                Nome(v.nome).font(daLista ? .lista(13.5, .semibold) : .barra(13.5, .medium))
             }
             Spacer(minLength: 14)
         }

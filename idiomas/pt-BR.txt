@@ -462,5 +462,48 @@ Objetos
 Símbolos
 Bandeiras
 
+Nenhuma aba fechada ainda
+Escolhidas: %1
+Salvar numa pasta nova
+Fechar as escolhidas
+Repetidas: %1
+Fechar cópias
+Limpar a lista
+Clique num atalho e aperte as teclas novas. Esc cancela.
+Voltar para %1
+Aperte as teclas…
+Use ⌘ ou ⌃ junto com outra tecla.
+Já é o atalho de “%1”.
+Outro app já usa essas teclas.
+Reabrir aba fechada
+Versão nova: %1
+Baixar
+Avisar quando sair versão nova
+Pergunta ao GitHub uma vez por dia. Não envia nada sobre você.
+Procurar versão nova
+Procurar
+Procurando…
+Você já tem a versão mais nova.
+Não consegui conferir agora. Tente mais tarde.
+Não consegui ler os favoritos do %1
+Nenhum favorito encontrado no %1
+Tudo o que há no %1 já está aqui
+Vindo de outro navegador
+Os sites e as pastas entram em espaços novos. Nada muda no outro navegador.
+Trazer os favoritos do %1
+Não encontrado neste Mac
+Tirar da escolha
+Escolher várias
+Tema deste espaço
+Igual aos outros espaços
+Do seu jeito
+Quando usar cada tema
+Tema só para este espaço: %1
+O que você escolher aqui embaixo vale só nele.
+Claro de dia, escuro à noite
+Troca junto com o Mac.
+Tema do dia
+Tema da noite
+
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

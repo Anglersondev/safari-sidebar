@@ -462,5 +462,48 @@ Objets
 Symboles
 Drapeaux
 
+Aucun onglet fermé pour l’instant
+Sélection : %1
+Enregistrer dans un nouveau dossier
+Fermer la sélection
+Doublons : %1
+Fermer les copies
+Vider la liste
+Cliquez sur un raccourci et appuyez sur les nouvelles touches. Esc annule.
+Revenir à %1
+Appuyez sur les touches…
+Utilisez ⌘ ou ⌃ avec une autre touche.
+C’est déjà le raccourci de « %1 ».
+Une autre app utilise déjà ces touches.
+Rouvrir l’onglet fermé
+Nouvelle version : %1
+Télécharger
+M’avertir quand une nouvelle version sort
+Interroge GitHub une fois par jour. N’envoie rien sur vous.
+Chercher une nouvelle version
+Chercher
+Recherche…
+Vous avez la dernière version.
+Vérification impossible pour le moment. Réessayez plus tard.
+Impossible de lire les favoris de %1
+Aucun favori trouvé dans %1
+Tout ce qu’il y a dans %1 est déjà ici
+Depuis un autre navigateur
+Les sites et les dossiers vont dans de nouveaux espaces. Rien ne change dans l’autre navigateur.
+Récupérer les favoris de %1
+Introuvable sur ce Mac
+Retirer de la sélection
+Sélectionner plusieurs
+Thème de cet espace
+Comme les autres espaces
+À votre façon
+Quand utiliser chaque thème
+Thème réservé à cet espace : %1
+Ce que vous choisissez ci-dessous ne vaut que pour lui.
+Clair le jour, sombre la nuit
+Change en même temps que le Mac.
+Thème de jour
+Thème de nuit
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

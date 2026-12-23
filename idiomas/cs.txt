@@ -462,5 +462,48 @@ Předměty
 Symboly
 Vlajky
 
+Zatím žádné zavřené panely
+Vybráno: %1
+Uložit do nové složky
+Zavřít vybrané
+Opakované: %1
+Zavřít kopie
+Vymazat seznam
+Klikněte na zkratku a stiskněte nové klávesy. Esc zruší.
+Vrátit na %1
+Stiskněte klávesy…
+Použijte ⌘ nebo ⌃ společně s jinou klávesou.
+Už je to zkratka pro „%1“.
+Tyto klávesy už používá jiná aplikace.
+Znovu otevřít zavřený panel
+Nová verze: %1
+Stáhnout
+Upozornit na novou verzi
+Ptá se GitHubu jednou denně. Neposílá nic o vás.
+Vyhledat novou verzi
+Vyhledat
+Hledání…
+Máte nejnovější verzi.
+Teď se to nepodařilo ověřit. Zkuste to později.
+Oblíbené z %1 se nepodařilo načíst
+V %1 nebyly nalezeny žádné oblíbené
+Vše z %1 už tu je
+Z jiného prohlížeče
+Weby a složky přijdou do nových prostorů. V druhém prohlížeči se nic nezmění.
+Přenést oblíbené z %1
+Na tomto Macu nenalezeno
+Odebrat z výběru
+Vybrat několik
+Motiv tohoto prostoru
+Stejný jako ostatní prostory
+Podle vás
+Kdy použít který motiv
+Motiv jen pro tento prostor: %1
+Co vyberete níže, platí jen pro něj.
+Ve dne světlý, v noci tmavý
+Mění se společně s Macem.
+Motiv na den
+Motiv na noc
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

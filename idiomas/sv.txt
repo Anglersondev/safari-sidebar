@@ -462,5 +462,48 @@ Föremål
 Tecken
 Flaggor
 
+Inga stängda flikar än
+Valda: %1
+Spara i en ny mapp
+Stäng de valda
+Dubbletter: %1
+Stäng kopior
+Töm listan
+Klicka på ett kortkommando och tryck på de nya tangenterna. Esc avbryter.
+Tillbaka till %1
+Tryck på tangenterna…
+Använd ⌘ eller ⌃ tillsammans med en annan tangent.
+Är redan kortkommandot för ”%1”.
+En annan app använder redan de tangenterna.
+Öppna stängd flik igen
+Ny version: %1
+Hämta
+Säg till när det finns en ny version
+Frågar GitHub en gång om dagen. Skickar inget om dig.
+Sök efter ny version
+Sök
+Söker…
+Du har den senaste versionen.
+Det gick inte att kontrollera nu. Försök igen senare.
+Det gick inte att läsa favoriterna från %1
+Inga favoriter hittades i %1
+Allt i %1 finns redan här
+Från en annan webbläsare
+Webbplatser och mappar hamnar i nya utrymmen. Inget ändras i den andra webbläsaren.
+Hämta favoriter från %1
+Hittades inte på den här datorn
+Ta bort från urvalet
+Välj flera
+Tema för det här utrymmet
+Samma som de andra utrymmena
+På ditt sätt
+När varje tema används
+Tema bara för det här utrymmet: %1
+Det du väljer nedan gäller bara här.
+Ljust på dagen, mörkt på natten
+Växlar tillsammans med datorn.
+Tema för dagen
+Tema för natten
+
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
 {app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.

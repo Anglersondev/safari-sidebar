@@ -191,10 +191,14 @@ struct Margens: Equatable {
     /// Folga parada: não encosta nos ícones nem na seleção redonda (38 de 51 pontos).
     static let folga: CGFloat = 6
     static let limite: CGFloat = 14
+    static let devagar: CGFloat = 4
 
     /// Esconde mais do lado que ficaria para fora, conforme a velocidade, e nada do lado para onde a
     /// janela cresce. Parada, volta à folga aos poucos.
     func seguindo(de a: NSRect, para b: NSRect) -> Margens {
+        // Movendo bem devagar, a barra não chega a passar da borda: esconder e mostrar a beirada é que pareceria um tremor.
+        let passo = max(abs(b.minX - a.minX), abs(b.maxX - a.maxX), abs(b.minY - a.minY), abs(b.maxY - a.maxY))
+        if self == Margens() && passo < Self.devagar { return self }
         func lado(_ antes: CGFloat, _ andou: CGFloat) -> CGFloat {
             if andou < 0 { return 0 }
             if andou == 0 && antes < Self.folga { return min(Self.folga, antes + 0.5) }
@@ -369,7 +373,7 @@ final class SidebarController {
     /// Modo grudado: escondida pelo atalho até o usuário pedir de novo.
     private var collapsed = false
     private var followTimer: Timer?
-    private var batidas = 0, mexeuEm = 0, semMedida = 0
+    private var mexeuEm: CFTimeInterval = 0, semMedida = 0
     private var attachedWindow: Int?
     /// Ligado só enquanto a janela do navegador anda: a barra vai junto a cada quadro da tela.
     private var elo: CADisplayLink?
@@ -401,9 +405,10 @@ final class SidebarController {
         panel.onKey = { [weak self] e in self?.handleKey(e) ?? false }
         let handler: (NSEvent) -> Void = { [weak self] e in
             if e.type == .leftMouseDown || e.type == .leftMouseDragged { self?.segurou() }
+            AppState.shared.pessoaMexeu(clicou: e.type == .leftMouseDown)
             self?.mouseMoved()
         }
-        if let g = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDown, .leftMouseDragged], handler: handler) { monitors.append(g) }
+        ouvir = handler
         monitors.append(NSEvent.addLocalMonitorForEvents(matching: [.mouseMoved]) { handler($0); return $0 } as Any)
         // Deslize horizontal com dois dedos troca de espaço.
         monitors.append(NSEvent.addLocalMonitorForEvents(matching: [.scrollWheel]) { [weak self] e in
@@ -413,7 +418,10 @@ final class SidebarController {
             MainActor.assumeIsolated { self?.relayout() }
         }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.follow() }
+            MainActor.assumeIsolated { self?.acordar() }
+        }
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.acordar() }
         }
         relayout()
     }
@@ -861,16 +869,9 @@ final class SidebarController {
         pararElo()
         attachedWindow = nil
         vestir(nil)   // o acompanhamento põe de volta se for o caso
+        seguirMouse(true)
         if Prefs.placement == .attached {
-            followTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 20, repeats: true) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    guard let self else { return }
-                    // Janela parada há uns 5 s: confere menos vezes. Mover com o mouse religa na hora (`segurou`).
-                    self.batidas += 1
-                    if self.batidas - self.mexeuEm < 100 || self.batidas % 3 == 0 { self.follow() }
-                }
-            }
-            follow()
+            acordar()
         } else if Prefs.trigger == .always {
             show()
         } else if visible, let f = targetFrame() {
@@ -878,16 +879,56 @@ final class SidebarController {
         }
     }
 
+    // MARK: Só o preciso com outro app na frente
+
+    private var ouvir: ((NSEvent) -> Void)?
+    private var mouseDeFora: Any?
+    /// O mouse fora das nossas janelas só importa com o navegador na frente: cada movimento dele acorda o app.
+    private func seguirMouse(_ sim: Bool) {
+        guard sim != (mouseDeFora != nil) else { return }
+        if let m = mouseDeFora { NSEvent.removeMonitor(m); mouseDeFora = nil }
+        else if let ouvir { mouseDeFora = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDown, .leftMouseDragged], handler: ouvir) }
+    }
+
+    /// O app da frente. Perguntar ao Mac custa caro: vale por 2 s, e a troca de app avisa na hora.
+    private struct DaFrente { let nosso: Bool, comum: Bool, navegador: Bool, nome: String, em: CFTimeInterval }
+    private var daFrente: DaFrente?
+    private func appDaFrente() -> DaFrente {
+        if let f = daFrente, CACurrentMediaTime() - f.em < 2 { return f }
+        let a = NSWorkspace.shared.frontmostApplication, id = a?.bundleIdentifier
+        let f = DaFrente(nosso: a?.processIdentifier == ProcessInfo.processInfo.processIdentifier, comum: a?.activationPolicy == .regular,
+                         navegador: id.flatMap(Browser.init(rawValue:)) != nil, nome: id ?? "-", em: CACurrentMediaTime())
+        daFrente = f
+        return f
+    }
+
+    /// Confere já, e várias vezes por segundo por um instante. Com a janela parada, o ritmo cai sozinho.
+    private func acordar() {
+        mexeuEm = CACurrentMediaTime(); daFrente = nil
+        guard Prefs.placement == .attached else { return seguirMouse(true) }
+        follow()
+        marcar()
+    }
+
+    private func marcar() {
+        followTimer?.invalidate()
+        // Com outro app na frente, a volta do navegador avisa sozinha; esta conferida é só por garantia.
+        let t = mouseDeFora == nil ? 3 : Ritmo.posicao(calma: CACurrentMediaTime() - mexeuEm, poupando: Ritmo.poupando)
+        followTimer = Timer.scheduledTimer(withTimeInterval: t, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { self?.follow(); self?.marcar() }
+        }
+        followTimer?.tolerance = t / 10
+    }
+
     /// Modo grudado: aparece junto do navegador quando ele está na frente e acompanha a janela.
     private func follow() {
         guardada = nil
         guard Prefs.placement == .attached else { return }
-        let front = NSWorkspace.shared.frontmostApplication
-        let ours = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier
-        let browserFront = front?.bundleIdentifier.flatMap(Browser.init(rawValue:)) != nil
+        let front = appDaFrente(), browserFront = front.navegador
         // Apps sem janela principal (diálogos do sistema, utilitários da barra de menus) não mudam nada.
-        if ours || front?.activationPolicy != .regular { return }
-        if debug { NSLog("Beira follow front=\(front?.bundleIdentifier ?? "-") browserFront=\(browserFront) collapsed=\(collapsed) win=\(String(describing: browserWindow()))") }
+        if front.nosso || !front.comum { return seguirMouse(true) }
+        seguirMouse(browserFront)
+        if debug { NSLog("Beira follow front=\(front.nome) browserFront=\(browserFront) collapsed=\(collapsed) win=\(String(describing: browserWindow()))") }
         guard browserFront, !collapsed, let win = browserWindow() else {
             janelaAtual = nil
             if visible { hide() }
@@ -915,7 +956,7 @@ final class SidebarController {
 
     /// Põe a barra no lugar certo da janela do navegador.
     private func posicionar(_ win: NSRect) {
-        if win != janelaAtual { mexeuEm = batidas; semMedida = 0 }
+        if win != janelaAtual { mexeuEm = CACurrentMediaTime(); semMedida = 0 }
         janelaAtual = win
         if usaBarrinha {
             // Recolhida, a barra fica como a faixa do Safari; aberta, acompanha a janela.
@@ -935,7 +976,10 @@ final class SidebarController {
 
     /// Mouse apertado na barra de ferramentas ou numa borda do navegador: já liga, sem esperar a próxima conferida.
     private func segurou() {
-        guard visible, Prefs.placement == .attached, elo == nil, let win = janelaAtual,
+        // Já acompanhando: o mouse andou, e a janela com ele. Confere agora, sem esperar o próximo quadro.
+        if elo != nil { return colar() }
+        if CACurrentMediaTime() - mexeuEm > 3 { acordar() }
+        guard visible, Prefs.placement == .attached, let win = janelaAtual,
               Self.mexeNaJanela(NSEvent.mouseLocation, janela: win, barra: barraAtual) else { return }
         // Aberta pelo mouse a caminho da borda: recolhe, para não passear por cima da página.
         if usaBarrinha && !state.mini { recolher() }
@@ -960,10 +1004,20 @@ final class SidebarController {
         telaDoElo = panel.screen ?? NSScreen.main
         elo = telaDoElo?.displayLink(target: self, selector: #selector(quadro))
         elo?.add(to: .main, forMode: .common)
+        // A janela anda no meio do quadro. Olhando só uma vez por quadro, a barra chegava sempre um quadro depois.
+        let v = DispatchSource.makeTimerSource(flags: .strict, queue: .main)
+        v.schedule(deadline: .now(), repeating: .milliseconds(Ritmo.poupando ? 6 : 2), leeway: .nanoseconds(0))
+        v.setEventHandler { [weak self] in MainActor.assumeIsolated { self?.colar() } }
+        vigia?.cancel(); vigia = v
+        v.resume()
     }
+    private var vigia: DispatchSourceTimer?
+    /// Onde a janela estava no quadro anterior.
+    private var noQuadro: NSRect?
 
     private func pararElo() {
-        elo?.invalidate(); elo = nil; guardada = nil
+        elo?.invalidate(); elo = nil; guardada = nil; noQuadro = nil
+        vigia?.cancel(); vigia = nil
         margens = Margens()
         guard sumida else { return }
         sumida = false
@@ -976,16 +1030,25 @@ final class SidebarController {
     private var sumida = false
 
     @objc private func quadro(_ l: CADisplayLink) {
+        colar()
+        guard elo != nil, let win = janelaAtual else { return }
+        margens = margens.seguindo(de: noQuadro ?? win, para: win)
+        noQuadro = win
+        if CACurrentMediaTime() - andouEm > (sumida ? 0.12 : 0.4), NSEvent.pressedMouseButtons == 0 { pararElo() }
+    }
+
+    /// Põe a barra onde a janela está neste instante, e manda para a tela na hora.
+    private func colar() {
         guard visible, Prefs.placement == .attached, let n = attachedWindow, let win = Self.quadroDaJanela(n) else { return pararElo() }
-        margens = margens.seguindo(de: janelaAtual ?? win, para: win)
         if win != janelaAtual {
             andouEm = CACurrentMediaTime()
             if Prefs.sumirAoMover && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0; fundoDaFaixa.alfa(0) }
             if guardada == nil { guardada = (lerCobertura(), lerBarra()) }
             posicionar(win)
+            CATransaction.flush()
             // Passou para outro monitor: segue no ritmo dele.
             if let t = panel.screen, t !== telaDoElo { ligarElo() }
-        } else if CACurrentMediaTime() - andouEm > (sumida ? 0.12 : 0.4), NSEvent.pressedMouseButtons == 0 { pararElo() }
+        }
     }
 
     /// Posição de uma janela só, bem mais barata do que listar todas.

@@ -440,7 +440,8 @@ struct FavoriteTile: View {
         let open = !state.liveMatches(link).isEmpty
         let tint = Color(hex: destaque.isEmpty ? store.active.colorHex : destaque)
         Favicon(url: link.url, size: 18)
-            .opacity(open || active ? 1 : 0.8)
+            .opacity(open || active ? 1 : 0.7)
+            .modifier(BolinhaDeAberto(aberto: open, cor: tint))
             .frame(maxWidth: .infinity).frame(height: 44)
             .background {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)

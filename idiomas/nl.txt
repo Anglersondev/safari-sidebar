@@ -462,5 +462,48 @@ Voorwerpen
 Tekens
 Vlaggen
 
+Nog geen gesloten tabbladen
+Gekozen: %1
+Bewaar in een nieuwe map
+Sluit gekozen tabbladen
+Dubbel: %1
+Sluit kopieën
+Wis de lijst
+Klik op een sneltoets en druk op de nieuwe toetsen. Esc annuleert.
+Terug naar %1
+Druk op de toetsen…
+Gebruik ⌘ of ⌃ samen met een andere toets.
+Is al de sneltoets voor ‘%1’.
+Een andere app gebruikt deze toetsen al.
+Open gesloten tabblad opnieuw
+Nieuwe versie: %1
+Download
+Laat het weten als er een nieuwe versie is
+Vraagt het één keer per dag aan GitHub. Stuurt niets over jou.
+Zoek naar een nieuwe versie
+Zoek
+Zoeken…
+Je hebt de nieuwste versie.
+Controleren lukt nu niet. Probeer het later opnieuw.
+Kan de favorieten van %1 niet lezen
+Geen favorieten gevonden in %1
+Alles uit %1 staat hier al
+Uit een andere browser
+Sites en mappen komen in nieuwe ruimtes. In de andere browser verandert niets.
+Haal favorieten uit %1
+Niet gevonden op deze Mac
+Haal uit de selectie
+Kies meerdere
+Thema van deze ruimte
+Zelfde als de andere ruimtes
+Op jouw manier
+Wanneer elk thema geldt
+Thema alleen voor deze ruimte: %1
+Wat je hieronder kiest, geldt alleen hiervoor.
+Overdag licht, ’s nachts donker
+Wisselt mee met de Mac.
+Thema voor overdag
+Thema voor ’s nachts
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

@@ -462,5 +462,48 @@ Objetos
 Símbolos
 Banderas
 
+Aún no hay pestañas cerradas
+Elegidas: %1
+Guardar en una carpeta nueva
+Cerrar las elegidas
+Repetidas: %1
+Cerrar copias
+Vaciar la lista
+Haz clic en un atajo y pulsa las teclas nuevas. Esc cancela.
+Volver a %1
+Pulsa las teclas…
+Usa ⌘ o ⌃ junto con otra tecla.
+Ya es el atajo de “%1”.
+Otra app ya usa esas teclas.
+Reabrir pestaña cerrada
+Versión nueva: %1
+Descargar
+Avisar cuando salga una versión nueva
+Pregunta a GitHub una vez al día. No envía nada sobre ti.
+Buscar una versión nueva
+Buscar
+Buscando…
+Ya tienes la versión más reciente.
+No se pudo comprobar ahora. Inténtalo más tarde.
+No se pudieron leer los favoritos de %1
+No se encontraron favoritos en %1
+Todo lo que hay en %1 ya está aquí
+Desde otro navegador
+Los sitios y las carpetas entran en espacios nuevos. Nada cambia en el otro navegador.
+Traer los favoritos de %1
+No encontrado en este Mac
+Quitar de la selección
+Elegir varias
+Tema de este espacio
+Igual que los otros espacios
+A tu manera
+Cuándo usar cada tema
+Tema solo para este espacio: %1
+Lo que elijas aquí abajo vale solo para él.
+Claro de día, oscuro de noche
+Cambia junto con el Mac.
+Tema de día
+Tema de noche
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

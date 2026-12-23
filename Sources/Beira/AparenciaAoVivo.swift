@@ -51,7 +51,12 @@ final class Rascunho: ObservableObject {
     func salvar() {
         antes = agora; espacos = [:]; mudou = false
         d.removeObject(forKey: Self.guardado)
+        if d === UserDefaults.standard { Visuais.shared.guardar() }   // fica com o dono do que está na tela
     }
+
+    /// Outro tema vai entrar (outro espaço, ou anoiteceu): o que não foi salvo volta, e a comparação recomeça depois.
+    func antesDeTrocar(_ outro: UserDefaults) { if outro === d, mudou { descartar() } }
+    func depoisDeTrocar(_ outro: UserDefaults) { if outro === d, antes != nil { antes = agora } }
 
     func descartar() {
         guard let antes else { return }

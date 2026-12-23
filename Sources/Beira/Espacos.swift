@@ -29,7 +29,10 @@ extension AppState {
     /// Some da barra na hora; a próxima leitura confirma.
     func fechar(_ t: LiveTab) {
         BrowserBridge.close(t)
-        if let i = liveTabs.firstIndex(where: { $0.id == t.id }) { historico.tirar(i); liveTabs.remove(at: i) }
+        fechadas.lembrar(t.title, t.url)
+        if let i = liveTabs.firstIndex(where: { $0.id == t.id }) {
+            withAnimation(.easeOut(duration: 0.18)) { historico.tirar(i); _ = liveTabs.remove(at: i) }
+        }
         Task { try? await Task.sleep(for: .milliseconds(300)); await refreshTabs() }
     }
 

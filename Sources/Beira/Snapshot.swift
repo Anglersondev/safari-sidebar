@@ -100,6 +100,18 @@ enum Snapshot {
         for l in store.pinned { store.trash(l.id) }
         pasta("vazia")
         store.library = biblioteca
+        // Abas repetidas, escolhidas e fechadas, nomes compridos e versão nova.
+        let abas = AppState.shared.liveTabs
+        AppState.shared.liveTabs = [
+            LiveTab(browser: .safari, window: 1, index: 1, title: "Um nome de página bem comprido, que não cabe na barra", url: "https://a.example/1", active: true),
+            LiveTab(browser: .safari, window: 1, index: 2, title: "Repetida", url: "https://a.example/2", active: false),
+            LiveTab(browser: .safari, window: 1, index: 3, title: "Repetida", url: "https://a.example/2", active: false),
+        ]
+        AppState.shared.fechadas = [Fechada(titulo: "Fechada", url: "https://f.example")]
+        pasta("repetidas"); pasta("repetidas-light", .aqua)
+        AppState.shared.escolhidas = [-1, -2]
+        pasta("escolhidas"); pasta("escolhidas-light", .aqua)
+        AppState.shared.escolhidas = []; AppState.shared.fechadas = []; AppState.shared.liveTabs = abas
         com(["mostrarFavoritos": false]) {
             pasta("ocultos")
             render(Barrinha().environmentObject(AppState.shared).environmentObject(store),

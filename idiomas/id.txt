@@ -462,5 +462,48 @@ Benda
 Simbol
 Bendera
 
+Belum ada tab yang ditutup
+Dipilih: %1
+Simpan di folder baru
+Tutup yang dipilih
+Ganda: %1
+Tutup salinan
+Bersihkan daftar
+Klik pintasan lalu tekan tombol baru. Esc membatalkan.
+Kembali ke %1
+Tekan tombolnya…
+Gunakan ⌘ atau ⌃ bersama tombol lain.
+Sudah menjadi pintasan untuk “%1”.
+App lain sudah memakai tombol itu.
+Buka lagi tab yang ditutup
+Versi baru: %1
+Unduh
+Beri tahu saat ada versi baru
+Bertanya ke GitHub sekali sehari. Tidak mengirim apa pun tentang Anda.
+Cari versi baru
+Cari
+Mencari…
+Anda sudah memakai versi terbaru.
+Tidak dapat memeriksa sekarang. Coba lagi nanti.
+Tidak dapat membaca favorit dari %1
+Tidak ada favorit di %1
+Semua yang ada di %1 sudah ada di sini
+Dari browser lain
+Situs dan folder masuk ke ruang baru. Tidak ada yang berubah di browser lain.
+Bawa favorit dari %1
+Tidak ditemukan di Mac ini
+Keluarkan dari pilihan
+Pilih beberapa
+Tema ruang ini
+Sama dengan ruang lain
+Sesuai selera Anda
+Kapan memakai tiap tema
+Tema hanya untuk ruang ini: %1
+Pilihan Anda di bawah hanya berlaku untuk ruang ini.
+Terang di siang hari, gelap di malam hari
+Berganti bersama Mac.
+Tema siang
+Tema malam
+
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

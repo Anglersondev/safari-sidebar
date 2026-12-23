@@ -462,5 +462,48 @@ Objekte
 Zeichen
 Flaggen
 
+Noch keine geschlossenen Tabs
+Ausgewählt: %1
+In neuem Ordner sichern
+Ausgewählte schließen
+Doppelt: %1
+Kopien schließen
+Liste leeren
+Klicke auf einen Kurzbefehl und drücke die neuen Tasten. Esc bricht ab.
+Zurück zu %1
+Tasten drücken…
+Verwende ⌘ oder ⌃ zusammen mit einer anderen Taste.
+Ist schon der Kurzbefehl für „%1“.
+Eine andere App verwendet diese Tasten schon.
+Geschlossenen Tab wieder öffnen
+Neue Version: %1
+Laden
+Bei neuer Version Bescheid geben
+Fragt einmal am Tag bei GitHub nach. Sendet nichts über dich.
+Nach neuer Version suchen
+Suchen
+Suche läuft…
+Du hast die neueste Version.
+Prüfen gerade nicht möglich. Versuche es später noch einmal.
+Favoriten aus %1 konnten nicht gelesen werden
+Keine Favoriten in %1 gefunden
+Alles aus %1 ist schon hier
+Aus einem anderen Browser
+Websites und Ordner kommen in neue Bereiche. Im anderen Browser ändert sich nichts.
+Favoriten aus %1 holen
+Auf diesem Mac nicht gefunden
+Aus der Auswahl entfernen
+Mehrere auswählen
+Design dieses Bereichs
+Wie die anderen Bereiche
+Eigenes
+Wann welches Design gilt
+Design nur für diesen Bereich: %1
+Was du hier unten wählst, gilt nur für ihn.
+Tagsüber hell, nachts dunkel
+Wechselt zusammen mit dem Mac.
+Design für den Tag
+Design für die Nacht
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

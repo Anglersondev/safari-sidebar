@@ -19,6 +19,8 @@ struct AbaSobre: View {
         }
         .frame(maxWidth: .infinity)
         VStack(spacing: 0) {
+            LinhaDaVersao()
+            Separador()
             Linha("cup.and.saucer", T("Doe um café"), T("Sua doação ajuda a manter o projeto ativo."), direita: {
                 Button { NSWorkspace.shared.open(Sobre.doacao) } label: {
                     Label(T("Doar"), systemImage: "heart.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)

@@ -92,8 +92,9 @@ private struct ConteudoDaBarrinha: View {
                     if !favoritos.isEmpty && !abas.isEmpty {
                         Rectangle().fill(Self.veu(cs, escuro: 0.156, claro: 0.036)).frame(width: 20, height: 1)
                     }
-                    ForEach(abas) { t in
-                        icone(t.url, t.title, ativo: t.active).help(t.title).botao { BrowserBridge.focus(t) }
+                    ForEach(state.comNumero(abas)) { n in
+                        icone(n.aba.url, n.aba.title, ativo: n.aba.active).help(n.aba.title).botao { BrowserBridge.focus(n.aba) }
+                            .transition(.scale(scale: 0.6).combined(with: .opacity))
                     }
                 }
                 .frame(maxWidth: .infinity).padding(.leading, Self.sobra)
@@ -126,7 +127,7 @@ private struct ConteudoDaBarrinha: View {
                     // Só o ícone: a bola do Safari. Com o nome, um cartão que abraça os dois.
                     let f = RoundedRectangle(cornerRadius: nomes ? 9 : 24, style: nomes ? .continuous : .circular)
                     f.fill(cs == .dark ? Color.black.opacity(0.18) : .white)
-                        .overlay(f.fill(Color(hex: destaque).opacity(destaque.isEmpty ? 0 : cs == .dark ? 0.38 : 0.26)))
+                        .overlay(f.fill(Color(hex: destaque.isEmpty ? store.active.colorHex : destaque).opacity(cs == .dark ? 0.38 : 0.26)))
                         .overlay(f.strokeBorder(Self.veu(cs, escuro: 0.19, claro: 0.063), lineWidth: 1))
                         .frame(width: nomes ? nil : lado + 18, height: nomes ? nil : lado + 18)
                         .padding(.vertical, nomes ? -5 : 0)

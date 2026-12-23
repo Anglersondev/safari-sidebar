@@ -462,5 +462,48 @@ Tárgyak
 Szimbólumok
 Zászlók
 
+Még nincs bezárt lap
+Kijelölve: %1
+Mentés új mappába
+Kijelöltek bezárása
+Ismétlődő: %1
+Másolatok bezárása
+Lista törlése
+Kattintson egy gyorsbillentyűre, és nyomja le az új billentyűket. Az Esc megszakítja.
+Vissza erre: %1
+Nyomja le a billentyűket…
+Használja a ⌘ vagy a ⌃ billentyűt egy másikkal együtt.
+Ez már ennek a gyorsbillentyűje: „%1”.
+Ezeket a billentyűket már egy másik app használja.
+Bezárt lap újranyitása
+Új verzió: %1
+Letöltés
+Szóljon, ha új verzió jelenik meg
+Naponta egyszer megkérdezi a GitHubot. Önről semmit sem küld el.
+Új verzió keresése
+Keresés
+Keresés folyamatban…
+Már a legújabb verziót használja.
+Most nem sikerült ellenőrizni. Próbálja meg később.
+A kedvencek nem olvashatók be innen: %1
+Nincsenek kedvencek itt: %1
+Minden megvan már innen: %1
+Másik böngészőből
+A webhelyek és mappák új terekbe kerülnek. A másik böngészőben semmi sem változik.
+Kedvencek áthozása innen: %1
+Nem található ezen a Macen
+Eltávolítás a kijelölésből
+Több kijelölése
+A tér témája
+Ugyanaz, mint a többi tér
+Saját
+Mikor melyik téma legyen
+Téma csak ehhez a térhez: %1
+Amit lent választ, csak erre érvényes.
+Nappal világos, éjjel sötét
+A Mackel együtt vált.
+Nappali téma
+Éjszakai téma
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

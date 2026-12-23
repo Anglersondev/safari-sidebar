@@ -160,6 +160,7 @@ struct AjustesView: View {
                 }
                 .padding(.horizontal, 32).padding(.vertical, 24)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RolagemFina())
             }
             .id(modelo.aba)
             if modelo.aba == .aparencia { PreviaAoVivo() }
@@ -254,6 +255,8 @@ struct BarraValor: View {
     @Binding var valor: Double
     let faixa: ClosedRange<Double>
     let passo: Double
+    /// Sem o nome, quando a linha já o traz em cima.
+    var soValor = false
     let formato: (Double) -> String
 
     var body: some View {
@@ -263,7 +266,7 @@ struct BarraValor: View {
                 Color.accentColor.opacity(0.2)
                 // Escala em vez de largura: só transform.
                 Color.accentColor.opacity(0.45).scaleEffect(x: f, anchor: .leading)
-                HStack { Text(rotulo); Spacer(); Text(formato(valor)).monospacedDigit() }
+                HStack { if !soValor { Text(rotulo) }; Spacer(); Text(formato(valor)).monospacedDigit() }
                     .font(.system(size: 12.5, weight: .medium)).padding(.horizontal, 9)
             }
             .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
@@ -375,6 +378,7 @@ struct AbaGeral: View {
             .onChange(of: iconeMenu) { (NSApp.delegate as? AppDelegate)?.mostrarIcone() }
         }
         AjustesDosFavoritos()
+        AjustesDosOutros()
         AjustesDosEspacos()
         AjustesDaNuvem()
         Secao(T("Idioma")) {
@@ -648,6 +652,7 @@ struct AbaAparencia: View {
     @Local private var fontes: [String] = []
 
     var body: some View {
+        OndeValeOTema()
         VStack(alignment: .leading, spacing: 10) {
             Text(T("Temas prontos")).font(.system(size: 19, weight: .semibold))
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: 10) {
@@ -665,7 +670,7 @@ struct AbaAparencia: View {
             })
             Separador()
             Linha("textformat.size", T("Tamanho do texto"), baixo: {
-                BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.3, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.3, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
             })
             Separador()
             Linha("arrow.up.and.down", T("Altura das linhas"), direita: {
@@ -697,7 +702,7 @@ struct AbaAparencia: View {
             if fundo == .vidro && !corFundo.isEmpty {
                 Separador()
                 Linha("circle.lefthalf.filled", T("Intensidade da cor"), baixo: {
-                    BarraValor(rotulo: T("Intensidade da cor"), valor: $intensidade, faixa: 0.05...0.95, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                    BarraValor(rotulo: T("Intensidade da cor"), valor: $intensidade, faixa: 0.05...0.95, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
                 })
             }
         }
@@ -741,7 +746,7 @@ private struct SecaoDasListas: View {
         let daAberta = T("Igual à da barra aberta")
         Secao(T("Listas dos favoritos"), rodape: T("O fundo vale para as listas que abrem ao lado.")) {
             Linha("circle.lefthalf.filled", T("Opacidade do fundo"), baixo: {
-                BarraValor(rotulo: T("Opacidade do fundo"), valor: $opacidade, faixa: 0...1, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                BarraValor(rotulo: T("Opacidade do fundo"), valor: $opacidade, faixa: 0...1, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
             })
             Separador()
             Linha("paintpalette", T("Cor do fundo"), direita: {
@@ -765,7 +770,7 @@ private struct SecaoDasListas: View {
             })
             Separador()
             Linha("textformat.size", T("Tamanho do texto"), baixo: {
-                BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanho, faixa: 0.85...1.4, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanho, faixa: 0.85...1.4, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
             })
             if !cor.isEmpty || !corTexto.isEmpty || !fonte.isEmpty || tamanho != 1 || opacidade != 0.9 {
                 Separador()
@@ -801,7 +806,7 @@ private struct SecaoDaFaixa: View {
             })
             Separador()
             Linha("square.grid.2x2", T("Tamanho dos ícones"), baixo: {
-                BarraValor(rotulo: T("Tamanho dos ícones"), valor: $tamanhoIcones, faixa: 0.8...1.3, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                BarraValor(rotulo: T("Tamanho dos ícones"), valor: $tamanhoIcones, faixa: 0.8...1.3, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
             })
             Separador()
             Linha("text.below.photo", T("Nomes embaixo dos ícones"), direita: { Pilula(nome: T("Nomes embaixo dos ícones"), ligado: $nomes) })
@@ -819,7 +824,7 @@ private struct SecaoDaFaixa: View {
                 })
                 Separador()
                 Linha("textformat.size", T("Tamanho do texto"), baixo: {
-                    BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.4, passo: 0.05) { "\(Int(($0 * 100).rounded()))%" }
+                    BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.4, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
                 })
             }
             if !cor.isEmpty || !corTexto.isEmpty || !fonte.isEmpty || tamanhoTexto != 1 || tamanhoIcones != 1 || nomes {
@@ -982,27 +987,74 @@ struct ListaDeSites: View {
 }
 
 struct AbaAtalhos: View {
-    private let itens: [(String, String, String)] = [
-        ("sidebar.left", "Mostrar ou recolher a barra", HotKeys.toggleSidebar.label),
-        ("command", "Buscar abas e sites", HotKeys.commandPanel.label),
-        ("bookmark", "Salvar a aba atual", HotKeys.smartSave.label),
-        ("link", "Copiar o link atual", HotKeys.smartCopy.label),
-        ("square.stack", "Salvar todas as abas", HotKeys.saveAllTabs.label),
-        ("memorychip", "Painel Memória Leve", HotKeys.memoriaPainel.label),
-        ("moon.zzz", "Suspender a aba agora", HotKeys.suspenderAgora.label),
-        ("square.on.square", "Ir para um espaço", "⌃1 … ⌃9"),
-        ("pin", "Abrir um favorito (com a barra em uso)", "⌘1 … ⌘9"),
-    ]
+    /// Esperando as teclas novas deste.
+    @Local private var gravando: Atalho?
+    @Local private var aviso = ""
+    @Local private var ouvinte: Any?
+    @Local private var versao = 0
+
     var body: some View {
-        Secao(T("Atalhos do teclado")) {
-            ForEach(itens.indices, id: \.self) { i in
-                if i > 0 { Separador() }
-                Linha(itens[i].0, T(itens[i].1), direita: {
-                    Text(itens[i].2).font(.system(size: 13, weight: .medium)).padding(.horizontal, 10).padding(.vertical, 5)
-                        .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.08)))
+        let _ = versao
+        Secao(T("Atalhos do teclado"), rodape: T("Clique num atalho e aperte as teclas novas. Esc cancela.")) {
+            ForEach(Atalho.allCases) { a in
+                if a != .barra { Separador() }
+                Linha(a.icone, a.nome, gravando == a && !aviso.isEmpty ? aviso : nil, direita: {
+                    HStack(spacing: 8) {
+                        if a.combo != a.padrao && gravando != a {
+                            Button { trocar(a, nil) } label: { Image(systemName: "arrow.counterclockwise").font(.system(size: 12)).frame(width: 26, height: 26).contentShape(Rectangle()) }
+                                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Voltar para %1", a.padrao.label)).accessibilityLabel(T("Voltar para %1", a.padrao.label))
+                        }
+                        Button { if gravando == a { parar() } else { gravar(a) } } label: {
+                            tecla(gravando == a ? T("Aperte as teclas…") : a.combo.label)
+                                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.accentColor, lineWidth: 2).opacity(gravando == a ? 1 : 0))
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain).accessibilityLabel(a.nome + ", " + a.combo.label)
+                    }
                 })
             }
+            Separador()
+            Linha("square.on.square", T("Ir para um espaço"), direita: { tecla("⌃1 … ⌃9") })
+            Separador()
+            Linha("pin", T("Abrir um favorito (com a barra em uso)"), direita: { tecla("⌘1 … ⌘9") })
         }
+        .onDisappear(perform: parar)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in parar() }
+    }
+
+    private func tecla(_ s: String) -> some View {
+        Text(s).font(.system(size: 13, weight: .medium)).padding(.horizontal, 10).padding(.vertical, 5)
+            .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.08)))
+    }
+
+    private func gravar(_ a: Atalho) {
+        parar()
+        gravando = a
+        HotKeys.shared.soltarTudo()
+        ouvinte = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { e in
+            MainActor.assumeIsolated {
+                if e.keyCode == 53 { parar(); return }
+                guard let c = Combo(tecla: Int(e.keyCode), mods: e.modifierFlags, letra: e.characters(byApplyingModifiers: [])) else {
+                    aviso = T("Use ⌘ ou ⌃ junto com outra tecla."); return
+                }
+                trocar(a, c)
+            }
+            return nil
+        }
+    }
+
+    private func trocar(_ a: Atalho, _ c: Combo?) {
+        switch HotKeys.shared.trocar(a, por: c) {
+        case .ok: parar(); (NSApp.delegate as? AppDelegate)?.montarMenus(); AppState.shared.objectWillChange.send()
+        case .repetido(let o): if ouvinte == nil { gravar(a) }; aviso = T("Já é o atalho de “%1”.", o.nome)
+        case .ocupado: if ouvinte == nil { gravar(a) } else { HotKeys.shared.soltarTudo() }; aviso = T("Outro app já usa essas teclas.")
+        }
+        versao += 1
+    }
+
+    private func parar() {
+        if let o = ouvinte { NSEvent.removeMonitor(o); ouvinte = nil; HotKeys.shared.religar() }
+        gravando = nil; aviso = ""
     }
 }
 
