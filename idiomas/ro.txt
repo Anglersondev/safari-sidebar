@@ -553,5 +553,8 @@ Doar favoritele
 Doar spațiul
 Culoarea rândului de dosar
 
+Revino la implicit
+Pictogramă implicită
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

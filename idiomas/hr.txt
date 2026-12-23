@@ -553,5 +553,8 @@ Samo favoriti
 Samo prostor
 Boja retka mape
 
+Vrati na zadano
+Zadana ikona
+
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
 {app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

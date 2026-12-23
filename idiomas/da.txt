@@ -553,5 +553,8 @@ Kun favoritter
 Kun rummet
 Farve på mapperækken
 
+Tilbage til standard
+Standardsymbol
+
 {app} læser browserens åbne faner for at vise dem, arkivere den aktuelle side og skifte fane. Intet forlader din Mac.
 {app} opbevarer dine områder og arkiverede websteder i dit iCloud Drive.

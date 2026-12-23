@@ -191,7 +191,7 @@ struct PainelDeIcone: View {
 
     private func mudar(cor: String?) {
         switch alvo {
-        case .espaco(let id): store.setSpace(id, color: cor)
+        case .espaco(let id): store.setSpace(id, color: cor ?? Space.corPadrao)
         case .pasta(let p): store.enfeitar(p) { $0.cor = cor }
         }
     }
@@ -213,12 +213,15 @@ struct PainelDeIcone: View {
                     }.frame(width: 26, height: 24)
                     Text(a.nome).font(.system(size: 13.5, weight: .semibold)).lineLimit(1)
                     Spacer(minLength: 0)
-                    if pasta != nil && (a.cor != nil || a.simbolo != nil) {
-                        Button(T("Padrão")) { mudar(cor: nil); if let pasta { store.enfeitar(pasta) { $0.simbolo = nil } } }
+                    if let pasta, a.simbolo != nil {
+                        Button(T("Ícone padrão")) { store.enfeitar(pasta) { $0.simbolo = nil } }
                             .buttonStyle(.plain).font(.system(size: 11.5, weight: .medium)).foregroundStyle(.secondary)
                     }
                 }
                 cores(a.cor)
+                if pasta == nil ? a.cor?.caseInsensitiveCompare(Space.corPadrao) != .orderedSame : a.cor != nil {
+                    VoltarAoPadrao { mudar(cor: nil) }
+                }
             }
             HStack(spacing: 6) {
                 Image(systemName: "magnifyingglass").font(.system(size: 11, weight: .medium)).foregroundStyle(.secondary)

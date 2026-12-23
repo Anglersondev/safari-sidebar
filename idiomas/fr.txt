@@ -553,5 +553,8 @@ Favoris seulement
 Espace seulement
 Couleur sur la ligne des dossiers
 
+Revenir au réglage par défaut
+Icône par défaut
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

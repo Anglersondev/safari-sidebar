@@ -7,6 +7,7 @@
 - A suspend time for each space, each folder and your favorites, including Safari bookmark folders, and a command to suspend the open ones right away.
 - Favorites shown like a space, and a choice to show favorites, the space or both.
 - Folder colors on the whole row, always or only on hover.
+- "Back to default" for every color: spaces, folders and each color in Settings.
 - Twelve more themes, including gradient backgrounds, and your own saved themes.
 - Four list styles, with colored icon backgrounds, folder lines, uppercase titles, selection shapes, corner shapes and favorites per row.
 - A backup before anything is deleted, plus weekly and monthly copies.

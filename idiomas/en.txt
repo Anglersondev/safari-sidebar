@@ -553,5 +553,8 @@ Favorites only
 Space only
 Folder row color
 
+Back to default
+Default icon
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

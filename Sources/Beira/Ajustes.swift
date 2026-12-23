@@ -305,12 +305,21 @@ struct Amostras: View {
     var vazio = Color(nsColor: .windowBackgroundColor)
     /// A letra da bolinha sem cor: "A" de automático.
     var marcaVazio = "A"
+    /// A cor de fábrica desta fileira.
+    var padrao = ""
 
     private func igual(_ h: String) -> Bool { h.caseInsensitiveCompare(hex) == .orderedSame }
 
     var body: some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            bolas
+            if !igual(padrao) { VoltarAoPadrao { hex = padrao } }
+        }
+    }
+
+    private var bolas: some View {
         let propria = !cores.contains { igual($0.hex) }
-        HStack(spacing: 9) {
+        return HStack(spacing: 9) {
             ForEach(cores, id: \.hex) { c in
                 bola(c.nome, AnyShapeStyle(c.hex.isEmpty ? vazio : c.hex == Faixa.safari ? Color(nsColor: NSColor(hex: "#DEDEDE")!) : Color(hex: c.hex)), igual(c.hex), auto: c.hex.isEmpty) { hex = c.hex }
             }
@@ -749,7 +758,7 @@ struct AbaAparencia: View {
         Secao(T("Cores")) {
             Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
                 Amostras(nome: T("Cor do espaço"), cores: Theme.palette.map { (T($0.name), $0.hex) }, hex: Binding(
-                    get: { store.active.colorHex }, set: { Rascunho.shared.pintarEspaco(store.active.id, $0) }))
+                    get: { store.active.colorHex }, set: { Rascunho.shared.pintarEspaco(store.active.id, $0) }), padrao: Space.corPadrao)
             })
             Separador()
             Linha("sparkles", T("Destaque"), direita: {
@@ -761,9 +770,19 @@ struct AbaAparencia: View {
             })
             Separador()
             Linha("arrow.counterclockwise", T("Cores padrão"), direita: {
-                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; corFundo2 = ""; intensidade = 0.35; destaque = ""; corPastas = ""; corTexto = "" }
+                Button(T("Restaurar")) { fundo = .vidro; corFundo = ""; corFundo2 = ""; intensidade = 0.35; destaque = ""; corPastas = ""; corTexto = ""; Rascunho.shared.pintarEspaco(store.active.id, Space.corPadrao) }
             })
         }
+    }
+}
+
+/// Tira a cor escolhida e deixa como vem de fábrica.
+struct VoltarAoPadrao: View {
+    let acao: () -> Void
+
+    var body: some View {
+        Button(action: acao) { Label(T("Voltar ao padrão"), systemImage: "arrow.uturn.backward").font(.system(size: 11.5, weight: .medium)) }
+            .buttonStyle(.link)
     }
 }
 

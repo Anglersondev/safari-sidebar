@@ -273,7 +273,7 @@ struct SpaceTitle: View {
             } else {
                 Nome(store.active.name).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
             }
-            Spacer(minLength: hover ? 88 : 14)
+            Spacer(minLength: hover ? 114 : 14)
             if !hover && !editando {
                 HStack(spacing: 8) {
                     if let t = store.active.suspender { SeloSuspender(segundos: t) }
@@ -291,6 +291,7 @@ struct SpaceTitle: View {
                 Group {
                     IconButton("pin", size: 11, help: T("Salvar a aba atual") + " (\(HotKeys.smartSave.label))") { state.smartSave() }
                     IconButton("folder.badge.plus", size: 11, help: T("Nova pasta")) { state.novaPasta() }
+                    IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(.espaco(store.active.id)), area) }
                     Menu { SpaceMenu(space: store.active, area: area) } label: {
                         Image(systemName: "ellipsis").font(.system(size: 11, weight: .medium)).frame(width: 25, height: 25)
                     }
@@ -317,7 +318,7 @@ struct SpaceMenu: View {
     let area: CGRect
     var body: some View {
         Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
-        MenuCorEIcone(alvo: .espaco(space.id), cor: space.colorHex, area: area) { c in store.setSpace(space.id, color: c) }
+        MenuCorEIcone(alvo: .espaco(space.id), cor: space.colorHex, area: area) { c in store.setSpace(space.id, color: c ?? Space.corPadrao) }
         MenuDoTema(space: space)
         MenuSuspender(atual: space.suspender) { store.setSuspender(space: space.id, $0) }
         Button(T("Suspender as abas abertas")) { state.suspender(space.links.filter { !$0.isTrashed && !$0.pinned }) }

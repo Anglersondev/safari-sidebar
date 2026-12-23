@@ -2,7 +2,7 @@ import Foundation
 
 struct Library: Codable, Equatable {
     var version = 1
-    var spaces: [Space] = [Space(name: T("Pessoal"), colorHex: "#9D7BFF", symbol: "😴")]
+    var spaces: [Space] = [Space(name: T("Pessoal"), colorHex: Space.corPadrao, symbol: "😴")]
     var activeSpaceID: UUID?
     /// Cor, ícone, aberta/fechada e o que a pessoa tirou dos favoritos que vêm do Safari.
     var pastasDoSafari: [String: Enfeite]?
@@ -24,6 +24,8 @@ struct Space: Codable, Identifiable, Equatable {
     var id = UUID()
     var name: String
     var colorHex: String = "#0A84FF"
+    /// A cor de fábrica: é para onde "Voltar ao padrão" leva um espaço.
+    static let corPadrao = "#9D7BFF"
     var symbol: String = "square.stack"
     var folders: [Folder] = []
     var links: [Link] = []

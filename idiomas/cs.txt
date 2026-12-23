@@ -553,5 +553,8 @@ Jen oblíbené
 Jen prostor
 Barva řádku složky
 
+Zpět na výchozí
+Výchozí ikona
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

@@ -553,5 +553,8 @@ Només els preferits
 Només l’espai
 Color a la fila de les carpetes
 
+Torna al predeterminat
+Icona predeterminada
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

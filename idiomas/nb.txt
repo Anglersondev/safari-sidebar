@@ -553,5 +553,8 @@ Bare favoritter
 Bare området
 Farge på mapperaden
 
+Tilbake til standard
+Standardsymbol
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

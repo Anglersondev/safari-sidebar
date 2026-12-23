@@ -553,5 +553,8 @@ Samo priljubljeni
 Samo prostor
 Barva vrstice mape
 
+Nazaj na privzeto
+Privzeta ikona
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

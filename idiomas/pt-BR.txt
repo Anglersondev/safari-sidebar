@@ -553,5 +553,8 @@ Só os favoritos
 Só o espaço
 Cor na linha das pastas
 
+Voltar ao padrão
+Ícone padrão
+
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

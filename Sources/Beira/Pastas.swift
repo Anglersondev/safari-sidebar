@@ -198,7 +198,8 @@ struct MenuCorEIcone: View {
     var body: some View {
         Button(T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(alvo), area) }
         Menu(T("Cor")) {
-            if case .pasta = alvo { Button(T("Padrão")) { mudarCor(nil) }; Divider() }
+            Button(T("Voltar ao padrão")) { mudarCor(nil) }
+            Divider()
             ForEach(Theme.palette, id: \.hex) { p in
                 Button { mudarCor(p.hex) } label: {
                     Label { Text(T(p.name)) } icon: { Image(nsImage: Self.bola(p.hex, marcada: cor == p.hex)) }
@@ -267,6 +268,7 @@ struct NoDePasta: View {
     var lista = FavoritosAoLado.shared
     var aoAbrir: () -> Void = {}
     @Local private var targeted = false
+    @Local private var hover = false
     @Local private var area = CGRect.zero
 
     var body: some View {
@@ -297,7 +299,7 @@ struct NoDePasta: View {
             if let id = minha, state.editingID == id {
                 InlineRename(initial: v.nome) { store.renameFolder(id, to: $0) }
                 Spacer(minLength: 14)
-            } else if let t = store.suspender(ref) {
+            } else if let t = store.suspender(ref), !hover {
                 // O nome vem primeiro: sem lugar para os dois, fica só a lua.
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 6) { nome(v).fixedSize(); Spacer(minLength: 6); SeloSuspender(segundos: t) }
@@ -306,7 +308,8 @@ struct NoDePasta: View {
                 .padding(.trailing, 20)
             } else {
                 nome(v)
-                Spacer(minLength: 14)
+                // Com o mouse em cima, a paleta ocupa o lugar do tempo.
+                Spacer(minLength: hover ? 40 : 14)
             }
         }
         .miolo(altura)
@@ -314,17 +317,27 @@ struct NoDePasta: View {
             if embaixo { abrirEmbaixo(!v.aberta) } else { lista.alternar(.pasta(ref), area) }
         }
         .overlay(alignment: .trailing) {
-            Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
-                .rotationEffect(.degrees(v.aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0))
-                .frame(width: 28, height: altura)
-                .botao { abrirEmbaixo(!v.aberta) }
-                .help(T("Abrir embaixo"))
+            HStack(spacing: 0) {
+                if hover && !(minha != nil && state.editingID == minha) {
+                    IconButton("paintpalette", size: 11, help: T("Cor e ícone…")) {
+                        FavoritosAoLado.shared.alternar(.icone(.pasta(ref)), lista.pai == nil ? area : FavoritosAoLado.shared.area)
+                    }
+                }
+                Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
+                    .rotationEffect(.degrees(v.aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0))
+                    .frame(width: 28, height: altura)
+                    .botao { abrirEmbaixo(!v.aberta) }
+                    .help(T("Abrir embaixo"))
+            }
         }
         .surfaceRow(targeted: targeted || aoLado, height: altura, margem: 0, tinta: v.cor.map { Color(hex: $0) })
         // Na lista ao lado, a janela tem uma folga em volta que não conta.
         .onGeometryChange(for: CGRect.self) { [naBarra = lista.pai == nil] in $0.frame(in: naBarra ? .global : .named(PainelAoLado.espaco)) } action: { area = $0 }
         // Quem prefere abrir embaixo não quer a lista surgindo ao lado só de passar o mouse.
-        .onHover { if (aoPassar && aoClicar == .lado) || !$0 { lista.mouse($0 && !v.aberta, .pasta(ref), area) } }
+        .onHover {
+            hover = $0
+            if (aoPassar && aoClicar == .lado) || !$0 { lista.mouse($0 && !v.aberta, .pasta(ref), area) }
+        }
         .dropDestination(for: Solto.self) { itens, _ in soltar(itens) } isTargeted: { targeted = $0 && minha != nil }
         .contextMenu {
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }

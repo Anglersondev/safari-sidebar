@@ -553,5 +553,8 @@ Vain suosikit
 Vain tila
 Kansiorivin väri
 
+Palauta oletus
+Oletuskuvake
+
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

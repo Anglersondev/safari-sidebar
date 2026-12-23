@@ -553,5 +553,8 @@ Len obľúbené
 Len priestor
 Farba riadka priečinka
 
+Späť na predvolené
+Predvolená ikona
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.
