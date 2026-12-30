@@ -585,5 +585,11 @@ Vols restablir-ho tot?
 Copia a l’espai
 Copiat a %1
 
+Historial
+Mostra l’historial a la pestanya nova
+Historial del Safari
+Si es desactiva, només Google ofereix suggeriments. El navegador continua en mode normal.
+No s’ha pogut desar
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

@@ -12,7 +12,8 @@ enum BeiraMain {
         let app = NSApplication.shared
         if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > i + 1 {
             MainActor.assumeIsolated {
-                if CommandLine.arguments.contains("--vitrine") { Snapshot.vitrine(to: CommandLine.arguments[i + 1]) } else { Snapshot.run(to: CommandLine.arguments[i + 1]) }
+                if CommandLine.arguments.contains("--conferir") { Snapshot.conferir(to: CommandLine.arguments[i + 1]) }
+                else if CommandLine.arguments.contains("--vitrine") { Snapshot.vitrine(to: CommandLine.arguments[i + 1]) } else { Snapshot.run(to: CommandLine.arguments[i + 1]) }
             }
             return
         }
@@ -103,6 +104,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Escondido, os ajustes abrem pela engrenagem da barra ou abrindo o app de novo.
     func mostrarIcone() { statusItem?.isVisible = Prefs.iconeMenu }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard ligado, !Store.shared.saveNow() else { return .terminateNow }
+        let aviso = NSAlert()
+        aviso.messageText = T("Não foi possível salvar")
+        aviso.informativeText = Store.shared.erroAoSalvar ?? ""
+        aviso.addButton(withTitle: T("Cancelar"))
+        aviso.addButton(withTitle: T("Exportar…"))
+        aviso.addButton(withTitle: T("Sair")).hasDestructiveAction = true
+        switch aviso.runModal() {
+        case .alertThirdButtonReturn: return .terminateNow
+        case .alertSecondButtonReturn: AppState.shared.exportLibrary(); return .terminateCancel
+        default: return .terminateCancel
+        }
+    }
 
     func applicationWillTerminate(_ note: Notification) { if ligado { Store.shared.saveNow(); AppState.shared.lembrarAbas() } }
 

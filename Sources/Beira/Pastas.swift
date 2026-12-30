@@ -436,14 +436,26 @@ struct Rolavel<C: View>: View {
     let maximo: CGFloat
     let conteudo: C
     @Local private var altura: CGFloat
+    @Local private var fim: CGFloat = 0
 
     init(maximo: CGFloat, estimativa: CGFloat, @ViewBuilder _ conteudo: () -> C) {
         self.maximo = maximo; self.conteudo = conteudo(); _altura = Local(initialValue: estimativa)
     }
 
     var body: some View {
-        ScrollView { LazyVStack(alignment: .leading, spacing: 2) { conteudo }.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { altura = $0 } }
-            .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
-            .frame(height: min(max(altura, 1), maximo))
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 2) { conteudo }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .scrollView) } action: {
+                    altura = $0.height; fim = $0.maxY
+                }
+        }
+        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize)
+        .frame(height: min(max(altura, 1), maximo))
+        .mask {
+            VStack(spacing: 0) {
+                Color.black
+                if fim > maximo + 2 { LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 12) }
+            }
+        }
     }
 }

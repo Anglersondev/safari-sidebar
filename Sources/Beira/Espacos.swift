@@ -10,7 +10,7 @@ extension AppState {
 
     /// O espaço de uma aba lida agora há pouco.
     func espaco(de t: LiveTab) -> UUID? {
-        liveTabs.firstIndex { $0.id == t.id && $0.url == t.url }.flatMap { historico.abas.indices.contains($0) ? historico.abas[$0].espaco : nil }
+        liveTabs.firstIndex(where: t.mesmaPosicao).flatMap { historico.abas.indices.contains($0) ? historico.abas[$0].espaco : nil }
     }
 
     /// As abas do espaço aberto (todas, se a pessoa não quer separar).
@@ -26,15 +26,7 @@ extension AppState {
         objectWillChange.send()
     }
 
-    /// Some da barra na hora; a próxima leitura confirma.
-    func fechar(_ t: LiveTab) {
-        BrowserBridge.close(t)
-        fechadas.lembrar(t.title, t.url)
-        if let i = liveTabs.firstIndex(where: { $0.id == t.id }) {
-            withAnimation(.easeOut(duration: 0.18)) { historico.tirar(i); _ = liveTabs.remove(at: i) }
-        }
-        Task { try? await Task.sleep(for: .milliseconds(300)); await refreshTabs() }
-    }
+    func fechar(_ t: LiveTab) { fechar(varias: [t]) }
 
     /// Não tem volta: confirma antes.
     func esvaziarLixeira() {

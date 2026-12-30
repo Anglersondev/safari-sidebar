@@ -585,5 +585,11 @@ Giao diện và cách hoạt động của thanh bên trở về ban đầu. Tra
 Sao chép vào không gian
 Đã sao chép vào %1
 
+Lịch sử
+Hiển thị lịch sử trong tab mới
+Lịch sử Safari
+Khi tắt, chỉ Google đưa ra gợi ý. Trình duyệt vẫn ở chế độ bình thường.
+Không thể lưu
+
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

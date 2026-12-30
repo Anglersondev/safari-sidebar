@@ -7,11 +7,13 @@ import SwiftUI
 @MainActor
 final class Nuvem: ObservableObject {
     static let shared = Nuvem()
-    enum Estado: Equatable { case desligada, salvo, enviando, semDrive, negado }
+    enum Estado: Equatable { case desligada, salvo, enviando, semDrive, negado, falhou }
 
     @Published private(set) var estado = Estado.desligada
     private let store: Store
     private let raiz: URL
+    private let simulada: Bool
+    private var copiaVerificada: URL?
     private var pasta: URL { raiz.appendingPathComponent("Safari Sidebar", isDirectory: true) }
     private var macs: URL { pasta.appendingPathComponent("Macs", isDirectory: true) }
     var pastaDeBackups: URL { pasta.appendingPathComponent("Backups", isDirectory: true) }
@@ -27,6 +29,7 @@ final class Nuvem: ObservableObject {
 
     init(store: Store? = nil, raiz: URL? = nil) {
         self.store = store ?? .shared
+        simulada = raiz != nil || ProcessInfo.processInfo.environment["BEIRA_ICLOUD_DIR"] != nil
         self.raiz = raiz ?? ProcessInfo.processInfo.environment["BEIRA_ICLOUD_DIR"].map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true)
     }
@@ -52,13 +55,14 @@ final class Nuvem: ObservableObject {
     func desligar() {
         Prefs.nuvem = false
         ronda?.cancel(); espera?.cancel(); ronda = nil
-        vistos = [:]
+        vistos = [:]; copiaVerificada = nil
         estado = .desligada
     }
 
     /// A biblioteca foi gravada: espera a pessoa terminar e envia.
     func mudou() {
         guard Prefs.nuvem, ronda != nil else { return }
+        if estado == .salvo { estado = .enviando }
         espera?.cancel()
         espera = Task { [weak self] in
             try? await Task.sleep(for: .seconds(2))
@@ -71,7 +75,8 @@ final class Nuvem: ObservableObject {
     func sincronizar() async {
         guard !ocupada else { denovo = true; return }
         // Com um nome sendo digitado, a tela não pode mudar por baixo.
-        guard AppState.shared.editingID == nil else { return }
+        guard Prefs.nuvem, AppState.shared.editingID == nil else { return }
+        guard store.erroAoSalvar == nil else { estado = .falhou; return }
         ocupada = true
         defer { ocupada = false; if denovo { denovo = false; mudou() } }
 
@@ -79,7 +84,7 @@ final class Nuvem: ObservableObject {
             ?? Guarda(mac: String(UUID().uuidString.prefix(8)), copia: Copia(biblioteca: store.library))
         let meu = g.mac + ".json", (raiz, macs, ja) = (raiz, macs, vistos)
         let lido = await Task.detached(priority: .utility) { Self.ler(raiz: raiz, macs: macs, menos: meu, vistos: ja) }.value
-        guard Prefs.nuvem, AppState.shared.editingID == nil else { return }
+        guard Prefs.nuvem, !Task.isCancelled, AppState.shared.editingID == nil else { return }
         let novas: [Lida]
         switch lido {
         case .failure(let e): estado = e.estado; return
@@ -102,31 +107,48 @@ final class Nuvem: ObservableObject {
             store.library = junta.biblioteca
         }
 
+        let arquivo = macs.appendingPathComponent(meu), backups = pastaDeBackups
         if !g.enviada {
-            guardar(g)
-            let arquivo = macs.appendingPathComponent(meu), backups = pastaDeBackups, fora = junta.paraFora
-            let erro = await Task.detached(priority: .utility) { () -> Estado? in
-                if let e = Self.gravar(fora, em: arquivo) { return e }
-                Store.backup(fora.biblioteca, em: backups)
-                return nil
-            }.value
+            guard guardar(g) else { estado = .falhou; return }
+            let fora = junta.paraFora
+            let erro = await Task.detached(priority: .utility) { Self.gravar(fora, em: arquivo) }.value
+            guard Prefs.nuvem, !Task.isCancelled else { return }
             if let erro { estado = erro; return }
             g.enviada = true
         }
-        guardar(g)
-        estado = await enviado(macs.appendingPathComponent(meu)) ? .salvo : .enviando
+        guard guardar(g) else { estado = .falhou; return }
+        // A cópia diária também precisa existir em dias sem mudanças e ser tentada de novo em caso de falha.
+        let ultima = copiaVerificada
+        let copia = await Task.detached(priority: .utility) { () -> URL? in
+            let dia = ISO8601DateFormatter.string(from: Date(), timeZone: .current, formatOptions: [.withFullDate])
+            if let ultima, ultima.lastPathComponent == "library-\(dia).json",
+               FileManager.default.fileExists(atPath: ultima.path) { return ultima }
+            return Store.backup(junta.paraFora.biblioteca, em: backups)
+        }.value
+        guard Prefs.nuvem, !Task.isCancelled else { return }
+        guard let copia else { estado = .falhou; return }
+        copiaVerificada = copia
+        let resultado = await enviado([arquivo, copia])
+        guard Prefs.nuvem, !Task.isCancelled else { return }
+        estado = store.erroAoSalvar != nil ? .falhou : (store.library != junta.biblioteca ? .enviando : resultado)
     }
 
-    private func guardar(_ g: Guarda) {
+    private func guardar(_ g: Guarda) -> Bool {
         guarda = g
-        if let d = try? Store.encoder.encode(g) { try? d.write(to: local, options: .atomic) }
+        do { try Store.encoder.encode(g).write(to: local, options: .atomic); return true }
+        catch { return false }
     }
 
-    private func enviado(_ u: URL) async -> Bool {
-        await Task.detached(priority: .utility) {
-            var u = u; u.removeAllCachedResourceValues()
-            // Fora do iCloud (nos testes) não há envio a esperar.
-            return (try? u.resourceValues(forKeys: [.ubiquitousItemIsUploadedKey]))?.ubiquitousItemIsUploaded ?? true
+    private func enviado(_ arquivos: [URL]) async -> Estado {
+        if simulada { return .salvo }
+        return await Task.detached(priority: .utility) { () -> Estado in
+            for var u in arquivos {
+                u.removeAllCachedResourceValues()
+                guard let v = try? u.resourceValues(forKeys: [.ubiquitousItemIsUploadedKey, .ubiquitousItemUploadingErrorKey]),
+                      v.ubiquitousItemUploadingError == nil else { return .falhou }
+                guard v.ubiquitousItemIsUploaded == true else { return .enviando }
+            }
+            return .salvo
         }.value
     }
 

@@ -91,9 +91,21 @@ mkdir -p "$DESTINO" 2>/dev/null || exit 3
 ANTES=""
 [[ -d "$DESTINO/$APP" ]] && ANTES=$(requisito "$DESTINO/$APP")
 [[ -z "$ANTES" && -f "$PASTA/instalado" ]] && ANTES=$(<"$PASTA/instalado")
-rm -rf "$DESTINO/$APP" 2>/dev/null || exit 3
-ditto "$PREPARO/$APP" "$DESTINO/$APP" || exit 3
-AGORA=$(requisito "$DESTINO/$APP")
+# A cópia assinada precisa estar completa e verificada no volume de destino antes da troca.
+TROCA=$(mktemp -d "$DESTINO/.safari-sidebar.XXXXXX") || exit 3
+trap 'rm -rf "$PREPARO" "$TROCA/novo.app"; rmdir "$TROCA" 2>/dev/null || true' EXIT
+ditto "$PREPARO/$APP" "$TROCA/novo.app" || exit 3
+codesign --verify --strict "$TROCA/novo.app" || exit 2
+AGORA=$(requisito "$TROCA/novo.app")
+if [[ -e "$DESTINO/$APP" ]]; then
+  [[ ! -L "$DESTINO/$APP" && "$(/usr/bin/plutil -extract CFBundleIdentifier raw "$DESTINO/$APP/Contents/Info.plist")" == "$ID" ]] || exit 3
+  mv "$DESTINO/$APP" "$TROCA/anterior.app" || exit 3
+fi
+if ! mv "$TROCA/novo.app" "$DESTINO/$APP"; then
+  [[ ! -d "$TROCA/anterior.app" ]] || mv "$TROCA/anterior.app" "$DESTINO/$APP"
+  exit 3
+fi
+rm -rf "$TROCA/anterior.app"
 print -r -- "$AGORA" > "$PASTA/instalado"
 print "#instalado"
 

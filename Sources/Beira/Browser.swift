@@ -91,7 +91,13 @@ enum BrowserBridge {
                 set u to URL of t
                 set n to title of t
               end try
-              set out to out & wi & "\(US)" & ti & "\(US)" & (ti = ct) & "\(US)" & n & "\(US)" & u & "\(RS)"
+              set wid to ""
+              set tid to ""
+              try
+                set wid to id of w
+                set tid to id of t
+              end try
+              set out to out & wi & "\(US)" & ti & "\(US)" & (ti = ct) & "\(US)" & n & "\(US)" & u & "\(US)" & wid & "\(US)" & tid & "\(RS)"
             end repeat
           end repeat
           return out
@@ -102,8 +108,9 @@ enum BrowserBridge {
     static func parse(_ raw: String, browser: Browser) -> [LiveTab] {
         raw.components(separatedBy: RS).compactMap { row in
             let f = row.components(separatedBy: US)
-            guard f.count == 5, let w = Int(f[0]), let i = Int(f[1]), !f[4].isEmpty, f[4] != "missing value" else { return nil }
-            return LiveTab(browser: browser, window: w, index: i, title: f[3].isEmpty ? f[4] : f[3], url: f[4], active: f[2] == "true")
+            guard f.count == 5 || f.count == 7, let w = Int(f[0]), let i = Int(f[1]), !f[4].isEmpty, f[4] != "missing value" else { return nil }
+            return LiveTab(browser: browser, window: w, index: i, title: f[3].isEmpty ? f[4] : f[3], url: f[4], active: f[2] == "true",
+                           janelaID: f.count == 7 ? Int(f[5]) : nil, abaID: f.count == 7 ? Int(f[6]) : nil)
         }
     }
 
@@ -134,7 +141,7 @@ enum BrowserBridge {
                         if b.isSafari {
                             guard let l = Eventos.abasDoSafari(b.rawValue) else { inteira = false; return }
                             if !l.inteira { inteira = false }
-                            all += l.abas.map { LiveTab(browser: b, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa) }
+                            all += l.abas.map { LiveTab(browser: b, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa, janelaID: l.janelas[$0.janela - 1]) }
                             let n = Set(l.janelas), frente = l.janelas.first
                             DispatchQueue.main.async { MainActor.assumeIsolated { if janelas != n { janelas = n }; janelaDaFrente = frente } }
                         } else if let raw = run(tabsScript(b)) { all += parse(raw, browser: b) } else { inteira = false }
@@ -151,9 +158,10 @@ enum BrowserBridge {
         guard Browser.safari.app != nil else { return [] }
         return await withCheckedContinuation { cont in
             queue.async {
-                let abas = Eventos.abasDoSafari(Browser.safari.rawValue, processos: true)?.abas ?? []
+                let leitura = Eventos.abasDoSafari(Browser.safari.rawValue, processos: true)
+                let abas = leitura?.abas ?? []
                 cont.resume(returning: Peso.dividir(abas.map {
-                    (LiveTab(browser: .safari, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa), $0.processo)
+                    (LiveTab(browser: .safari, window: $0.janela, index: $0.indice, title: $0.titulo, url: $0.url, active: $0.ativa, janelaID: leitura?.janelas[$0.janela - 1]), $0.processo)
                 }, medir: Peso.memoria))
             }
         }
@@ -316,63 +324,58 @@ enum BrowserBridge {
         }
     }
 
-    /// Fecha (em todas as janelas) as abas cujas URLs estão no conjunto.
-    static func closeTabs(_ b: Browser, urls: Set<String>) {
-        guard !urls.isEmpty else { return }
-        if b.isSafari {
-            return queue.async {
-                // De trás para a frente: fechar uma não muda o lugar das que faltam.
-                for t in (Eventos.abasDoSafari(b.rawValue)?.abas ?? []).reversed() where urls.contains(t.url) {
-                    Eventos.fechar(b.rawValue, aba: t.indice, janela: t.janela, url: t.url)
-                }
-            }
+    /// Uma aba que mudou de lugar não autoriza fechar outra com o mesmo endereço.
+    static func confirmou(_ t: LiveTab, antes: [LiveTab], depois: [LiveTab]) -> Bool {
+        func quantidade(_ abas: [LiveTab]) -> Int {
+            abas.filter { $0.browser == t.browser && $0.url == t.url &&
+                (t.janelaID == nil ? $0.window == t.window : $0.janelaID == t.janelaID) }.count
         }
-        let list = urls.map { "\"" + $0.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\"" }.joined(separator: ", ")
-        let script = """
-        tell application id "\(b.rawValue)"
-          set targets to {\(list)}
-          repeat with w in windows
-            set n to count of tabs of w
-            repeat with i from n to 1 by -1
-              try
-                if (URL of tab i of w) is in targets then close tab i of w
-              end try
-            end repeat
-          end repeat
-        end tell
-        """
-        queue.async { _ = run(script) }
+        if let id = t.abaID, depois.contains(where: { $0.browser == t.browser && $0.abaID == id }) { return false }
+        return quantidade(depois) < quantidade(antes)
     }
 
-    /// Fecha a aba no navegador de verdade. Confere o endereço: se as abas mudaram de lugar desde
-    /// a última leitura, procura a mesma aba na janela em vez de fechar outra.
-    static func close(_ t: LiveTab) {
-        if t.browser.isSafari {
-            return queue.async {
-                let app = t.browser.rawValue
-                if let i = Eventos.achar(app, aba: t.index, janela: t.window, url: t.url) { Eventos.fechar(app, aba: i, janela: t.window, url: t.url) }
+    @MainActor private static var fechando = Set<String>()
+    @MainActor static func close(_ t: LiveTab, protegerAtiva: Bool = false) async -> Bool {
+        guard !snapshotMode, fechando.insert(t.id).inserted else { return false }
+        defer { fechando.remove(t.id) }
+        let antes = await lerAbas([t.browser])
+        guard antes.inteira, let alvo = antes.abas.first(where: t.mesmaPosicao),
+              !protegerAtiva || !alvo.active else { return false }
+        let enviado = await withCheckedContinuation { cont in
+            queue.async {
+                let app = alvo.browser.rawValue
+                if alvo.browser.isSafari {
+                    if let id = alvo.janelaID, Eventos.janelasDoSafari(app)?.dropFirst(alvo.window - 1).first != id {
+                        cont.resume(returning: false); return
+                    }
+                    cont.resume(returning: Eventos.fechar(app, aba: alvo.index, janela: alvo.window, url: alvo.url))
+                    return
+                }
+                let janela = alvo.janelaID.map { "if (id of w) is not \($0) then return \"\"" } ?? ""
+                let aba = alvo.abaID.map { "if (id of tb) is not \($0) then return \"\"" } ?? ""
+                let script = """
+                tell application id "\(app)"
+                  set w to window \(alvo.window)
+                  \(janela)
+                  set tb to tab \(alvo.index) of w
+                  \(aba)
+                  considering case
+                    if (URL of tb) is not \(asString(alvo.url)) then return ""
+                  end considering
+                  close tb
+                  return "ok"
+                end tell
+                """
+                cont.resume(returning: run(script) == "ok")
             }
         }
-        let u = asString(t.url)
-        let s = """
-        tell application id "\(t.browser.rawValue)"
-          set w to window \(t.window)
-          set tb to missing value
-          try
-            if (URL of tab \(t.index) of w) is \(u) then set tb to tab \(t.index) of w
-          end try
-          if tb is missing value then
-            repeat with x in tabs of w
-              if (URL of x) is \(u) then
-                set tb to x
-                exit repeat
-              end if
-            end repeat
-          end if
-          if tb is not missing value then close tb
-        end tell
-        """
-        queue.async { _ = run(s) }
+        guard enviado else { return false }
+        for atraso in [60, 180, 400] {
+            try? await Task.sleep(for: .milliseconds(atraso))
+            let depois = await lerAbas([t.browser])
+            if depois.inteira && confirmou(alvo, antes: antes.abas, depois: depois.abas) { return true }
+        }
+        return false
     }
 
     /// Move/redimensiona a janela da frente (coordenadas Cocoa convertidas para as do AppleScript, origem no topo).

@@ -585,5 +585,11 @@ El aspecto y el funcionamiento de la barra vuelven al principio. Los sitios, car
 Copiar al espacio
 Copiado a %1
 
+Historial
+Mostrar el historial en Nueva pestaña
+Historial de Safari
+Si se desactiva, solo Google ofrece sugerencias. El navegador sigue en modo normal.
+No se pudo guardar
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

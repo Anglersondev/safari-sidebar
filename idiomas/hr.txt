@@ -585,5 +585,11 @@ Vratiti sve na zadano?
 Kopiraj u prostor
 Kopirano u %1
 
+Povijest
+Prikaži povijest u novoj kartici
+Povijest Safarija
+Kad je isključeno, samo Google nudi prijedloge. Preglednik ostaje u uobičajenom načinu.
+Spremanje nije uspjelo
+
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
 {app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

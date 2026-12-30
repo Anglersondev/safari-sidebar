@@ -585,5 +585,11 @@ Ponastaviti vse?
 Kopiraj v prostor
 Kopirano v %1
 
+Zgodovina
+Pokaži zgodovino v novem zavihku
+Zgodovina Safarija
+Ko je izklopljeno, predloge ponuja samo Google. Brskalnik ostane v običajnem načinu.
+Shranjevanje ni uspelo
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

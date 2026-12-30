@@ -585,5 +585,11 @@ Tout réinitialiser ?
 Copier dans l’espace
 Copié dans %1
 
+Historique
+Afficher l’historique dans le nouvel onglet
+Historique de Safari
+Si cette option est désactivée, seul Google propose des suggestions. Le navigateur reste en mode normal.
+Échec de l’enregistrement
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

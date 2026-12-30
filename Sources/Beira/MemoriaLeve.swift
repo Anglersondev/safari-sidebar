@@ -93,7 +93,14 @@ final class MemoriaLeve: ObservableObject {
 
     private struct Estado { var ocultaDesde: Date?; var limpou = false; var agiu = false; var preparado = false
         var proxima = Date.distantPast }   // quando vale a pena perguntar de novo à página
-    private var estados: [String: Estado] = [:]
+    struct ChaveAba: Hashable {
+        let navegador: Browser, janela: Int, numero: Int, url: String
+        init(_ t: LiveTab) {
+            navegador = t.browser; janela = t.janelaID ?? t.window
+            numero = t.abaID ?? t.index; url = t.url
+        }
+    }
+    private var estados: [ChaveAba: Estado] = [:]
     private var jsTeste: [Browser: Date] = [:]
     private var timer: Timer?
     private let url: URL
@@ -122,14 +129,14 @@ final class MemoriaLeve: ObservableObject {
     private func aba(_ url: String) -> RegraSite? { naAba(url) ? config.abas[url] : nil }
 
     /// Do mais específico para o geral: esta aba, este site, o espaço ou a pasta onde está salvo, os Ajustes.
-    func tempo(_ url: String) -> Int {
+    func tempo(_ url: String, aba alvo: LiveTab? = nil) -> Int {
         let h = Self.host(url)
-        return aba(url)?.tempo ?? site(h).tempo ?? tempoDoLugar(url) ?? tempoPadrao(url)
+        return aba(url)?.tempo ?? site(h).tempo ?? tempoDoLugar(url, aba: alvo) ?? tempoPadrao(url)
     }
 
-    private func tempoDoLugar(_ url: String) -> Int? {
+    private func tempoDoLugar(_ url: String, aba: LiveTab?) -> Int? {
         let app = AppState.shared
-        let espaco = app.liveTabs.first { $0.url == url }.flatMap(app.espaco(de:)) ?? Store.shared.active.id
+        let espaco = aba == nil ? Store.shared.active.id : aba.flatMap(app.espaco(de:))
         let biblioteca = Store.shared.library
         return Self.tempoDoLugar(url, em: biblioteca.spaces, espaco: espaco)
     }
@@ -177,8 +184,7 @@ final class MemoriaLeve: ObservableObject {
             }
             status = T("Vale para todo este site.")
         }
-        estados[url]?.agiu = false
-        estados[url]?.ocultaDesde = nil
+        for k in estados.keys where k.url == url { estados[k]?.agiu = false; estados[k]?.ocultaDesde = nil }
         reaplicar(url, restaurar: nivelAntes != nivel(url))
     }
 
@@ -228,12 +234,14 @@ final class MemoriaLeve: ObservableObject {
     /// Mesma ideia do `reprogramar()` do script: ao mudar o nível ou pausar, devolve o que foi limpo
     /// e liga ou desliga a limitação de rede na aba aberta.
     private func reaplicar(_ url: String, restaurar: Bool) {
-        estados[url]?.limpou = false
-        guard let t = AppState.shared.liveTabs.first(where: { $0.url == url }), jsLiberado(t.browser) else { return }
+        for k in estados.keys where k.url == url { estados[k]?.limpou = false }
+        let abas = AppState.shared.liveTabs.filter { $0.url == url && jsLiberado($0.browser) }
         let ativo = config.limpeza && nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url)) && !deMidia(Self.host(url))
         Task {
-            if restaurar { _ = await js(t, Self.jsRestaurar) }
-            _ = await js(t, Self.jsPreparar(rede: ativo))
+            for t in abas {
+                if restaurar { _ = await js(t, Self.jsRestaurar) }
+                _ = await js(t, Self.jsPreparar(rede: ativo))
+            }
         }
     }
 
@@ -271,9 +279,9 @@ final class MemoriaLeve: ObservableObject {
         rodando = true; defer { rodando = false }
         let abas = await BrowserBridge.liveTabs(Browser.running)
         let agora = Date()
-        var vistas = Set<String>()
-        for t in abas {
-            let k = t.url
+        var vistas = Set<ChaveAba>()
+        for t in abas.reversed() {
+            let k = ChaveAba(t)
             vistas.insert(k)
             var e = estados[k] ?? Estado()
             let host = Self.host(t.url)
@@ -292,13 +300,13 @@ final class MemoriaLeve: ObservableObject {
             estados[k] = e
             guard ativa else { continue }
             // Vídeo, música e chamada: o tempo só conta em silêncio. Sem poder conferir, conta como som.
-            if midia && tempo(t.url) > 0 && !e.agiu && agora >= e.proxima {
+            let tp = tempo(t.url, aba: t)
+            if midia && tp > 0 && !e.agiu && agora >= e.proxima {
                 estados[k]?.proxima = agora.addingTimeInterval(Self.intervalo)
                 if jsLiberado(t.browser), await calada(t) {} else { e.ocultaDesde = agora; estados[k]?.ocultaDesde = agora }
             }
             let decorrido = Int(agora.timeIntervalSince(e.ocultaDesde!))
             let nv = nivel(t.url)
-            let tp = tempo(t.url)
             if tp > 0 && decorrido >= tp && !e.agiu && (midia || agora >= e.proxima) {
                 if await executar(t, modo: modo(t.url), manual: false) { estados[k]?.agiu = true; continue }
                 estados[k]?.proxima = agora.addingTimeInterval(Self.intervalo)
@@ -354,43 +362,51 @@ final class MemoriaLeve: ObservableObject {
 
     // MARK: Ações
 
-    /// Suspender (fecha e guarda na barra) ou recarregar. Respeita as proteções do script;
-    /// numa ação manual com impedimento, pergunta antes, como o `confirm()` do script.
-    @discardableResult
-    func executar(_ t: LiveTab, modo: Modo, manual: Bool) async -> Bool {
-        var pagina = Pagina("")
-        let midia = deMidia(Self.host(t.url))
-        switch await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: Self.jsImpedimento(midia: config.protegerMidia || midia, edicao: config.protegerEdicao)) {
-        case .moved: return false
+    /// Salvar o endereço não preserva o formulário. Sem verificação, só suspende com confirmação.
+    func verificar(_ resultado: BrowserBridge.JSResult, aba t: LiveTab, modo: Modo, manual: Bool,
+                   confirmar: (String) -> Bool) -> Pagina? {
+        switch resultado {
+        case .moved: return nil
         case .notAllowed:
             jsPermitido[t.browser] = false; jsTeste[t.browser] = Date()
-            // Sem JavaScript não dá para conferir mídia e formulários: no automático, só abas já salvas.
-            let k = t.url.urlKey
-            let salva = Store.shared.library.spaces.flatMap(\.links).contains { !$0.isTrashed && $0.url.urlKey == k }
-            if !manual && (midia || !salva || modo == .rec) {
-                resumo[t.url] = T("Ainda não: sem “{eventos}” não sei se há algo tocando ou escrito na página.")
-                return false
-            }
+            let aviso = T("Ainda não: sem “{eventos}” não sei se há algo tocando ou escrito na página.")
+            resumo[t.url] = aviso
+            guard manual, modo == .susp, confirmar(aviso) else { return nil }
+            return Pagina("")
         case .ok(let r):
+            guard r.components(separatedBy: "|").count == 5 else { return nil }
             if jsPermitido[t.browser] != true { jsPermitido[t.browser] = true }
-            pagina = Pagina(r)
-            let motivo = pagina.motivo.isEmpty && midia && ocupada(pagina, t.browser) ? "há som, vídeo ou chamada" : pagina.motivo
+            let pagina = Pagina(r)
+            let motivo = pagina.motivo.isEmpty && deMidia(Self.host(t.url)) && ocupada(pagina, t.browser) ? "há som, vídeo ou chamada" : pagina.motivo
             if !motivo.isEmpty {
-                if !manual { resumo[t.url] = T("Ainda não: %1.", T(motivo)); return false }
-                if !confirmar(motivo) { return false }
+                if !manual { resumo[t.url] = T("Ainda não: %1.", T(motivo)); return nil }
+                if !confirmar(T("Atenção: %1.", T(motivo))) { return nil }
             }
+            return pagina
         }
+    }
+
+    /// Suspender (fecha e guarda na barra) ou recarregar.
+    @discardableResult
+    func executar(_ t: LiveTab, modo: Modo, manual: Bool) async -> Bool {
+        let codigo = Self.jsImpedimento(midia: config.protegerMidia || deMidia(Self.host(t.url)), edicao: config.protegerEdicao)
+        let resultado = await BrowserBridge.runJS(t.browser, window: t.window, index: t.index, url: t.url, js: codigo)
+        guard let pagina = verificar(resultado, aba: t, modo: modo, manual: manual, confirmar: confirmar) else { return false }
         let hora = Date().formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: Idioma.locale))
         switch modo {
         case .susp:
-            Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: pagina.rolagem, midia: pagina.posicao, espaco: AppState.shared.espaco(de: t))
-            BrowserBridge.close(t)
+            let espaco = AppState.shared.espaco(de: t)
+            guard await BrowserBridge.close(t, protegerAtiva: !manual) else {
+                if manual { AppState.shared.show(T("Não consegui conferir agora. Tente mais tarde.")) }
+                return false
+            }
+            Store.shared.park(title: t.title.replacingOccurrences(of: "💤 ", with: ""), url: t.url, scrollY: pagina.rolagem, midia: pagina.posicao, espaco: espaco)
             resumo[t.url] = T("Suspensa às %1.", hora)
         case .rec:
-            _ = await js(t, "location.reload();'ok'")
+            guard await js(t, "location.reload();'ok'") == "ok" else { return false }
             resumo[t.url] = T("Recarregada às %1.", hora)
-            estados[t.url]?.limpou = false
-            estados[t.url]?.preparado = false
+            estados[ChaveAba(t)]?.limpou = false
+            estados[ChaveAba(t)]?.preparado = false
         }
         Task { try? await Task.sleep(for: .milliseconds(400)); await AppState.shared.refreshTabs() }
         return true
@@ -398,7 +414,7 @@ final class MemoriaLeve: ObservableObject {
 
     private func confirmar(_ motivo: String) -> Bool {
         let a = NSAlert()
-        a.messageText = T("Atenção: %1.", T(motivo))
+        a.messageText = motivo
         a.informativeText = T("Você pode perder o que escreveu ou parar o que está tocando. Continuar?")
         a.addButton(withTitle: T("Continuar"))
         a.addButton(withTitle: T("Cancelar"))

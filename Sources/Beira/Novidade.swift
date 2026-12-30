@@ -100,7 +100,7 @@ struct LinhaDaVersao: View {
             Pilula(nome: T("Avisar quando sair versão nova"), ligado: $avisar)
         })
         Separador()
-        Linha("arrow.down.circle", n.versao.map { T("Versão nova: %1", $0) } ?? T("Procurar versão nova"), situacao, direita: {
+        Linha("arrow.down.circle", n.versao.map { T("Versão nova: %1", $0) } ?? T("Procurar versão nova"), situacao, ancora: T("Procurar versão nova"), direita: {
             if n.versao != nil { Button(T("Baixar")) { n.baixar() } } else { Button(T("Procurar")) { Task { await n.procurar() } }.disabled(n.estado == .procurando) }
         })
     }

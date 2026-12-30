@@ -35,6 +35,47 @@ final class AjustesModelo: ObservableObject {
     static let shared = AjustesModelo()
     @Published var aba: AbaAjustes = .geral
     @Published var busca = ""
+
+    @Published var alvo: String?
+
+    /// Se uma opção depende de outra desligada, leve ao controle que a revela.
+    func abrirResultado(_ destino: AbaAjustes, titulo: String) {
+        let controle: String
+        switch titulo {
+        case T("Histórico do Safari") where !Prefs.historicoNovaAba:
+            controle = T("Mostrar histórico na Nova aba")
+        case T("Como a barra fica") where Prefs.placement != .attached,
+             T("Quando mostrar") where Prefs.placement != .screenEdge:
+            controle = T("Posição")
+        case T("Tampar as abas verticais do Safari") where Prefs.placement != .attached || Prefs.side != .left:
+            controle = Prefs.placement != .attached ? T("Posição") : T("Lado")
+        case T("Abrir espaço empurrando a janela") where Prefs.placement != .attached || Prefs.autoEsconder:
+            controle = Prefs.placement != .attached ? T("Posição") : T("Como a barra fica")
+        case T("Sumir enquanto a janela anda") where Prefs.placement != .attached:
+            controle = T("Posição")
+        case T("Jeito dos favoritos") where !Prefs.mostrarFavoritos:
+            controle = T("Mostrar os favoritos")
+        case T("Pastas dos Favoritos") where ![.lista, .espaco].contains(Prefs.favoritosComo):
+            controle = Prefs.mostrarFavoritos ? T("Jeito dos favoritos") : T("Mostrar os favoritos")
+        case T("Destaque") where !Prefs.corNaAba:
+            controle = T("Mostrar cor na aba atual")
+        case T("Intensidade da cor") where Prefs.fundo != .vidro:
+            controle = T("Tipo de fundo")
+        case T("Segunda cor (degradê)") where Prefs.corFundo.isEmpty,
+             T("Intensidade da cor") where Prefs.corFundo.isEmpty:
+            controle = T("Cor do fundo")
+        case T("Força da economia") where !MemoriaLeve.shared.config.limpeza:
+            controle = T("Economizar memória sem fechar nada")
+        default: controle = titulo
+        }
+        abrir(destino, alvo: controle)
+    }
+
+    func abrir(_ destino: AbaAjustes, alvo: String? = nil) {
+        self.alvo = alvo
+        busca = ""
+        aba = destino
+    }
 }
 
 @MainActor
@@ -88,7 +129,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     }
 
     func show(_ aba: AbaAjustes? = nil) {
-        if let aba { AjustesModelo.shared.aba = aba }
+        if let aba { AjustesModelo.shared.abrir(aba) }
         if window == nil {
             let w = NSWindow(contentRect: NSRect(origin: .zero, size: Self.tamanho),
                              styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: true)
@@ -131,13 +172,13 @@ struct AjustesView: View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
                 ForEach(AbaAjustes.allCases) { a in
-                    Button { modelo.aba = a } label: {
+                    Button { modelo.abrir(a) } label: {
                         VStack(spacing: 7) {
                             Image(systemName: a.icone).font(.system(size: 18)).frame(height: 22)
                             Text(a.nome).font(.system(size: 12.5, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
                         }
                         .foregroundStyle(modelo.aba == a ? .primary : .secondary)
-                        .frame(width: 104, height: 60)
+                        .frame(maxWidth: .infinity).frame(height: 60)
                         .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .fill(Color.primary.opacity(modelo.aba == a ? 0.09 : 0)))
                         .contentShape(Rectangle())
@@ -146,10 +187,12 @@ struct AjustesView: View {
                     .accessibilityAddTraits(modelo.aba == a ? .isSelected : [])
                 }
             }
+            .padding(.horizontal, 16).frame(maxWidth: 906)
             .padding(.top, 32).padding(.bottom, 10)
             HStack(spacing: 6) {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                 TextField(T("Buscar nos Ajustes"), text: $modelo.busca).textFieldStyle(.plain)
+                    .onExitCommand { modelo.busca = "" }
                 if !modelo.busca.isEmpty {
                     Button { modelo.busca = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }.buttonStyle(.plain).accessibilityLabel(T("Limpar a busca"))
                 }
@@ -159,6 +202,7 @@ struct AjustesView: View {
             .padding(.bottom, 10)
             Divider()
             HStack(spacing: 0) {
+            ScrollViewReader { leitor in
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
                     if !modelo.busca.isEmpty { ResultadosDaBusca() } else {
@@ -179,6 +223,16 @@ struct AjustesView: View {
                 .background(RolagemFina())
             }
             .id(modelo.aba)
+            .task(id: modelo.alvo) {
+                guard let alvo = modelo.alvo else { return }
+                // Espere a janela mudar de tamanho e os controles avançados aparecerem.
+                try? await Task.sleep(for: .milliseconds(100))
+                guard !Task.isCancelled else { return }
+                leitor.scrollTo(alvo, anchor: .center)
+                try? await Task.sleep(for: .seconds(2))
+                if !Task.isCancelled { modelo.alvo = nil }
+            }
+            }
             if modelo.aba == .aparencia || modelo.aba == .pastas { PreviaAoVivo() }
             }
             if modelo.aba == .aparencia || rascunho.mudou { BarraSalvar() }
@@ -191,6 +245,16 @@ struct AjustesView: View {
 
 // MARK: - Peças
 
+private struct DestaqueDaBusca: ViewModifier {
+    let nome: String
+    @ObservedObject private var modelo = AjustesModelo.shared
+
+    func body(content: Content) -> some View {
+        content.id(nome)
+            .background(Color.accentColor.opacity(modelo.alvo == nome ? 0.15 : 0), in: RoundedRectangle(cornerRadius: 9))
+    }
+}
+
 struct Secao<C: View>: View {
     let titulo: String
     let rodape: String?
@@ -201,6 +265,7 @@ struct Secao<C: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(titulo).font(.system(size: 19, weight: .semibold))
+                .modifier(DestaqueDaBusca(nome: [T("Idioma"), T("Posição"), T("Estilo")].contains(titulo) ? "secao-" + titulo : titulo))
             VStack(spacing: 0) { conteudo }
                 .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Color.primary.opacity(0.045)))
                 .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(Color.primary.opacity(0.1)))
@@ -215,10 +280,11 @@ struct Separador: View {
 
 struct Linha<Direita: View, Baixo: View>: View {
     let icone: String, titulo: String, texto: String?
+    var ancora: String?
     let direita: Direita, baixo: Baixo
     init(_ icone: String, _ titulo: String, _ texto: String? = nil,
-         @ViewBuilder direita: () -> Direita = { EmptyView() }, @ViewBuilder baixo: () -> Baixo = { EmptyView() }) {
-        self.icone = icone; self.titulo = titulo; self.texto = texto
+         ancora: String? = nil, @ViewBuilder direita: () -> Direita = { EmptyView() }, @ViewBuilder baixo: () -> Baixo = { EmptyView() }) {
+        self.icone = icone; self.titulo = titulo; self.texto = texto; self.ancora = ancora
         self.direita = direita(); self.baixo = baixo()
     }
     var body: some View {
@@ -235,6 +301,7 @@ struct Linha<Direita: View, Baixo: View>: View {
             direita
         }
         .padding(.horizontal, 14).padding(.vertical, 13)
+        .modifier(DestaqueDaBusca(nome: ancora ?? titulo))
     }
 }
 
@@ -398,6 +465,8 @@ struct AbaGeral: View {
             Linha("text.magnifyingglass", T("Sugestões de pesquisa"), T("O que você digita na busca vai para o buscador."), direita: {
                 Pilula(nome: T("Sugestões de pesquisa"), ligado: $sugestoes)
             })
+            Separador()
+            AjustesDoHistorico()
             Separador()
             Linha("menubar.rectangle", T("Mostrar na barra de menus"), T("Sem o ícone, abra o {app} de novo para ver os ajustes."), direita: {
                 Pilula(nome: T("Mostrar na barra de menus"), ligado: $iconeMenu)
@@ -685,6 +754,7 @@ private struct AjustesDaNuvem: View {
         case .enviando: T("Enviando ao iCloud…")
         case .semDrive: T("Ligue o iCloud Drive nos Ajustes do Mac.")
         case .negado: T("O Mac não deixou usar o iCloud Drive.")
+        case .falhou: T("Não foi possível salvar")
         }
     }
 
@@ -692,6 +762,7 @@ private struct AjustesDaNuvem: View {
         Secao("iCloud") {
             Linha("icloud", T("Sincronizar com o iCloud"), situacao, direita: {
                 HStack {
+                    if nuvem.estado == .falhou { Button(T("Tentar de novo")) { Task { await nuvem.sincronizar() } } }
                     if nuvem.estado == .negado { Button(T("Abrir Ajustes")) { Acesso.abrirAjustes("Privacy_FilesAndFolders") }.fixedSize() }
                     Pilula(nome: T("Sincronizar com o iCloud"), ligado: Binding(get: { nuvem.estado != .desligada }, set: { $0 ? nuvem.ligar() : nuvem.desligar() }))
                 }
@@ -719,9 +790,10 @@ private struct AjustesDaNuvem: View {
 
     /// library-2026-12-21.json, na data do idioma da pessoa.
     private static func dia(_ u: URL) -> String {
+        let origem = u.deletingLastPathComponent().path == Nuvem.shared.pastaDeBackups.path ? "iCloud" : "Mac"
         let d = String(u.deletingPathExtension().lastPathComponent.dropFirst(8))
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = d.count > 10 ? "yyyy-MM-dd-HHmmss" : "yyyy-MM-dd"
-        return f.date(from: d)?.formatted(Date.FormatStyle(date: .long, time: d.count > 10 ? .shortened : .omitted, locale: Idioma.locale)) ?? d
+        return origem + " · " + (f.date(from: d)?.formatted(Date.FormatStyle(date: .long, time: d.count > 10 ? .shortened : .omitted, locale: Idioma.locale)) ?? d)
     }
 }
 
@@ -747,7 +819,7 @@ struct AbaBarra: View {
     var body: some View {
         if placement == .attached {
             VStack(alignment: .leading, spacing: 10) {
-                Text(T("Como a barra fica")).font(.system(size: 19, weight: .semibold))
+                Text(T("Como a barra fica")).font(.system(size: 19, weight: .semibold)).modifier(DestaqueDaBusca(nome: T("Como a barra fica")))
                 CartoesDeModo(modo: Binding(get: { Prefs.modoBarra }, set: {
                     Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder; fixaOculta = Prefs.fixaOculta
                 }))
@@ -853,7 +925,7 @@ struct AbaAparencia: View {
         OndeValeOTema()
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(T("Temas prontos")).font(.system(size: 19, weight: .semibold))
+                Text(T("Temas prontos")).font(.system(size: 19, weight: .semibold)).modifier(DestaqueDaBusca(nome: T("Temas prontos")))
                 Spacer()
                 Button(T("Guardar como meu tema")) { Tema.guardarAtual() }
                     .disabled((Tema.prontos + Tema.meus(meusTemas)).contains { $0.igual(Visual()) })
@@ -868,7 +940,7 @@ struct AbaAparencia: View {
             }
         }
         Secao(T("Cores")) {
-            Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", direita: {
+            Linha("circle.hexagongrid", T("Cor do espaço") + ": \(store.active.name)", ancora: T("Cor do espaço"), direita: {
                 Amostras(nome: T("Cor do espaço"), cores: [(T("Nenhuma"), "")] + Theme.palette.map { (T($0.name), $0.hex) }, hex: Binding(
                     get: { store.active.colorHex }, set: { Rascunho.shared.pintarEspaco(store.active.id, $0) }), marcaVazio: "–", padrao: Space.corPadrao)
             })
@@ -892,6 +964,7 @@ struct AbaAparencia: View {
             })
         }
         .onAppear {
+            if AjustesModelo.shared.alvo != nil { maisOpcoes = true }
             Rascunho.shared.comecar()
             // A fonte escolhida entra mesmo que tenha sido removida do Mac, para o menu não ficar vazio.
             let l = NSFontManager.shared.availableFontFamilies.filter { !$0.hasPrefix(".") }
@@ -1043,16 +1116,16 @@ private struct SecaoDasListas: View {
                 BarraValor(rotulo: T("Opacidade do fundo"), valor: $opacidade, faixa: 0...1, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
             })
             Separador()
-            Linha("paintpalette", T("Cor do fundo"), direita: {
+            Linha("paintpalette", T("Cor do fundo"), ancora: "lista-Cor do fundo", direita: {
                 Amostras(nome: T("Cor do fundo"), cores: [(daAberta, "")] + CoresProntas.fundo.dropFirst().map { (T($0.nome), $0.hex) }, hex: $cor,
                          vazio: corFundo.isEmpty ? Color(nsColor: .windowBackgroundColor) : Color(hex: corFundo))
             })
             Separador()
-            Linha("character", T("Cor do texto"), direita: {
+            Linha("character", T("Cor do texto"), ancora: "lista-Cor do texto", direita: {
                 Amostras(nome: T("Cor do texto"), cores: [(daAberta, "")] + CoresProntas.texto.dropFirst().map { (T($0.nome), $0.hex) }, hex: $corTexto)
             })
             Separador()
-            Linha("textformat", T("Fonte"), direita: {
+            Linha("textformat", T("Fonte"), ancora: "lista-Fonte", direita: {
                 Picker(T("Fonte"), selection: $fonte) {
                     Text(daAberta).tag("")
                     Divider()
@@ -1063,7 +1136,7 @@ private struct SecaoDasListas: View {
                 }.labelsHidden().frame(maxWidth: 210).fixedSize()
             })
             Separador()
-            Linha("textformat.size", T("Tamanho do texto"), baixo: {
+            Linha("textformat.size", T("Tamanho do texto"), ancora: "lista-Tamanho do texto", baixo: {
                 BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanho, faixa: 0.85...1.4, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
             })
             if !cor.isEmpty || !corTexto.isEmpty || !fonte.isEmpty || tamanho != 1 || opacidade != 0.9 {
@@ -1090,12 +1163,12 @@ private struct SecaoDaFaixa: View {
     var body: some View {
         let daAberta = T("Igual à da barra aberta")
         Secao(T("Barra recolhida")) {
-            Linha("paintpalette", T("Cor do fundo"), direita: {
+            Linha("paintpalette", T("Cor do fundo"), ancora: "faixa-Cor do fundo", direita: {
                 Amostras(nome: T("Cor do fundo"), cores: [(daAberta, ""), (T("Igual ao Safari"), Faixa.safari)] + CoresProntas.fundo.dropFirst().map { (T($0.nome), $0.hex) }, hex: $cor,
                          vazio: corFundo.isEmpty ? Color(nsColor: .windowBackgroundColor) : Color(hex: corFundo))
             })
             Separador()
-            Linha("character", T("Cor do texto"), direita: {
+            Linha("character", T("Cor do texto"), ancora: "faixa-Cor do texto", direita: {
                 Amostras(nome: T("Cor do texto"), cores: [(daAberta, "")] + CoresProntas.texto.dropFirst().map { (T($0.nome), $0.hex) }, hex: $corTexto)
             })
             Separador()
@@ -1106,7 +1179,7 @@ private struct SecaoDaFaixa: View {
             Linha("text.below.photo", T("Nomes embaixo dos ícones"), direita: { Pilula(nome: T("Nomes embaixo dos ícones"), ligado: $nomes) })
             if nomes {
                 Separador()
-                Linha("textformat", T("Fonte"), direita: {
+                Linha("textformat", T("Fonte"), ancora: "faixa-Fonte", direita: {
                     Picker(T("Fonte"), selection: $fonte) {
                         Text(daAberta).tag("")
                         Divider()
@@ -1117,7 +1190,7 @@ private struct SecaoDaFaixa: View {
                     }.labelsHidden().frame(maxWidth: 210).fixedSize()
                 })
                 Separador()
-                Linha("textformat.size", T("Tamanho do texto"), baixo: {
+                Linha("textformat.size", T("Tamanho do texto"), ancora: "faixa-Tamanho do texto", baixo: {
                     BarraValor(rotulo: T("Tamanho do texto"), valor: $tamanhoTexto, faixa: 0.85...1.4, passo: 0.05, soValor: true) { "\(Int(($0 * 100).rounded()))%" }
                 })
             }

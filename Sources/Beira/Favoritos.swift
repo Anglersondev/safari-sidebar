@@ -15,6 +15,7 @@ enum Solto: Transferable, Hashable {
 /// Favoritos no topo da barra: ícones ou lista ali mesmo, ou uma linha que abre tudo ao lado.
 /// Traz os guardados aqui e, se a pessoa quiser, os do próprio Safari com as pastas dele.
 struct PastaFavoritos: View {
+    var maximo: CGFloat = 330
     @AppStorage("titulosMaiusculos") private var maiusculas = false
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
@@ -35,7 +36,7 @@ struct PastaFavoritos: View {
         VStack(spacing: 0) {
             cabecalho(itens, fechada, aoLado, cor)
             if !fechada {
-                ConteudoDosFavoritos(itens: itens, grade: como == .icones, maximo: 330)
+                ConteudoDosFavoritos(itens: itens, grade: como == .icones, maximo: maximo)
                     .padding(.bottom, 4)
                     .transition(.opacity.combined(with: .offset(y: -6)))
             }

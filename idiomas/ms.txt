@@ -585,5 +585,11 @@ Tetapkan semula semua?
 Salin ke ruang
 Disalin ke %1
 
+Sejarah
+Tunjukkan sejarah dalam tab baharu
+Sejarah Safari
+Apabila dimatikan, hanya Google memberikan cadangan. Pelayar kekal dalam mod biasa.
+Gagal menyimpan
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

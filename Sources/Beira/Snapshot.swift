@@ -27,6 +27,13 @@ enum Snapshot {
             LiveTab(browser: .safari, window: 1, index: 3, title: "YouTube", url: "https://www.youtube.com", active: false),
         ]
         BrowserBridge.lastBrowser = .safari; BrowserBridge.snapshotMode = true
+        // A tela de conclusão também precisa funcionar quando a automação foi pulada.
+        let guia = AssistenteModelo.shared
+        guia.passo = .pronto
+        render(AssistenteView(), size: Assistente.tamanho, to: "\(dir)/guia-pendente.png", appearance: .darkAqua)
+        Permissoes.shared.automacao = .permitida
+        render(AssistenteView(), size: Assistente.tamanho, to: "\(dir)/guia-pronto.png", appearance: .darkAqua)
+        Permissoes.shared.automacao = .naoPerguntada
         for (name, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
             NSApp.appearance = NSAppearance(named: appearance)
             render(SidebarView().environmentObject(AppState.shared).environmentObject(store),
@@ -130,12 +137,12 @@ enum Snapshot {
         NSApp.appearance = NSAppearance(named: .darkAqua)
         for aba in AbaAjustes.allCases {
             AjustesModelo.shared.aba = aba
-            render(AjustesView().environmentObject(AppState.shared), size: SettingsWindow.tamanho,
+            render(AjustesView().environmentObject(AppState.shared), size: SettingsWindow.tamanho(aba),
                    to: "\(dir)/ajustes-\(aba.rawValue).png", appearance: .darkAqua)
         }
         let m = AssistenteModelo.shared
         for (nome, passo) in [("instalar", AssistenteModelo.Passo.instalar), ("navegador", .navegador), ("acesso", .acesso), ("acesso-esperando", .acesso),
-                              ("javascript", .javascript), ("barra", .barra), ("pronto", .pronto)] {
+                              ("javascript", .javascript), ("barra", .barra)] {
             m.passo = passo; m.pedindo = nome == "acesso-esperando"
             render(AssistenteView(), size: Assistente.tamanho, to: "\(dir)/guia-\(nome).png", appearance: .darkAqua)
         }
@@ -212,10 +219,17 @@ enum Snapshot {
         s.escolhidas = [-2, -3, -5]; barra("select", .darkAqua, 610); s.escolhidas = []
         s.fechadas = []; Prefs.mostrarFavoritos = true; abas(web)
 
+        Prefs.sugestoes = false; Prefs.historicoNovaAba = true
         let m = CommandModel(); m.novaAba = true; m.query = "weather"
+        m.visitas = [Visita("National Weather Service", "https://www.weather.gov")!]
         m.sugestoes = ["weather today", "weather tomorrow", "weather this weekend", "weather radar", "weather new york"]
         NSApp.appearance = NSAppearance(named: .aqua)
-        render(CommandView(model: m).environmentObject(store), size: NSSize(width: 640, height: min(CGFloat(m.items.count) * 48 + 16, 330) + 88), to: "\(dir)/search.png", appearance: .aqua)
+        render(CommandView(model: m).environmentObject(store), size: NSSize(width: 640, height: m.altura), to: "\(dir)/search.png", appearance: .aqua)
+        Prefs.historicoNovaAba = false
+        NSApp.appearance = NSAppearance(named: .darkAqua)
+        render(CommandView(model: m).environmentObject(store), size: NSSize(width: 640, height: m.altura), to: "\(dir)/google.png", appearance: .darkAqua)
+        Prefs.historicoNovaAba = true; Prefs.sugestoes = true
+        NSApp.appearance = NSAppearance(named: .aqua)
         for aba in [AbaAjustes.pastas, .aparencia, .geral, .memoria, .atalhos, .sobre] {
             AjustesModelo.shared.aba = aba
             render(AjustesView().environmentObject(s).environmentObject(store), size: SettingsWindow.tamanho(aba), to: "\(dir)/settings-\(aba.rawValue).png", appearance: .aqua)
@@ -239,6 +253,47 @@ enum Snapshot {
         print("vitrine em \(dir)")
     }
 
+    /// Matriz rápida com nomes longos, sem acesso ao histórico nem consultas ao buscador.
+    static func conferir(to dir: String) {
+        _ = NSApplication.shared
+        BrowserBridge.snapshotMode = true; BrowserBridge.lastBrowser = .safari
+        let store = Store.shared, state = AppState.shared
+        Prefs.sugestoes = false; Prefs.historicoNovaAba = true
+        Prefs.mostrarFavoritos = true; Prefs.favoritosComo = .lista
+        let inicial = store.active.id
+        store.renameSpace(inicial, to: "Design & Development · 2026")
+        for i in 1...14 { store.favoritar(title: "Reference document \(i)", url: "https://s\(i).example") }
+        store.park(title: "Documentation", url: "https://docs.example", scrollY: 5)
+        state.liveTabs = [LiveTab(browser: .safari, window: 1, index: 1, title: "Safari Sidebar · macOS", url: "https://test.example", active: true)]
+        UserDefaults.standard.set(1.3, forKey: "tamanhoTexto")
+        for n in [1, 12] {
+            if n > 1 {
+                for i in 2...n { _ = store.addSpace(name: "Project \(i)") }
+                store.selectSpace(inicial)
+            }
+            for w in [220, 248, 380] {
+                let a: NSAppearance.Name = w == 248 ? .aqua : .darkAqua
+                NSApp.appearance = NSAppearance(named: a)
+                render(SidebarView().environmentObject(state).environmentObject(store).noIdioma(),
+                       size: NSSize(width: w, height: w == 220 ? 460 : 640), to: "\(dir)/sidebar-\(n)-\(w).png", appearance: a)
+            }
+        }
+        escala = 2
+        let m = CommandModel(); m.novaAba = true; m.query = "clima do te"
+        m.visitas = [Visita("Clima do tempo no Brasil", "https://clima.example")!]
+        m.sugestoes = ["clima do tempo", "clima do tempo hoje", "clima do tempo amanhã"]
+        NSApp.appearance = NSAppearance(named: .aqua)
+        render(CommandView(model: m).environmentObject(store).noIdioma(), size: NSSize(width: 640, height: m.altura),
+               to: "\(dir)/nova-aba.png", appearance: .aqua)
+        Prefs.historicoNovaAba = false
+        NSApp.appearance = NSAppearance(named: .darkAqua)
+        render(CommandView(model: m).environmentObject(store).noIdioma(), size: NSSize(width: 640, height: m.altura),
+               to: "\(dir)/google.png", appearance: .darkAqua)
+        Prefs.historicoNovaAba = true; Prefs.sugestoes = true
+        NSApp.appearance = NSAppearance(named: .aqua)
+        render(AjustesView().environmentObject(state).noIdioma(), size: SettingsWindow.tamanho, to: "\(dir)/geral.png", appearance: .aqua)
+    }
+
     private static var escala: CGFloat = 1
 
     private static func render<V: View>(_ view: V, size: NSSize, to path: String, appearance: NSAppearance.Name) {
@@ -252,7 +307,7 @@ enum Snapshot {
                                                                : NSColor(red: 0.86, green: 0.83, blue: 0.79, alpha: 1)).cgColor
         panel.setFrameOrigin(NSPoint(x: -10_000, y: -10_000))
         panel.orderFrontRegardless()
-        RunLoop.current.run(until: Date().addingTimeInterval(1.5)) // deixa favicons e layout carregarem
+        RunLoop.current.run(until: Date().addingTimeInterval(CommandLine.arguments.contains("--conferir") ? 0.4 : 1.5)) // deixa favicons e layout carregarem
         host.layoutSubtreeIfNeeded()
         let b = host.bounds
         guard let rep = escala == 1 ? host.bitmapImageRepForCachingDisplay(in: b)

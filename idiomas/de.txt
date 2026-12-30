@@ -585,5 +585,11 @@ Alles zurücksetzen?
 In den Space kopieren
 Nach %1 kopiert
 
+Verlauf
+Verlauf im neuen Tab anzeigen
+Safari-Verlauf
+Ausgeschaltet kommen Vorschläge nur von Google. Der Browser bleibt im normalen Modus.
+Speichern fehlgeschlagen
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

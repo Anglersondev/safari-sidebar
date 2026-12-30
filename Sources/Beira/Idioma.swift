@@ -27,11 +27,11 @@ enum Idioma {
         .map { c in (c, (Locale(identifier: c).localizedString(forIdentifier: c) ?? c).capitalizedPrimeira) }
         .sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }
 
-    /// Idioma principal: é nele que o app abre enquanto a pessoa não escolher outro.
+    /// Primeira opção da lista de idiomas.
     static let principal = "en"
     /// Escolha que segue o idioma do Mac.
     static let automatico = "auto"
-    static var escolhido: String { UserDefaults.standard.string(forKey: "idioma") ?? principal }
+    static var escolhido: String { UserDefaults.standard.string(forKey: "idioma") ?? automatico }
 
     private(set) nonisolated(unsafe) static var codigo = resolver()
     private(set) nonisolated(unsafe) static var pacote = abrir(codigo)
@@ -62,6 +62,11 @@ enum Idioma {
 
     private static func resolver() -> String {
         Bundle.main.localizations.contains(escolhido) ? escolhido : idiomaDoMac()
+    }
+
+    static var preferidoDoMac: String {
+        let idiomas = UserDefaults.standard.persistentDomain(forName: UserDefaults.globalDomain)?["AppleLanguages"] as? [String]
+        return idiomas?.first ?? Locale.preferredLanguages.first ?? "en"
     }
 
     private static func idiomaDoMac() -> String {

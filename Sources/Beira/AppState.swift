@@ -64,6 +64,7 @@ enum Prefs {
     @Ajuste("buscador") static var buscador: Buscador = .google
     @Ajuste("novaAbaSite") static var novaAbaSite = ""
     @Ajuste("novaAba") static var novaAba: NovaAba = .busca
+    @Ajuste("historicoNovaAba") static var historicoNovaAba = true
     @Ajuste("sugestoes") static var sugestoes = true
     @Ajuste("placement") static var placement: Placement = .attached
     @Ajuste("makeRoom") static var makeRoom = true
@@ -328,15 +329,14 @@ final class AppState: ObservableObject {
         Task { try? await Task.sleep(for: .milliseconds(500)); await refreshTabs() }
     }
 
-    /// O X de um site salvo: fecha as abas dele que a barra mostra, como o X das abas. Ele continua salvo.
-    func fechar(_ link: Link) { liveMatches(link).reversed().forEach { fechar($0) } }
+    /// O X de um site salvo atua só numa aba deste espaço.
+    func fechar(_ link: Link) { if let t = abaParaSuspender(link) { fechar(t) } }
 
-    /// Fecha no navegador todas as abas deste link; ele continua salvo no espaço.
-    func suspend(_ link: Link) {
-        let urls = Set(liveMatches(link).map(\.url))
-        guard !urls.isEmpty else { return }
-        suspend(urls: urls, in: Browser.running)
-        show(T("Aba suspensa · memória liberada"))
+    /// O menu de um link age em uma única aba do espaço, mesmo com cópias em outras janelas.
+    func abaParaSuspender(_ link: Link) -> LiveTab? {
+        let chave = link.url.urlKey
+        let alvos = abasDaqui.filter { $0.url.urlKey == chave }
+        return alvos.first { $0.active && $0.window == 1 } ?? alvos.first
     }
 
     /// Reabre uma aba suspensa (não salva) e a tira da lista.
@@ -346,11 +346,6 @@ final class AppState: ObservableObject {
         MemoriaLeve.shared.restaurarRolagem(parked.scrollY, url: parked.url)
         MemoriaLeve.shared.restaurarMidia(parked.midia, url: parked.url)
         Task { try? await Task.sleep(for: .milliseconds(600)); await refreshTabs() }
-    }
-
-    /// Suspende uma aba aberta qualquer (fica guardada na barra).
-    func suspend(tab: LiveTab) {
-        Task { await MemoriaLeve.shared.executar(tab, modo: .susp, manual: true); show(T("Aba suspensa · memória liberada")) }
     }
 
     func suspendAllSaved() {
@@ -370,11 +365,6 @@ final class AppState: ObservableObject {
             show(n == 0 ? T("Nenhuma aba salva aberta para suspender") : T("Abas suspensas: %1", n))
             await refreshTabs()
         }
-    }
-
-    private func suspend(urls: Set<String>, in browsers: [Browser]) {
-        for b in browsers { BrowserBridge.closeTabs(b, urls: urls) }
-        Task { try? await Task.sleep(for: .milliseconds(400)); await refreshTabs() }
     }
 
     func setLiveTabs(_ on: Bool) {

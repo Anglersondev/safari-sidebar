@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.1.2 (December 30, 2026)
+
+### New Tab
+
+- Show recent choices by default. The clock inside the search bar hides local history, open tabs and saved sites, and switches searches to Google.
+- Connect Safari history in General for read-only matches from up to 500 recent visits. New Tab keeps up to 50 session choices in memory.
+- Use the Mac’s language and region for Google suggestions. Recognized addresses and multiline text stay out of suggestion requests.
+
+### Sidebar and settings
+
+- Keep space icons readable with horizontal scrolling, a named menu, an active indicator and support for Reduce Motion.
+- Make room for open tabs below favorites on short windows. Use a moon for suspended pages.
+- Fit all eight settings categories, include updates in search and highlight matching controls. Follow the Mac’s language on first launch.
+- Show pending permissions accurately when setup is skipped.
+
+### Tabs and data
+
+- Target one matching tab per saved-site close action. Check the browser before claiming a suspension succeeded and track idle timers separately for duplicate tabs.
+- Skip automatic suspension when activity cannot be checked. Manual suspension asks first.
+- Preserve suspended tabs when deleting spaces or restoring cloud data. Avoid repeated IDs after import, repair folder cycles, and distinguish URL query strings and fragments.
+- Recover a damaged library from a readable backup. Show retry and export actions on failed writes.
+- Label Mac and iCloud restore points separately, retry missing daily copies and check upload state. Omit local playback, scroll and last-opened values from new cloud snapshots before deletion.
+- Verify the replacement app before swapping installations. Leave the running version alone if it cannot quit.
+
 ## 1.1 (December 23, 2026)
 
 ### New

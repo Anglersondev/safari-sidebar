@@ -585,5 +585,11 @@ Alles herstellen?
 Kopieer naar de ruimte
 Gekopieerd naar %1
 
+Geschiedenis
+Toon geschiedenis in nieuw tabblad
+Safari-geschiedenis
+Als dit uitstaat, geeft alleen Google suggesties. De browser blijft in de normale modus.
+Opslaan mislukt
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

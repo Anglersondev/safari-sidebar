@@ -585,5 +585,11 @@ Obnovit vše?
 Kopírovat do prostoru
 Zkopírováno do %1
 
+Historie
+Zobrazit historii na novém panelu
+Historie Safari
+Po vypnutí nabízí návrhy jen Google. Prohlížeč zůstane v běžném režimu.
+Uložení se nezdařilo
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

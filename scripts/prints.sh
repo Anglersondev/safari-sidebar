@@ -21,5 +21,8 @@ capa $I/styles.jpg "Make the list your way" "Four ready-made styles, or pick eac
 capa $I/favorites.jpg "Favorites that work like a space" "Your Safari folders with their own colors and icons." 1F4D45 3F7F8C 2400 1300 860 "$F/favorites-light.png:990:90:410:Favorites and space" "$F/favorites-only.png:1440:90:410:Favorites only" "$F/favorites-dark.png:1890:90:410:Dark"
 capa $I/suspend.jpg "Suspend tabs on your own schedule" "Give each space and each folder its own suspend time." 24324F 4C6FA5 2400 1300 860 "$F/suspend-light.png:1270:90:410" "$F/suspend-dark.png:1790:90:410"
 cp "$F/settings-pastas.png" $I/folders.png; cp "$F/settings-aparencia.png" $I/appearance.png; cp "$F/settings-geral.png" $I/settings.png; cp "$F/settings-memoria.png" $I/light-memory.png; cp "$F/settings-atalhos.png" $I/shortcuts.png
-cp "$F/search.png" $I/search.png; cp "$F/light.png" $I/sidebar-light.png; cp "$F/dark.png" $I/sidebar-dark.png
+cp "$F/google.png" $I/google.png; cp "$F/search.png" $I/search.png; cp "$F/light.png" $I/sidebar-light.png; cp "$F/dark.png" $I/sidebar-dark.png
+mkdir -p "$T/pt-BR"
+BEIRA_DATA_DIR="$T/pt-BR" BEIRA_ICLOUD_DIR="$T/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$F" --conferir -idioma pt-BR -AppleLanguages '(pt-BR)'
+cp "$F/nova-aba.png" "$I/search-pt-br.png"; cp "$F/google.png" "$I/google-pt-br.png"
 echo "Prints em $I; as telas soltas ficaram em $F"

@@ -52,6 +52,10 @@ extension Space {
         for f in s.folders { novas[f.id] = UUID() }
         for i in s.folders.indices { s.folders[i].id = novas[s.folders[i].id]!; s.folders[i].parentID = s.folders[i].parentID.flatMap { novas[$0] } }
         for i in s.links.indices { s.links[i].id = UUID(); s.links[i].folderID = s.links[i].folderID.flatMap { novas[$0] } }
+        if var abas = s.parked {
+            for i in abas.indices { abas[i].id = UUID() }
+            s.parked = abas
+        }
         return s
     }
 }
@@ -96,6 +100,13 @@ struct LiveTab: Identifiable, Hashable {
     let title: String
     let url: String
     let active: Bool
+    var janelaID: Int? = nil
+    var abaID: Int? = nil
+
+    func mesmaPosicao(_ outra: LiveTab) -> Bool {
+        id == outra.id && url == outra.url && (janelaID == nil || janelaID == outra.janelaID)
+            && (abaID == nil || abaID == outra.abaID)
+    }
 }
 
 import SwiftUI

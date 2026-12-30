@@ -11,6 +11,7 @@ final class Store: ObservableObject {
     let directory: URL
     private var fileURL: URL { directory.appendingPathComponent("library.json") }
     private var backupDir: URL { directory.appendingPathComponent("Backups") }
+    @Published private(set) var erroAoSalvar: String?
     private var saveWork: DispatchWorkItem?
 
     init(directory: URL? = nil) {
@@ -26,8 +27,12 @@ final class Store: ObservableObject {
             // Arquivo estragado: fica guardado ao lado, e a barra volta do backup mais novo que abrir.
             let ruim = dir.appendingPathComponent("library-estragada.json")
             try? FileManager.default.removeItem(at: ruim)
-            try? FileManager.default.moveItem(at: url, to: ruim)
-            library = Self.backups(em: dir.appendingPathComponent("Backups")).lazy.compactMap(Self.ler).first ?? Library()
+            let recuperada = Self.backups(em: dir.appendingPathComponent("Backups")).lazy.compactMap(Self.ler).first
+            library = recuperada ?? Library()
+            // Se o app sair antes da primeira gravação, a próxima abertura ainda precisa achar os dados.
+            if (try? FileManager.default.copyItem(at: url, to: ruim)) != nil, let recuperada {
+                try? Self.encoder.encode(recuperada).write(to: url, options: .atomic)
+            }
         } else {
             library = Library()
         }
@@ -56,33 +61,43 @@ final class Store: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
     }
 
-    func saveNow() {
-        guard let data = try? Self.encoder.encode(library) else { return }
-        try? data.write(to: fileURL, options: .atomic)
-        guard self === Store.shared else { return }
-        dailyBackup()   // o app pode ficar dias aberto
-        Nuvem.shared.mudou()
+    @discardableResult
+    func saveNow() -> Bool {
+        saveWork?.cancel()
+        do {
+            try Self.encoder.encode(library).write(to: fileURL, options: .atomic)
+            if erroAoSalvar != nil { erroAoSalvar = nil }
+        } catch {
+            erroAoSalvar = error.localizedDescription
+            return false
+        }
+        if self === Store.shared { dailyBackup(); Nuvem.shared.mudou() }
+        return true
     }
 
     private var diaDoBackup = 0
     func dailyBackup() {
         let dia = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
         guard dia != diaDoBackup else { return }
-        diaDoBackup = dia
         purgeOldTrash()
-        Self.backup(library, em: backupDir)
+        if Self.backup(library, em: backupDir) != nil { diaDoBackup = dia }
     }
 
     /// Um backup por dia. Ficam os 10 mais recentes e, dos mais antigos, um por semana (8) e um por mês (12).
-    nonisolated static func backup(_ b: Library, em pasta: URL) {
+    @discardableResult
+    nonisolated static func backup(_ b: Library, em pasta: URL) -> URL? {
         try? FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true)
         let day = ISO8601DateFormatter.string(from: Date(), timeZone: .current, formatOptions: [.withFullDate])
         let target = pasta.appendingPathComponent("library-\(day).json")
-        if !FileManager.default.fileExists(atPath: target.path), let data = try? encoder.encode(b) {
-            try? data.write(to: target, options: .atomic)
+        if !FileManager.default.fileExists(atPath: target.path) {
+            do { try encoder.encode(b).write(to: target, options: .atomic) }
+            catch { return nil }
         }
+        // Não remova backups antigos sem conseguir abrir a cópia de hoje.
+        guard ler(target) != nil else { return nil }
         let todos = backups(em: pasta), sai = Set(sobrando(todos.map(\.lastPathComponent)))
         for old in todos where sai.contains(old.lastPathComponent) { try? FileManager.default.removeItem(at: old) }
+        return target
     }
 
     /// Os nomes que podem sair, dados do mais novo para o mais antigo. Cópias feitas antes de apagar têm hora no nome
@@ -109,19 +124,21 @@ final class Store: ObservableObject {
 
     /// Uma cópia na hora, antes de algo ser apagado (aqui ou por outro Mac). Com o iCloud ligado, vai para lá também.
     func copiaAntesDeApagar() {
+        copiaAntesDeApagar(nuvem: self === Store.shared && Prefs.nuvem ? Nuvem.shared.pastaDeBackups : nil)
+    }
+
+    func copiaAntesDeApagar(nuvem: URL?) {
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd-HHmmss"
         let nome = "library-\(f.string(from: Date())).json"
-        var pastas = [backupDir]
-        if self === Store.shared && Prefs.nuvem { pastas.append(Nuvem.shared.pastaDeBackups) }
-        var fora = library
-        for s in fora.spaces.indices { fora.spaces[s].parked = nil }
-        guard let data = try? Self.encoder.encode(fora) else { return }
-        for p in pastas {
-            try? FileManager.default.createDirectory(at: p, withIntermediateDirectories: true)
+        func gravar(_ b: Library, em pasta: URL) {
+            try? FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true)
             // Duas exclusões no mesmo segundo: vale a primeira cópia, que tem tudo.
-            let alvo = p.appendingPathComponent(nome)
-            if !FileManager.default.fileExists(atPath: alvo.path) { try? data.write(to: alvo, options: .atomic) }
+            let alvo = pasta.appendingPathComponent(nome)
+            guard !FileManager.default.fileExists(atPath: alvo.path) else { return }
+            try? Self.encoder.encode(b).write(to: alvo, options: .atomic)
         }
+        gravar(library, em: backupDir)
+        if let nuvem { gravar(Copia(biblioteca: library).paraFora.biblioteca, em: nuvem) }
     }
 
     /// Do mais novo para o mais antigo.
@@ -133,9 +150,7 @@ final class Store: ObservableObject {
 
     /// Os backups deste Mac e os do iCloud, um por dia.
     func backups() -> [URL] {
-        var dias = Set<String>()
         return (Self.backups(em: backupDir) + (Prefs.nuvem ? Self.backups(em: Nuvem.shared.pastaDeBackups) : []))
-            .filter { dias.insert($0.lastPathComponent).inserted }
             .sorted { $0.deletingPathExtension().lastPathComponent > $1.deletingPathExtension().lastPathComponent }
     }
 
@@ -147,7 +162,7 @@ final class Store: ObservableObject {
         let b = try Self.decoder.decode(Library.self, from: Data(contentsOf: u))
         guard !b.spaces.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
         try Self.encoder.encode(library).write(to: antesDeRestaurar, options: .atomic)
-        trocar(por: b)
+        trocar(por: b, remota: u.deletingLastPathComponent().standardizedFileURL.path != backupDir.standardizedFileURL.path)
     }
 
     func desfazerRestauracao() throws {
@@ -155,10 +170,17 @@ final class Store: ObservableObject {
         try? FileManager.default.removeItem(at: antesDeRestaurar)
     }
 
-    private func trocar(por nova: Library) {
+    private func trocar(por nova: Library, remota: Bool = false) {
         var b = nova
         // As cópias do iCloud não levam as abas suspensas deste Mac: continuam as de agora.
-        for i in b.spaces.indices where b.spaces[i].parked == nil { b.spaces[i].parked = library.spaces.first { $0.id == b.spaces[i].id }?.parked }
+        if remota {
+            for i in b.spaces.indices {
+                b.spaces[i].parked = library.spaces.first { $0.id == b.spaces[i].id }?.parked
+            }
+            let ids = Set(b.spaces.map(\.id))
+            let soltas = library.spaces.filter { !ids.contains($0.id) }.flatMap { $0.parked ?? [] }
+            if !soltas.isEmpty { b.spaces[0].parked = (b.spaces[0].parked ?? []) + soltas }
+        }
         if !b.spaces.contains(where: { $0.id == library.activeSpaceID }) { b.activeSpaceID = b.spaces.first?.id } else { b.activeSpaceID = library.activeSpaceID }
         library = b
         if library.spaces.contains(where: { $0.ordem == nil }) { numerarEspacos() }
@@ -228,8 +250,12 @@ final class Store: ObservableObject {
 
     func deleteSpace(_ id: UUID) {
         guard library.spaces.count > 1, let s = library.spaces.first(where: { $0.id == id }) else { return }
-        if !s.links.isEmpty || !s.folders.isEmpty { copiaAntesDeApagar() }
+        if !s.links.isEmpty || !s.folders.isEmpty || s.parked?.isEmpty == false { copiaAntesDeApagar() }
         library.spaces.removeAll { $0.id == id }
+        // Mesmo destino das suspensas de um espaço apagado em outro Mac.
+        if let abas = s.parked, !abas.isEmpty {
+            library.spaces[0].parked = (library.spaces[0].parked ?? []) + abas
+        }
         // Os favoritos são de todos os espaços: não vão embora com este.
         library.spaces[0].links += s.links.filter { $0.pinned && !$0.isTrashed }.map { var l = $0; l.folderID = nil; return l }
         if library.activeSpaceID == id { library.activeSpaceID = library.spaces.first?.id }

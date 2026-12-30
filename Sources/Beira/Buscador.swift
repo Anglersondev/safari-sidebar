@@ -47,10 +47,11 @@ enum Buscador: String, CaseIterable, Identifiable {
     }
 
     /// Onde cada um responde com as sugestões, sempre no mesmo formato.
-    func sugestoes(_ texto: String) -> String {
-        let idioma = Locale.preferredLanguages.first ?? "en"
+    func sugestoes(_ texto: String, idioma: String = Idioma.preferidoDoMac,
+                   regiao: String? = Locale.autoupdatingCurrent.region?.identifier) -> String {
+        let local = [("hl", idioma)] + (regiao.map { [("gl", $0)] } ?? [])
         let (base, campo, mais): (String, String, [(String, String)]) = switch self {
-        case .google, .outro: ("https://suggestqueries.google.com/complete/search", "q", [("client", "firefox"), ("ie", "utf-8"), ("oe", "utf-8"), ("hl", idioma)])
+        case .google, .outro: ("https://suggestqueries.google.com/complete/search", "q", [("client", "firefox"), ("ie", "utf-8"), ("oe", "utf-8")] + local)
         case .bing: ("https://www.bing.com/osjson.aspx", "query", [("mkt", idioma)])
         case .duckduckgo: ("https://duckduckgo.com/ac/", "q", [("type", "list")])
         case .yahoo: ("https://search.yahoo.com/sugg/os", "command", [("output", "fxjson")])

@@ -57,7 +57,13 @@ extension AppState {
 
     /// De trás para a frente, para fechar uma não mudar o lugar das outras. Todas ficam na lista das fechadas.
     func fechar(varias l: [LiveTab]) {
-        l.sorted { ($0.window, $0.index) > ($1.window, $1.index) }.forEach { fechar($0) }
+        Task {
+            for t in l.sorted(by: { ($0.window, $0.index) > ($1.window, $1.index) }) {
+                if await BrowserBridge.close(t) { fechadas.lembrar(t.title, t.url) }
+                else { show(T("Não consegui conferir agora. Tente mais tarde.")) }
+            }
+            await refreshTabs()
+        }
     }
 
     // MARK: Escolher várias

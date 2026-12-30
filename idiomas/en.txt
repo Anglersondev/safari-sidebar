@@ -585,5 +585,11 @@ Reset everything?
 Copy to space
 Copied to %1
 
+History
+Show history in New Tab
+Safari history
+When off, only Google suggests results. Your browser stays in its normal mode.
+Couldn’t save
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

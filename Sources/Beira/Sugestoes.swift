@@ -12,6 +12,7 @@ final class Sugestoes {
     struct Pedido: Codable { var q: String, url: String }
     struct Resposta: Codable, Sendable { var q: String, lista: [String] }
 
+    private var sessao = UUID()
     private var processo: Process?
     private var entrada: FileHandle?
 
@@ -20,13 +21,17 @@ final class Sugestoes {
         let p = Process(), dentro = Pipe(), fora = Pipe()
         p.executableURL = exe; p.arguments = [Self.comando]
         p.standardInput = dentro; p.standardOutput = fora; p.standardError = FileHandle.nullDevice
-        let linhas = Linhas()
+        sessao = UUID()
+        let linhas = Linhas(), id = sessao
         fora.fileHandleForReading.readabilityHandler = { h in
             let d = h.availableData
             if d.isEmpty { h.readabilityHandler = nil; return }
             for l in linhas.juntar(d) {
                 guard let r = try? JSONDecoder().decode(Resposta.self, from: l) else { continue }
-                DispatchQueue.main.async { MainActor.assumeIsolated { CommandPanelController.shared.model.receber(r) } }
+                DispatchQueue.main.async { MainActor.assumeIsolated {
+                    guard Self.shared.processo != nil, Self.shared.sessao == id else { return }
+                    CommandPanelController.shared.model.receber(r)
+                } }
             }
         }
         p.terminationHandler = { morto in
@@ -44,15 +49,18 @@ final class Sugestoes {
         entrada = nil; processo = nil
     }
 
-    func pedir(_ q: String) {
+    func pedir(_ q: String, com buscador: Buscador) {
         guard Self.pode(q) else { return }
         ligar()
-        guard let d = try? JSONEncoder().encode(Pedido(q: q, url: Prefs.buscador.sugestoes(q))) else { return }
+        guard let d = try? JSONEncoder().encode(Pedido(q: q, url: buscador.sugestoes(q))) else { return }
         try? entrada?.write(contentsOf: d + Data([10]))
     }
 
     /// Endereços colados (que podem levar códigos de acesso) e textos longos não saem do Mac.
-    nonisolated static func pode(_ q: String) -> Bool { !q.isEmpty && q.count <= 100 && !q.contains("://") && !q.contains("\n") }
+    nonisolated static func pode(_ q: String) -> Bool {
+        !q.isEmpty && q.count <= 100 && !q.contains("://") && !q.contains(where: \.isNewline)
+            && Store.normalize(q) == nil
+    }
 
     /// O formato que todos usam: ["o que foi digitado", ["sugestão", …], …].
     nonisolated static func decifrar(_ d: Data, sem q: String) -> [String] {
@@ -74,7 +82,7 @@ final class Sugestoes {
     nonisolated static func sozinho() {
         signal(SIGPIPE, SIG_DFL)
         let c = URLSessionConfiguration.ephemeral
-        c.timeoutIntervalForRequest = 4; c.urlCache = nil; c.httpShouldSetCookies = false; c.httpCookieAcceptPolicy = .never
+        c.timeoutIntervalForRequest = 4; c.urlCache = nil; c.httpCookieStorage = nil; c.httpShouldSetCookies = false; c.httpCookieAcceptPolicy = .never
         let sessao = URLSession(configuration: c)
         var atual: Task<Void, Never>?
         while let l = readLine() {

@@ -585,5 +585,11 @@ Visszaállít mindent?
 Másolás a térbe
 Átmásolva ide: %1
 
+Előzmények
+Előzmények megjelenítése új lapon
+Safari-előzmények
+Kikapcsolva csak a Google ad javaslatokat. A böngésző normál módban marad.
+Sikertelen mentés
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

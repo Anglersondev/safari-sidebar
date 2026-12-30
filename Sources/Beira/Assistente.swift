@@ -265,10 +265,14 @@ struct AssistenteView: View {
     }
 
     private var pronto: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "checkmark.circle.fill").symbolRenderingMode(.palette).foregroundStyle(.white, .green).font(.system(size: 64))
-            Text(T("Tudo pronto")).font(.system(size: 28, weight: .bold))
-            Text(T("O {app} aparece ao lado do seu navegador. %1 mostra e esconde.", HotKeys.toggleSidebar.label))
+        let liberado = p.automacao == .permitida
+        return VStack(spacing: 18) {
+            Image(systemName: liberado ? "checkmark.circle.fill" : "lock.circle.fill")
+                .symbolRenderingMode(.palette).foregroundStyle(.white, liberado ? Color.green : .orange)
+                .font(.system(size: 64)).accessibilityHidden(true)
+            Text(liberado ? T("Tudo pronto") : T("Permissões")).font(.system(size: 28, weight: .bold))
+            Text(liberado ? T("O {app} aparece ao lado do seu navegador. %1 mostra e esconde.", HotKeys.toggleSidebar.label)
+                          : T("Libere primeiro o controle do %1.", p.nome))
                 .font(.system(size: 14)).foregroundStyle(.secondary)
             VStack(spacing: 0) {
                 resumo("safari", T("Controlar o %1", p.nome), p.automacao == .permitida); Separador()
@@ -278,7 +282,9 @@ struct AssistenteView: View {
             .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Color.primary.opacity(0.045)))
             .overlay(RoundedRectangle(cornerRadius: 11, style: .continuous).strokeBorder(Color.primary.opacity(0.1)))
             .multilineTextAlignment(.leading).frame(width: 430)
-            if p.liberadas < 3 { Text(T("Para liberar o que faltou, abra Ajustes › Permissões.")).font(.system(size: 12)).foregroundStyle(.secondary) }
+            if p.liberadas < 3 {
+                Text(T("Para liberar o que faltou, abra Ajustes › Permissões.")).font(.system(size: 12)).foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -297,14 +303,20 @@ struct AssistenteView: View {
             if m.liberou {
                 Selo(ok: true, texto: T("Liberada")).frame(height: 40)
             } else {
-                Button { Assistente.shared.agir() } label: {
+                Button {
+                    if m.passo == .pronto && p.automacao != .permitida {
+                        Assistente.shared.mostrar(.navegador, so: true)
+                    } else { Assistente.shared.agir() }
+                } label: {
                     Text(rotulo).font(.system(size: 15, weight: .semibold)).frame(minWidth: 190).frame(height: 30)
                 }
                 .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
                 .disabled(m.instalando || p.ocupado && m.passo == .navegador)
             }
             ZStack {
-                if [.navegador, .acesso, .javascript].contains(m.passo) && !m.liberou {
+                if m.passo == .pronto && p.automacao != .permitida {
+                    Button(T("Agora não")) { Assistente.shared.agir() }.buttonStyle(.bordered)
+                } else if [.navegador, .acesso, .javascript].contains(m.passo) && !m.liberou {
                     HStack(spacing: 14) {
                         if m.pedindo { ProgressView().controlSize(.small); Text(T("Esperando você permitir…")).foregroundStyle(.secondary) }
                         Button(T("Agora não")) { Assistente.shared.avancar() }.buttonStyle(.bordered)
@@ -322,7 +334,7 @@ struct AssistenteView: View {
         case .acesso: Acesso.porApp ? T("Abrir Ajustes") : T("Permitir")
         case .javascript: p.navegador.isSafari ? T("Abrir os ajustes do %1", p.nome) : T("Abrir %1", p.nome)
         case .barra: T("Continuar")
-        case .pronto: T("Começar a usar")
+        case .pronto: p.automacao == .permitida ? T("Começar a usar") : T("Controlar o %1", p.nome)
         }
     }
 }

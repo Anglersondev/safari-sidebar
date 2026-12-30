@@ -585,5 +585,11 @@ Her şey sıfırlansın mı?
 Alana kopyala
 %1 içine kopyalandı
 
+Geçmiş
+Yeni sekmede geçmişi göster
+Safari geçmişi
+Kapalıyken yalnızca Google öneri sunar. Tarayıcı normal modda kalır.
+Kaydedilemedi
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

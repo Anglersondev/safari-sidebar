@@ -35,7 +35,7 @@ enum Instalador {
 
     /// Fecha o app aberto, assina, copia para Aplicativos e abre a nova. Avisa cada etapa.
     static func instalar(_ aviso: (Etapa) -> Void) async throws {
-        if !teste { await fecharOutras() }
+        if !teste, !(await fecharOutras()) { throw Falha.gravar }
         guard let script = Bundle.main.path(forResource: "instalar", ofType: "sh") else { throw Falha.assinar }
         let p = Process(), saida = Pipe()
         p.executableURL = URL(fileURLWithPath: "/bin/zsh")
@@ -60,12 +60,13 @@ enum Instalador {
         NSApp.terminate(nil)
     }
 
-    private static func fecharOutras() async {
+    private static func fecharOutras() async -> Bool {
         let outras = NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
             .filter { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
         outras.forEach { $0.terminate() }
         for _ in 0..<20 where outras.contains(where: { !$0.isTerminated }) { try? await Task.sleep(for: .milliseconds(200)) }
-        outras.filter { !$0.isTerminated }.forEach { $0.forceTerminate() }
+        // Se a biblioteca não pôde ser salva, a janela de recuperação precisa continuar aberta.
+        return outras.allSatisfy { $0.isTerminated }
     }
 
     // MARK: Desinstalar

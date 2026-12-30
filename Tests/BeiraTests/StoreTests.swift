@@ -149,7 +149,7 @@ struct StoreTests {
         #expect(try await ler(NSItemProvider(object: NSURL(string: "https://apple.com/mac")!)) == .site("https://apple.com/mac"))
         // Um item da barra viaja como endereço (o do site, ou um só dela) e chega como o próprio item.
         for (item, url) in [(Solto.salvo(id), "https://c.com"), (.doSafari("x"), "https://d.com/a?b=1#c"), (.pasta(.minha(id)), nil), (.pasta(.safari("y")), nil), (.espaco(id), nil)] {
-            let u = await AppState.shared.arrasto(item, url: url)
+            let u = AppState.shared.arrasto(item, url: url)
             if let url { #expect(u.absoluteString == url) }
             #expect(try await ler(NSItemProvider(object: u as NSURL)) == item)
         }

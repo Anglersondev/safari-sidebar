@@ -3,9 +3,10 @@ import SwiftUI
 @MainActor
 final class CommandModel: ObservableObject {
     enum Item: Identifiable {
-        case link(Link), tab(LiveTab), openURL(String), web(String), sugestao(String), action(String, String, () -> Void)
+        case visita(Visita), link(Link), tab(LiveTab), openURL(String), web(String), sugestao(String), action(String, String, () -> Void)
         var id: String {
             switch self {
+            case .visita(let v): return "h" + v.chave
             case .link(let l): return "l" + l.id.uuidString
             case .tab(let t): return "t" + t.id
             case .openURL(let u): return "u" + u
@@ -22,23 +23,77 @@ final class CommandModel: ObservableObject {
             guard query != oldValue else { return }
             selection = 0
             guard novaAba else { return }
-            // As de antes ficam até as novas chegarem, para a lista não piscar a cada letra.
-            if Prefs.sugestoes && Sugestoes.pode(limpo) { Sugestoes.shared.pedir(limpo) } else { sugestoes = [] }
+            atualizarSugestoes()
         }
     }
+    var locais: Bool { !novaAba || Prefs.historicoNovaAba }
+    var buscador: Buscador { locais ? Prefs.buscador : .google }
+    @Published var visitas: [Visita] = []
+    private var leitura: Task<Void, Never>?
+
+    private func atualizarSugestoes() {
+        sugestoes = []
+        if Prefs.sugestoes && Sugestoes.pode(limpo) { Sugestoes.shared.pedir(limpo, com: buscador) }
+    }
+
+    func alternarHistorico() {
+        Prefs.historicoNovaAba.toggle()
+        encerrar()
+        selection = 0
+        carregar()
+        atualizarSugestoes()
+    }
+
+    func encerrar() {
+        leitura?.cancel()
+        leitura = nil
+        visitas = []
+        tabs = []
+        Sugestoes.shared.desligar()
+    }
+
+    func carregar() {
+        guard locais else { return }
+        let historico = HistoricoDaBusca.shared
+        if novaAba { visitas = historico.recentes }
+        if Prefs.liveTabs { tabs = AppState.shared.liveTabs }
+        leitura = Task {
+            guard !Task.isCancelled, locais else { return }
+            if novaAba {
+                let safari = await historico.visitas()
+                guard !Task.isCancelled, locais else { return }
+                manterEscolha { visitas = historico.recentes + safari }
+            }
+            let abertas = Prefs.liveTabs ? await BrowserBridge.liveTabs(Browser.running) : []
+            guard !Task.isCancelled, locais else { return }
+            manterEscolha { tabs = abertas }
+        }
+    }
+
+    private func manterEscolha(_ mudar: () -> Void) {
+        let antes = items
+        let escolhido = antes.indices.contains(selection) ? antes[selection].id : nil
+        mudar()
+        selection = escolhido.flatMap { id in items.firstIndex { $0.id == id } } ?? 0
+    }
+
     /// O que o buscador recomenda para o que está digitado.
     @Published var sugestoes: [String] = []
     private var limpo: String { query.trimmingCharacters(in: .whitespaces) }
 
-    func receber(_ r: Sugestoes.Resposta) { if novaAba && r.q == limpo { sugestoes = r.lista } }
+    func receber(_ r: Sugestoes.Resposta) { if novaAba && r.q == limpo { manterEscolha { sugestoes = r.lista } } }
 
     /// O fim, em cinza, do que está sendo digitado: vem da linha escolhida ou da primeira sugestão que continua o texto.
     var fantasma: String? {
         guard novaAba, !query.isEmpty else { return nil }
         let l = items
         if selection > 0, l.indices.contains(selection) {
+            if case .visita(let v) = l[selection] { return Sugestoes.resto(query, v.texto) }
             if case .sugestao(let s) = l[selection] { return Sugestoes.resto(query, s) }
             return nil
+        }
+        for item in l {
+            if case .visita(let v) = item, let resto = Sugestoes.resto(query, v.texto) { return resto }
         }
         return sugestoes.lazy.compactMap { Sugestoes.resto(self.query, $0) }.first
     }
@@ -72,20 +127,32 @@ final class CommandModel: ObservableObject {
 
     func reset() { query = ""; selection = 0; sugestoes = []; mouse = NSEvent.mouseLocation }
 
-    func loadTabs() async {
-        tabs = Prefs.liveTabs ? await BrowserBridge.liveTabs(Browser.running) : []
-    }
-
     var items: [Item] {
         let store = Store.shared
         let q = query.trimmingCharacters(in: .whitespaces)
         if novaAba {
-            guard !q.isEmpty else { return [] }
             let lq = q.lowercased()
-            let endereco: [Item] = Store.normalize(q).map { [.openURL($0)] } ?? []
-            return endereco + [.web(q)] + store.search(q).prefix(3).map(Item.link)
-                + tabs.filter { $0.title.lowercased().contains(lq) || $0.url.lowercased().contains(lq) }.prefix(2).map(Item.tab)
-                + sugestoes.filter { $0.lowercased() != lq }.map(Item.sugestao)
+            var vistos = Set<String>(), resultado: [Item] = []
+            if !q.isEmpty {
+                if let u = Store.normalize(q) { resultado.append(.openURL(u)); vistos.insert(u.urlKey) }
+                resultado.append(.web(q))
+            }
+            var textos = Set([lq])
+            if locais {
+                var n = 0
+                for v in visitas where v.contem(q) && vistos.insert(v.chave).inserted {
+                    resultado.append(.visita(v))
+                    textos.insert(v.texto.lowercased())
+                    n += 1
+                    if n == (q.isEmpty ? 5 : 3) { break }
+                }
+                if !q.isEmpty {
+                    resultado += store.search(q).filter { vistos.insert($0.url.urlKey).inserted }.prefix(3).map(Item.link)
+                    resultado += tabs.filter { ($0.title.localizedStandardContains(q) || $0.url.localizedStandardContains(q)) && vistos.insert($0.url.urlKey).inserted }.prefix(2).map(Item.tab)
+                }
+            }
+            if !q.isEmpty { resultado += sugestoes.filter { textos.insert($0.lowercased()).inserted }.map(Item.sugestao) }
+            return resultado
         }
         var out: [Item] = store.search(q).map(Item.link)
         let lq = q.lowercased()
@@ -108,11 +175,16 @@ final class CommandModel: ObservableObject {
     func run(_ item: Item) {
         CommandPanelController.shared.hide()
         let s = AppState.shared
+        func lembrar(_ visita: Visita?) { if novaAba { HistoricoDaBusca.shared.guardar(visita) } }
         switch item {
-        case .link(let l): if novaAba { s.open(l) } else { s.activate(l) }   // já aberto: vai até a aba
+        case .visita(let v): lembrar(v); BrowserBridge.open(v.url)
+        case .link(let l): if novaAba { lembrar(Visita(l.title, l.url)); s.open(l) } else { s.activate(l) }   // já aberto: vai até a aba
         case .tab(let t): BrowserBridge.focus(t)
-        case .openURL(let u): BrowserBridge.open(u)
-        case .web(let q), .sugestao(let q): BrowserBridge.open(Prefs.buscador.pesquisa(q))
+        case .openURL(let u): lembrar(Visita("", u)); BrowserBridge.open(u)
+        case .web(let q), .sugestao(let q):
+            let url = buscador.pesquisa(q)
+            lembrar(Visita(q, url, pesquisa: q))
+            BrowserBridge.open(url)
         case .action(_, _, let f): f()
         }
     }
@@ -133,15 +205,28 @@ struct CommandView: View {
                     .focused($focused)
                     .overlay(alignment: .leading) { Fantasma(digitado: model.query, resto: model.fantasma) }
                     .onSubmit { if items.indices.contains(model.selection) { model.run(items[model.selection]) } }
+                if model.novaAba {
+                    Button { model.alternarHistorico(); focused = true } label: {
+                        Image(systemName: model.locais ? "clock.fill" : "clock")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundStyle(model.locais ? Color.accentColor : Color.secondary)
+                            .frame(width: 32, height: 32)
+                            .background(model.locais ? Color.accentColor.opacity(0.12) : .clear, in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(T("Mostrar histórico na Nova aba"))
+                    .accessibilityAddTraits(model.locais ? .isSelected : [])
+                    .help(T("Mostrar histórico na Nova aba") + "\n" + T("Desligado, só o Google sugere. O navegador continua no modo normal."))
+                }
             }
-            .padding(.horizontal, 20).frame(height: 56)
+            .padding(.leading, 20).padding(.trailing, 14).frame(height: 56)
             if !items.isEmpty {
             Divider().opacity(0.5)
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 2) {
                         ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                            CommandRow(item: item, selected: i == model.selection, digitado: model.query)
+                            CommandRow(item: item, buscador: model.buscador, selected: i == model.selection, digitado: model.query)
                                 .botao { model.run(item) }
                                 // Por cima do botão da linha: só põe no campo, para completar a pesquisa antes de abrir.
                                 .overlay(alignment: .trailing) {
@@ -222,6 +307,7 @@ private struct Hint: View {
 
 private struct CommandRow: View {
     let item: CommandModel.Item
+    let buscador: Buscador
     let selected: Bool
     var digitado = ""
 
@@ -244,6 +330,7 @@ private struct CommandRow: View {
 
     @ViewBuilder private var icon: some View {
         switch item {
+        case .visita: Image(systemName: "clock").font(.system(size: 14)).foregroundStyle(apagado)
         case .link(let l): Favicon(url: l.url, size: 18)
         case .tab(let t): Favicon(url: t.url, size: 18)
         case .openURL: Image(systemName: "globe").font(.system(size: 14)).foregroundStyle(apagado)
@@ -259,6 +346,7 @@ private struct CommandRow: View {
     }
     private var title: String {
         switch item {
+        case .visita(let v): return v.titulo
         case .link(let l): return l.title
         case .tab(let t): return t.title
         case .openURL(let u): return T("Abrir %1", u)
@@ -269,6 +357,7 @@ private struct CommandRow: View {
     }
     private var subtitle: String? {
         switch item {
+        case .visita(let v): return URL(string: v.url)?.host
         case .link(let l): return l.host
         case .tab(let t): return URL(string: t.url)?.host
         default: return nil
@@ -276,11 +365,12 @@ private struct CommandRow: View {
     }
     private var kind: String {
         switch item {
+        case .visita: return T("Histórico")
         case .link(let l): return l.pinned ? T("Fixado") : T("Salvo")
         case .tab(let t): return t.browser.name
         case .openURL: return "Web"
         case .sugestao: return ""
-        case .web: return (Prefs.buscador == .outro ? .google : Prefs.buscador).nome
+        case .web: return (buscador == .outro ? .google : buscador).nome
         case .action: return T("Ação")
         }
     }

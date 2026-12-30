@@ -44,6 +44,7 @@ struct MemoriaCompacta: View {
     @ObservedObject var ml = MemoriaLeve.shared
     @EnvironmentObject var state: AppState
     let url: String
+    var alvo: LiveTab?
     var fechar: (() -> Void)?
     @Local private var custom = false
     @Local private var minutos = ""
@@ -54,7 +55,7 @@ struct MemoriaCompacta: View {
     private var regras: MemoriaRegras { MemoriaRegras(url: url) }
     private var hostPuro: String { MemoriaLeve.host(url) }
     private var host: String { hostPuro.replacingOccurrences(of: "www.", with: "") }
-    private var tab: LiveTab? { state.liveTabs.first { $0.url == url } }
+    private var tab: LiveTab? { alvo.flatMap { state.liveTabs.first(where: $0.mesmaPosicao) } }
     private var navegador: Browser { tab?.browser ?? BrowserBridge.preferred ?? .safari }
 
     var body: some View {
@@ -98,7 +99,7 @@ struct MemoriaCompacta: View {
     private var resumoLinha: String {
         if ml.excecao(hostPuro) { return T("Nunca suspender") }
         if ml.pausado(url) { return T("Automático pausado neste site") }
-        let t = ml.tempo(url)
+        let t = ml.tempo(url, aba: tab)
         guard t > 0 else { return ml.deMidia(hostPuro) ? T("Nunca suspender") : T("Economiza sem fechar a aba") }
         if ml.deMidia(hostPuro) && ml.modo(url) == .susp { return T("Suspende após %1 em silêncio", MemoriaLeve.fmt(t)) }
         return T(ml.modo(url) == .susp ? "Suspende depois de %1 sem uso" : "Recarrega depois de %1 sem uso", MemoriaLeve.fmt(t))
@@ -208,7 +209,7 @@ struct MemoriaCompacta: View {
     }
 
     private func preencher() {
-        let t = ml.tempo(url)
+        let t = ml.tempo(url, aba: tab)
         minutos = String(t / 60); segundos = String(t % 60)
     }
 
@@ -261,6 +262,7 @@ struct MemoriaMenu: View {
 struct MemoriaBotao: View {
     @EnvironmentObject var state: AppState
     let url: String
+    var alvo: LiveTab?
     @Binding var aberto: Bool
     @Environment(\.colorScheme) private var cs
 
@@ -272,7 +274,7 @@ struct MemoriaBotao: View {
         }
         .buttonStyle(.plain).foregroundStyle(aberto ? .primary : .secondary).help(T("Memória Leve desta aba"))
         .popover(isPresented: $aberto, arrowEdge: Prefs.side == .left ? .trailing : .leading) {
-            MemoriaCompacta(url: url).environmentObject(state)
+            MemoriaCompacta(url: url, alvo: alvo).environmentObject(state)
         }
     }
 }
@@ -287,7 +289,7 @@ struct MemoriaView: View {
     var body: some View {
         Group {
             if let t = ml.abaAtual {
-                MemoriaCompacta(url: t.url, fechar: { MemoriaPanelController.shared.hide() }).id(t.url)
+                MemoriaCompacta(url: t.url, alvo: t, fechar: { MemoriaPanelController.shared.hide() }).id(t.url)
             } else {
                 Text(T("Abra uma página no navegador para ajustar a economia dela."))
                     .font(.system(size: 12)).foregroundStyle(.secondary).padding(16).frame(width: 276)

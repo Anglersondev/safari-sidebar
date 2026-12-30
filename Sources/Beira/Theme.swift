@@ -312,7 +312,10 @@ extension String {
             let fim = self[p.upperBound...].firstIndex { $0 == "/" || $0 == "?" || $0 == "#" } ?? endIndex
             s = self[..<fim].lowercased().replacingOccurrences(of: "://www.", with: "://") + self[fim...]
         }
-        while s.hasSuffix("/") { s.removeLast() }
+        // Uma barra dentro de um parâmetro ou fragmento pode mudar a página.
+        if !s.contains("?") && !s.contains("#") {
+            while s.hasSuffix("/") { s.removeLast() }
+        }
         return s
     }
 }

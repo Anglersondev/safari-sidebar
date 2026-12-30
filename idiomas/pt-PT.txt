@@ -585,5 +585,11 @@ Repor tudo?
 Copiar para o espaço
 Copiado para %1
 
+Histórico
+Mostrar histórico no novo separador
+Histórico do Safari
+Se desativar, só o Google sugere. O navegador continua no modo normal.
+Não foi possível guardar
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

@@ -11,6 +11,8 @@ struct SidebarView: View {
     @AppStorage("mostrarDownloads") private var mostrarDownloads = true
     @AppStorage("mostrarEspaco") private var mostrarEspaco = true
     @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
+    @Environment(\.accessibilityReduceMotion) private var reduzirMovimento
+    @Local private var alturaDisponivel: CGFloat = 600
     @Local private var soltandoAqui = false
 
     var body: some View {
@@ -32,7 +34,7 @@ struct SidebarView: View {
             }
             // Igual a um espaço, os favoritos rolam junto com o resto.
             if mostrarFavoritos && favoritosComo != .espaco {
-                PastaFavoritos()
+                PastaFavoritos(maximo: min(330, max(50, alturaDisponivel * 0.33)))
                     .padding(.horizontal, 8).padding(.bottom, 8)
             }
             ScrollView {
@@ -51,15 +53,28 @@ struct SidebarView: View {
             .scrollIndicators(.never)
             // Do nome do espaço até a linha, solto fica salvo; daí para baixo são as abas.
             .dropDestination(for: Solto.self) { itens, _ in state.soltarNasAbas(itens) }
+            if let erro = store.erroAoSalvar {
+                VStack(spacing: 6) {
+                    Label(T("Não foi possível salvar"), systemImage: "exclamationmark.triangle").font(.headline)
+                    HStack {
+                        Button(T("Tentar de novo")) { store.saveNow() }
+                        Button(T("Exportar…")) { state.exportLibrary() }
+                    }.controlSize(.small)
+                }
+                .padding(8).background(.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
+                .help(erro).padding(.horizontal, 8)
+            }
             AvisoDeVersao()
             bottomBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { alturaDisponivel = $0 }
         .background(SpaceBackground(hex: store.active.colorHex, borda: state.recorte == nil && !state.gaveta))
         .clipped()
     }
 
     private var spaceTransition: AnyTransition {
+        if reduzirMovimento { return .opacity }
         let d = state.spaceDirection
         return .asymmetric(
             insertion: .offset(x: CGFloat(d) * 60).combined(with: .opacity),
@@ -209,13 +224,9 @@ struct SidebarView: View {
                 Image(systemName: "gearshape").font(.system(size: 14)).frame(width: 28, height: 28)
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
+            .accessibilityLabel(T("Ajustes…"))
             Spacer(minLength: 4)
-            // Muitos espaços: os ícones encolhem até virar pontos, como no Arc.
-            let lado = min(28, (state.larguraCheia - 104) / CGFloat(max(1, store.library.spaces.count)))
-            HStack(spacing: 0) {
-                ForEach(Array(store.library.spaces.enumerated()), id: \.element.id) { i, s in SpaceDot(space: s, lado: lado, numero: i + 1) }
-                IconButton("plus", size: 11, help: T("Novo espaço")) { state.newSpace() }.opacity(0.6)
-            }
+            SeletorDeEspacos()
             Spacer(minLength: 4)
             if mostrarDownloads {
                 IconButton("square.and.arrow.down", size: 14, help: T("Abrir Downloads")) { state.openDownloads() }
@@ -342,12 +353,57 @@ struct SpaceMenu: View {
     }
 }
 
+/// Com muitos espaços, mantém os ícones clicáveis e oferece também a lista por nome.
+private struct SeletorDeEspacos: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var state: AppState
+
+    private var icones: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(store.library.spaces.enumerated()), id: \.element.id) { i, s in
+                SpaceDot(space: s, numero: i + 1).id(s.id)
+            }
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ViewThatFits(in: .horizontal) {
+                icones.fixedSize()
+                HStack(spacing: 0) {
+                    ScrollViewReader { leitor in
+                        ScrollView(.horizontal) { icones.background(RolagemFina()) }
+                            .frame(width: max(1, floor((state.larguraCheia - 132) / 28)) * 28)
+                            .scrollIndicators(.never)
+                            .onChange(of: store.active.id, initial: true) { _, id in
+                                leitor.scrollTo(id, anchor: .center)
+                            }
+                    }
+                    Menu {
+                        ForEach(store.library.spaces) { s in
+                            Button { state.selectSpace(s.id) } label: {
+                                if s.id == store.active.id { Label(s.name, systemImage: "checkmark") }
+                                else { Text(s.name) }
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "chevron.down").font(.system(size: 10, weight: .semibold)).frame(width: 24, height: 28)
+                    }
+                    .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+                    .help(T("Espaços")).accessibilityLabel(T("Espaços"))
+                }
+            }
+            IconButton("plus", size: 11, help: T("Novo espaço")) { state.newSpace() }
+        }
+        .frame(height: 32)
+    }
+}
+
 struct SpaceDot: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
     let space: Space
-    var lado: CGFloat = 28
     var numero = 1
     @Local private var hover = false
     @Local private var alvo = false
@@ -355,16 +411,15 @@ struct SpaceDot: View {
 
     var body: some View {
         let active = space.id == store.active.id
-        Group {
-            if lado >= 20 || active {
-                SpaceIcon(symbol: space.symbol, size: active ? 16 : 14, tint: !active ? .secondary : space.colorHex.isEmpty ? .primary : Color(hex: space.colorHex))
-            } else {
-                Circle().fill(Color(hex: space.colorHex)).frame(width: 6, height: 6)
+        SpaceIcon(symbol: space.symbol, size: active ? 16 : 14, tint: !active ? .secondary : space.colorHex.isEmpty ? .primary : Color(hex: space.colorHex))
+            .grayscale(active || hover ? 0 : 0.55)
+            .opacity(active || hover ? 1 : 0.75)
+            .frame(width: 28, height: 28)
+            .overlay(alignment: .bottom) {
+                if active {
+                    Capsule().fill(.primary).frame(width: 10, height: 2).allowsHitTesting(false)
+                }
             }
-        }
-            .grayscale(active || hover ? 0 : 0.85)
-            .opacity(active || hover ? 1 : 0.45)
-            .frame(width: lado, height: 28)
             .background {
                 // Sem quadrado no aberto: os outros é que ficam apagados. O fundo só aparece com o mouse.
                 RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.fill(.hover, cs))
@@ -373,10 +428,11 @@ struct SpaceDot: View {
             .scaleEffect(active ? 1 : hover ? 1.08 : 1)
             .animation(Theme.spring, value: active)
             .animation(.easeOut(duration: 0.12), value: hover)
-            .contentShape(Circle())
+            .contentShape(Rectangle())
             .onHover { hover = $0 }
             .pegavel(item: { state.arrasto(.espaco(space.id)) }) { state.selectSpace(space.id) }
             .accessibilityLabel(space.name)
+            .accessibilityAddTraits(active ? .isSelected : [])
             .help(numero < 10 && store.library.spaces.count > 1 ? "\(space.name) (⌃\(numero))" : space.name)
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
             .contextMenu { SpaceMenu(space: space, area: area) }
@@ -395,6 +451,7 @@ struct TodaySeparator: View {
 
 /// Nova aba. Enquanto a pessoa arrasta algo salvo ou favorito, mostra que soltar ali o tira do lugar.
 struct NewTabRow: View {
+    @AppStorage("historicoNovaAba") private var historico = true
     @EnvironmentObject var state: AppState
     var body: some View {
         HStack(spacing: 12) {
@@ -411,6 +468,7 @@ struct NewTabRow: View {
                     Image(systemName: "clock.arrow.circlepath").font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary).frame(width: 26, height: 26)
                 }
                 .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().foregroundStyle(.secondary)
+                .accessibilityLabel(T("Reabrir aba fechada"))
                 .help(T("Reabrir aba fechada") + " (\(HotKeys.reabrir.label))").padding(.trailing, 5)
             }
         }
@@ -422,6 +480,7 @@ struct NewTabRow: View {
         .contextMenu {
             if !state.fechadas.isEmpty { Menu(T("Reabrir aba fechada")) { MenuDasFechadas() }; Divider() }
             EscolhaDaNovaAba().pickerStyle(.inline)
+            Toggle(T("Mostrar histórico na Nova aba"), isOn: $historico)
             Divider()
             EscolhaDoBuscador().pickerStyle(.inline)
             Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
@@ -485,8 +544,8 @@ struct LinkRow: View {
     @Local private var botoes: CGFloat = 0
 
     var body: some View {
-        let matches = state.liveMatches(link)
-        let open = !matches.isEmpty
+        let aba = state.abaParaSuspender(link)
+        let open = aba != nil
         let front = state.activeURL?.urlKey == link.url.urlKey
         HStack(spacing: 12) {
             // Suspensa: quase igual a uma aba aberta, como no Zen, só um pouco mais apagada.
@@ -507,7 +566,7 @@ struct LinkRow: View {
         .pegavel(state.editingID != link.id, item: { state.arrasto(link) }) { state.activate(link); aoAbrir() }
         .botoesDaLinha($botoes) {
             if hover || folha {
-                MemoriaBotao(url: matches.first?.url ?? link.url, aberto: $folha)
+                MemoriaBotao(url: aba?.url ?? link.url, alvo: aba, aberto: $folha)
             }
             // O mesmo X das abas: fecha a aba no navegador, e o site continua salvo aqui, suspenso.
             if open && (hover || front) {
@@ -517,12 +576,12 @@ struct LinkRow: View {
                         .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba"))
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba")).accessibilityLabel(T("Fechar aba"))
             }
         }
         .surfaceRow(selected: front, targeted: alvo, height: altura, margem: 0)
         .onHover { hover = $0 }
-        .help(open ? link.url : T("Suspensa") + " · \(link.url)")
+        .help(link.title + "\n" + (open ? link.url : T("Suspensa") + " · \(link.url)"))
         // Soltar em cima: fica no lugar deste. Os favoritos cuidam disso na própria linha.
         .dropDestination(for: Solto.self) { itens, _ in state.guardar(itens, noLugarDe: link.id) } isTargeted: { alvo = $0 && !link.pinned }
         .contextMenu { LinkMenu(link: link) }
@@ -548,10 +607,10 @@ struct LinkMenu: View {
     var body: some View {
         Button(T("Abrir")) { state.activate(link) }
         Button(T("Nova aba")) { state.open(link) }
-        if !state.liveMatches(link).isEmpty {
-            Button(T("Suspender")) { state.suspend(link) }
+        if let aba = state.abaParaSuspender(link) {
+            Button(T("Suspender")) { MemoriaLeve.shared.suspender(aba) }
         }
-        MemoriaMenu(url: state.liveMatches(link).first?.url ?? link.url, tab: state.liveMatches(link).first)
+        MemoriaMenu(url: state.abaParaSuspender(link)?.url ?? link.url, tab: state.abaParaSuspender(link))
         Button(T("Copiar link")) { state.copy(link) }
         if store.tem(link.id) {
             if mostrarFavoritos {
@@ -612,13 +671,13 @@ struct TabRow: View {
         .pegavel(item: { state.arrasto(.site(tab.url), url: tab.url) }) { state.clicar(tab, numero: numero) }
         .botoesDaLinha($botoes) {
             if (hover || folha) && tab.url.hasPrefix("http") {
-                MemoriaBotao(url: tab.url, aberto: $folha)
+                MemoriaBotao(url: tab.url, alvo: tab, aberto: $folha)
             }
             if hover || isFront {
                 Button {
                     if salvar() { state.show(T("Salvo em %1", store.active.name)) }
                 } label: { Image(systemName: "pin").font(.system(size: 10.5, weight: .medium)).frame(width: 18, height: 18).contentShape(Rectangle()) }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Salvar no espaço")).opacity(hover ? 1 : 0)
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Salvar no espaço")).accessibilityLabel(T("Salvar no espaço")).opacity(hover ? 1 : 0)
                 Button {
                     state.fechar(tab)
                 } label: {
@@ -626,20 +685,19 @@ struct TabRow: View {
                         .frame(width: 18, height: 18).background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba"))
+                .buttonStyle(.plain).foregroundStyle(.secondary).help(T("Fechar aba")).accessibilityLabel(T("Fechar aba"))
             }
         }
         .surfaceRow(selected: isFront && !escolhida, targeted: escolhida, margem: 0)
         .accessibilityAddTraits(escolhida ? .isSelected : [])
         .onHover { hover = $0 }
-        .help(tab.url)
+        .help(tab.title + "\n" + tab.url)
         .contextMenu {
             Button(escolhida ? T("Tirar da escolha") : T("Escolher várias")) { state.escolher(numero) }
             Button(T("Salvar no espaço")) { _ = salvar() }
             Button(T("Salvar e suspender")) {
                 if salvar() {
-                    BrowserBridge.closeTabs(tab.browser, urls: [tab.url])
-                    state.show(T("Salva e suspensa"))
+                    MemoriaLeve.shared.suspender(tab)
                 }
             }
             if mostrarFavoritos {
@@ -687,7 +745,8 @@ struct ParkedRow: View {
             if hover {
                 IconButton("xmark", size: 9, help: T("Descartar")) { withAnimation(Theme.spring) { store.unpark(link.id) } }
             } else {
-                Text("💤").font(.system(size: 10)).opacity(0.7).allowsHitTesting(false)
+                Image(systemName: "moon.zzz").font(.system(size: 12)).foregroundStyle(.secondary)
+                    .accessibilityLabel(T("Suspensa")).allowsHitTesting(false)
             }
         }
         .surfaceRow(margem: 0)
@@ -756,7 +815,7 @@ struct IconButton: View {
                 .background(Theme.fill(.hover, cs).opacity(hover ? 1 : 0), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                 .contentShape(Rectangle())   // o quadrado todo aceita o clique, não só o desenho
         }
-        .buttonStyle(.plain).foregroundStyle(.secondary).onHover { hover = $0 }.help(help)
+        .buttonStyle(.plain).foregroundStyle(.secondary).onHover { hover = $0 }.help(help).accessibilityLabel(help)
     }
 }
 

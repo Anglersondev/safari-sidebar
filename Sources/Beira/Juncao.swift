@@ -116,8 +116,8 @@ extension Copia {
             espacos[i].folders.sort { ($0.order, $0.id.uuidString) < ($1.order, $1.id.uuidString) }
             espacos[i].links.sort { ($0.order, $0.createdAt, $0.id.uuidString) < ($1.order, $1.createdAt, $1.id.uuidString) }
             // A pasta sumiu com algo dentro: o que ficou aparece solto no espaço.
+            espacos[i].corrigirHierarquia()
             let ids = Set(espacos[i].folders.map(\.id))
-            for f in espacos[i].folders.indices where espacos[i].folders[f].parentID.map(ids.contains) == false { espacos[i].folders[f].parentID = nil }
             for l in espacos[i].links.indices where espacos[i].links[l].folderID.map(ids.contains) == false { espacos[i].links[l].folderID = nil }
         }
         // Abas suspensas são deste Mac: se o espaço delas sumiu, vão para o primeiro.
@@ -153,4 +153,25 @@ extension Library {
     var guardados: Int { spaces.reduce(0) { $0 + $1.folders.count + $1.links.count { !$0.isTrashed } } }
 
     var virgem: Bool { spaces.count == 1 && spaces[0].links.isEmpty && spaces[0].folders.isEmpty && (spaces[0].parked ?? []).isEmpty }
+}
+
+extension Space {
+    /// Dois movimentos válidos em Macs diferentes podem criar um ciclo ao serem unidos.
+    /// A ordem das pastas já é a mesma nos dois Macs. Rompe só um elo por ciclo.
+    mutating func corrigirHierarquia() {
+        let indice = Dictionary(folders.indices.map { (folders[$0].id, $0) }, uniquingKeysWith: { a, _ in a })
+        var vistas = Set<Int>()
+        for inicio in folders.indices where !vistas.contains(inicio) {
+            var caminho = Set<Int>(), atual = inicio
+            while vistas.insert(atual).inserted {
+                caminho.insert(atual)
+                guard let pai = folders[atual].parentID else { break }
+                guard let proxima = indice[pai], !caminho.contains(proxima) else {
+                    folders[atual].parentID = nil
+                    break
+                }
+                atual = proxima
+            }
+        }
+    }
 }

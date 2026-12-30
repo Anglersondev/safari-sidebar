@@ -62,7 +62,7 @@ final class Visuais: ObservableObject {
 
     var diaENoite: Bool { d.bool(forKey: "diaENoite") }
 
-    static var escuroNoMac: Bool { NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua }
+    static var escuroNoMac: Bool { NSApp?.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua }
 
     static func quem(espaco: UUID, temVisual: Bool, diaENoite: Bool, escuro: Bool) -> Dono {
         temVisual ? .espaco(espaco) : diaENoite ? (escuro ? .noite : .dia) : .geral

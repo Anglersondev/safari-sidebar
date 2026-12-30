@@ -585,5 +585,11 @@ Obnoviť všetko?
 Kopírovať do priestoru
 Skopírované do %1
 
+História
+Zobraziť históriu na novej karte
+História Safari
+Po vypnutí ponúka návrhy len Google. Prehliadač zostane v bežnom režime.
+Nepodarilo sa uložiť
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

@@ -1222,18 +1222,17 @@ final class CommandPanelController {
         let vf = screenWithMouse().visibleFrame
         topo = vf.minY + vf.height * 0.62 + 210
         model.reset(); model.novaAba = novaAba
-        if model.tabs.isEmpty && Prefs.liveTabs { model.tabs = AppState.shared.liveTabs }   // já no tamanho certo; a leitura completa vem em seguida
+        model.encerrar(); model.carregar()
         let h = model.altura
         panel.setFrame(NSRect(x: vf.midX - 320, y: topo - h, width: 640, height: h), display: true)
         panel.alphaValue = 0
         panel.orderFrontRegardless()
         panel.makeKey()
         NSAnimationContext.runAnimationGroup { $0.duration = 0.12; panel.animator().alphaValue = 1 }
-        Task { await model.loadTabs() }
         if novaAba { Sugestoes.shared.ligar() }
     }
 
-    func hide() { panel?.orderOut(nil); Sugestoes.shared.desligar() }
+    func hide() { panel?.orderOut(nil); model.encerrar() }
 
     /// Cresce para baixo, com o alto parado no mesmo lugar. Fora da atualização da tela que pediu, para não
     /// atrapalhar o que está sendo digitado; e a sombra é refeita, senão fica a do tamanho antigo.

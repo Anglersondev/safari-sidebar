@@ -6,13 +6,14 @@ struct ResultadosDaBusca: View {
     @ObservedObject private var modelo = AjustesModelo.shared
 
     static var indice: [(aba: AbaAjustes, titulos: [String])] { [
-        (.geral, [T("Abrir ao ligar o Mac"), T("Mostrar as abas abertas do navegador"), T("Ao clicar em Nova aba"), T("Buscador"), T("Sugestões de pesquisa"), T("Mostrar na barra de menus"), T("Idioma"), T("Sincronizar com o iCloud"), T("Cópia de segurança"), T("Abas salvas e ajustes"), T("Biblioteca"), T("Voltar tudo ao padrão"), T("Desinstalar o {app}")]),
-        (.barra, [T("Favoritos"), T("Barra de endereço"), T("Voltar, avançar e recarregar"), T("Botão de Downloads"), T("Quando mostrar"), T("Posição"), T("Lado"), T("Tamanho da barra aberta"), T("Tampar as abas verticais do Safari"), T("Abrir espaço empurrando a janela"), T("Sumir enquanto a janela anda"), T("Aparecer em tela cheia")]),
+        (.geral, [T("Abrir ao ligar o Mac"), T("Mostrar as abas abertas do navegador"), T("Ao clicar em Nova aba"), T("Buscador"), T("Sugestões de pesquisa"), T("Mostrar histórico na Nova aba"), T("Histórico do Safari"), T("Mostrar na barra de menus"), T("Idioma"), T("Sincronizar com o iCloud"), T("Cópia de segurança"), T("Abas salvas e ajustes"), T("Biblioteca"), T("Voltar tudo ao padrão"), T("Desinstalar o {app}")]),
+        (.barra, [T("Como a barra fica"), T("Favoritos"), T("Barra de endereço"), T("Voltar, avançar e recarregar"), T("Botão de Downloads"), T("Quando mostrar"), T("Posição"), T("Lado"), T("Tamanho da barra aberta"), T("Tampar as abas verticais do Safari"), T("Abrir espaço empurrando a janela"), T("Sumir enquanto a janela anda"), T("Aparecer em tela cheia")]),
         (.pastas, [T("O que aparece na barra"), T("Mostrar os favoritos"), T("Jeito dos favoritos"), T("Favoritos do Safari"), T("Pastas dos Favoritos"), T("Pastas do espaço"), T("Ao clicar num favorito"), T("Ícone das pastas"), T("Cada espaço com as suas abas"), T("Cor, ícone e suspensão")]),
         (.aparencia, [T("Temas prontos"), T("Cor do espaço"), T("Mostrar cor na aba atual"), T("Destaque"), T("Cor das pastas"), T("Fonte"), T("Tamanho do texto"), T("Altura das linhas"), T("Cor do texto"), T("Tipo de fundo"), T("Cor do fundo"), T("Segunda cor (degradê)"), T("Intensidade da cor"), T("Estilo"), T("Cor na linha das pastas"), T("Fundo colorido nos ícones"), T("Linhas dentro das pastas"), T("Títulos em maiúsculas"), T("Item selecionado"), T("Cantos"), T("Favoritos por linha"), T("Listas dos favoritos"), T("Barra recolhida"), T("Tamanho dos ícones"), T("Nomes embaixo dos ícones")]),
         (.memoria, [T("Economizar memória sem fechar nada"), T("Força da economia"), T("Suspender abas sem uso depois de"), T("Suspender quando ficar em silêncio por"), T("Esperar o que está tocando"), T("Não perder o que você escreveu")]),
         (.atalhos, [T("Atalhos do teclado")]),
         (.permissoes, [T("Permissões")]),
+        (.sobre, [T("Avisar quando sair versão nova"), T("Procurar versão nova")]),
     ] }
 
     static func achar(_ busca: String) -> [(aba: AbaAjustes, titulo: String)] {
@@ -25,7 +26,7 @@ struct ResultadosDaBusca: View {
         VStack(alignment: .leading, spacing: 6) {
             if achados.isEmpty { Text(T("Nada encontrado")).foregroundStyle(.secondary) }
             ForEach(Array(achados.enumerated()), id: \.offset) { _, a in
-                Button { modelo.aba = a.aba; modelo.busca = "" } label: {
+                Button { modelo.abrirResultado(a.aba, titulo: a.titulo) } label: {
                     HStack(spacing: 10) {
                         Image(systemName: a.aba.icone).frame(width: 22)
                         Text(a.titulo).font(.system(size: 13.5, weight: .medium))
@@ -50,7 +51,7 @@ enum Padrao {
         "corPastas", "corTexto", "corTextoFaixa", "corTextoLista", "destaque", "diaENoite", "estiloIcone", "favoritosAbrem", "favoritosComo", "favoritosPorLinha", "fixaOculta", "fonte", "fonteFaixa",
         "fonteLista", "fundo", "fundoIcones", "iconeMenu", "intensidade", "larguraAbas", "linhas", "linhasNasPastas", "liveTabs", "makeRoom", "mostrarDownloads", "mostrarEmTelaCheia",
         "mostrarEndereco", "mostrarEspaco", "mostrarFavoritos", "mostrarSetas", "nomesNaFaixa", "novaAba", "novaAbaSite", "opacidadeLista", "pastaAoClicar", "pastaAoPassar", "placement",
-        "selecao", "side", "sugestoes", "sumirAoMover", "tamanhoIcones", "tamanhoTexto", "tamanhoTextoFaixa", "tamanhoTextoLista", "titulosMaiusculos", "trigger", "visualDono", "width"]
+        "selecao", "side", "historicoNovaAba", "sugestoes", "sumirAoMover", "tamanhoIcones", "tamanhoTexto", "tamanhoTextoFaixa", "tamanhoTextoLista", "titulosMaiusculos", "trigger", "visualDono", "width"]
 
     static func confirmar() {
         let a = NSAlert()

@@ -585,5 +585,11 @@ Przywrócić wszystko?
 Kopiuj do przestrzeni
 Skopiowano do %1
 
+Historia
+Pokazuj historię w nowej karcie
+Historia Safari
+Po wyłączeniu sugestie podaje tylko Google. Przeglądarka pozostaje w zwykłym trybie.
+Nie udało się zapisać
+
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

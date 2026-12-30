@@ -6,7 +6,7 @@ enum Sobre {
     static let autor = "Anglerson"
     static let site = URL(string: "https://anglerson.com.br")!
     static let doacao = URL(string: "https://pixgg.com/Anglerson")!
-    static var versao: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0" }
+    static var versao: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.2" }
 }
 
 struct AbaSobre: View {

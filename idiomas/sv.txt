@@ -585,5 +585,11 @@ Sidofältets utseende och beteende går tillbaka till början. Webbplatser, mapp
 Kopiera till utrymmet
 Kopierat till %1
 
+Historik
+Visa historik i ny flik
+Safari-historik
+När detta är av visas bara förslag från Google. Webbläsaren är kvar i normalt läge.
+Kunde inte spara
+
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
 {app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.
