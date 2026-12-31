@@ -2,35 +2,35 @@
 
 ## 1.1.2 (December 30, 2026)
 
-### Build 8 (December 31, 2026)
+### Space icon controls
 
 - Keep the **•••** menu visible beside each space and its folders. Choose which icons appear when the sidebar collapses and how saved links open from the same menu.
 - Show **Space icon**, **Folders** and **Hide** as illustrated choices in Sidebar and Folders settings. Hide removes the space and folder icons together. Right-click **+** to bring them back.
 - Find the option by searching for a space name, “briefcase” or “hide” in Settings. Existing choices are preserved.
 
-### Build 7 (December 31, 2026)
+### Opening saved links
 
 - Choose how saved sites open across spaces, independently of Favorites. Reuse an open tab by default, always create a regular tab below New tab or navigate in the current tab.
 - Keep the same tab list when the sidebar collapses. Show the space icon, show top-level folders or hide the shortcut. Highlight the active group and scroll to the active tab when the strip is long.
 - Show suspended regular tabs in the icon strip with a moon badge. In Always open a new tab mode, keep their scroll positions separate from saved shortcuts.
 
-### Build 6 (December 31, 2026)
+### Memory use in background tabs
 
 - High mode reduces background work on ChatGPT while keeping its network connection and embedded frames intact. It delays new short timers and lets WebKit skip rendering hidden panels on supported versions. The app defers cleanup when it detects a response, draft or attachment.
 - Restore page resources as soon as a tab becomes visible. Release references to removed images and videos, and limit how long blocked requests can accumulate on other sites.
 - Apply global strength and exception changes to already-open tabs. Retrying cleanup no longer changes a separate suspension timer. Existing suspension preferences stay in effect.
 - Add five WebKit regression tests for High mode. An open tab can still retain substantial memory in Safari.
 
-### Build 5 (December 31, 2026)
+### Folders and Favorites
 
 - Choose List, Icons or Open to the side separately for Favorites and Spaces. List rows expand in place, including nested Safari bookmark folders. Earlier click and hover preferences cannot override List.
 - Choose Compact or Show All for each list or icon grid. Compact scrolls within the section, leaving room for open tabs.
 - Choose Folder only, Icons or Background for folder colors. Nested folders use their own color without stacking backgrounds. Keep titles at full contrast, including suspended sites, and truncate long names with an ellipsis.
 - Set independent folder and background colors under Color and icon. A folder can override the shared setting or inherit it. Save this choice with local and imported folders in the library and iCloud copies.
 - Hide the New Tab clock and the Reopen closed tab menu in General or by right-clicking New tab. The keyboard shortcut and search history remain independent.
-- Add nine regression tests and expand the isolated screenshot checks to 112 layouts.
+- Test the interface with 140 screenshots across English, Portuguese, German and Arabic.
 
-### Build 4
+### Sidebar layout and Safari integration
 
 - Keep the app’s icons visible when the pointer leaves, even without Safari’s vertical tabs. Choose a return delay of 0.15, 0.35 or 1 second, or keep the sidebar open.
 - Add separate size presets and sliders for both layouts. Save the collapsed width, border color and thickness with a theme. Use Safari’s vertical tab width as a minimum when covering it.

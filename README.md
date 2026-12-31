@@ -6,7 +6,7 @@
 
 **Vertical tabs, folders and spaces for Safari on Mac**
 
-[**Download 1.1.2 (build 8) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build8.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
+[**Download 1.1.2 for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 
 Free · macOS 14+ · Apple silicon and Intel · 35 languages
 
@@ -20,7 +20,7 @@ Safari Sidebar is a native Swift app that puts a vertical tab manager beside you
 
 ## Install
 
-1. Download **[Safari-Sidebar-Installer-build8.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build8.dmg)** from the official GitHub release. If you already have 1.1.2, install build 8 manually. The app checks for new version numbers and won’t announce a new build of the same version.
+1. Download **[Safari-Sidebar-Installer.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer.dmg)** from the official GitHub release. If you installed an earlier copy of 1.1.2, run this installer to get the latest fixes. The app only announces changes to the version number.
 2. Open the disk image and double-click **Install Safari Sidebar**.
 3. Open Safari and follow the setup guide. Allow **Automation** so the app can list and switch tabs. See **Settings → Permissions** if the sidebar stays empty.
 4. Press **⌥⌘B** to show or collapse the sidebar. Choose its position and when it appears in **Settings → Sidebar**.

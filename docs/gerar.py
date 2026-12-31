@@ -11,10 +11,10 @@ RAIZ = DOCS.parent
 SITE = "https://anglersondev.github.io/safari-sidebar/"
 REPO = "https://github.com/Anglersondev/safari-sidebar"
 INFO = plistlib.loads((RAIZ / "Resources/Info.plist").read_bytes())
-VERSAO, BUILD = INFO["CFBundleShortVersionString"], INFO["CFBundleVersion"]
+VERSAO = INFO["CFBundleShortVersionString"]
 DATA = "2026-12-31"
 RELEASE = f"{REPO}/releases/tag/v{VERSAO}"
-DMG = f"{REPO}/releases/download/v{VERSAO}/Safari-Sidebar-Installer-build{BUILD}.dmg"
+DMG = f"{REPO}/releases/download/v{VERSAO}/Safari-Sidebar-Installer.dmg"
 GUIA = "safari-vertical-tabs-mac.html"
 PT = "pt-br.html"
 AUTOR = {"@type": "Person", "name": "Anglerson", "url": "https://anglerson.com.br"}
@@ -236,7 +236,7 @@ def inicio(pt=False):
 <section id="features"><h2>{t("Tools for a busy tab bar","Como organizar suas abas")}</h2><div class="grid">{recursos}</div></section>
 <section class="install" id="install"><div><span class="eyebrow">Safari Sidebar {VERSAO}</span><h2>{t("Install on macOS","Instale no macOS")}</h2></div>
 <div><ol>
-<li><a href="{RELEASE}">{t("Open the GitHub release","Abra a versão no GitHub")}</a> {t("and download","e baixe")} <strong>Safari-Sidebar-Installer-build{BUILD}.dmg</strong>.</li>
+<li><a href="{RELEASE}">{t("Open the GitHub release","Abra a versão no GitHub")}</a> {t("and download","e baixe")} <strong>Safari-Sidebar-Installer.dmg</strong>.</li>
 <li>{t("Open the disk image and double-click","Abra a imagem de disco e clique duas vezes em")} <strong>Install Safari Sidebar</strong>.</li>
 <li>{t("Follow the setup guide and allow Automation for the browser you want to use.","Siga o assistente e permita a Automação para o navegador escolhido.")}</li>
 </ol><small>{t("The installer is not notarized by Apple. Review the release and its SHA-256 digest before opening.","O instalador ainda não foi notarizado pela Apple. Confira a versão e o resumo SHA-256 antes de abrir.")}</small></div></section>
@@ -256,7 +256,7 @@ pagina(GUIA, TITULO, DESC, f"""
 <h1>{TITULO}</h1>
 <p class="intro">Use this guide to keep a vertical list of tabs beside your Safari window and save pages in project folders. It covers the companion app made by Anglerson.</p>
 <h2>1. Connect Safari</h2>
-<ol><li>On a Mac running macOS 14 or later, <a href="{RELEASE}">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer-build{BUILD}.dmg.</li>
+<ol><li>On a Mac running macOS 14 or later, <a href="{RELEASE}">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer.dmg.</li>
 <li>Open the disk image and double-click <strong>Install Safari Sidebar</strong>.</li>
 <li>Open Safari. Select it in the setup guide and allow Automation when prompted. If tabs do not appear, check <strong>Settings → Permissions</strong> in Safari Sidebar.</li>
 <li>Press <kbd>⌥⌘B</kbd> to show or collapse the sidebar. In <strong>Settings → Sidebar</strong>, choose its side and when it should appear.</li></ol>
@@ -293,7 +293,7 @@ pagina(GUIA, TITULO, DESC, f"""
 <p>Under <strong>Settings → General</strong>, switch on iCloud sync if you want the same saved sites on other Macs. Wait for the saved status. Sync also propagates deletions.</p>
 <p>To recover an older library, choose <strong>Backup copy → Restore</strong> and pick a Mac or iCloud entry. Check your spaces before editing. <strong>Undo restore</strong> returns to the previous library. Use Export for a separate copy before a large reorganization.</p>
 <p><a href="./#faq">Read the privacy and backup FAQ</a> · <a href="{REPO}/issues">Report a problem</a></p>
-<a class="button" href="{DMG}">Download Safari Sidebar {VERSAO} (build {BUILD})</a></article>""",
+<a class="button" href="{DMG}">Download Safari Sidebar {VERSAO}</a></article>""",
        [{"@type": "TechArticle", "headline": TITULO, "description": DESC, "url": SITE + GUIA, "datePublished": "2026-12-22",
          "dateModified": DATA, "inLanguage": "en", "image": SITE + "screenshots/hero.jpg", "about": {"@id": SITE + "#app"}, "author": AUTOR}])
 
@@ -302,7 +302,7 @@ resumo = f"""# Safari Sidebar
 
 > {RESUMO}
 
-Version {VERSAO} was released on 2026-12-30. The recommended installer is build {BUILD}, updated on {DATA}. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
+Version {VERSAO} was released on 2026-12-30. The installer was updated on {DATA}. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
 
 ## Official links
 
@@ -311,7 +311,7 @@ Version {VERSAO} was released on 2026-12-30. The recommended installer is build 
 - [Space icon (default)]({SITE}screenshots/space-icon.png) · [Folders]({SITE}screenshots/space-folders.png) · [Hide]({SITE}screenshots/space-hidden.png)
 - [Site em português]({SITE}{PT})
 - [Set up vertical tabs in Safari on Mac]({SITE}{GUIA})
-- [Download Safari Sidebar {VERSAO} build {BUILD} for macOS]({DMG})
+- [Download Safari Sidebar {VERSAO} for macOS]({DMG})
 - [Release notes and checksum]({RELEASE})
 - [Latest release]({REPO}/releases/latest)
 - [Swift source code and README]({REPO})

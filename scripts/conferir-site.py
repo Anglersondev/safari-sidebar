@@ -12,7 +12,8 @@ raiz = Path(__file__).resolve().parents[1]
 docs = raiz / "docs"
 site = "https://anglersondev.github.io/safari-sidebar/"
 info = plistlib.loads((raiz / "Resources/Info.plist").read_bytes())
-versao, build = info["CFBundleShortVersionString"], info["CFBundleVersion"]
+versao = info["CFBundleShortVersionString"]
+instalador = f"https://github.com/Anglersondev/safari-sidebar/releases/download/v{versao}/Safari-Sidebar-Installer.dmg"
 mapa = {u.text for u in ET.parse(docs / "sitemap.xml").iterfind(".//{*}loc")}
 paginas = {site + ("" if f.name == "index.html" else f.name): f for f in docs.glob("*.html")}
 assert mapa == set(paginas), "sitemap.xml desatualizado"
@@ -64,7 +65,7 @@ for url, tela in telas.items():
     grafo = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', texto)[1])["@graph"]
     for item in grafo:
         if item["@type"] == "SoftwareApplication":
-            assert item["softwareVersion"] == versao and item["downloadUrl"].endswith(f"/v{versao}/Safari-Sidebar-Installer-build{build}.dmg")
+            assert item["softwareVersion"] == versao and item["downloadUrl"] == instalador
             assert all((docs / foto[len(site):]).is_file() for foto in item["screenshot"])
         if item["@type"] == "FAQPage":
             assert len(item["mainEntity"]) == len(tela.atributos("summary"))
@@ -73,5 +74,7 @@ readme = (raiz / "README.md").read_text(encoding="utf-8")
 for link in re.findall(r'(?:src="|\]\()([^")]+)', readme):
     if not urlparse(link).scheme and not link.startswith("#"):
         assert (raiz / link).is_file(), link
-assert f"v{versao}/Safari-Sidebar-Installer-build{build}.dmg" in readme
+for arquivo in [*paginas.values(), raiz / "README.md", raiz / "llms.txt"]:
+    conteudo = arquivo.read_text(encoding="utf-8")
+    assert instalador in conteudo and "Safari-Sidebar-Installer-build" not in conteudo, arquivo
 print(f"v{versao} · {len(paginas)} páginas, links, imagens, sitemap, JSON-LD e llms.txt válidos")
