@@ -146,7 +146,7 @@ Srednja
 Visoka
 Čisti medije nakon 45 s.
 Nakon 10 s i prilagodljive slike i utišane videozapise.
-Nakon 5 s; može prekinuti odgovore, veze i spremanja.
+Nakon 5 sekundi smanjuje aktivnost u pozadini. Neke stranice mogu pauzirati prijenose. ChatGPT ostaje povezan.
 Trenutačno najteže kartice
 Zajedno koriste %1. Obustavom se gubi ono što ste na stranici napisali, a niste poslali.
 Obustava kartica

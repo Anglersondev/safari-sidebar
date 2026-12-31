@@ -146,7 +146,7 @@ Mittel
 Hoch
 Leert Medien nach 45 s.
 Nach 10 s auch responsive Bilder und stumme Videos.
-Nach 5 s; kann Antworten, Verbindungen und Sicherungen unterbrechen.
+Reduziert nach 5 Sekunden die Hintergrundaktivität. Manche Seiten können Uploads unterbrechen. ChatGPT bleibt verbunden.
 Schwerste Tabs im Moment
 Zusammen belegen sie %1. Beim Anhalten geht verloren, was du auf der Seite geschrieben und nicht abgeschickt hast.
 Tabs anhalten

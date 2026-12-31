@@ -146,7 +146,7 @@ Stredná
 Vysoká
 Vyčistí médiá po 45 s.
 Po 10 s aj responzívne obrázky a stlmené videá.
-Po 5 s; môže prerušiť odpovede, pripojenia a ukladanie.
+Po 5 sekundách obmedzí aktivitu na pozadí. Niektoré stránky môžu pozastaviť nahrávanie. ChatGPT zostane pripojený.
 Najnáročnejšie taby práve teraz
 Spolu využívajú %1. Uspaním prídete o text, ktorý ste na stránke napísali a neodoslali.
 Uspávanie tabov

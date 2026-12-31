@@ -146,7 +146,7 @@ Mellem
 Høj
 Rydder medier efter 45 s.
 Efter 10 s også responsive billeder og videoer uden lyd.
-Efter 5 s; kan afbryde svar, forbindelser og arkivering.
+Reducerer baggrundsaktivitet efter 5 sekunder. Nogle websteder kan sætte uploads på pause. ChatGPT forbliver tilsluttet.
 Tungeste faner lige nu
 Tilsammen bruger de %1. Når en fane sættes på pause, mistes det, du har skrevet på siden og ikke sendt.
 Sæt faner på pause

@@ -146,7 +146,7 @@ Orta
 Yüksek
 45 sn sonra ortamları temizler.
 10 sn sonra uyarlanabilir görüntüleri ve sessiz videoları da kapsar.
-5 sn sonra; yanıtları, bağlantıları ve kayıtları kesebilir.
+5 saniye sonra arka plan etkinliğini azaltır. Bazı siteler yüklemeleri duraklatabilir. ChatGPT bağlantısı korunur.
 Şu anda en ağır sekmeler
 Toplam %1 kullanıyorlar. Askıya alınca sayfaya yazıp göndermedikleriniz kaybolur.
 Sekmeleri askıya alma

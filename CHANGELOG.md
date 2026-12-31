@@ -2,6 +2,13 @@
 
 ## 1.1.2 (December 30, 2026)
 
+### Build 6 (December 31, 2026)
+
+- High mode reduces background work on ChatGPT while keeping its network connection and embedded frames intact. It delays new short timers and lets WebKit skip rendering hidden panels on supported versions. The app defers cleanup when it detects a response, draft or attachment.
+- Restore page resources as soon as a tab becomes visible. Release references to removed images and videos, and limit how long blocked requests can accumulate on other sites.
+- Apply global strength and exception changes to already-open tabs. Retrying cleanup no longer changes a separate suspension timer. Existing suspension preferences stay in effect.
+- Add five WebKit regression tests for High mode. An open tab can still retain substantial memory in Safari.
+
 ### Build 5 (December 31, 2026)
 
 - Choose List, Icons or Open to the side separately for Favorites and Spaces. List rows expand in place, including nested Safari bookmark folders. Earlier click and hover preferences cannot override List.

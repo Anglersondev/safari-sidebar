@@ -6,7 +6,7 @@
 
 **Vertical tabs, folders and spaces for Safari on Mac**
 
-[**Download 1.1.2 (build 5) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build5.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
+[**Download 1.1.2 (build 6) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build6.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 
 Free · macOS 14+ · Apple silicon and Intel · 35 languages
 
@@ -20,7 +20,7 @@ Safari Sidebar is a native Swift app that puts a vertical tab manager beside you
 
 ## Install
 
-1. Download **[Safari-Sidebar-Installer-build5.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build5.dmg)** from the official GitHub release. If you already have 1.1.2, install build 5 manually. The app checks for new version numbers and won’t announce a new build of the same version.
+1. Download **[Safari-Sidebar-Installer-build6.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build6.dmg)** from the official GitHub release. If you already have 1.1.2, install build 6 manually. The app checks for new version numbers and won’t announce a new build of the same version.
 2. Open the disk image and double-click **Install Safari Sidebar**.
 3. Open Safari and follow the setup guide. Allow **Automation** so the app can list and switch tabs. See **Settings → Permissions** if the sidebar stays empty.
 4. Press **⌥⌘B** to show or collapse the sidebar. Choose its position and when it appears in **Settings → Sidebar**.
@@ -105,7 +105,8 @@ See the [changelog](CHANGELOG.md) for details.
 | Save a project | Create a space, choose an icon, then use **⌥⌘S** to save the current page or **⌥⌘T** to save all tabs. |
 | Bring your bookmarks | Connect Safari favorites for read-only access or import Chrome bookmarks and Arc spaces in General. |
 | Keep fewer tabs open | Choose **Close copies** for duplicates. Command-click or Shift-click to select several tabs to save, move or close together. |
-| Reduce memory use | Right-click a folder or space and set a suspension delay or **Never**. Save edits first. A suspended page closes and reloads when reopened. |
+| Keep a heavy ChatGPT tab open | Set **Light Memory → Saving strength** to **High**, set **Suspend unused tabs after** to **Never** and check any site or folder overrides. Background cleanup requires JavaScript from Apple Events. |
+| Suspend idle tabs | Right-click a folder or space and set a suspension delay or **Never**. Save edits first. A suspended page closes and reloads when reopened. |
 | Customize the sidebar | Pick one of 24 themes, mix colors and fonts, or choose day and night themes. Preview changes before saving. |
 
 <img src="docs/screenshots/spaces.jpg" alt="Work, Personal and Study spaces showing different tabs and color themes" width="100%">
@@ -246,6 +247,10 @@ Turn off Search suggestions in Settings → General for the app’s field. For S
 ### How do I reopen a closed tab or close duplicates?
 
 Use Shift–Option–Command–T to reopen the last closed tab. The clock beside New tab lists recent closures. Close copies keeps one tab for each address and prefers the active copy.
+
+### How can I reduce background activity without closing ChatGPT?
+
+In Settings → Light Memory, enable Save memory without closing anything and select High. Choose Never for suspension and check any tab, site or folder rules. With JavaScript from Apple Events enabled, the app slows new short timers and skips rendering hidden ChatGPT panels where supported. It keeps the network connection open and defers cleanup when it detects an active response, draft or attachment. Safari controls how much memory the page retains.
 
 ### Can Safari Sidebar reduce memory use?
 

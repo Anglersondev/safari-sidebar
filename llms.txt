@@ -2,14 +2,14 @@
 
 > Safari Sidebar is a free, native Mac app that puts vertical tabs, saved sites, folders and spaces beside Safari. It runs on macOS 14 or later on Apple silicon and Intel Macs and supports 35 languages.
 
-Version 1.1.2 was released on 2026-12-30. The recommended installer is build 5, updated on 2026-12-31. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
+Version 1.1.2 was released on 2026-12-30. The recommended installer is build 6, updated on 2026-12-31. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
 
 ## Official links
 
 - [Product and screenshots](https://anglersondev.github.io/safari-sidebar/)
 - [Site em português](https://anglersondev.github.io/safari-sidebar/pt-br.html)
 - [Set up vertical tabs in Safari on Mac](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html)
-- [Download Safari Sidebar 1.1.2 build 5 for macOS](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build5.dmg)
+- [Download Safari Sidebar 1.1.2 build 6 for macOS](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build6.dmg)
 - [Release notes and checksum](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 - [Latest release](https://github.com/Anglersondev/safari-sidebar/releases/latest)
 - [Swift source code and README](https://github.com/Anglersondev/safari-sidebar)
@@ -78,6 +78,10 @@ Turn off Search suggestions in Settings → General for the app’s field. For S
 ### How do I reopen a closed tab or close duplicates?
 
 Use Shift–Option–Command–T to reopen the last closed tab. The clock beside New tab lists recent closures. Close copies keeps one tab for each address and prefers the active copy.
+
+### How can I reduce background activity without closing ChatGPT?
+
+In Settings → Light Memory, enable Save memory without closing anything and select High. Choose Never for suspension and check any tab, site or folder rules. With JavaScript from Apple Events enabled, the app slows new short timers and skips rendering hidden ChatGPT panels where supported. It keeps the network connection open and defers cleanup when it detects an active response, draft or attachment. Safari controls how much memory the page retains.
 
 ### Can Safari Sidebar reduce memory use?
 

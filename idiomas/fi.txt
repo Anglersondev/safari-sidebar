@@ -146,7 +146,7 @@ Keskitaso
 Korkea
 Tyhjentää median 45 s kuluttua.
 10 s kuluttua myös mukautuvat kuvat ja mykistetyt videot.
-5 s kuluttua; voi katkaista vastauksia, yhteyksiä ja tallennuksia.
+Vähentää taustatoimintaa 5 sekunnin jälkeen. Osa sivustoista voi keskeyttää lähetykset. ChatGPT pysyy yhteydessä.
 Raskaimmat välilehdet nyt
 Yhteensä ne käyttävät %1. Keskeytettäessä menetät sivulle kirjoittamasi tekstin, jota et ole lähettänyt.
 Keskeytä välilehtiä

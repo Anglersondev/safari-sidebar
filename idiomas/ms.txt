@@ -146,7 +146,7 @@ Sederhana
 Tinggi
 Mengosongkan media selepas 45 s.
 Selepas 10 s, termasuk imej responsif dan video disenyapkan.
-Selepas 5 s, boleh mengganggu balasan, sambungan dan simpanan.
+Selepas 5 saat, aktiviti latar belakang dikurangkan. Sesetengah laman mungkin menjeda muat naik. ChatGPT kekal bersambung.
 Tab paling berat sekarang
 Kesemuanya menggunakan %1. Apabila digantung, teks yang anda tulis pada halaman dan belum dihantar akan hilang.
 Gantung tab

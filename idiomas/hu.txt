@@ -146,7 +146,7 @@ Közepes
 Magas
 45 mp után törli a médiát.
 10 mp után a reszponzív képeket és a némított videókat is.
-5 mp után; megszakíthat válaszokat, kapcsolatokat és mentéseket.
+5 másodperc után csökkenti a háttértevékenységet. Egyes webhelyeken a feltöltés szünetelhet. A ChatGPT kapcsolata megmarad.
 A legnagyobb lapok most
 Együtt %1 memóriát használnak. Felfüggesztéskor elvész, amit az oldalon beírt, de nem küldött el.
 Lapok felfüggesztése

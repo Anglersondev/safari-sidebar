@@ -146,7 +146,7 @@ Moyen
 Haut
 Nettoie les médias après 45 s.
 Après 10 s, inclut les images adaptatives et les vidéos muettes.
-Après 5 s, peut interrompre réponses, connexions et enregistrements.
+Réduit l’activité en arrière-plan après 5 secondes. Certains sites peuvent suspendre les envois. ChatGPT reste connecté.
 Onglets les plus lourds en ce moment
 Ensemble, ils utilisent %1. Suspendre un onglet fait perdre ce que vous y avez écrit sans l’envoyer.
 Suspendre des onglets

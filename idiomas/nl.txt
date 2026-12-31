@@ -146,7 +146,7 @@ Gemiddeld
 Hoog
 Wist media na 45 s.
 Na 10 s ook responsieve afbeeldingen en gedempte video’s.
-Na 5 s; kan antwoorden, verbindingen en bewaaracties onderbreken.
+Beperkt na 5 seconden de achtergrondactiviteit. Sommige sites kunnen uploads pauzeren. ChatGPT blijft verbonden.
 Zwaarste tabbladen op dit moment
 Samen gebruiken ze %1. Bij pauzeren verlies je wat je op de pagina hebt getypt en niet hebt verstuurd.
 Tabbladen pauzeren

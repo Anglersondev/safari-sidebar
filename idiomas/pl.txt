@@ -146,7 +146,7 @@ Niska
 Wysoka
 Czyści multimedia po 45 s.
 Po 10 s także obrazy responsywne i wyciszone wideo.
-Po 5 s; może przerwać odpowiedzi, połączenia i zapisy.
+Po 5 sekundach ogranicza aktywność w tle. Niektóre strony mogą wstrzymać przesyłanie plików. ChatGPT pozostaje połączony.
 Najcięższe karty w tej chwili
 Razem używają %1. Uśpienie karty usuwa to, co wpisano na stronie i nie wysłano.
 Usypianie kart

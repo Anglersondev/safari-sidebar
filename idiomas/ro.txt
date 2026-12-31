@@ -146,7 +146,7 @@ Mediu
 Ridicat
 Curăță conținutul media după 45 s.
 După 10 s, include imagini adaptive și videouri fără sunet.
-După 5 s, poate întrerupe răspunsuri, conexiuni și salvări.
+După 5 secunde, reduce activitatea din fundal. Unele site-uri pot suspenda încărcările. ChatGPT rămâne conectat.
 Cele mai grele file acum
 Împreună folosesc %1. La suspendare se pierde ce ați scris în pagină și nu ați trimis.
 Suspendă file

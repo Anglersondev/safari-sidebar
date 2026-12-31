@@ -146,7 +146,7 @@ Médio
 Alto
 Depois de 45 segundos, solta algumas imagens que não estão à vista.
 Depois de 10 segundos, solta mais imagens e os vídeos sem som.
-Depois de 5 segundos, pausa também a internet da aba. Pode interromper algo que o site esteja enviando.
+Após 5 segundos, reduz a atividade em segundo plano. Alguns sites podem pausar envios. O ChatGPT mantém a conexão.
 Abas mais pesadas agora
 Somadas, usam %1. Ao suspender, perde-se o que foi escrito na página e não foi enviado.
 Suspender abas

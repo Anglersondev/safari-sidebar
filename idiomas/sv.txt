@@ -146,7 +146,7 @@ Medel
 Hög
 Rensar medier efter 45 s.
 Efter 10 s även responsiva bilder och videor utan ljud.
-Efter 5 s, kan avbryta svar, anslutningar och sparande.
+Minskar bakgrundsaktiviteten efter 5 sekunder. Vissa webbplatser kan pausa uppladdningar. ChatGPT förblir anslutet.
 Tyngsta flikarna just nu
 Tillsammans använder de %1. När en flik pausas försvinner det du har skrivit på sidan och inte skickat.
 Pausa flikar

@@ -146,7 +146,7 @@ Sedang
 Tinggi
 Membersihkan media setelah 45 dtk.
 Setelah 10 dtk, termasuk gambar responsif dan video tanpa suara.
-Setelah 5 dtk, dapat mengganggu balasan, koneksi, dan penyimpanan.
+Setelah 5 detik, aktivitas latar belakang berkurang. Beberapa situs mungkin menjeda unggahan. ChatGPT tetap terhubung.
 Tab terberat saat ini
 Totalnya memakai %1. Saat ditangguhkan, teks yang Anda tulis di halaman dan belum dikirim akan hilang.
 Tangguhkan tab

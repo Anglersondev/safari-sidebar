@@ -146,7 +146,7 @@ Srednja
 Visoka
 Počisti medije po 45 s.
 Po 10 s tudi odzivne slike in utišane videoposnetke.
-Po 5 s; lahko prekine odgovore, povezave in shranjevanje.
+Po 5 sekundah zmanjša dejavnost v ozadju. Nekatera spletna mesta lahko začasno ustavijo nalaganje. ChatGPT ostane povezan.
 Trenutno najtežji zavihki
 Skupaj uporabljajo %1. Ob zaustavitvi se izgubi, kar ste na strani napisali in niste poslali.
 Zaustavitev zavihkov

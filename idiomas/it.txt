@@ -146,7 +146,7 @@ Medio
 Alto
 Pulisce i contenuti multimediali dopo 45 s.
 Dopo 10 s, include immagini adattive e video senza audio.
-Dopo 5 s, può interrompere risposte, connessioni e salvataggi.
+Dopo 5 secondi riduce le attività in background. Alcuni siti potrebbero sospendere i caricamenti. ChatGPT resta connesso.
 Pannelli più pesanti adesso
 Insieme usano %1. Sospendendo un pannello si perde ciò che hai scritto nella pagina e non hai inviato.
 Sospendi pannelli

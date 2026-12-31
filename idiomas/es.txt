@@ -146,7 +146,7 @@ Medio
 Alto
 Tras 45 segundos, suelta algunas imágenes que no están a la vista.
 Tras 10 segundos, suelta más imágenes y los vídeos sin sonido.
-Tras 5 segundos, también pausa internet en la pestaña. Puede interrumpir algo que el sitio esté enviando.
+A los 5 segundos, reduce la actividad en segundo plano. Algunos sitios pueden pausar envíos. ChatGPT sigue conectado.
 Pestañas más pesadas ahora
 Juntas usan %1. Al suspender una pestaña se pierde lo que escribiste en ella y no enviaste.
 Suspender pestañas

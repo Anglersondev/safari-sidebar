@@ -146,7 +146,7 @@ Medium
 High
 After 45 seconds, lets go of some images that are out of view.
 After 10 seconds, lets go of more images and videos with no sound.
-After 5 seconds, also pauses the tab’s internet. May interrupt something the site is sending.
+After 5 seconds, reduces background activity. Some sites may pause uploads. ChatGPT stays connected.
 Heaviest tabs right now
 Together they use %1. Suspending a tab loses anything you typed on the page and didn’t send.
 Suspend tabs

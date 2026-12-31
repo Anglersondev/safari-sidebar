@@ -83,7 +83,7 @@ final class MemoriaLeve: ObservableObject {
     static let tempos = [30, 60, 120, 180, 300, 600, 1200, 1800, 3600]
     static let maximo = 2_147_483                                     // mesmo teto do script (35.791 min)
     static let ajudaNivel = ["Depois de 45 segundos, solta algumas imagens que não estão à vista.", "Depois de 10 segundos, solta mais imagens e os vídeos sem som.",
-                             "Depois de 5 segundos, pausa também a internet da aba. Pode interromper algo que o site esteja enviando."]
+                             "Após 5 segundos, reduz a atividade em segundo plano. Alguns sites podem pausar envios. O ChatGPT mantém a conexão."]
 
     @Published var config: MemoriaConfig { didSet { save() } }
     /// Navegadores em que o JavaScript dos Eventos Apple está liberado (nil = ainda não testado).
@@ -91,7 +91,8 @@ final class MemoriaLeve: ObservableObject {
     @Published var resumo: [String: String] = [:]   // por URL: última ação, para o painel
     @Published var status: String?                  // confirmação da última mudança no painel
 
-    private struct Estado { var ocultaDesde: Date?; var limpou = false; var agiu = false; var preparado = false
+    private struct Estado { var ocultaDesde: Date?; var limpou = false; var agiu = false; var nivelAplicado: Int?
+        var proximaLimpeza = Date.distantPast
         var proxima = Date.distantPast }   // quando vale a pena perguntar de novo à página
     struct ChaveAba: Hashable {
         let navegador: Browser, janela: Int, numero: Int, url: String
@@ -158,7 +159,8 @@ final class MemoriaLeve: ObservableObject {
     }
     func nivel(_ url: String) -> Int {
         let h = Self.host(url)
-        return aba(url)?.nivel ?? site(h).nivel ?? (config.intensivos.contains { Self.pertence(h, $0) } ? 2 : config.nivelPadrao)
+        let valor = aba(url)?.nivel ?? site(h).nivel ?? (config.intensivos.contains { Self.pertence(h, $0) } ? 2 : config.nivelPadrao)
+        return min(2, max(0, valor))
     }
     func modo(_ url: String) -> Modo { aba(url)?.modo ?? site(Self.host(url)).modo ?? .susp }
     func pausado(_ url: String) -> Bool { site(Self.host(url)).pausa }
@@ -234,7 +236,11 @@ final class MemoriaLeve: ObservableObject {
     /// Mesma ideia do `reprogramar()` do script: ao mudar o nível ou pausar, devolve o que foi limpo
     /// e liga ou desliga a limitação de rede na aba aberta.
     private func reaplicar(_ url: String, restaurar: Bool) {
-        for k in estados.keys where k.url == url { estados[k]?.limpou = false }
+        for k in estados.keys where k.url == url {
+            estados[k]?.nivelAplicado = nil
+            estados[k]?.proximaLimpeza = .distantPast
+            if restaurar { estados[k]?.limpou = false }
+        }
         let abas = AppState.shared.liveTabs.filter { $0.url == url && jsLiberado($0.browser) }
         let ativo = config.limpeza && nivel(url) == 2 && !pausado(url) && !excecao(Self.host(url)) && !deMidia(Self.host(url))
         Task {
@@ -277,7 +283,9 @@ final class MemoriaLeve: ObservableObject {
     func tick() async {
         guard Prefs.liveTabs, !rodando, !Browser.running.isEmpty else { return }
         rodando = true; defer { rodando = false }
-        let abas = await BrowserBridge.liveTabs(Browser.running)
+        let leitura = await BrowserBridge.lerAbas(Browser.running)
+        guard leitura.inteira else { return }
+        let abas = leitura.abas
         let agora = Date()
         var vistas = Set<ChaveAba>()
         for t in abas.reversed() {
@@ -287,13 +295,21 @@ final class MemoriaLeve: ObservableObject {
             let host = Self.host(t.url)
             let ativa = t.url.hasPrefix("http") && !excecao(host) && !pausado(t.url)
             let midia = deMidia(host)
-            // Prepara a página assim que aparece: anota campos editados e, no Alto, a limitação de rede.
-            if !e.preparado && t.url.hasPrefix("http") && !excecao(host) && jsLiberado(t.browser) {
-                if await js(t, Self.jsPreparar(rede: ativa && !midia && config.limpeza && nivel(t.url) == 2)) != nil { e.preparado = true }
+            // Um ajuste global, uma pausa ou uma exceção também precisam desfazer o nível anterior.
+            let nv = nivel(t.url)
+            let desejado = ativa && !midia && config.limpeza ? nv : -1
+            if e.nivelAplicado != desejado && t.url.hasPrefix("http") && (ativa || e.nivelAplicado != nil) && jsLiberado(t.browser) {
+                let trocar = e.nivelAplicado != nil
+                let codigo = Self.jsPreparar(rede: desejado == 2, restaurar: trocar || desejado < 0 || t.active)
+                if await js(t, codigo) == "ok" {
+                    e.nivelAplicado = desejado
+                    e.limpou = false
+                    e.proximaLimpeza = .distantPast
+                }
             }
             if t.active {
                 if e.limpou { await restaurar(t) }
-                estados[k] = Estado(preparado: e.preparado)
+                estados[k] = Estado(nivelAplicado: e.nivelAplicado)
                 continue
             }
             if e.ocultaDesde == nil { e.ocultaDesde = agora }
@@ -306,18 +322,22 @@ final class MemoriaLeve: ObservableObject {
                 if jsLiberado(t.browser), await calada(t) {} else { e.ocultaDesde = agora; estados[k]?.ocultaDesde = agora }
             }
             let decorrido = Int(agora.timeIntervalSince(e.ocultaDesde!))
-            let nv = nivel(t.url)
             if tp > 0 && decorrido >= tp && !e.agiu && (midia || agora >= e.proxima) {
                 if await executar(t, modo: modo(t.url), manual: false) { estados[k]?.agiu = true; continue }
                 estados[k]?.proxima = agora.addingTimeInterval(Self.intervalo)
             }
-            if !midia && config.limpeza && !e.limpou && decorrido >= Self.atrasos[nv] && jsLiberado(t.browser) {
+            if desejado >= 0 && !e.limpou && agora >= e.proximaLimpeza && decorrido >= Self.atrasos[nv] && jsLiberado(t.browser) {
                 // Adiada (som tocando, campo em uso): tenta de novo depois, em vez de desistir até a próxima visita.
-                if await liberar(t, nivel: nv) { estados[k]?.limpou = true }
-                else { estados[k]?.ocultaDesde = agora.addingTimeInterval(Self.intervalo - Double(Self.atrasos[nv])) }
+                if await liberar(t, nivel: nv, automatica: true) { estados[k]?.limpou = true }
+                else { estados[k]?.proximaLimpeza = agora.addingTimeInterval(Self.intervalo) }
             }
         }
         estados = estados.filter { vistas.contains($0.key) }
+        // Não guardar o histórico de todos os endereços visitados em páginas de navegação contínua.
+        if resumo.count > 64 {
+            let abertas = Set(abas.map(\.url))
+            resumo = resumo.filter { abertas.contains($0.key) }
+        }
     }
 
     // MARK: JavaScript nas abas
@@ -406,7 +426,7 @@ final class MemoriaLeve: ObservableObject {
             guard await js(t, "location.reload();'ok'") == "ok" else { return false }
             resumo[t.url] = T("Recarregada às %1.", hora)
             estados[ChaveAba(t)]?.limpou = false
-            estados[ChaveAba(t)]?.preparado = false
+            estados[ChaveAba(t)]?.nivelAplicado = nil
         }
         Task { try? await Task.sleep(for: .milliseconds(400)); await AppState.shared.refreshTabs() }
         return true
@@ -424,11 +444,11 @@ final class MemoriaLeve: ObservableObject {
 
     /// `false` quando a página pediu para adiar.
     @discardableResult
-    func liberar(_ t: LiveTab, nivel: Int) async -> Bool {
+    func liberar(_ t: LiveTab, nivel: Int, automatica: Bool = false) async -> Bool {
         // Nos sites de vídeo, música e chamada a limpeza não entra: só a aba inteira, e em silêncio.
         guard !deMidia(Self.host(t.url)) else { resumo[t.url] = T("Sem mexer no áudio: nada muda enquanto houver som ou chamada."); return true }
-        let js = Self.jsLiberar(nivel: nivel, midia: config.protegerMidia, edicao: config.protegerEdicao)
-        guard let r = await self.js(t, js), !r.isEmpty else { return true }
+        let js = Self.jsLiberar(nivel: nivel, midia: config.protegerMidia, edicao: config.protegerEdicao, automatica: automatica)
+        guard let r = await self.js(t, js), !r.isEmpty else { return false }
         resumo[t.url] = Self.traduzir(r)
         return !r.hasPrefix("adiada")
     }
@@ -519,8 +539,71 @@ final class MemoriaLeve: ObservableObject {
 
     static let jsNucleo = """
     (function(){var W=window,d=document;
-    var V=W.__beiraML;if(V&&V.v===3)return V;
-    var S={v:3,mapa:(V&&V.mapa)||new Map(),alt:(V&&V.alt)||new Set(),campos:(V&&V.campos)||new WeakSet(),ctl:(V&&V.ctl)||null};
+    var V=W.__beiraML;if(V&&V.v===4)return V;
+    // A página pode continuar aberta de uma versão para outra. Reaproveita o ouvinte de edição.
+    var anterior=V&&V.v===3;
+    var S=anterior?V:{alt:new Set(),campos:new WeakSet(),ctl:null};
+    if(anterior&&S.ctl)S.ctl.remover();
+
+    S.chat=location.hostname==='chatgpt.com'||location.hostname.endsWith('.chatgpt.com');
+    // As fontes de um <picture> têm referência ao pai. Tanto a chave como os dados devem ser fracos.
+    function mapaFraco(){
+        var dados=new WeakMap(),refs=new Set();
+        return {
+            get size(){return refs.size;},
+            has:function(e){return dados.has(e);},
+            set:function(e,valor){if(!dados.has(e))refs.add(new WeakRef(e));dados.set(e,valor);},
+            forEach:function(f){refs.forEach(function(r){var e=r.deref();if(e)f(dados.get(e),e);else refs.delete(r);});},
+            clear:function(){refs.clear();dados=new WeakMap();}
+        };
+    }
+    var antigo=S.mapa;S.mapa=mapaFraco();
+    if(antigo){antigo.forEach(function(valor,e){S.mapa.set(e,valor);});antigo.clear();}
+    S.paineis=mapaFraco();
+    // Sem remover mensagens ou alterar o documento visível. Uma única leitura de layout por lote.
+    S.reduzirPintura=function(){
+        if(!S.chat||!d.hidden||S.paineis.size||!W.CSS||!CSS.supports('content-visibility','hidden')||
+            !CSS.supports('contain-intrinsic-height','1px'))return;
+        var lote=[];
+        d.querySelectorAll('main,nav').forEach(function(e){
+            if(lote.length>=6||e.parentElement?.closest('main,nav')||
+               e.style.contentVisibility||e.style.containIntrinsicHeight||e.isContentEditable)return;
+            var estilo=getComputedStyle(e);
+            if(estilo.contentVisibility!=='visible'||!(parseFloat(estilo.height)>0))return;
+            lote.push([e,estilo.height]);
+        });
+        lote.forEach(function(par){
+            var e=par[0];e.style.containIntrinsicHeight=par[1];e.style.contentVisibility='hidden';
+            S.paineis.set(e,e.style.containIntrinsicHeight);
+        });
+    };
+    S.restaurar=function(){
+        if(S.ctl)S.ctl.acordar();
+        var mudou=S.paineis.size||S.mapa.size;
+        S.paineis.forEach(function(h,e){
+            if(e.style.contentVisibility==='hidden')e.style.removeProperty('content-visibility');
+            if(e.style.containIntrinsicHeight===h)e.style.removeProperty('contain-intrinsic-height');
+        });
+        S.paineis.clear();
+        if(!mudou)return '';
+        var VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+        S.mapa.forEach(function(dd,e){try{
+        if(e.tagName==='IMG'){(dd.fontes||[]).forEach(function(p){if(p[0].getAttribute('srcset')===VAZIO)p[0].setAttribute('srcset',p[1]);});
+        if(e.getAttribute('src')===VAZIO){if(dd.conjunto!=null&&!e.hasAttribute('srcset'))e.setAttribute('srcset',dd.conjunto);if(dd.src==null)e.removeAttribute('src');else e.setAttribute('src',dd.src);}
+        if(dd.fixoW&&e.getAttribute('width')===dd.fixoW)e.removeAttribute('width');if(dd.fixoH&&e.getAttribute('height')===dd.fixoH)e.removeAttribute('height');}
+        else if(e.tagName==='VIDEO'){if(e.srcObject)return;
+        if(dd.fontes){if(e.hasAttribute('src')||e.querySelector('source[src]'))return;if(dd.src!=null)e.setAttribute('src',dd.src);
+        dd.fontes.forEach(function(p){if(e.contains(p[0]))p[0].setAttribute('src',p[1]);});if(dd.auto!=null)e.setAttribute('autoplay',dd.auto);
+        e.load();if(!dd.tocava)e.pause();if(dd.t>0)e.currentTime=dd.t;}
+        else if(dd.atual!==e.currentSrc)return;
+        if(dd.tocava&&e.isConnected){var p=e.play();if(p&&p.catch)p.catch(function(){});}}
+        else if(e.getAttribute('src')==='about:blank')e.setAttribute('src',dd.src);
+        }catch(x){}});
+        S.mapa.clear();return 'Tudo voltou.';
+    };
+    d.addEventListener('visibilitychange',function(){if(!d.hidden)S.restaurar();},true);
+    W.addEventListener('pageshow',function(){if(!d.hidden)S.restaurar();},true);
+    if(anterior&&S.chat)S.restaurar();
     var ed=function(e){return !!e&&(e.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName));};
     S.mudou=function(t){if(t.isContentEditable)return t.textContent.trim().length>0;
     if(/^(checkbox|radio)$/.test(t.type))return t.checked!==t.defaultChecked;
@@ -528,10 +611,17 @@ final class MemoriaLeve: ObservableObject {
     return t.value!==t.defaultValue;};
     S.anotar=function(t){if(!ed(t)||S.campos.has(t))return;S.campos.add(t);S.alt.add(new WeakRef(t));
     if(S.alt.size>32)S.alt.forEach(function(r){if(!r.deref())S.alt.delete(r);});};
-    d.addEventListener('input',function(e){if(e.isTrusted)S.anotar(e.composedPath()[0]);},true);
+    if(!anterior)d.addEventListener('input',function(e){if(e.isTrusted)S.anotar(e.composedPath()[0]);},true);
     if(performance.now()>15000){var f=d.querySelectorAll('input,textarea,select,[contenteditable=true],[contenteditable=plaintext-only]');
     for(var i=0;i<f.length&&i<500;i++){var t=f[i];if(/^(hidden|submit|button|reset|image|file)$/.test(t.type))continue;try{if(S.mudou(t))S.anotar(t);}catch(x){}}}
     S.impedimento=function(midia,edicao){var a=d.activeElement;
+    if(S.chat){
+        if(d.querySelector('[data-testid="stop-button"],[data-testid="stop-generating-button"],.result-streaming,main[aria-busy="true"],main [aria-busy="true"]'))return 'uma parte da página está em uso';
+        var prompt=d.getElementById('prompt-textarea');
+        if(edicao!==false&&prompt&&ed(prompt)&&S.mudou(prompt))return 'há algo escrito e não enviado';
+        if(d.querySelector('[data-testid="composer-attachment"]')||
+           Array.from(d.querySelectorAll('input[type=file]')).some(function(f){return f.files&&f.files.length;}))return 'uma parte da página está em uso';
+    }
     if(edicao!==false){
     if(a&&a.tagName==='IFRAME')return 'uma parte da página está em uso';
     if(ed(a)&&(!d.hidden||S.mudou(a)))return 'uma parte da página está em uso';
@@ -551,7 +641,7 @@ final class MemoriaLeve: ObservableObject {
     pilha.push(function(){if(obj[chave]!==novo)return;if(antes)Object.defineProperty(obj,chave,antes);else delete obj[chave];});}catch(x){}}
     function desfazer(p){while(p.length)try{p.pop()();}catch(x){}}
     var cancelada=function(){return new DOMException('Memória Leve · aba oculta','AbortError');};
-    ['WebSocket','EventSource'].forEach(function(nome){trocar(W,nome,function(Original){return new Proxy(Original,{construct:function(alvo,args,construtor){
+    if(!S.chat)['WebSocket','EventSource'].forEach(function(nome){trocar(W,nome,function(Original){return new Proxy(Original,{construct:function(alvo,args,construtor){
     if(dormindo)throw cancelada();var c=Reflect.construct(alvo,args,construtor);
     if(conexoes.size>=64)conexoes.forEach(function(r){var x=r.deref();if(!x||x.readyState===x.CLOSED)conexoes.delete(r);});
     if(conexoes.size<64)conexoes.add(new WeakRef(c));return c;}});},permanentes);});
@@ -559,26 +649,45 @@ final class MemoriaLeve: ObservableObject {
     if(typeof fn!=='function')return original.apply(W,arguments);
     var args=Array.prototype.slice.call(arguments,2);
     return original.apply(W,[function(){if(!dormindo)return fn.apply(this,arguments);},ms].concat(args));};},permanentes);
-    function dormir(){if(!d.hidden||dormindo)return;dormindo=true;var espera;
+    function dormir(){if(!d.hidden||dormindo)return;dormindo=true;
+    // O ChatGPT precisa manter a resposta, o envio e o canal de atualizações vivos.
+    // Apenas espaça novos temporizadores curtos. O identificador ainda é o do navegador.
+    if(S.chat){
+        trocar(W,'setTimeout',function(original){return function(fn,ms){
+            if(dormindo&&d.hidden&&typeof fn==='function'&&(ms===undefined||typeof ms==='number'&&ms<1000)){
+                var args=Array.from(arguments);args[1]=1000;return original.apply(W,args);
+            }
+            return original.apply(W,arguments);
+        };},temporarios);
+        S.reduzirPintura();return;
+    }
+    var espera;
     trocar(W,'fetch',function(original){return function(){if(!dormindo)return original.apply(this,arguments);
-    if(!espera){espera=new Promise(function(_,rej){encerrar=rej;});espera.catch(function(){});}return espera;};},temporarios);
+    // Descarta os callbacks acumulados em vez de segurar uma cadeia sem limite até a próxima visita.
+    if(!espera){
+        var rejeitar,limite;
+        espera=new Promise(function(_,rej){rejeitar=rej;});espera.catch(function(){});
+        encerrar=function(){W.clearTimeout(limite);espera=null;encerrar=null;rejeitar(cancelada());};
+        limite=W.setTimeout(encerrar,5000);
+    }
+    return espera;};},temporarios);
     trocar(XMLHttpRequest.prototype,'send',function(original){return function(){if(dormindo)throw cancelada();return original.apply(this,arguments);};},temporarios);
     trocar(navigator,'sendBeacon',function(original){return function(){return dormindo?false:original.apply(this,arguments);};},temporarios);
     conexoes.forEach(function(r){try{var x=r.deref();if(x)x.close();}catch(e){}});conexoes.clear();}
-    function acordar(){if(!dormindo)return;dormindo=false;desfazer(temporarios);if(encerrar){encerrar(cancelada());encerrar=null;}}
-    var verificar=function(){if(!d.hidden)acordar();};
+    function acordar(){if(!dormindo)return;dormindo=false;desfazer(temporarios);if(encerrar)encerrar();}
     function remover(){acordar();desfazer(permanentes);conexoes.clear();
-    d.removeEventListener('visibilitychange',verificar,true);W.removeEventListener('pagehide',acordar,true);S.ctl=null;}
-    d.addEventListener('visibilitychange',verificar,true);W.addEventListener('pagehide',acordar,true);
+    W.removeEventListener('pagehide',acordar,true);S.ctl=null;}
+    W.addEventListener('pagehide',acordar,true);
     S.ctl={dormir:dormir,acordar:acordar,remover:remover,pronto:permanentes.length,ativo:function(){return temporarios.length;}};
     return S.ctl;};
+    S.v=4;
     Object.defineProperty(W,'__beiraML',{value:S,configurable:true,writable:true});
     return S;})()
     """
 
     /// Ao ver a página pela primeira vez: instala o núcleo e liga ou desliga a limitação de rede (nível Alto).
-    static func jsPreparar(rede: Bool) -> String {
-        "(function(){var S=\(jsNucleo);" + (rede ? "S.rede();" : "if(S.ctl)S.ctl.remover();") + "return 'ok';})()"
+    static func jsPreparar(rede: Bool, restaurar: Bool = false) -> String {
+        "(function(){var S=\(jsNucleo);" + (restaurar ? "S.restaurar();" : "") + (rede ? "S.rede();" : "if(S.ctl)S.ctl.remover();") + "return 'ok';})()"
     }
 
     /// Mesmo critério de `impedimento()` do script, mais o ponto do vídeo principal (o mais longo). Ver `Pagina`.
@@ -592,19 +701,20 @@ final class MemoriaLeve: ObservableObject {
     /// Porte de `liberar()`: troca imagens fora da tela por um GIF vazio, descarrega vídeos parados ou mudos,
     /// esvazia quadros de anúncios (e de redes sociais no Médio, todos os externos no Alto) e, no Alto com a aba
     /// oculta, limita rede e intervalos. Tudo é reversível com `jsRestaurar`.
-    static func jsLiberar(nivel: Int, midia: Bool = true, edicao: Bool = true) -> String {
+    static func jsLiberar(nivel: Int, midia: Bool = true, edicao: Bool = true, automatica: Bool = false) -> String {
         """
         (function(){var S=\(jsNucleo),W=window,d=document;
         var VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
         var per=function(h,s){return h===s||h.slice(-(s.length+1))==='.'+s;};
         var grau=\(nivel),forte=grau>=1,max=grau===2&&d.hidden,extra='';
+        if(\(automatica)&&!d.hidden)return 'adiada|uma parte da página está em uso';
         // Som tocando ou texto por enviar seguram todos os níveis, inclusive o Alto.
         var imp=S.impedimento(\(midia),\(edicao));if(imp)return 'adiada|'+imp;
         if(max){var c=S.rede();c.dormir();
-        extra=(c.pronto===3&&c.ativo()===3)?'':'Neste site não deu para pausar toda a internet da aba.';
-        if(d.readyState==='complete')try{W.stop();}catch(x){}}
+        extra=(S.chat||c.pronto===3&&c.ativo()===3)?'':'Neste site não deu para pausar toda a internet da aba.';
+        if(!S.chat&&d.readyState==='complete')try{W.stop();}catch(x){}}
         if(S.mapa.size&&!max)return 'Esta aba já foi aliviada. Use “Trazer tudo de volta” para ver tudo.';
-        var total=forte?200:40,lista=[],imgs=d.images,min=forte?4096:25600;
+        var total=Math.max(0,(forte?200:40)-S.mapa.size),lista=[],imgs=d.images,min=S.chat&&max?65536:forte?4096:25600;
         for(var i=Math.min(imgs.length,forte?1600:600)-1;i>=0&&lista.length<total;i--){var img=imgs[i];
         if(S.mapa.has(img)||!img.complete||img.naturalWidth*img.naturalHeight<min||!/^https?:/.test(img.currentSrc||img.src)||img.isContentEditable)continue;
         var pic=!!img.parentElement&&img.parentElement.tagName==='PICTURE';
@@ -633,7 +743,7 @@ final class MemoriaLeve: ObservableObject {
         videos++;}
         var ADS=['doubleclick.net','googlesyndication.com','googleadservices.com','adnxs.com','amazon-adsystem.com','taboola.com','outbrain.com','criteo.com','criteo.net','moatads.com','adsrvr.org','rubiconproject.com','pubmatic.com'];
         var SOC=['instagram.com','tiktok.com','platform.twitter.com','disqus.com'];
-        var fr=d.querySelectorAll('iframe[src]:not([srcdoc])');
+        var fr=S.chat?[]:d.querySelectorAll('iframe[src]:not([srcdoc])');
         for(var k=0;k<fr.length;k++){if(quadros>=(max?16:forte?10:4))break;var f=fr[k],u;
         if(S.mapa.has(f)||f.isContentEditable||f===d.activeElement||(!max&&f.hasAttribute('allowfullscreen')))continue;
         try{u=new URL(f.src);}catch(x){continue;}
@@ -644,22 +754,6 @@ final class MemoriaLeve: ObservableObject {
         """
     }
 
-    /// Porte de `restaurar()`.
-    static let jsRestaurar = """
-    (function(){var S=\(jsNucleo);if(S.ctl)S.ctl.acordar();if(!S.mapa.size)return '';
-    var VAZIO='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-    S.mapa.forEach(function(dd,e){try{
-    if(e.tagName==='IMG'){(dd.fontes||[]).forEach(function(p){if(p[0].getAttribute('srcset')===VAZIO)p[0].setAttribute('srcset',p[1]);});
-    if(e.getAttribute('src')===VAZIO){if(dd.conjunto!=null&&!e.hasAttribute('srcset'))e.setAttribute('srcset',dd.conjunto);if(dd.src==null)e.removeAttribute('src');else e.setAttribute('src',dd.src);}
-    if(dd.fixoW&&e.getAttribute('width')===dd.fixoW)e.removeAttribute('width');if(dd.fixoH&&e.getAttribute('height')===dd.fixoH)e.removeAttribute('height');}
-    else if(e.tagName==='VIDEO'){if(e.srcObject)return;
-    if(dd.fontes){if(e.hasAttribute('src')||e.querySelector('source[src]'))return;if(dd.src!=null)e.setAttribute('src',dd.src);
-    dd.fontes.forEach(function(p){if(e.contains(p[0]))p[0].setAttribute('src',p[1]);});if(dd.auto!=null)e.setAttribute('autoplay',dd.auto);
-    e.load();if(!dd.tocava)e.pause();if(dd.t>0)e.currentTime=dd.t;}
-    else if(dd.atual!==e.currentSrc)return;
-    if(dd.tocava&&e.isConnected){var p=e.play();if(p&&p.catch)p.catch(function(){});}}
-    else if(e.getAttribute('src')==='about:blank')e.setAttribute('src',dd.src);
-    }catch(x){}});
-    S.mapa.clear();return 'Tudo voltou.';})()
-    """
+    /// A mesma restauração serve para o menu e para a volta à aba, mesmo com o app fechado.
+    static let jsRestaurar = "(function(){var S=\(jsNucleo);return S.restaurar();})()"
 }

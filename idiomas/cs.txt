@@ -146,7 +146,7 @@ Střední
 Vysoká
 Vyčistí média po 45 s.
 Po 10 s i responzivní obrázky a ztlumená videa.
-Po 5 s; může přerušit odpovědi, připojení a ukládání.
+Po 5 sekundách omezí aktivitu na pozadí. Některé weby mohou pozastavit nahrávání. ChatGPT zůstane připojený.
 Nejnáročnější panely právě teď
 Dohromady využívají %1. Uspáním přijdete o text, který jste na stránce napsali a neodeslali.
 Uspávání panelů

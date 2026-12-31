@@ -146,7 +146,7 @@ Middels
 Høy
 Tømmer medier etter 45 s.
 Etter 10 s også responsive bilder og videoer uten lyd.
-Etter 5 s, kan avbryte svar, tilkoblinger og arkivering.
+Reduserer bakgrunnsaktivitet etter 5 sekunder. Enkelte nettsteder kan sette opplastinger på pause. ChatGPT forblir tilkoblet.
 Tyngste faner akkurat nå
 Til sammen bruker de %1. Når en fane settes på pause, mister du det du har skrevet på siden og ikke sendt.
 Pause faner
