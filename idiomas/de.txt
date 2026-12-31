@@ -84,8 +84,7 @@ Automatisch (Sprache des Mac)
 
 Aussehen der Leiste
 Immer geöffnet
-Öffnet sich beim Darüberfahren
-Fest eingeklappt
+Auf Symbole reduzieren
 Wann anzeigen
 Wenn der Zeiger den Rand berührt
 Nur per Kurzbefehl
@@ -372,7 +371,6 @@ Das gilt dauerhaft. Dein Mac fragt eventuell nach deinem Passwort.
 Falls sich nichts öffnet, nutze das Menü %1.
 Bleibt immer neben dem Fenster.
 Ein schmaler Streifen mit Symbolen. Öffnet sich, wenn du mit der Maus darüberfährst.
-Nur der schmale Streifen. Öffnet sich mit der Taste oder %1.
 Du kannst alles später in den Einstellungen ändern.
 Alles bereit
 Um Fehlendes zu erlauben, öffne Einstellungen › Berechtigungen.
@@ -590,6 +588,16 @@ Verlauf im neuen Tab anzeigen
 Safari-Verlauf
 Ausgeschaltet kommen Vorschläge nur von Google. Der Browser bleibt im normalen Modus.
 Speichern fehlgeschlagen
+
+Ausblendverzögerung
+Schnell
+Langsam
+Safari verwaltet Verlauf und Vorschläge in seiner Adressleiste.
+
+Rahmenstärke
+Rahmenfarbe
+Breite der eingeklappten Leiste
+Groß
 
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

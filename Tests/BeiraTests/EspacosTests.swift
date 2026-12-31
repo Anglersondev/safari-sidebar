@@ -125,10 +125,40 @@ struct EspacosTests {
         #expect(!cc.juntar([jb]).biblioteca.spaces.flatMap(\.links).contains { $0.id == z.id })
     }
 
+}
+
+// Os dois testes alternam Prefs.nuvem e suspendem durante a sincronização.
+@MainActor @Suite(.serialized)
+struct SincronizacaoTests {
+    private func tempStore() -> Store {
+        Store(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+    }
+
+    @Test func copiaImpossivelNaoConfirmaSucesso() async throws {
+        let antes = Prefs.nuvem; Prefs.nuvem = true; defer { Prefs.nuvem = antes }
+        let s = tempStore(), fm = FileManager.default
+        defer { try? fm.removeItem(at: s.directory) }
+        s.save(title: "Local", url: "https://local.example")
+        let n = Nuvem(store: s, raiz: s.directory)
+        let pasta = n.pastaDeBackups
+        try fm.createDirectory(at: pasta.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data("bloqueio".utf8).write(to: pasta)
+        await n.sincronizar()
+        #expect(n.estado == .falhou)
+        try fm.removeItem(at: pasta)
+        await n.sincronizar()
+        #expect(n.estado == .salvo)
+        let u = try #require(Store.backups(em: pasta).first)
+        try fm.removeItem(at: u)
+        await n.sincronizar()
+        #expect(fm.fileExists(atPath: u.path))
+    }
+
     @Test func nuvemEntreDoisMacs() async throws {
         let raiz = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let antes = Prefs.nuvem; Prefs.nuvem = true; defer { Prefs.nuvem = antes }
         let a = tempStore(), b = tempStore()
+        defer { for u in [a.directory, b.directory, raiz] { try? FileManager.default.removeItem(at: u) } }
         let na = Nuvem(store: a, raiz: raiz), nb = Nuvem(store: b, raiz: raiz)
         await na.sincronizar(); #expect(na.estado == .semDrive)          // iCloud Drive desligado
         try FileManager.default.createDirectory(at: raiz, withIntermediateDirectories: true)

@@ -70,6 +70,7 @@ struct SidebarView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { alturaDisponivel = $0 }
         .background(SpaceBackground(hex: store.active.colorHex, borda: state.recorte == nil && !state.gaveta))
+        .overlay { BordaDaBarra() }
         .clipped()
     }
 
@@ -451,7 +452,6 @@ struct TodaySeparator: View {
 
 /// Nova aba. Enquanto a pessoa arrasta algo salvo ou favorito, mostra que soltar ali o tira do lugar.
 struct NewTabRow: View {
-    @AppStorage("historicoNovaAba") private var historico = true
     @EnvironmentObject var state: AppState
     var body: some View {
         HStack(spacing: 12) {
@@ -477,14 +477,20 @@ struct NewTabRow: View {
             RoundedRectangle(cornerRadius: Theme.radius, style: .continuous).strokeBorder(.primary.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                 .opacity(state.arrastando ? 1 : 0).allowsHitTesting(false)
         }
-        .contextMenu {
-            if !state.fechadas.isEmpty { Menu(T("Reabrir aba fechada")) { MenuDasFechadas() }; Divider() }
-            EscolhaDaNovaAba().pickerStyle(.inline)
-            Toggle(T("Mostrar histórico na Nova aba"), isOn: $historico)
-            Divider()
-            EscolhaDoBuscador().pickerStyle(.inline)
-            Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
-        }
+        .contextMenu { MenuNovaAba() }
+    }
+}
+
+struct MenuNovaAba: View {
+    @AppStorage("historicoNovaAba") private var historico = true
+    @EnvironmentObject var state: AppState
+    var body: some View {
+        if !state.fechadas.isEmpty { Menu(T("Reabrir aba fechada")) { MenuDasFechadas() }; Divider() }
+        EscolhaDaNovaAba().pickerStyle(.inline)
+        Toggle(T("Mostrar histórico na Nova aba"), isOn: $historico)
+        Divider()
+        EscolhaDoBuscador().pickerStyle(.inline)
+        Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
     }
 }
 

@@ -8,7 +8,7 @@ import SwiftUI
 final class Rascunho: ObservableObject {
     static let shared = Rascunho()
     nonisolated static let chaves = ["fundo", "corFundo", "intensidade", "destaque", "corPastas", "fonte", "tamanhoTexto", "linhas", "cantos", "corTexto", "corFundo2", "fundoIcones", "linhasNasPastas", "selecao", "titulosMaiusculos", "favoritosPorLinha", "corNasPastas", "corNaAba",
-                                     "corFaixa", "corTextoFaixa", "fonteFaixa", "tamanhoTextoFaixa", "tamanhoIcones", "nomesNaFaixa",
+                                     "corFaixa", "corTextoFaixa", "fonteFaixa", "tamanhoTextoFaixa", "tamanhoIcones", "nomesNaFaixa", "larguraFaixa", "espessuraBorda", "corBorda",
                                      "corLista", "opacidadeLista", "corTextoLista", "fonteLista", "tamanhoTextoLista"]
     private static let guardado = "aparenciaAntes"
 
@@ -120,6 +120,7 @@ struct PreviaAoVivo: View {
     @AppStorage("tamanhoTexto") private var tamanhoTexto = 1.0
     @AppStorage("linhas") private var linhas = AlturaDasLinhas.normal
     @AppStorage("corFaixa") private var corFaixa = ""
+    @AppStorage("larguraFaixa") private var larguraFaixa = 52.0
     @AppStorage("corLista") private var corLista = ""
     @AppStorage("opacidadeLista") private var opacidadeLista = 0.9
     @AppStorage("corTextoLista") private var corTextoLista = ""
@@ -128,17 +129,18 @@ struct PreviaAoVivo: View {
 
     var body: some View {
         let _ = (corFaixa, fundo)
+        let largura = Visual.Borda.larguraSegura(larguraFaixa)
         let letra = "\(fonte) \(tamanhoTexto) \(linhas) \(fonteLista) \(tamanhoTextoLista)"
         VStack(alignment: .leading, spacing: 10) {
             Text(T("Prévia ao vivo")).font(.system(size: 19, weight: .semibold))
             HStack(alignment: .top, spacing: 12) {
-                cartao(T("Recolhida"), 52) {
+                cartao(T("Recolhida"), largura) {
                     ZStack(alignment: .leading) {
                         Color(nsColor: Faixa.cor(escuro: cs == .dark))
-                        Barrinha().frame(width: 50)
+                        Barrinha(larguraPrevia: largura).frame(width: largura)
                     }
                 }
-                cartao(T("Aberta"), 248) {
+                cartao(T("Aberta"), max(220, 300 - largura)) {
                     let forca = fundo == .solido ? 1 : intensidade
                     ZStack {
                         Color(nsColor: .windowBackgroundColor)

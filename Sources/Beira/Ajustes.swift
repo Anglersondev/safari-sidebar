@@ -42,8 +42,14 @@ final class AjustesModelo: ObservableObject {
     func abrirResultado(_ destino: AbaAjustes, titulo: String) {
         let controle: String
         switch titulo {
+        case T("Histórico do Safari") where Prefs.novaAba != .busca && Prefs.historicoNovaAba:
+            controle = T("Ao clicar em Nova aba")
         case T("Histórico do Safari") where !Prefs.historicoNovaAba:
             controle = T("Mostrar histórico na Nova aba")
+        case T("Tempo para recolher") where Prefs.placement == .attached && Prefs.modoBarra == .aberta:
+            controle = T("Como a barra fica")
+        case T("Tempo para recolher") where Prefs.placement == .screenEdge && Prefs.trigger != .edge:
+            controle = T("Quando mostrar")
         case T("Como a barra fica") where Prefs.placement != .attached,
              T("Quando mostrar") where Prefs.placement != .screenEdge:
             controle = T("Posição")
@@ -138,16 +144,13 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             w.titlebarAppearsTransparent = true
             w.isReleasedWhenClosed = false
             w.delegate = self
-            let vidro = NSVisualEffectView(frame: NSRect(origin: .zero, size: Self.tamanho))
-            vidro.material = .hudWindow
-            vidro.blendingMode = .behindWindow
-            vidro.state = .active
+            w.isOpaque = true
+            w.backgroundColor = .windowBackgroundColor
             let host = NSHostingView(rootView: AjustesView().environmentObject(AppState.shared).noIdioma().ignoresSafeArea())
             host.sizingOptions = []
-            host.frame = vidro.bounds
+            host.frame = NSRect(origin: .zero, size: Self.tamanho)
             host.autoresizingMask = [.width, .height]
-            vidro.addSubview(host)
-            w.contentView = vidro
+            w.contentView = host
             window = w
             ajustarTamanho(AjustesModelo.shared.aba)
             w.center()
@@ -239,6 +242,7 @@ struct AjustesView: View {
         }
         .buttonStyle(BotaoAjuste()).controlSize(.large)
         .frame(width: t.width, height: t.height)
+        .background(Color(nsColor: .windowBackgroundColor))
         .onChange(of: modelo.aba) { _, a in SettingsWindow.shared.ajustarTamanho(a) }
     }
 }
@@ -435,7 +439,7 @@ struct AbaGeral: View {
     @AppStorage("iconeMenu") private var iconeMenu = true
     @AppStorage("buscador") private var buscador = Buscador.google
     @AppStorage("novaAbaSite") private var novaAbaSite = ""
-    @AppStorage("novaAba") private var novaAba = NovaAba.busca
+    @AppStorage("novaAba") private var novaAba = NovaAba.safari
     @AppStorage("sugestoes") private var sugestoes = true
     @AppStorage("nuvem") private var nuvem = false
 
@@ -449,9 +453,9 @@ struct AbaGeral: View {
                 Pilula(nome: T("Mostrar as abas abertas do navegador"), ligado: Binding(get: { liveTabs }, set: { state.setLiveTabs($0) }))
             })
             Separador()
-            Linha("plus", T("Ao clicar em Nova aba"), direita: { EscolhaDaNovaAba().labelsHidden().fixedSize() })
+            Linha("plus", T("Ao clicar em Nova aba"), novaAba == .safari ? T("O Safari controla o histórico e as sugestões na barra de endereço.") : nil, direita: { EscolhaDaNovaAba().labelsHidden().fixedSize() })
             Separador()
-            Linha("magnifyingglass", T("Buscador"), T("Abre em Nova aba e faz as pesquisas."), direita: {
+            Linha("magnifyingglass", T("Buscador"), novaAba == .safari ? Atalho.busca.combo.label + " · " + Idioma.app : T("Abre em Nova aba e faz as pesquisas."), direita: {
                 HStack(spacing: 8) {
                     if buscador == .outro {
                         TextField("", text: $novaAbaSite, prompt: Text(verbatim: "https://…"))
@@ -806,7 +810,7 @@ struct AbaBarra: View {
     @AppStorage("cobrirAbas") private var cobrirAbas = true
     @AppStorage("larguraAbas") private var larguraAbas = 54.0
     @AppStorage("autoEsconder") private var autoEsconder = true
-    @AppStorage("fixaOculta") private var fixaOculta = false
+    @AppStorage("tempoRecolher") private var tempoRecolher: TempoRecolher = .normal
     @AppStorage("mostrarEmTelaCheia") private var mostrarEmTelaCheia = false
     @AppStorage("sumirAoMover") private var sumirAoMover = true
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
@@ -821,9 +825,22 @@ struct AbaBarra: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(T("Como a barra fica")).font(.system(size: 19, weight: .semibold)).modifier(DestaqueDaBusca(nome: T("Como a barra fica")))
                 CartoesDeModo(modo: Binding(get: { Prefs.modoBarra }, set: {
-                    Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder; fixaOculta = Prefs.fixaOculta
+                    Prefs.modoBarra = $0; autoEsconder = Prefs.autoEsconder
                 }))
             }
+        }
+        if (placement == .attached && autoEsconder) || (placement == .screenEdge && trigger == .edge) {
+            Linha("timer", T("Tempo para recolher"), direita: {
+                HStack(spacing: 4) {
+                    ForEach(TempoRecolher.allCases, id: \.self) { tempo in
+                        OpcaoDaBarra(nome: tempo.rotulo, selecionada: tempo == tempoRecolher) { tempoRecolher = tempo }
+                    }
+                }
+                .frame(maxWidth: 414)
+                .accessibilityElement(children: .contain).accessibilityLabel(T("Tempo para recolher"))
+            })
+            .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 11))
+            .onChange(of: tempoRecolher) { SidebarController.shared.relayout() }
         }
         Secao(T("O que aparece na barra")) {
             Linha("star", T("Favoritos"), direita: { Pilula(nome: T("Favoritos"), ligado: $mostrarFavoritos) })
@@ -859,6 +876,7 @@ struct AbaBarra: View {
             })
             Separador()
             Linha("ruler", T("Tamanho da barra aberta"), baixo: {
+                TamanhosDaBarra(valor: $width, tamanhos: [220, 248, 320])
                 BarraValor(rotulo: T("Largura"), valor: $width, faixa: 220...380, passo: 4) { "\(Int($0)) pt" }
             })
         }
@@ -895,7 +913,6 @@ struct AbaBarra: View {
         .onChange(of: cobrirAbas) { SidebarController.shared.relayout() }
         .onChange(of: larguraAbas) { SidebarController.shared.relayout() }
         .onChange(of: autoEsconder) { SidebarController.shared.hide(); SidebarController.shared.relayout() }
-        .onChange(of: fixaOculta) { SidebarController.shared.relayout() }
         .onChange(of: placement) { SidebarController.shared.hide(); SidebarController.shared.relayout() }
         .onChange(of: trigger) { _, v in
             if v == .always { SidebarController.shared.show() } else { SidebarController.shared.hide() }
@@ -923,6 +940,7 @@ struct AbaAparencia: View {
 
     var body: some View {
         OndeValeOTema()
+        DimensoesDaBarra()
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text(T("Temas prontos")).font(.system(size: 19, weight: .semibold)).modifier(DestaqueDaBusca(nome: T("Temas prontos")))
@@ -1144,6 +1162,70 @@ private struct SecaoDasListas: View {
                 Linha("arrow.counterclockwise", daAberta, direita: {
                     Button(T("Restaurar")) { cor = ""; corTexto = ""; fonte = ""; tamanho = 1; opacidade = 0.9 }
                 })
+            }
+        }
+    }
+}
+
+private struct DimensoesDaBarra: View {
+    @AppStorage("larguraFaixa") private var largura = 52.0
+    @AppStorage("espessuraBorda") private var espessuraBorda = 0.0
+    @AppStorage("corBorda") private var corBorda = ""
+
+    var body: some View {
+        Secao(T("Barra lateral")) {
+            Linha("arrow.left.and.right", T("Largura da barra recolhida"), T("Acompanha sozinha a largura das abas do Safari."), baixo: {
+                TamanhosDaBarra(valor: $largura, tamanhos: [44, 52, 72])
+                BarraValor(rotulo: T("Largura da barra recolhida"), valor: $largura, faixa: 44...92, passo: 2, soValor: true) { "\(Int($0)) pt" }
+            })
+            Separador()
+            Linha("lineweight", T("Espessura da borda"), baixo: {
+                BarraValor(rotulo: T("Espessura da borda"), valor: $espessuraBorda, faixa: 0...6, passo: 1, soValor: true) {
+                    $0 == 0 ? T("Desligado") : "\(Int($0)) pt"
+                }
+            })
+            Separador()
+            Linha("paintpalette", T("Cor da borda"), direita: {
+                Amostras(nome: T("Cor da borda"), cores: [(T("Do sistema"), "")] + Theme.palette.map { (T($0.name), $0.hex) },
+                         hex: Binding(get: { corBorda }, set: { nova in
+                             corBorda = nova
+                             if espessuraBorda == 0 && !nova.isEmpty { espessuraBorda = 1 }
+                         }), vazio: Color.accentColor)
+            })
+        }
+        .onChange(of: largura) { SidebarController.shared.pintarFaixa() }
+    }
+}
+
+private struct OpcaoDaBarra: View {
+    let nome: String
+    let selecionada: Bool
+    let acao: () -> Void
+    var body: some View {
+        Button(action: acao) {
+            Text(nome).font(.system(size: 12.5, weight: selecionada ? .semibold : .regular))
+                .lineLimit(1).minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, minHeight: 30)
+                .foregroundStyle(selecionada ? Color(nsColor: .selectedMenuItemTextColor) : .primary)
+                .background(selecionada ? Color(nsColor: .selectedContentBackgroundColor) : Color.primary.opacity(0.06),
+                            in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selecionada ? .isSelected : [])
+    }
+}
+
+/// Os botões são atalhos. O controle deslizante também aceita larguras intermediárias.
+private struct TamanhosDaBarra: View {
+    @Binding var valor: Double
+    let tamanhos: [Double]
+    var body: some View {
+        let nomes = [T("Compacta"), T("Normal"), T("Grande")]
+        HStack(spacing: 6) {
+            ForEach(tamanhos.indices, id: \.self) { i in
+                OpcaoDaBarra(nome: nomes[i], selecionada: valor == tamanhos[i]) { valor = tamanhos[i] }
+                    .accessibilityValue("\(Int(tamanhos[i])) pt")
             }
         }
     }

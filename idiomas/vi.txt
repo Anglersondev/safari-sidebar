@@ -84,8 +84,7 @@ Tự động (ngôn ngữ của máy Mac)
 
 Kiểu hiển thị của thanh
 Luôn mở
-Mở khi di chuột qua
-Luôn thu gọn
+Thu gọn thành biểu tượng
 Khi nào hiển thị
 Khi con trỏ chạm vào cạnh
 Chỉ bằng phím tắt
@@ -372,7 +371,6 @@ Mở cài đặt của %1
 Nếu không mở được, hãy dùng menu %1.
 Luôn nằm cạnh cửa sổ.
 Một dải mỏng gồm các biểu tượng. Mở ra khi đưa chuột lên.
-Chỉ có dải mỏng. Mở bằng nút hoặc %1.
 Bạn có thể thay đổi tất cả sau trong Cài đặt.
 Đã sẵn sàng
 Để cho phép phần còn thiếu, mở Cài đặt › Quyền.
@@ -590,6 +588,16 @@ Hiển thị lịch sử trong tab mới
 Lịch sử Safari
 Khi tắt, chỉ Google đưa ra gợi ý. Trình duyệt vẫn ở chế độ bình thường.
 Không thể lưu
+
+Độ trễ tự động ẩn
+Nhanh
+Chậm
+Safari quản lý lịch sử và gợi ý trên thanh địa chỉ.
+
+Độ dày đường viền
+Màu đường viền
+Chiều rộng thanh bên thu gọn
+Lớn
 
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

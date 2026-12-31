@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // Aberto pela pessoa: sempre aparece uma janela. A barrinha imita a do Safari e, sozinha,
             // parece que nada abriu. Ao ligar o Mac, abre quieto.
             if CommandLine.arguments.contains("--atualizado") { Assistente.shared.mostrar(.pronto) }
-            else if !abertoNoLogin { SettingsWindow.shared.show() }
+            else if !abertoNoLogin && !CommandLine.arguments.contains("--background") { SettingsWindow.shared.show() }
         }
     }
 

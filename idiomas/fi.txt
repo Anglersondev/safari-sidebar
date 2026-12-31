@@ -84,8 +84,7 @@ Automaattinen (Macin kieli)
 
 Palkin ulkoasu
 Aina auki
-Avautuu osoittimen ollessa päällä
-Kiinteästi pienennetty
+Kutista kuvakkeiksi
 Milloin näytetään
 Kun osoitin koskettaa reunaa
 Vain pikakomennolla
@@ -372,7 +371,6 @@ Avaa asetukset (%1)
 Jos ikkuna ei avaudu, käytä valikkoa %1.
 Aina ikkunan vieressä.
 Kapea kuvakerivi. Avautuu, kun viet hiiren sen päälle.
-Vain kapea rivi. Avautuu painikkeella tai komennolla %1.
 Voit muuttaa kaikkea myöhemmin asetuksissa.
 Kaikki valmista
 Salli puuttuvat kohdassa Asetukset › Käyttöoikeudet.
@@ -590,6 +588,16 @@ Näytä historia uudella välilehdellä
 Safarin historia
 Kun asetus on pois päältä, vain Google tarjoaa ehdotuksia. Selain pysyy normaalitilassa.
 Tallennus epäonnistui
+
+Piilotusviive
+Nopea
+Hidas
+Safari hallitsee osoiterivin historiaa ja ehdotuksia.
+
+Reunan paksuus
+Reunan väri
+Kutistetun sivupalkin leveys
+Suuri
 
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

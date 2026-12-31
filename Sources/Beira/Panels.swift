@@ -231,9 +231,9 @@ final class FundoDaFaixa {
         pintar()
     }
 
-    /// Uma linha antes do fim da faixa fica o traço do próprio Safari, que continua à vista.
+    /// O fundo cobre também o traço nativo. A área de arrasto continua livre.
     static func area(janela win: NSRect, faixa: CGFloat, barra: CGFloat) -> NSRect {
-        NSRect(x: win.minX, y: win.minY, width: max(20, faixa - 1), height: max(200, win.height - barra))
+        NSRect(x: win.minX, y: win.minY, width: max(20, faixa), height: max(200, win.height - barra))
     }
 
     /// Só o canto de baixo, à esquerda, que é o da janela.
@@ -254,9 +254,8 @@ final class FundoDaFaixa {
         if cor.layer?.cornerRadius != raio { cor.layer?.cornerRadius = raio }
         guard !naTela else { return }
         naTela = true
-        painel.alphaValue = 0
+        painel.alphaValue = 1
         painel.order(.below, relativeTo: p.windowNumber)
-        alfa(1, 0.1)
     }
 
     func alfa(_ a: CGFloat, _ tempo: TimeInterval = 0.14) {
@@ -410,7 +409,7 @@ final class SidebarController {
     let debug = ProcessInfo.processInfo.environment["BEIRA_DEBUG"] != nil
 
     func setUp() {
-        state.mini = Prefs.placement == .attached && usaBarrinha
+        state.mini = usaBarrinha
         // Material de barra lateral do macOS: deixa a cor do papel de parede atravessar, como no Zen.
         panel = makeGlassPanel(size: NSSize(width: Prefs.width, height: 600), radius: 12, material: .sidebar) {
             RaizDaBarra().environmentObject(AppState.shared).environmentObject(Store.shared)
@@ -450,6 +449,8 @@ final class SidebarController {
     }
 
     /// Janela da frente do navegador, lida do servidor de janelas (não precisa de permissão).
+    var janelaParaBusca: NSRect? { browserWindow()?.frame }
+
     private func browserWindow() -> (frame: NSRect, number: Int)? {
         guard let b = BrowserBridge.preferred, let pid = b.pid,
               let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]]
@@ -526,11 +527,23 @@ final class SidebarController {
     /// Largura da barra: se a faixa do Safari for mais larga, a barra cresce para tampar tudo.
     private func largura(_ c: Cobertura) -> CGFloat { max(CGFloat(Prefs.width), c.largura) }
 
-    /// Com abas verticais no Safari, a barra recolhida vira a barrinha em vez de sumir.
-    private var usaBarrinha: Bool { Prefs.autoEsconder && cobertura.largura >= 20 }
+    private var usaBarrinha: Bool { Prefs.placement == .attached && Prefs.modoBarra == .mouse }
 
-    private func frameBarrinha(_ win: NSRect) -> NSRect {
-        Self.barrinha(janela: win, faixa: cobertura.largura, barra: cobertura.barra)
+    /// A largura pedida inclui a borda. Nunca deixa uma parte das abas nativas à vista.
+    static func larguraRecolhida(_ pedida: CGFloat, faixa: CGFloat) -> CGFloat {
+        max(Visual.Borda.larguraSegura(pedida), faixa)
+    }
+
+    /// Sem faixa nativa, usa a lateral livre ou fica sobre a página. A borda externa não muda ao abrir.
+    static func compacta(janela win: NSRect, tela: NSRect, lado: SidebarSide, barra: CGFloat,
+                         recolhida: CGFloat = 52, aberta: CGFloat? = nil) -> NSRect {
+        let largura = aberta ?? recolhida
+        var f = flutuante(janela: win, largura: largura, lado: lado, barra: barra)
+        let x = lado == .left ? win.minX - recolhida - 4 : win.maxX + 4
+        if x >= tela.minX && x + recolhida <= tela.maxX {
+            f.origin.x = lado == .left ? x : x + recolhida - largura
+        }
+        return f
     }
 
     /// A barrinha cobre a faixa do Safari: começa embaixo da barra de ferramentas e para um pouco
@@ -547,13 +560,15 @@ final class SidebarController {
         let screen = NSScreen.screens.first { $0.frame.intersects(win) }?.visibleFrame ?? win
         let c = cobertura
         if usaBarrinha {
-            var f = frameBarrinha(win)
+            let estreita = Self.larguraRecolhida(Prefs.larguraFaixa, faixa: c.largura)
+            if c.largura < 20 {
+                return Self.compacta(janela: win, tela: screen, lado: Prefs.side, barra: barraAtual,
+                                     recolhida: estreita, aberta: state.mini ? nil : largura(c))
+            }
+            var f = Self.barrinha(janela: win, faixa: estreita, barra: c.barra)
             // Aberta, vai até o fim da janela; recolhida, para antes, e o canto continua livre para puxar.
             if !state.mini { f.size.width = largura(c); f.size.height += f.minY - win.minY; f.origin.y = win.minY }
             return f
-        }
-        if Prefs.autoEsconder {
-            return Self.flutuante(janela: win, largura: largura(c), lado: Prefs.side, barra: barraAtual)
         }
         return Self.encaixe(janela: win, tela: screen, largura: largura(c), lado: Prefs.side,
                             cobertura: c.largura, barra: c.barra, folga: gap)
@@ -666,6 +681,7 @@ final class SidebarController {
         let c = cob.largura
         var target = win
         if Prefs.autoEsconder {
+            if c < 20 { return }
             // A barra flutua por cima: devolve a largura que tinha sido aberta para ela.
             if Prefs.side == .left {
                 guard win.minX > screen.minX + 1, win.minX < screen.minX + need + 8 else { return }
@@ -734,8 +750,16 @@ final class SidebarController {
     }
 
     private func present(at frame: NSRect) {
+        if !visible {
+            desmonte?.cancel(); desmonte = nil
+            if state.emRepouso { state.emRepouso = false }
+            if state.mini && state.montada { desmontarDepois() }
+        }
         if CACurrentMediaTime() >= deslize.ate { formatar() }
-        fundoDaFaixa.seguir(usaBarrinha ? janelaAtual : nil, faixa: cobertura.largura, barra: cobertura.barra, atras: panel)
+        let c = cobertura
+        let larguraDeFundo = usaBarrinha ? Self.larguraRecolhida(Prefs.larguraFaixa, faixa: c.largura) : c.largura
+        fundoDaFaixa.seguir(Prefs.placement == .attached && c.largura >= 20 ? janelaAtual : nil,
+                            faixa: larguraDeFundo, barra: c.barra, atras: panel)
         if !state.mini && abs(state.larguraCheia - frame.width) > 0.5 { state.larguraCheia = frame.width }
         if state.mini && abs(state.larguraMini - frame.width) > 0.5 { state.larguraMini = frame.width }
         let sombra = !state.mini && state.recorte == nil   // colada, a sombra marcaria a emenda
@@ -778,13 +802,17 @@ final class SidebarController {
     }
 
     private let fundoDaFaixa = FundoDaFaixa()
-    /// A cor da faixa mudou nos Ajustes.
-    func pintarFaixa() { fundoDaFaixa.pintar() }
+    /// Um tema também pode mudar a largura compacta.
+    func pintarFaixa() {
+        fundoDaFaixa.pintar()
+        if visible, Prefs.placement == .attached, let win = janelaAtual { posicionar(win) }
+    }
 
     private func formatar() {
-        let gaveta = usaBarrinha && !state.mini
+        let sobreFaixa = usaBarrinha && cobertura.largura >= 20
+        let gaveta = sobreFaixa && !state.mini
         if state.gaveta != gaveta { state.gaveta = gaveta }
-        (panel.contentView as? Vidro)?.cantos = !usaBarrinha ? .todos : gaveta ? .baixo : .nenhum
+        (panel.contentView as? Vidro)?.cantos = !sobreFaixa ? .todos : gaveta ? .baixo : .nenhum
     }
 
     private func deslizar(ate f: NSRect, _ duracao: TimeInterval) { deslize = (f, CACurrentMediaTime() + duracao) }
@@ -822,7 +850,7 @@ final class SidebarController {
         MemoriaPanelController.shared.hide()
         state.editingID = nil
         state.mini = true
-        let f = frameBarrinha(win)
+        let f = attachedFrame(to: win)
         state.larguraMini = f.width
         deslizar(ate: f, 0.14)
         NSAnimationContext.runAnimationGroup({ ctx in
@@ -844,15 +872,21 @@ final class SidebarController {
     private func desmontarDepois() {
         desmonte?.cancel()
         let w = DispatchWorkItem { [weak self] in
-            guard let self, self.state.mini else { return }
-            self.state.montada = false
+            guard let self, !self.visible || self.state.mini else { return }
+            self.desmonte = nil
+            if !self.visible {
+                self.state.emRepouso = true
+                FaviconCache.shared.liberar()
+            }
+            if self.state.montada { self.state.montada = false }
             Faxina.devolver()
         }
         desmonte = w
-        DispatchQueue.main.asyncAfter(deadline: .now() + 15, execute: w)
+        DispatchQueue.main.asyncAfter(deadline: .now() + (visible ? 5 : 3), execute: w)
     }
 
     func hide() {
+        hideWork?.cancel(); hideWork = nil
         guard visible else { return }
         FavoritosAoLado.shared.fechar()
         peloAtalho = false
@@ -860,6 +894,7 @@ final class SidebarController {
         MemoriaPanelController.shared.hide()
         if Prefs.placement == .screenEdge && Prefs.trigger == .always { return }
         visible = false
+        desmontarDepois()
         fundoDaFaixa.sumir()
         state.stopPolling()
         state.editingID = nil
@@ -879,11 +914,15 @@ final class SidebarController {
     func relayout() {
         // Na configuração guiada a permissão pode aparecer liberada antes de a barra existir.
         guard panel != nil else { return }
+        hideWork?.cancel(); hideWork = nil
+        abrirWork?.cancel(); abrirWork = nil
+        collapsed = false
         followTimer?.invalidate(); followTimer = nil
         pararElo()
         attachedWindow = nil
         vestir(nil)   // o acompanhamento põe de volta se for o caso
         seguirMouse(true)
+        state.mini = usaBarrinha && (!visible || state.mini)
         if Prefs.placement == .attached {
             acordar()
         } else if Prefs.trigger == .always {
@@ -974,15 +1013,13 @@ final class SidebarController {
         janelaAtual = win
         if usaBarrinha {
             // Recolhida, a barra fica como a faixa do Safari; aberta, acompanha a janela.
-            if !visible { state.mini = true }
+            if !visible { state.mini = true; peloAtalho = false }
             present(at: attachedFrame(to: win))
             return
         }
         if state.mini { state.mini = false }
-        // Modo que some: só acompanha a janela enquanto aparece; quem chama é o mouse.
-        if Prefs.autoEsconder && !visible { return }
         let f = attachedFrame(to: win), m = cobertura
-        vestir(!Prefs.autoEsconder && m.largura > 0 ? Self.recorte(barra: f, janela: win, ferramentas: m.barra) : nil)
+        vestir(m.largura > 0 ? Self.recorte(barra: f, janela: win, ferramentas: m.barra) : nil)
         present(at: f)
     }
 
@@ -1056,7 +1093,7 @@ final class SidebarController {
         guard visible, Prefs.placement == .attached, let n = attachedWindow, let win = Self.quadroDaJanela(n) else { return pararElo() }
         if win != janelaAtual {
             andouEm = CACurrentMediaTime()
-            if Prefs.sumirAoMover && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0; fundoDaFaixa.alfa(0); vigia?.cancel(); vigia = nil }   // fora de vista, um quadro de atraso não importa
+            if Prefs.sumirAoMover && cobertura.largura < 20 && !sumida { sumida = true; FavoritosAoLado.shared.fechar(); panel.alphaValue = 0; fundoDaFaixa.alfa(0); vigia?.cancel(); vigia = nil }   // fora de vista, um quadro de atraso não importa
             if guardada == nil { guardada = (lerCobertura(), lerBarra()) }
             posicionar(win)
             CATransaction.flush()
@@ -1089,13 +1126,13 @@ final class SidebarController {
         if grudada {
             guard let win = janelaAtual, !collapsed else { return }
             if visible && state.mini {
-                // Passou o mouse nas abas da barrinha: abre depois de um instante (menos se for fixa recolhida).
-                if !Prefs.fixaOculta && naBarrinha(p, win) && NSEvent.pressedMouseButtons == 0 {
+                // Dá tempo de clicar em um ícone antes de expandir.
+                if naBarrinha(p, win) && NSEvent.pressedMouseButtons == 0 {
                     if abrirWork == nil {
                         montar()   // já vai preparando a barra inteira enquanto espera
                         let work = DispatchWorkItem { [weak self] in
                             self?.abrirWork = nil
-                            if let self, let win = self.janelaAtual, NSEvent.pressedMouseButtons == 0,
+                            if let self, Prefs.modoBarra == .mouse, let win = self.janelaAtual, NSEvent.pressedMouseButtons == 0,
                                self.naBarrinha(NSEvent.mouseLocation, win) { self.expandir() }
                         }
                         abrirWork = work
@@ -1104,12 +1141,7 @@ final class SidebarController {
                 } else if abrirWork != nil { abrirWork?.cancel(); abrirWork = nil; desmontarDepois() }
                 return
             }
-            if !visible {
-                guard NSEvent.pressedMouseButtons == 0 else { return }
-                let zona = Self.zonaDoMouse(janela: win, faixa: cobertura.largura, lado: Prefs.side, barra: barraAtual)
-                if NSMouseInRect(p, zona, false) { hideWork?.cancel(); hideWork = nil; present(at: attachedFrame(to: win)) }
-                return
-            }
+            if !visible { return }
         } else if !visible {
             let screen = screenWithMouse().frame
             guard NSEvent.pressedMouseButtons == 0 else { return }
@@ -1128,7 +1160,7 @@ final class SidebarController {
                 if grudada && self?.usaBarrinha == true { self?.recolher() } else { self?.hide() }
             }
             hideWork = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: work)
+            DispatchQueue.main.asyncAfter(deadline: .now() + Prefs.tempoRecolher.segundos, execute: work)
         }
     }
 
@@ -1140,7 +1172,7 @@ final class SidebarController {
     /// Encostada no canto da tela não há o que puxar, e ali o mouse abre normalmente.
     static func abreCom(_ p: NSPoint, barrinha f: NSRect, janela win: NSRect, tela: NSRect) -> Bool {
         guard NSMouseInRect(p, f, false) else { return false }
-        return win.minX <= tela.minX + 1 || p.x > win.minX + 5
+        return f.maxX <= win.minX || win.minX <= tela.minX + 1 || p.x > win.minX + 5
     }
 
     private var swipeX: CGFloat = 0
@@ -1167,17 +1199,9 @@ final class SidebarController {
         return j
     }
 
-    /// Onde encostar o mouse para a barra voltar: a borda da janela e, com as abas verticais
-    /// do Safari, a faixa delas inteira (abaixo da barra de ferramentas).
-    static func zonaDoMouse(janela win: NSRect, faixa: CGFloat, lado: SidebarSide, barra: CGFloat) -> NSRect {
-        let largura = max(6, faixa)
-        let x = lado == .left ? win.minX - 2 : win.maxX - largura
-        return NSRect(x: x, y: win.minY, width: largura + 2, height: max(0, win.height - barra))
-    }
-
     /// Popover da Memória Leve, painel de opções etc.: mexer neles não esconde a barra.
     private func sobreJanelaNossa(_ p: NSPoint) -> Bool {
-        NSApp.windows.contains { $0.isVisible && $0 !== panel && $0.level.rawValue >= panel.level.rawValue && $0.frame.insetBy(dx: -10, dy: -10).contains(p) }
+        NSApp.windows.contains { $0.isVisible && !$0.ignoresMouseEvents && $0 !== panel && $0.level.rawValue >= panel.level.rawValue && $0.frame.insetBy(dx: -10, dy: -10).contains(p) }
     }
 
     private var hasOpenMenu: Bool {
@@ -1200,6 +1224,7 @@ final class SidebarController {
 final class CommandPanelController {
     static let shared = CommandPanelController()
     private var panel: KeyablePanel?
+    private var observador: NSObjectProtocol?
     let model = CommandModel()
     /// Onde se digita, enquanto a busca está na tela.
     var campo: NSTextView? { panel?.firstResponder as? NSTextView }
@@ -1208,23 +1233,35 @@ final class CommandPanelController {
 
     private var topo: CGFloat = 0
 
+    /// A busca da Nova aba acompanha o topo da janela. O atalho de busca global continua central.
+    static func moldura(novaAba: Bool, tela: NSRect, janela: NSRect?, altura: CGFloat) -> NSRect {
+        let parte = janela?.intersection(tela)
+        let area = novaAba ? parte.flatMap { $0.width > 280 && $0.height > 180 ? $0 : nil } ?? tela : tela
+        let largura = min(640, max(1, area.width - 24))
+        let y = novaAba ? area.maxY - 8 : tela.minY + tela.height * 0.62 + 210
+        let h = min(altura, max(1, tela.height - 20))
+        return NSRect(x: area.midX - largura / 2, y: max(tela.minY + 8, min(tela.maxY - 8, y) - h),
+                      width: largura, height: h)
+    }
+
     func show(novaAba: Bool = false) {
         if panel == nil {
             panel = makeGlassPanel(size: NSSize(width: 640, height: 420), radius: 22) {
                 CommandView(model: CommandPanelController.shared.model).environmentObject(Store.shared)
             }
             panel?.onEscape = { [weak self] in self?.hide() }
-            NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: panel, queue: .main) { [weak self] _ in
+            observador = NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: panel, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.hide() }
             }
         }
         guard let panel else { return }
         let vf = screenWithMouse().visibleFrame
-        topo = vf.minY + vf.height * 0.62 + 210
+        let janela = novaAba ? SidebarController.shared.janelaParaBusca : nil
         model.reset(); model.novaAba = novaAba
         model.encerrar(); model.carregar()
-        let h = model.altura
-        panel.setFrame(NSRect(x: vf.midX - 320, y: topo - h, width: 640, height: h), display: true)
+        let f = Self.moldura(novaAba: novaAba, tela: vf, janela: janela, altura: model.altura)
+        topo = f.maxY
+        panel.setFrame(f, display: true)
         panel.alphaValue = 0
         panel.orderFrontRegardless()
         panel.makeKey()
@@ -1232,7 +1269,14 @@ final class CommandPanelController {
         if novaAba { Sugestoes.shared.ligar() }
     }
 
-    func hide() { panel?.orderOut(nil); model.encerrar() }
+    func hide() {
+        guard let antiga = panel else { return }
+        panel = nil
+        if let observador { NotificationCenter.default.removeObserver(observador); self.observador = nil }
+        antiga.orderOut(nil)
+        model.encerrar()
+        Faxina.soltar(antiga)
+    }
 
     /// Cresce para baixo, com o alto parado no mesmo lugar. Fora da atualização da tela que pediu, para não
     /// atrapalhar o que está sendo digitado; e a sombra é refeita, senão fica a do tamanho antigo.
@@ -1240,7 +1284,9 @@ final class CommandPanelController {
         DispatchQueue.main.async { [weak self] in
             guard let self, let panel = self.panel, abs(panel.frame.height - h) > 0.5 else { return }
             let f = panel.frame
-            panel.setFrame(NSRect(x: f.minX, y: (self.topo == 0 ? f.maxY : self.topo) - h, width: f.width, height: h), display: true)
+            let topo = self.topo == 0 ? f.maxY : self.topo
+            let altura = min(h, max(56, topo - (panel.screen?.visibleFrame.minY ?? (topo - h)) - 4))
+            panel.setFrame(NSRect(x: f.minX, y: topo - altura, width: f.width, height: altura), display: true)
             panel.contentView?.layoutSubtreeIfNeeded()
             panel.invalidateShadow()
         }

@@ -7,7 +7,7 @@ APP="$T/SidebarTest.app"
 ditto "${1:-build/Safari Sidebar.app}" "$APP"
 plutil -replace CFBundleIdentifier -string "app.beira.snapshots.$RANDOM" "$APP/Contents/Info.plist"
 codesign --force --sign - "$APP"
-for idioma in pt-BR de ar; do
+for idioma in en pt-BR de ar; do
   P="$T/$idioma"
   mkdir -p "$P"/{fotos,dados,perfil}
   CFFIXED_USER_HOME="$P/perfil" BEIRA_DATA_DIR="$P/dados" BEIRA_ICLOUD_DIR="$P/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$P/fotos" --conferir -idioma "$idioma"
@@ -18,6 +18,8 @@ for idioma in pt-BR de ar; do
       (( largura == w || largura == 2*w ))
     done
   done
+  [[ -s "$P/fotos/borda.png" && -s "$P/fotos/largura.png" ]]
+  [[ -s "$P/fotos/barra-escura.png" && -s "$P/fotos/barra.png" && -s "$P/fotos/compacta.png" ]]
   [[ -s "$P/fotos/nova-aba.png" && -s "$P/fotos/google.png" && -s "$P/fotos/geral.png" ]]
 done
-echo "27 telas em $T"
+echo "56 telas em $T"

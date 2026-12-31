@@ -63,7 +63,7 @@ enum Prefs {
     /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
     @Ajuste("buscador") static var buscador: Buscador = .google
     @Ajuste("novaAbaSite") static var novaAbaSite = ""
-    @Ajuste("novaAba") static var novaAba: NovaAba = .busca
+    @Ajuste("novaAba") static var novaAba: NovaAba = .safari
     @Ajuste("historicoNovaAba") static var historicoNovaAba = true
     @Ajuste("sugestoes") static var sugestoes = true
     @Ajuste("placement") static var placement: Placement = .attached
@@ -71,17 +71,17 @@ enum Prefs {
     /// Grudada: a barra fica por cima da faixa de abas verticais do Safari, tampando ela.
     @Ajuste("cobrirAbas") static var cobrirAbas = true
     @Ajuste("larguraAbas") static var larguraAbas = 54.0  // largura da faixa de abas do Safari
-    /// Grudada: some sozinha e volta quando o mouse encosta na borda da janela (modo compacto do Zen).
+    /// Recolhe para os ícones, com ou sem as abas verticais do Safari.
     @Ajuste("autoEsconder") static var autoEsconder = true
-    /// Fica só a barrinha (igual à faixa do Safari), sem abrir ao passar o mouse.
-    @Ajuste("fixaOculta") static var fixaOculta = false
+    @Ajuste("larguraFaixa") static var larguraFaixa = 52.0
+    @Ajuste("tempoRecolher") static var tempoRecolher: TempoRecolher = .normal
     /// Navegador em tela cheia: some (padrão). Ligado, só some no vídeo em tela cheia.
     @Ajuste("mostrarEmTelaCheia") static var mostrarEmTelaCheia = false
 
-    /// Os três jeitos da barra grudada, para os menus.
+    /// Os dois jeitos da barra grudada, para os menus.
     static var modoBarra: ModoBarra {
-        get { !autoEsconder ? .aberta : fixaOculta ? .recolhida : .mouse }
-        set { autoEsconder = newValue != .aberta; fixaOculta = newValue == .recolhida }
+        get { autoEsconder ? .mouse : .aberta }
+        set { autoEsconder = newValue == .mouse }
     }
     /// Aparência das janelas: vidro (translúcido) ou sólido, com cor do sistema ou personalizada.
     @Ajuste("fundo") static var fundo: Fundo = .vidro
@@ -155,14 +155,26 @@ enum FavoritosComo: String, CaseIterable, Identifiable {
 
 enum Fundo: String { case vidro, solido }
 
+enum TempoRecolher: String, CaseIterable {
+    case rapido, normal, lento
+    var segundos: TimeInterval {
+        switch self { case .rapido: 0.15; case .normal: 0.35; case .lento: 1 }
+    }
+    var nome: String {
+        switch self { case .rapido: T("Rápido"); case .normal: T("Normal"); case .lento: T("Lento") }
+    }
+    var rotulo: String {
+        nome + " · " + segundos.formatted(.number.locale(Idioma.locale)) + " s"
+    }
+}
+
 enum ModoBarra: String, CaseIterable, Identifiable {
-    case aberta, mouse, recolhida
+    case mouse, aberta
     var id: String { rawValue }
     var nome: String {
         switch self {
         case .aberta: T("Sempre aberta")
-        case .mouse: T("Abre ao passar o mouse")
-        case .recolhida: T("Fixa recolhida")
+        case .mouse: T("Recolher para ícones")
         }
     }
 }
@@ -199,6 +211,8 @@ final class AppState: ObservableObject {
     @Published var mini = false
     /// Com a barrinha na tela, se a barra inteira continua pronta por baixo (mouse por perto, ou recolhida agora há pouco).
     @Published var montada = false
+    /// Sem navegador visível, a janela mantém só a estrutura vazia.
+    @Published var emRepouso = true
     @Published var larguraMini: CGFloat = 53
     /// Aberta por cima da faixa: encosta na barra de ferramentas e no fim da janela, sem moldura própria.
     @Published var gaveta = false

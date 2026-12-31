@@ -7,11 +7,28 @@ struct Visual: Codable, Equatable {
     var fundo = Fundo.vidro.rawValue, cor = "", intensidade = 0.35, destaque = "", pastas = "", texto = ""
     /// Segunda cor do degradê. Opcional: o que já estava guardado não tem.
     var cor2: String?
+    /// Campos opcionais preservam a leitura dos temas e backups antigos.
+    struct Borda: Codable, Equatable {
+        var cor: String
+        var espessura: Double
+        var largura: Double
 
-    init(_ t: Tema) { fundo = t.fundo.rawValue; cor = t.cor; intensidade = t.intensidade; destaque = t.destaque; pastas = t.pastas; texto = t.texto; cor2 = t.cor2.isEmpty ? nil : t.cor2 }
+        static func larguraSegura(_ valor: Double) -> Double { valor.isFinite ? min(92, max(44, valor)) : 52 }
+        static func espessuraSegura(_ valor: Double) -> Double { valor.isFinite ? min(6, max(0, valor)) : 0 }
+        static func ler(_ d: UserDefaults) -> Borda? {
+            let cor = d.string(forKey: "corBorda") ?? ""
+            let e = espessuraSegura(d.double(forKey: "espessuraBorda"))
+            let l = larguraSegura(d.object(forKey: "larguraFaixa") as? Double ?? 52)
+            return cor.isEmpty && e == 0 && l == 52 ? nil : Borda(cor: cor, espessura: e, largura: l)
+        }
+    }
+    var borda: Borda?
+
+    init(_ t: Tema) { borda = t.borda; fundo = t.fundo.rawValue; cor = t.cor; intensidade = t.intensidade; destaque = t.destaque; pastas = t.pastas; texto = t.texto; cor2 = t.cor2.isEmpty ? nil : t.cor2 }
 
     /// O que está valendo agora.
     init(_ d: UserDefaults = .standard) {
+        borda = Borda.ler(d)
         fundo = d.string(forKey: "fundo") ?? fundo; cor = d.string(forKey: "corFundo") ?? cor
         intensidade = d.object(forKey: "intensidade") as? Double ?? intensidade
         destaque = d.string(forKey: "destaque") ?? destaque; pastas = d.string(forKey: "corPastas") ?? pastas; texto = d.string(forKey: "corTexto") ?? texto
@@ -19,6 +36,9 @@ struct Visual: Codable, Equatable {
     }
 
     func usar(_ d: UserDefaults = .standard) {
+        d.set(borda?.cor ?? "", forKey: "corBorda")
+        d.set(Borda.espessuraSegura(borda?.espessura ?? 0), forKey: "espessuraBorda")
+        d.set(Borda.larguraSegura(borda?.largura ?? 52), forKey: "larguraFaixa")
         d.set(fundo, forKey: "fundo"); d.set(cor, forKey: "corFundo"); d.set(intensidade, forKey: "intensidade")
         d.set(destaque, forKey: "destaque"); d.set(pastas, forKey: "corPastas"); d.set(texto, forKey: "corTexto"); d.set(cor2 ?? "", forKey: "corFundo2")
     }

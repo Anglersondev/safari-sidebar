@@ -82,10 +82,9 @@ Export…
 Language
 Automatic (Mac language)
 
-How the sidebar looks
+Sidebar behavior
 Always open
-Opens on hover
-Pinned collapsed
+Collapse to icons
 When to show
 When the pointer touches the edge
 Only with the shortcut
@@ -101,7 +100,7 @@ Width
 
 Browser
 Cover Safari’s vertical tabs
-Follows the width of Safari’s tabs on its own.
+Automatically covers the full width of Safari’s vertical tabs.
 Without the permission, set the width by hand.
 Width of Safari’s tabs
 Make room by pushing the window
@@ -370,9 +369,8 @@ This doesn’t expire. Your Mac may ask for your password.
 Open a website in %1 so this can be checked.
 Open %1 Settings
 If it doesn’t open, use the menu %1.
-Stays next to the window all the time.
-A slim strip of icons. Opens when you hover over it.
-Just the slim strip. Opens with its button or %1.
+Keep tab titles visible beside the browser.
+Hover to expand. Move away to return to icons.
 You can change all of this later in Settings.
 All Set
 To allow what’s missing, open Settings › Permissions.
@@ -588,8 +586,18 @@ Copied to %1
 History
 Show history in New Tab
 Safari history
-When off, only Google suggests results. Your browser stays in its normal mode.
+Turn off to use Google suggestions only. Safari’s privacy settings stay the same.
 Couldn’t save
+
+Auto-hide delay
+Fast
+Slow
+Safari manages history and suggestions in its address bar.
+
+Border thickness
+Border color
+Collapsed sidebar width
+Large
 
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

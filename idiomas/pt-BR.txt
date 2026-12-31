@@ -84,8 +84,7 @@ Automático (idioma do Mac)
 
 Como a barra fica
 Sempre aberta
-Abre ao passar o mouse
-Fixa recolhida
+Recolher para ícones
 Quando mostrar
 Ao encostar o mouse na borda
 Só pelo atalho
@@ -372,7 +371,6 @@ Abrir os ajustes do %1
 Se não abrir, use o menu %1.
 Fica ao lado da janela o tempo todo.
 Uma faixa fina com os ícones. Abre quando o mouse passa por cima.
-Só a faixa fina. Abre pelo botão ou por %1.
 Dá para mudar tudo depois nos Ajustes.
 Tudo pronto
 Para liberar o que faltou, abra Ajustes › Permissões.
@@ -590,6 +588,16 @@ Mostrar histórico na Nova aba
 Histórico do Safari
 Desligado, só o Google sugere. O navegador continua no modo normal.
 Não foi possível salvar
+
+Tempo para recolher
+Rápido
+Lento
+O Safari controla o histórico e as sugestões na barra de endereço.
+
+Espessura da borda
+Cor da borda
+Largura da barra recolhida
+Grande
 
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

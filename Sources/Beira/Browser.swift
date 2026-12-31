@@ -315,6 +315,21 @@ enum BrowserBridge {
         }
     }
 
+    /// Aciona os menus reais do Safari, sem ler ou copiar o conteúdo do campo de endereço.
+    static func novaAbaNativa(_ b: Browser) async -> Bool {
+        guard b.isSafari, let pid = b.pid, await !snapshotMode else { return false }
+        return await withCheckedContinuation { cont in
+            queue.async {
+                guard Acesso.permitido(b),
+                      Acesso.escolherNoMenu(pid: pid, atalho: "T", aceitarDesativado: false)
+                else { cont.resume(returning: false); return }
+                // A nova aba já existe. Se o campo já está em foco, não abra uma segunda busca.
+                _ = Acesso.escolherNoMenu(pid: pid, atalho: "L", aceitarDesativado: false)
+                cont.resume(returning: true)
+            }
+        }
+    }
+
     /// Abre a janela de ajustes do Safari por um comando do próprio Safari. Só precisa da permissão de controlá-lo.
     static func abrirAjustesDoSafari() async -> Bool {
         await withCheckedContinuation { cont in

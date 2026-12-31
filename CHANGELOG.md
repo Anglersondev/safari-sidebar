@@ -2,7 +2,17 @@
 
 ## 1.1.2 (December 30, 2026)
 
-### New Tab
+### Build 4
+
+- Keep the app’s icons visible when the pointer leaves, even without Safari’s vertical tabs. Choose a return delay of 0.15, 0.35 or 1 second, or keep the sidebar open.
+- Add separate size presets and sliders for both layouts. Save the collapsed width, border color and thickness with a theme. Use Safari’s vertical tab width as a minimum when covering it.
+- Open a real Safari tab with the native address bar focused when history is on. Add a New Tab button to the icon strip. Anchor the optional app field near the toolbar.
+- Use opaque backgrounds in Settings and setup, improve contrast for selected controls and show the live size preview alongside the border settings.
+- Unload hidden sidebar views, dispose of the search panel on close and set a 2 MiB target for the favicon cache.
+- Verify that macOS permission prompts and translated controls are packaged separately in all 35 languages.
+- Isolate the two asynchronous iCloud tests that change the same preference.
+
+### New Tab in the app’s search field
 
 - Show recent choices by default. The clock inside the search bar hides local history, open tabs and saved sites, and switches searches to Google.
 - Connect Safari history in General for read-only matches from up to 500 recent visits. New Tab keeps up to 50 session choices in memory.

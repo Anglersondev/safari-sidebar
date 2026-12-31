@@ -84,8 +84,7 @@ Automatisk (språket på Macen)
 
 Slik ser panelet ut
 Alltid åpent
-Åpnes når pekeren er over
-Fast sammenslått
+Skjul alt unntatt symboler
 Når det skal vises
 Når pekeren berører kanten
 Bare med snarveien
@@ -372,7 +371,6 @@ Tilgangen utløper ikke. Macen kan be om passordet ditt.
 Hvis det ikke åpnes, bruk menyen %1.
 Ligger alltid ved siden av vinduet.
 En smal stripe med symboler. Åpnes når du holder musen over den.
-Bare den smale stripen. Åpnes med knappen eller %1.
 Du kan endre alt senere i Innstillinger.
 Alt er klart
 Åpne Innstillinger › Tillatelser for å tillate det som mangler.
@@ -590,6 +588,16 @@ Vis logg i ny fane
 Safari-logg
 Når dette er av, kommer forslag bare fra Google. Nettleseren forblir i vanlig modus.
 Kunne ikke lagre
+
+Forsinkelse før skjuling
+Rask
+Langsom
+Safari styrer logg og forslag i adressefeltet.
+
+Kanttykkelse
+Kantfarge
+Bredde på sammenfelt sidepanel
+Stor
 
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

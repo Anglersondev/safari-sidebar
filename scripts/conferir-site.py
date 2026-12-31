@@ -35,6 +35,8 @@ for url, tela in telas.items():
     assert any(a.get("name") == "description" and a.get("content") for a in tela.atributos("meta"))
     ids = [a["id"] for _, a in tela.tags if "id" in a]
     assert len(ids) == len(set(ids)), url
+    for source in tela.atributos("source"):
+        assert (docs / source["srcset"]).is_file(), source
     for img in tela.atributos("img"):
         assert "alt" in img and (docs / img["src"]).is_file(), img
     for _, a in tela.tags:
@@ -51,7 +53,7 @@ for url, tela in telas.items():
     grafo = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', texto)[1])["@graph"]
     for item in grafo:
         if item["@type"] == "SoftwareApplication":
-            assert item["softwareVersion"] == versao and f"/v{versao}/" in item["downloadUrl"]
+            assert item["softwareVersion"] == versao and item["downloadUrl"].endswith(f"/v{versao}/Safari-Sidebar-Installer-build4.dmg")
             assert all((docs / foto[len(site):]).is_file() for foto in item["screenshot"])
         if item["@type"] == "FAQPage":
             assert len(item["mainEntity"]) == len(tela.atributos("summary"))
@@ -60,5 +62,5 @@ readme = (raiz / "README.md").read_text(encoding="utf-8")
 for link in re.findall(r'(?:src="|\]\()([^")]+)', readme):
     if not urlparse(link).scheme and not link.startswith("#"):
         assert (raiz / link).is_file(), link
-assert f"v{versao}/Safari-Sidebar-Installer.dmg" in readme
+assert f"v{versao}/Safari-Sidebar-Installer-build4.dmg" in readme
 print(f"v{versao} · {len(paginas)} páginas, links, imagens, sitemap, JSON-LD e llms.txt válidos")

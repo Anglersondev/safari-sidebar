@@ -84,8 +84,7 @@ Automatikus (a Mac nyelve)
 
 A sáv megjelenése
 Mindig nyitva
-Rámutatásra nyílik
-Rögzítve összecsukva
+Összecsukás ikonokra
 Mikor jelenjen meg
 Amikor a mutató eléri a szélt
 Csak billentyűparanccsal
@@ -372,7 +371,6 @@ Nyisson meg egy webhelyet (%1) az ellenőrzéshez.
 Ha nem nyílik meg, használja ezt a menüt: %1.
 Mindig az ablak mellett van.
 Keskeny sáv ikonokkal. Kinyílik, ha fölé viszi az egeret.
-Csak a keskeny sáv. A gombbal vagy ezzel nyílik: %1.
 Később mindent módosíthat a Beállításokban.
 Minden kész
 A hiányzók engedélyezéséhez: Beállítások › Engedélyek.
@@ -590,6 +588,16 @@ Előzmények megjelenítése új lapon
 Safari-előzmények
 Kikapcsolva csak a Google ad javaslatokat. A böngésző normál módban marad.
 Sikertelen mentés
+
+Elrejtési késleltetés
+Gyors
+Lassú
+A Safari kezeli a címsor előzményeit és javaslatait.
+
+Szegély vastagsága
+Szegély színe
+Összecsukott oldalsáv szélessége
+Nagy
 
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

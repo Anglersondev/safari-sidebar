@@ -84,8 +84,7 @@ Automático (idioma do Mac)
 
 Como a barra fica
 Sempre aberta
-Abre ao passar o rato
-Fixa recolhida
+Recolher para ícones
 Quando mostrar
 Ao encostar o rato à margem
 Só pelo atalho
@@ -372,7 +371,6 @@ Abrir as definições do %1
 Se não abrir, use o menu %1.
 Fica ao lado da janela o tempo todo.
 Uma faixa fina com os ícones. Abre quando o rato passa por cima.
-Só a faixa fina. Abre pelo botão ou por %1.
 Pode mudar tudo depois nas Definições.
 Tudo pronto
 Para permitir o que falta, abra Definições › Permissões.
@@ -590,6 +588,16 @@ Mostrar histórico no novo separador
 Histórico do Safari
 Se desativar, só o Google sugere. O navegador continua no modo normal.
 Não foi possível guardar
+
+Tempo para recolher
+Rápido
+Lento
+O Safari controla o histórico e as sugestões na barra de endereço.
+
+Espessura do contorno
+Cor do contorno
+Largura da barra recolhida
+Grande
 
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

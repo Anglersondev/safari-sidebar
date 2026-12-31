@@ -84,8 +84,7 @@ Automaticky (jazyk Macu)
 
 Jak lišta vypadá
 Vždy otevřená
-Otevře se po najetí myší
-Trvale sbalená
+Sbalit na ikony
 Kdy zobrazit
 Když se ukazatel dotkne okraje
 Jen zkratkou
@@ -372,7 +371,6 @@ Otevřít nastavení %1
 Pokud se neotevře, použijte nabídku %1.
 Je stále vedle okna.
 Úzký proužek s ikonami. Otevře se po najetí myší.
-Jen úzký proužek. Otevře se tlačítkem nebo %1.
 Vše můžete později změnit v Nastavení.
 Vše je připraveno
 Chcete-li povolit, co chybí, otevřete Nastavení › Oprávnění.
@@ -590,6 +588,16 @@ Zobrazit historii na novém panelu
 Historie Safari
 Po vypnutí nabízí návrhy jen Google. Prohlížeč zůstane v běžném režimu.
 Uložení se nezdařilo
+
+Prodleva skrytí
+Rychle
+Pomalu
+Historii a návrhy v adresním řádku spravuje Safari.
+
+Tloušťka okraje
+Barva okraje
+Šířka sbaleného panelu
+Velký
 
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

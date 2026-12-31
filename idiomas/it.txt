@@ -84,8 +84,7 @@ Automatica (lingua del Mac)
 
 Come appare la barra
 Sempre aperta
-Si apre al passaggio del mouse
-Fissa ridotta
+Riduci a icone
 Quando mostrarla
 Quando il mouse tocca il bordo
 Solo con la scorciatoia
@@ -372,7 +371,6 @@ Apri le impostazioni di %1
 Se non si apre, usa il menu %1.
 Resta sempre accanto alla finestra.
 Una striscia sottile di icone. Si apre quando ci passi sopra con il mouse.
-Solo la striscia sottile. Si apre con il pulsante o %1.
 Potrai cambiare tutto più tardi in Impostazioni.
 Tutto pronto
 Per consentire ciò che manca, apri Impostazioni › Permessi.
@@ -590,6 +588,16 @@ Mostra la cronologia nel nuovo pannello
 Cronologia di Safari
 Se disattivata, solo Google offre suggerimenti. Il browser resta in modalità normale.
 Salvataggio non riuscito
+
+Ritardo prima di nascondere
+Rapido
+Lento
+Safari gestisce la cronologia e i suggerimenti nella barra degli indirizzi.
+
+Spessore del bordo
+Colore del bordo
+Larghezza della barra ridotta
+Grande
 
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

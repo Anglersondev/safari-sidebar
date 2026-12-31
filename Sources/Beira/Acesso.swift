@@ -53,13 +53,13 @@ enum Acesso {
     }
 
     /// Aciona o item de menu com esse atalho (só ⌘), em qualquer idioma. Apagado no menu, não há o que fazer: conta como feito.
-    static func escolherNoMenu(pid: pid_t, atalho: String) -> Bool {
+    static func escolherNoMenu(pid: pid_t, atalho: String, aceitarDesativado: Bool = true) -> Bool {
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 1)
         guard let barra = elemento(app, kAXMenuBarAttribute), let menus = filhos(barra) else { return false }
         for m in menus.dropFirst(2) {
-            for item in filhos(m)?.first.flatMap(filhos) ?? [] where texto(item, kAXMenuItemCmdCharAttribute) == atalho && numero(item, kAXMenuItemCmdModifiersAttribute) == 0 {
-                if numero(item, kAXEnabledAttribute) == 0 { return true }
+            for item in filhos(m)?.first.flatMap(filhos) ?? [] where texto(item, kAXMenuItemCmdCharAttribute)?.uppercased() == atalho.uppercased() && numero(item, kAXMenuItemCmdModifiersAttribute) == 0 {
+                if numero(item, kAXEnabledAttribute) == 0 { return aceitarDesativado }
                 return AXUIElementPerformAction(item, kAXPressAction as CFString) == .success
             }
         }

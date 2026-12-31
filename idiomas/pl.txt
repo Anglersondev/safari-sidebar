@@ -84,8 +84,7 @@ Automatycznie (język Maca)
 
 Wygląd paska
 Zawsze otwarty
-Otwiera się po najechaniu
-Stale zwinięty
+Zwiń do ikon
 Kiedy pokazywać
 Gdy wskaźnik dotknie krawędzi
 Tylko skrótem
@@ -372,7 +371,6 @@ Otwórz ustawienia %1
 Jeśli się nie otworzy, użyj menu %1.
 Zawsze obok okna.
 Wąski pasek z ikonami. Otwiera się po najechaniu myszą.
-Tylko wąski pasek. Otwiera się przyciskiem lub %1.
 Wszystko możesz później zmienić w Ustawieniach.
 Wszystko gotowe
 Aby zezwolić na resztę, otwórz Ustawienia › Uprawnienia.
@@ -590,6 +588,16 @@ Pokazuj historię w nowej karcie
 Historia Safari
 Po wyłączeniu sugestie podaje tylko Google. Przeglądarka pozostaje w zwykłym trybie.
 Nie udało się zapisać
+
+Opóźnienie ukrywania
+Szybko
+Wolno
+Safari zarządza historią i sugestiami na pasku adresu.
+
+Grubość obramowania
+Kolor obramowania
+Szerokość zwiniętego paska
+Duży
 
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

@@ -66,22 +66,44 @@ enum Buscador: String, CaseIterable, Identifiable {
     }
 
     @MainActor static func abrirNovaAba() {
-        if Prefs.novaAba == .busca { CommandPanelController.shared.show(novaAba: true); return }
-        BrowserBridge.open(Prefs.buscador.inicio())
-        // A aba aparece na barra logo, sem esperar a próxima leitura.
+        let modo = Prefs.novaAba
+        if modo == .pagina {
+            BrowserBridge.open(Prefs.buscador.inicio())
+        } else if let navegador = BrowserBridge.preferred,
+                  modo.usaSafari(navegador, historico: Prefs.historicoNovaAba) {
+            Task {
+                if await BrowserBridge.novaAbaNativa(navegador) {
+                    try? await Task.sleep(for: .milliseconds(300))
+                    if Prefs.liveTabs { await AppState.shared.refreshTabs() }
+                } else { CommandPanelController.shared.show(novaAba: true) }
+            }
+            return
+        } else {
+            CommandPanelController.shared.show(novaAba: true)
+            return
+        }
         Task { try? await Task.sleep(for: .milliseconds(500)); await AppState.shared.refreshTabs() }
     }
 }
 
-/// O que o clique em Nova aba faz: a barra de busca no meio da tela, como no Arc e no Spotlight, ou a página do buscador.
+/// O campo nativo usa o perfil, as sugestões e o histórico gerenciados pelo próprio Safari.
 enum NovaAba: String, CaseIterable, Identifiable {
-    case busca, pagina
+    case safari, busca, pagina
     var id: String { rawValue }
-    var nome: String { self == .busca ? T("Barra de busca, como no Spotlight") : T("Página do buscador") }
+    var nome: String {
+        switch self {
+        case .safari: T("Barra de endereço") + " · Safari"
+        case .busca: T("Barra de endereço") + " · " + Idioma.app
+        case .pagina: T("Página do buscador")
+        }
+    }
+    func usaSafari(_ navegador: Browser, historico: Bool) -> Bool {
+        self == .safari && historico && navegador.isSafari
+    }
 }
 
 struct EscolhaDaNovaAba: View {
-    @AppStorage("novaAba") private var novaAba = NovaAba.busca
+    @AppStorage("novaAba") private var novaAba = NovaAba.safari
     var body: some View {
         Picker(T("Ao clicar em Nova aba"), selection: $novaAba) { ForEach(NovaAba.allCases) { Text($0.nome).tag($0) } }
     }

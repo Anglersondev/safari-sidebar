@@ -84,8 +84,7 @@ Automatski (jezik Maca)
 
 Izgled trake
 Uvijek otvorena
-Otvara se prelaskom miša
-Trajno sažeta
+Sažmi na ikone
 Kada prikazati
 Kad pokazivač dodirne rub
 Samo prečacem
@@ -372,7 +371,6 @@ Otvori postavke za %1
 Ako se ne otvori, upotrijebite izbornik %1.
 Uvijek je pokraj prozora.
 Uska traka s ikonama. Otvara se kad mišem prijeđete preko nje.
-Samo uska traka. Otvara se tipkom ili %1.
 Sve možete kasnije promijeniti u Postavkama.
 Sve je spremno
 Da dopustite što nedostaje, otvorite Postavke › Dozvole.
@@ -590,6 +588,16 @@ Prikaži povijest u novoj kartici
 Povijest Safarija
 Kad je isključeno, samo Google nudi prijedloge. Preglednik ostaje u uobičajenom načinu.
 Spremanje nije uspjelo
+
+Odgoda skrivanja
+Brzo
+Sporo
+Safari upravlja poviješću i prijedlozima u adresnoj traci.
+
+Debljina obruba
+Boja obruba
+Širina sažete bočne trake
+Velika
 
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
 {app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

@@ -6,11 +6,11 @@
 
 **Vertical tabs, folders and spaces for Safari on Mac**
 
-[**Download 1.1.2 for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
+[**Download 1.1.2 (build 4) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build4.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 
 Free · macOS 14+ · Apple silicon and Intel · 35 languages
 
-<img src="docs/screenshots/hero.jpg" alt="Safari Sidebar with vertical Safari tabs, favorite sites, project folders and the active space in three themes" width="100%">
+<img src="docs/screenshots/hero.jpg" alt="Vertical Safari tabs, favorite sites and project folders in three sidebar themes" width="100%">
 
 </div>
 
@@ -20,7 +20,7 @@ Safari Sidebar is a native Swift app that puts a vertical tab manager beside you
 
 ## Install
 
-1. Open the [official GitHub release](https://github.com/Anglersondev/safari-sidebar/releases/latest) and download **Safari-Sidebar-Installer.dmg**.
+1. Download **[Safari-Sidebar-Installer-build4.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build4.dmg)** from the official GitHub release. To update an earlier 1.1.2 installation, use the same steps.
 2. Open the disk image and double-click **Install Safari Sidebar**.
 3. Open Safari and follow the setup guide. Allow **Automation** so the app can list and switch tabs. See **Settings → Permissions** if the sidebar stays empty.
 4. Press **⌥⌘B** to show or collapse the sidebar. Choose its position and when it appears in **Settings → Sidebar**.
@@ -32,16 +32,41 @@ The app runs beside Safari and needs no browser extension. To remove it, choose 
 
 ## New in 1.1.2
 
-Click **New tab** and start typing. Press **Tab** or **→** at the end of the field to accept the gray completion. Use **↑** and **↓** to select a result, then **Return** to open it.
+### Choose how the sidebar opens
+
+In **Settings → Sidebar**, choose **Collapse to icons** or **Always open**. Hover over the icons to see the full list. Move away to return to your icons after 0.15, 0.35 or 1 second. The **+** button opens a new tab from either layout.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sidebar-settings-dark.png">
+  <img src="docs/screenshots/sidebar-settings.png" alt="Settings with two sidebar modes and three auto-hide delays" width="760">
+</picture>
+
+| Customize | Where to find it |
+| --- | --- |
+| Open panel, 220–380 pt | Sidebar → Open sidebar size |
+| Icon strip, 44–92 pt | Appearance → [Sidebar](docs/screenshots/sidebar-width.png) |
+| Border, 0–6 pt and custom color | Appearance → [Sidebar in dark mode](docs/screenshots/sidebar-border.png) |
+
+Pick **Compact**, **Normal** or **Large**, then adjust the sliders. Save your theme to reuse the border and collapsed width. Keep **Cover Safari’s vertical tabs** on and the sidebar on the left. With Accessibility access, the app measures Safari’s strip and uses it as the minimum width.
+
+Settings and setup follow your Mac’s light or dark appearance with a solid background. Choose glass or a solid color for the sidebar itself. Three seconds after the sidebar hides, the app releases its views and clears cached site icons from memory.
+
+### Open a new tab in Safari’s address bar
+
+Choose **Settings → General → When clicking New Tab → Address bar · Safari**. With history enabled, click **+** to open a Safari tab and focus the address bar. Safari supplies recent visits and suggestions for the current profile. This uses Accessibility and requires no history file.
+
+Right-click **+** or **New tab** and turn off **Show history in New Tab** for Google-only search in the app’s field. This leaves browser history recording unchanged.
+
+The examples below show the optional **Address bar · Safari Sidebar** field. It opens near the browser toolbar and also serves as a fallback when Safari’s New Tab command is unavailable. Press **Tab** or **→** to accept a completion.
 
 | History on by default | History off |
 | --- | --- |
 | <img src="docs/screenshots/search.png" alt="New Tab matching the National Weather Service from history and suggesting weather searches" width="480"> | <img src="docs/screenshots/google.png" alt="New Tab showing only Google search suggestions in dark mode" width="480"> |
 | Recent choices, saved sites, open tabs and suggestions from your selected engine. | Google search and suggestions in your Mac’s language and region. Typed addresses still open directly. |
 
-- **Click the clock inside the search field** to switch modes. The setting persists between launches. The clock beside New tab in the sidebar reopens closed tabs.
-- **Connect Safari history** under **Settings → General** and select Safari’s **History.db** to include visited pages. Access is optional and read-only. Without a connection, recent choices come from this app session.
-- **Turn off Search suggestions** to stop sending queries while typing. Hiding history leaves your browser’s privacy mode unchanged.
+- **Click the clock inside the app’s search field** to switch modes. The setting persists between launches. The clock beside New tab in the sidebar reopens closed tabs.
+- With **Address bar · Safari Sidebar** selected, open **General → Safari history → Connect** and choose **History.db** to include visited pages. Access is optional and read-only. Without a connection, recent choices come from this app session.
+- **Turn off Search suggestions** to stop online completions in the app’s field. Safari’s own search settings govern the native field.
 - **Find settings faster.** The app jumps to the matching control. A scrollable space switcher keeps icons readable, and favorites leave room for tabs in shorter windows.
 - **Protect saved work.** The app checks that a tab closed before marking it suspended. Backup entries show their source, and failed library writes offer retry and export.
 
@@ -87,7 +112,7 @@ See the [changelog](CHANGELOG.md) for details.
 
 ### Search settings
 
-<img src="docs/screenshots/settings.png" alt="General preferences for New Tab history, Safari history and search suggestions" width="85%">
+<img src="docs/screenshots/settings.png" alt="General preferences for Safari’s address bar and New Tab history" width="85%">
 
 Screenshots use example tabs and sample measurements.
 
@@ -128,8 +153,8 @@ Sync carries edits and deletions between Macs. For a separate archive, use **Set
 ## Privacy
 
 - The app has no account, ad tracking or usage analytics. It requests site icons from websites and can check GitHub daily for updates. Disable update checks under **Settings → About**.
-- New Tab keeps up to 50 recent choices in memory. **Clear the list** removes those choices. Connected Safari history stays on your Mac. Disconnecting leaves Safari’s own history intact.
-- With online suggestions enabled, eligible text goes to your selected search engine, or Google when history is off. The helper uses an ephemeral session without cookies. Recognized URLs are excluded from suggestion requests.
+- The app’s optional field keeps up to 50 recent choices in memory. **Clear the list** removes those choices. Connected Safari history stays on your Mac. Disconnecting leaves Safari’s own history intact.
+- In that field, with online suggestions enabled, eligible text goes to your selected search engine, or Google when history is off. The helper uses an ephemeral session without cookies. Recognized URLs are excluded from suggestion requests.
 - Searches opened in your browser follow that browser’s cookies, account and history settings. Use a private browser window when you need private browsing.
 
 ## FAQ
@@ -150,17 +175,25 @@ It runs as a separate Swift app. You keep using Safari, its window and your exis
 
 Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme.
 
+### Can I keep only the tab icons visible in Safari?
+
+In Settings → Sidebar, choose Collapse to icons. Hover over the icons to expand the panel. Move away and it returns to icons after 0.15, 0.35 or 1 second. Choose Always open to keep the titles visible.
+
+### How do I resize the Safari sidebar?
+
+Choose Compact, Normal or Large in Settings → Sidebar for the open panel. Use Appearance → Sidebar for the icon strip, border thickness and color. The sliders cover 220–380 pt open and 44–92 pt collapsed. With Cover Safari’s vertical tabs enabled on the left, Safari’s own strip sets the minimum width.
+
 ### How do I use Safari history in New Tab?
 
-New Tab remembers up to 50 recent choices for the current app session. For visited pages, open Settings → General → Safari history → Connect and choose Safari’s History.db. The app reads up to 500 recent visits locally, subject to macOS permissions. Disconnect to stop reading the file.
+Select Address bar · Safari under Settings → General and enable Show history in New Tab. Click + to open a tab and focus Safari’s own address bar. Safari decides which recent visits and suggestions appear for your profile. This mode uses Accessibility and requires no history file.
 
 ### How do I turn off history and keep Google suggestions?
 
-Click the clock in the search field or turn off Show history in New Tab under General. History, saved sites and open tabs disappear from that panel. Google supplies suggestions based on the language and region of your Mac when Search suggestions is on. This leaves your browser’s recording of visits unchanged.
+Right-click New tab or + and turn off Show history in New Tab. Safari Sidebar opens its own field near the toolbar with Google search and optional suggestions in your Mac’s language and region. Local matches are hidden. Browser history recording stays unchanged.
 
 ### How do I disable online autocomplete?
 
-Turn off Search suggestions in Settings → General. The app stops requesting suggestions as you type. Submitting a search still opens the search engine. You can also type a web address to open it directly.
+Turn off Search suggestions in Settings → General for the app’s field. For Safari’s address bar, use Safari’s own search settings. Submitting a query still opens your search engine.
 
 ### How do I reopen a closed tab or close duplicates?
 
@@ -212,7 +245,7 @@ cd safari-sidebar
 ./build.sh        # creates "build/Safari Sidebar.app"
 swift test        # runs the tests
 python3 idiomas/conferir.py
-scripts/conferir-telas.sh  # renders 27 example screens in an isolated profile
+scripts/conferir-telas.sh  # renders 56 example screens in an isolated profile
 ./empacotar.sh    # creates the .dmg installer
 ```
 

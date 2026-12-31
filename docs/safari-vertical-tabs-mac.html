@@ -28,18 +28,24 @@
 <h1>How to set up vertical tabs in Safari on Mac with Safari Sidebar</h1>
 <p class="intro">Use this guide to keep a vertical list of tabs beside your Safari window and save pages in project folders. It covers the companion app made by Anglerson.</p>
 <h2>1. Connect Safari</h2>
-<ol><li>On a Mac running macOS 14 or later, <a href="https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer.dmg.</li>
+<ol><li>On a Mac running macOS 14 or later, <a href="https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer-build4.dmg.</li>
 <li>Open the disk image and double-click <strong>Install Safari Sidebar</strong>.</li>
 <li>Open Safari. Select it in the setup guide and allow Automation when prompted. If tabs do not appear, check <strong>Settings → Permissions</strong> in Safari Sidebar.</li>
 <li>Press <kbd>⌥⌘B</kbd> to show or collapse the sidebar. In <strong>Settings → Sidebar</strong>, choose its side and when it should appear.</li></ol>
+<h3>Choose a compact or always-open sidebar</h3>
+<p>Choose <strong>Collapse to icons</strong> for a narrow strip. Hover to expand and select Fast (0.15 seconds), Normal (0.35 seconds) or Slow (1 second) for the return to icons. <strong>Always open</strong> keeps the full list visible.</p>
+<p>Set the open width in Sidebar. Under <strong>Appearance → Sidebar</strong>, adjust the icon strip width, border color and thickness from 0 to 6 pt. Use More options → Collapsed sidebar to resize the icons themselves. Save your changes. Keep the sidebar on the left and enable <strong>Cover Safari’s vertical tabs</strong> to cover the native strip. Allow Accessibility for automatic measurement.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/sidebar-border.png"><img src="screenshots/sidebar-width.png" loading="lazy" alt="Icon strip width, border colors and a live preview in Appearance"></picture>
+<p>Settings and setup have an opaque background for legibility. You can still choose glass or a solid fill for the sidebar itself. When you switch away from the browser, the app unloads the hidden sidebar views after three seconds.</p>
 <h2>2. Make a space for a project</h2>
 <p>Click the plus at the bottom and create a space named Work. Pick a color and icon. In the browser, open a project page and press <kbd>⌥⌘S</kbd> to save it. Close the tab. The saved site stays in your space for later.</p>
 <p>Add a folder for reference material and drag saved sites into it. Use favorites for sites that you want in every space. Spaces share browser data such as cookies.</p>
 <img src="screenshots/folders.png" loading="lazy" alt="Safari Sidebar folder layouts, colors and a live sidebar preview">
 <h2>3. Choose what appears in New Tab</h2>
-<p>In <strong>Settings → General → When clicking New Tab</strong>, select the search bar. Type a few letters, press Tab to accept the suggested ending, or use the arrow keys and Return to open a result.</p>
-<p>The clock inside the search field hides local matches and switches web searches to Google. To turn off online completions too, disable <strong>Search suggestions</strong>. The separate shortcut <kbd>⌥⌘K</kbd> still finds open tabs and saved sites.</p>
-<img src="screenshots/settings.png" loading="lazy" alt="General settings for the search engine, suggestions and optional Safari history">
+<p>In <strong>Settings → General → When clicking New Tab</strong>, choose <strong>Address bar · Safari</strong> and leave history on. The + button opens a real Safari tab and focuses its address bar. Safari controls recent matches, suggestions and the search engine. Allow Accessibility for the native commands.</p>
+<p>Choose <strong>Address bar · Safari Sidebar</strong> for the app’s field near the toolbar. It also opens if Safari’s New Tab command is unavailable. Press Tab to complete a suggestion. Optionally connect Safari’s History.db under General for read-only matches from up to 500 recent visits.</p>
+<p>Right-click + and turn off <strong>Show history in New Tab</strong> for Google-only results in the app’s field. This leaves browser privacy settings unchanged. Turn off <strong>Search suggestions</strong> to stop online completions there. The separate shortcut <kbd>⌥⌘K</kbd> still finds open tabs and saved sites.</p>
+<img src="screenshots/settings.png" loading="lazy" alt="General settings for Safari’s address bar and the New Tab history switch">
 <h2>4. Reduce clutter and memory use</h2>
 <p>Choose <strong>Close copies</strong> to keep a single copy of a repeated address. Use <kbd>⇧⌥⌘T</kbd> to reopen your last closed tab. For pages you want later, save your work and choose Suspend. The page closes in the browser and reloads when you open it again.</p>
 <p>Right-click a folder to choose a delay or Never. Automatic suspension needs access to check the page. If the check fails, the app skips that tab.</p>
@@ -47,7 +53,7 @@
 <p>Under <strong>Settings → General</strong>, switch on iCloud sync if you want the same saved sites on other Macs. Wait for the saved status. Sync also propagates deletions.</p>
 <p>To recover an older library, choose <strong>Backup copy → Restore</strong> and pick a Mac or iCloud entry. Check your spaces before editing. <strong>Undo restore</strong> returns to the previous library. Use Export for a separate copy before a large reorganization.</p>
 <p><a href="./#faq">Read the privacy and backup FAQ</a> · <a href="https://github.com/Anglersondev/safari-sidebar/issues">Report a problem</a></p>
-<a class="button" href="https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2">Download Safari Sidebar 1.1.2</a></article></main>
+<a class="button" href="https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build4.dmg">Download Safari Sidebar 1.1.2 (build 4)</a></article></main>
 <footer><div><span>Created by <a href="https://anglerson.com.br">Anglerson</a> · v1.1.2</span>
 <nav><a href="https://github.com/Anglersondev/safari-sidebar/issues">Report a bug</a><a href="https://github.com/Anglersondev/safari-sidebar/blob/main/CONTRIBUTING.md">Contribute</a>
 <a href="https://pixgg.com/Anglerson">Buy me a coffee</a></nav></div>

@@ -84,8 +84,7 @@ Automàtic (idioma del Mac)
 
 Com es veu la barra
 Sempre oberta
-S’obre en passar-hi el ratolí
-Fixa i replegada
+Redueix a icones
 Quan s’ha de mostrar
 Quan el ratolí toca la vora
 Només amb la drecera
@@ -372,7 +371,6 @@ Obre la configuració de %1
 Si no s’obre, fes servir el menú %1.
 Sempre al costat de la finestra.
 Una tira fina amb les icones. S’obre quan hi passes el ratolí.
-Només la tira fina. S’obre amb el botó o amb %1.
 Ho pots canviar tot més tard a Configuració.
 Tot a punt
 Per permetre el que falta, obre Configuració › Permisos.
@@ -590,6 +588,16 @@ Mostra l’historial a la pestanya nova
 Historial del Safari
 Si es desactiva, només Google ofereix suggeriments. El navegador continua en mode normal.
 No s’ha pogut desar
+
+Retard per ocultar
+Ràpid
+Lent
+El Safari gestiona l’historial i els suggeriments a la barra d’adreces.
+
+Gruix de la vora
+Color de la vora
+Amplada de la barra reduïda
+Gran
 
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

@@ -84,8 +84,7 @@ Samodejno (jezik Maca)
 
 Videz vrstice
 Vedno odprta
-Odpre se ob prehodu miške
-Trajno strnjena
+Strni v ikone
 Kdaj prikazati
 Ko se kazalec dotakne roba
 Samo z bližnjico
@@ -372,7 +371,6 @@ Odpri nastavitve za %1
 Če se ne odpre, uporabite meni %1.
 Vedno je ob oknu.
 Ozek trak z ikonami. Odpre se, ko greste z miško čezenj.
-Samo ozek trak. Odpre se z gumbom ali %1.
 Vse lahko pozneje spremenite v Nastavitvah.
 Vse je pripravljeno
 Če želite dovoliti, kar manjka, odprite Nastavitve › Dovoljenja.
@@ -590,6 +588,16 @@ Pokaži zgodovino v novem zavihku
 Zgodovina Safarija
 Ko je izklopljeno, predloge ponuja samo Google. Brskalnik ostane v običajnem načinu.
 Shranjevanje ni uspelo
+
+Zakasnitev skrivanja
+Hitro
+Počasi
+Safari upravlja zgodovino in predloge v naslovni vrstici.
+
+Debelina obrobe
+Barva obrobe
+Širina strnjene vrstice
+Velika
 
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

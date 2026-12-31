@@ -84,8 +84,7 @@ Otomatis (bahasa Mac)
 
 Tampilan bar
 Selalu terbuka
-Terbuka saat disorot
-Tetap diciutkan
+Ciutkan ke ikon
 Kapan ditampilkan
 Saat penunjuk menyentuh tepi
 Hanya dengan pintasan
@@ -372,7 +371,6 @@ Buka Pengaturan %1
 Jika tidak terbuka, gunakan menu %1.
 Selalu berada di samping jendela.
 Strip tipis berisi ikon. Terbuka saat mouse melewatinya.
-Hanya strip tipis. Terbuka dengan tombolnya atau %1.
 Semuanya dapat diubah nanti di Pengaturan.
 Semua Siap
 Untuk mengizinkan yang belum, buka Pengaturan › Izin.
@@ -590,6 +588,16 @@ Tampilkan riwayat di tab baru
 Riwayat Safari
 Jika dinonaktifkan, hanya Google yang memberi saran. Browser tetap dalam mode normal.
 Gagal menyimpan
+
+Jeda sembunyikan otomatis
+Cepat
+Lambat
+Safari mengelola riwayat dan saran di bar alamatnya.
+
+Ketebalan garis tepi
+Warna garis tepi
+Lebar bar samping yang diciutkan
+Besar
 
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

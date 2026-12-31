@@ -84,8 +84,7 @@ Automatisk (sprog på Mac)
 
 Sådan ser bjælken ud
 Altid åben
-Åbner, når markøren er over
-Fast skjult ned
+Skjul alt undtagen symboler
 Hvornår den vises
 Når markøren rører kanten
 Kun med genvejen
@@ -372,7 +371,6 @@ Adgangen udløber ikke. Din Mac beder måske om din adgangskode.
 Åbner det ikke, så brug menuen %1.
 Ligger altid ved siden af vinduet.
 En smal stribe med symboler. Åbner, når du holder musen over den.
-Kun den smalle stribe. Åbner med knappen eller %1.
 Du kan ændre det hele senere i Indstillinger.
 Alt er klar
 Åbn Indstillinger › Tilladelser for at tillade det, der mangler.
@@ -590,6 +588,16 @@ Vis historik i ny fane
 Safari-historik
 Når det er slået fra, vises kun forslag fra Google. Browseren forbliver i normal tilstand.
 Kunne ikke gemme
+
+Forsinkelse før skjul
+Hurtig
+Langsom
+Safari styrer historik og forslag i adresselinjen.
+
+Kanttykkelse
+Kantfarve
+Bredde på sammenfoldet sidepanel
+Stor
 
 {app} læser browserens åbne faner for at vise dem, arkivere den aktuelle side og skifte fane. Intet forlader din Mac.
 {app} opbevarer dine områder og arkiverede websteder i dit iCloud Drive.

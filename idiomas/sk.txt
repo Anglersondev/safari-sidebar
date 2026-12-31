@@ -84,8 +84,7 @@ Automaticky (jazyk Macu)
 
 Ako lišta vyzerá
 Vždy otvorená
-Otvorí sa po prejdení myšou
-Trvalo zbalená
+Zbaliť na ikony
 Kedy zobraziť
 Keď sa kurzor dotkne okraja
 Iba skratkou
@@ -372,7 +371,6 @@ Otvoriť nastavenia %1
 Ak sa neotvorí, použite menu %1.
 Je stále vedľa okna.
 Úzky prúžok s ikonami. Otvorí sa po prejdení myšou.
-Iba úzky prúžok. Otvorí sa tlačidlom alebo %1.
 Všetko môžete neskôr zmeniť v Nastaveniach.
 Všetko je pripravené
 Ak chcete povoliť, čo chýba, otvorte Nastavenia › Povolenia.
@@ -590,6 +588,16 @@ Zobraziť históriu na novej karte
 História Safari
 Po vypnutí ponúka návrhy len Google. Prehliadač zostane v bežnom režime.
 Nepodarilo sa uložiť
+
+Oneskorenie skrytia
+Rýchlo
+Pomaly
+Históriu a návrhy v adresnom riadku spravuje Safari.
+
+Hrúbka okraja
+Farba okraja
+Šírka zbaleného panela
+Veľký
 
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

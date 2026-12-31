@@ -2,14 +2,15 @@
 
 > Safari Sidebar is a free, native Mac app that puts vertical tabs, saved sites, folders and spaces beside Safari. It runs on macOS 14 or later on Apple silicon and Intel Macs and supports 35 languages.
 
-Version 1.1.2 was released on 2026-12-30. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
+Version 1.1.2 was released on 2026-12-30. The recommended installer is build 4. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
 
 ## Official links
 
 - [Product and screenshots](https://anglersondev.github.io/safari-sidebar/)
 - [Site em português](https://anglersondev.github.io/safari-sidebar/pt-br.html)
 - [Set up vertical tabs in Safari on Mac](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html)
-- [Release notes and installer](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
+- [Download Safari Sidebar 1.1.2 build 4 for macOS](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build4.dmg)
+- [Release notes and checksum](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 - [Latest release](https://github.com/Anglersondev/safari-sidebar/releases/latest)
 - [Swift source code and README](https://github.com/Anglersondev/safari-sidebar)
 - [Changes by version](https://github.com/Anglersondev/safari-sidebar/blob/main/CHANGELOG.md)
@@ -34,17 +35,25 @@ It runs as a separate Swift app. You keep using Safari, its window and your exis
 
 Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme.
 
+### Can I keep only the tab icons visible in Safari?
+
+In Settings → Sidebar, choose Collapse to icons. Hover over the icons to expand the panel. Move away and it returns to icons after 0.15, 0.35 or 1 second. Choose Always open to keep the titles visible.
+
+### How do I resize the Safari sidebar?
+
+Choose Compact, Normal or Large in Settings → Sidebar for the open panel. Use Appearance → Sidebar for the icon strip, border thickness and color. The sliders cover 220–380 pt open and 44–92 pt collapsed. With Cover Safari’s vertical tabs enabled on the left, Safari’s own strip sets the minimum width.
+
 ### How do I use Safari history in New Tab?
 
-New Tab remembers up to 50 recent choices for the current app session. For visited pages, open Settings → General → Safari history → Connect and choose Safari’s History.db. The app reads up to 500 recent visits locally, subject to macOS permissions. Disconnect to stop reading the file.
+Select Address bar · Safari under Settings → General and enable Show history in New Tab. Click + to open a tab and focus Safari’s own address bar. Safari decides which recent visits and suggestions appear for your profile. This mode uses Accessibility and requires no history file.
 
 ### How do I turn off history and keep Google suggestions?
 
-Click the clock in the search field or turn off Show history in New Tab under General. History, saved sites and open tabs disappear from that panel. Google supplies suggestions based on the language and region of your Mac when Search suggestions is on. This leaves your browser’s recording of visits unchanged.
+Right-click New tab or + and turn off Show history in New Tab. Safari Sidebar opens its own field near the toolbar with Google search and optional suggestions in your Mac’s language and region. Local matches are hidden. Browser history recording stays unchanged.
 
 ### How do I disable online autocomplete?
 
-Turn off Search suggestions in Settings → General. The app stops requesting suggestions as you type. Submitting a search still opens the search engine. You can also type a web address to open it directly.
+Turn off Search suggestions in Settings → General for the app’s field. For Safari’s address bar, use Safari’s own search settings. Submitting a query still opens your search engine.
 
 ### How do I reopen a closed tab or close duplicates?
 

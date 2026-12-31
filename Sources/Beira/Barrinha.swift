@@ -29,6 +29,7 @@ enum Faixa {
 /// Barra recolhida: imita a faixa de abas verticais do Safari (mesma largura, cor, ícones e
 /// seleção redonda) e fica por cima dela. Passar o mouse abre a barra inteira.
 struct Barrinha: View {
+    var larguraPrevia: CGFloat?
     @Environment(\.colorScheme) private var cs
     // Só para redesenhar quando uma delas muda.
     @AppStorage("corFaixa") private var corFaixa = ""
@@ -38,12 +39,15 @@ struct Barrinha: View {
     var body: some View {
         let _ = (corFaixa, corFundo, fundo, intensidade)
         let c = Faixa.cor(escuro: cs == .dark)
-        ConteudoDaBarrinha(fundo: Color(nsColor: c)).environment(\.colorScheme, Faixa.esquema(c))
+        ConteudoDaBarrinha(fundo: Color(nsColor: c), larguraPrevia: larguraPrevia)
+            .environment(\.colorScheme, Faixa.esquema(c))
+            .overlay { BordaDaBarra() }
     }
 }
 
 private struct ConteudoDaBarrinha: View {
     let fundo: Color
+    let larguraPrevia: CGFloat?
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
@@ -60,9 +64,9 @@ private struct ConteudoDaBarrinha: View {
     @AppStorage("tamanhoIcones") private var tamanhoIcones = 1.0
     @AppStorage("nomesNaFaixa") private var nomes = false
     private var lado: CGFloat { (20 * tamanhoIcones).rounded() }
-    private var largura: CGFloat { max(20, state.larguraMini - Self.sobra * 2) }
+    private var largura: CGFloat { max(20, (larguraPrevia ?? state.larguraMini) - Self.sobra * 2) }
     /// O fundo passa um pouco da área dos cliques: sem isto os ícones ficariam fora do centro dele.
-    private static let sobra: CGFloat = SidebarController.bordaLivre - 1
+    private static let sobra: CGFloat = SidebarController.bordaLivre
 
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true
     @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
@@ -77,7 +81,7 @@ private struct ConteudoDaBarrinha: View {
             // A mesma cor do fundo da faixa, que fica atrás e vai até as bordas.
             fundo
             ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: nomes ? 13 : 17) {
+                LazyVStack(spacing: nomes ? 13 : 17) {
                     // Muitos, ou recolhidos: uma pastinha só, para as abas continuarem à vista.
                     if !favoritos.isEmpty && (store.favoritosFechados || favoritosComo == .lado || favoritos.count > 5) {
                         nomeado(T("Favoritos")) { PastaNaBarrinha(alvo: .favoritos, links: favoritos.compactMap(\.link), nome: T("Favoritos"), lado: lado + 6) }
@@ -90,9 +94,16 @@ private struct ConteudoDaBarrinha: View {
                             }
                         }
                     }
-                    if !favoritos.isEmpty && !abas.isEmpty {
+                    if !favoritos.isEmpty {
                         Rectangle().fill(Self.veu(cs, escuro: 0.156, claro: 0.036)).frame(width: 20, height: 1)
                     }
+                    Button { Buscador.abrirNovaAba() } label: {
+                        Image(systemName: "plus").font(.system(size: 14, weight: .medium))
+                            .frame(width: 28, height: 28).background(.primary.opacity(0.075), in: Circle())
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain).accessibilityLabel(T("Nova aba")).help(T("Nova aba"))
+                    .contextMenu { MenuNovaAba() }
                     ForEach(state.comNumero(abas)) { n in
                         icone(n.aba.url, n.aba.title, ativo: n.aba.active).help(n.aba.title).botao { BrowserBridge.focus(n.aba) }
                             .transition(.scale(scale: 0.6).combined(with: .opacity))
@@ -111,7 +122,6 @@ private struct ConteudoDaBarrinha: View {
                 .buttonStyle(.plain).help(T("Abrir a barra inteira"))
                 .frame(maxWidth: .infinity).padding(.leading, Self.sobra).padding(.bottom, 10)
             }
-            // A linha que separa a faixa da página é a do próprio Safari, deixada à vista.
         }
         // Arrastando, a barra não abre: um site solto aqui já vai para os favoritos (ou, ocultos, para o espaço).
         .overlay {
@@ -209,7 +219,7 @@ struct RaizDaBarra: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             // Recolhida há um tempo, a barra inteira sai da memória; volta quando o mouse chega.
-            if !state.mini || state.montada {
+            if !state.emRepouso && (!state.mini || state.montada) {
                 SidebarView()
                     .id("\(fonte) \(tamanhoTexto) \(linhas) \(cantos) \(fonteLista) \(tamanhoTextoLista)")
                     .modifier(CorDoTexto())
@@ -221,7 +231,7 @@ struct RaizDaBarra: View {
             }
             // Sempre montada, só troca a opacidade: saindo da tela com transição, um vaivém rápido do mouse
             // podia deixar a barrinha presa por cima da barra aberta.
-            if Prefs.placement == .attached {
+            if !state.emRepouso && Prefs.placement == .attached && Prefs.autoEsconder {
                 Barrinha().frame(width: state.larguraMini).frame(maxHeight: .infinity)
                     .opacity(state.mini ? 1 : 0).allowsHitTesting(state.mini).accessibilityHidden(!state.mini)
                     .contextMenu {

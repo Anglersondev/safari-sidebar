@@ -84,8 +84,7 @@ Automatique (langue du Mac)
 
 Apparence de la barre
 Toujours ouverte
-S’ouvre au survol
-Réduite et fixe
+Réduire aux icônes
 Quand l’afficher
 Quand le pointeur touche le bord
 Seulement avec le raccourci
@@ -372,7 +371,6 @@ Ouvrir les réglages de %1
 Si rien ne s’ouvre, utilisez le menu %1.
 Reste toujours à côté de la fenêtre.
 Une fine bande d’icônes. S’ouvre au survol.
-Seulement la bande fine. S’ouvre avec son bouton ou %1.
 Vous pourrez tout modifier plus tard dans Réglages.
 Tout est prêt
 Pour autoriser ce qui manque, ouvrez Réglages › Autorisations.
@@ -590,6 +588,16 @@ Afficher l’historique dans le nouvel onglet
 Historique de Safari
 Si cette option est désactivée, seul Google propose des suggestions. Le navigateur reste en mode normal.
 Échec de l’enregistrement
+
+Délai de masquage
+Rapide
+Lent
+Safari gère l’historique et les suggestions de sa barre d’adresse.
+
+Épaisseur de la bordure
+Couleur de la bordure
+Largeur de la barre réduite
+Grande
 
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

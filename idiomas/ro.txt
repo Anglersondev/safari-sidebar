@@ -84,8 +84,7 @@ Automat (limba Mac-ului)
 
 Cum arată bara
 Mereu deschisă
-Se deschide la trecerea cursorului
-Fixă și restrânsă
+Restrânge la pictograme
 Când se afișează
 Când cursorul atinge marginea
 Doar cu scurtătura
@@ -372,7 +371,6 @@ Deschide configurările %1
 Dacă nu se deschide, folosește meniul %1.
 Rămâne mereu lângă fereastră.
 O bandă subțire cu iconițe. Se deschide când treci cu mausul peste ea.
-Doar banda subțire. Se deschide cu butonul sau cu %1.
 Poți schimba totul mai târziu în Configurări.
 Totul e gata
 Pentru a permite ce lipsește, deschide Configurări › Permisiuni.
@@ -590,6 +588,16 @@ Arată istoricul în fila nouă
 Istoricul Safari
 Când este dezactivat, doar Google oferă sugestii. Browserul rămâne în modul normal.
 Salvarea a eșuat
+
+Întârziere la ascundere
+Rapid
+Lent
+Safari gestionează istoricul și sugestiile din bara de adrese.
+
+Grosimea chenarului
+Culoarea chenarului
+Lățimea barei restrânse
+Mare
 
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

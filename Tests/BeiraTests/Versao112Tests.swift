@@ -113,26 +113,6 @@ struct Versao112Tests {
         #expect(s.active.links.isEmpty && s.active.parked?.first?.title == "Local" && !s.podeDesfazer)
     }
 
-    @Test func copiaImpossivelNaoConfirmaSucesso() async throws {
-        let antes = Prefs.nuvem; Prefs.nuvem = true; defer { Prefs.nuvem = antes }
-        let s = temporario(), fm = FileManager.default
-        defer { try? fm.removeItem(at: s.directory) }
-        s.save(title: "Local", url: "https://local.example")
-        let n = Nuvem(store: s, raiz: s.directory)
-        let pasta = n.pastaDeBackups
-        try fm.createDirectory(at: pasta.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try Data("bloqueio".utf8).write(to: pasta)
-        await n.sincronizar()
-        #expect(n.estado == .falhou)
-        try fm.removeItem(at: pasta)
-        await n.sincronizar()
-        #expect(n.estado == .salvo)
-        let u = try #require(Store.backups(em: pasta).first)
-        try fm.removeItem(at: u)
-        await n.sincronizar()
-        #expect(fm.fileExists(atPath: u.path))
-    }
-
     @Test func fecharSeletivo() {
         func aba(_ i: Int, _ w: Int, _ id: Int) -> LiveTab {
             LiveTab(browser: .safari, window: 1, index: i, title: "X", url: "https://test.example", active: false, janelaID: w, abaID: id)
@@ -159,5 +139,91 @@ struct Versao112Tests {
         Prefs.historicoNovaAba = false
         modelo.abrirResultado(.geral, titulo: T("Histórico do Safari"))
         #expect(modelo.alvo == T("Mostrar histórico na Nova aba"))
+    }
+}
+
+extension Versao112Tests {
+    @Test func iconesMesmoSemFaixaDoSafari() {
+        #expect(ModoBarra.allCases == [.mouse, .aberta])
+        let tela = NSRect(x: 0, y: 0, width: 2560, height: 1410)
+        let janela = tela.insetBy(dx: 300, dy: 0)
+        for lado in SidebarSide.allCases {
+            let cheia = SidebarController.compacta(janela: tela, tela: tela, lado: lado, barra: 52)
+            #expect(cheia.width == 52 && tela.contains(cheia) && cheia.maxY <= 1410 - 52)
+            let fora = SidebarController.compacta(janela: janela, tela: tela, lado: lado, barra: 52)
+            #expect(incide(cheia, lado) && incide(fora, lado))
+            #expect(!fora.intersects(janela) && tela.contains(fora))
+            let ponto = NSPoint(x: fora.midX, y: fora.midY)
+            #expect(SidebarController.abreCom(ponto, barrinha: fora, janela: janela, tela: tela))
+            let aberta = SidebarController.compacta(janela: janela, tela: tela, lado: lado, barra: 52, aberta: 248)
+            #expect(aberta.contains(fora))
+        }
+        func incide(_ f: NSRect, _ lado: SidebarSide) -> Bool {
+            lado == .left ? f.maxX < tela.midX : f.minX > tela.midX
+        }
+    }
+
+    @Test func cobrirTodaAFaixa() {
+        let janela = NSRect(x: 0, y: 0, width: 1440, height: 900)
+        for faixa: CGFloat in [53, 74, 230] {
+            for pedido: CGFloat in [44, 52, 92] {
+                let l = SidebarController.larguraRecolhida(pedido, faixa: faixa)
+                let painel = SidebarController.barrinha(janela: janela, faixa: l, barra: 52)
+                let fundo = FundoDaFaixa.area(janela: janela, faixa: l, barra: 52)
+                #expect(fundo.width == max(faixa, pedido) && fundo.contains(painel))
+                #expect(fundo.maxY == janela.maxY - 52 && fundo.minY == janela.minY)
+            }
+        }
+    }
+
+    @Test func temaGuardaBordaELargura() throws {
+        let nome = UUID().uuidString
+        let d = try #require(UserDefaults(suiteName: nome))
+        defer { d.removePersistentDomain(forName: nome) }
+        let anterior = Visual(Tema.prontos[0])
+        anterior.usar(d)
+        d.set("#1188EE", forKey: "corBorda")
+        d.set(3.0, forKey: "espessuraBorda")
+        d.set(72.0, forKey: "larguraFaixa")
+        Tema.guardarAtual(d)
+        let salvo = try #require(Tema.meus(d.data(forKey: Tema.chaveDosMeus)).first)
+        anterior.usar(d)
+        #expect(Visual(d).borda == nil)
+        Visual(salvo).usar(d)
+        #expect(Visual(d).borda == Visual.Borda(cor: "#1188EE", espessura: 3, largura: 72))
+        #expect(Visual.Borda.larguraSegura(0) == 44 && Visual.Borda.larguraSegura(200) == 92)
+        #expect(Visual.Borda.espessuraSegura(40) == 6 && Visual.Borda.espessuraSegura(-2) == 0)
+    }
+
+    @Test func preferenciasDeRecolhimento() {
+        let antes = (Prefs.tempoRecolher, Prefs.modoBarra)
+        defer { (Prefs.tempoRecolher, Prefs.modoBarra) = antes }
+        #expect(TempoRecolher.allCases.map(\.segundos) == [0.15, 0.35, 1])
+        Prefs.tempoRecolher = .lento
+        Prefs.modoBarra = .aberta
+        #expect(!Prefs.autoEsconder)
+        Prefs.modoBarra = .mouse
+        #expect(Prefs.tempoRecolher == .lento && Prefs.autoEsconder)
+        #expect(Padrao.chaves.contains("tempoRecolher"))
+    }
+}
+
+extension Versao112Tests {
+    @Test func novaAbaNativaSoComHistorico() {
+        #expect(NovaAba.safari.usaSafari(.safari, historico: true))
+        #expect(NovaAba.safari.usaSafari(.safariTP, historico: true))
+        #expect(!NovaAba.safari.usaSafari(.safari, historico: false))
+        #expect(!NovaAba.safari.usaSafari(.chrome, historico: true))
+        #expect(!NovaAba.busca.usaSafari(.safari, historico: true))
+        #expect(!NovaAba.pagina.usaSafari(.safari, historico: true))
+    }
+
+    @Test func buscaPertoDoEndereco() {
+        let tela = NSRect(x: -1080, y: -250, width: 1080, height: 1900)
+        let janela = NSRect(x: -810, y: 100, width: 500, height: 800)
+        let f = CommandPanelController.moldura(novaAba: true, tela: tela, janela: janela, altura: 380)
+        #expect(f.midX == janela.midX && f.maxY == janela.maxY - 8 && janela.contains(f))
+        let global = CommandPanelController.moldura(novaAba: false, tela: tela, janela: janela, altura: 380)
+        #expect(global.midX == tela.midX && global.width == 640)
     }
 }

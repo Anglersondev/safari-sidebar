@@ -4,7 +4,7 @@ Thank you for helping. Bug fixes, tests, code reviews, translations and ideas ar
 
 ## Report a bug
 
-[Open an issue](https://github.com/Anglersondev/safari-sidebar/issues/new) and include:
+[Open an issue](https://github.com/Anglersondev/safari-sidebar/issues/new) and include the following details.
 
 - what you did, what you expected and what happened
 - your macOS version, browser version and Mac model
@@ -20,7 +20,8 @@ cd safari-sidebar
 ./build.sh                    # builds the app in the "build" folder
 swift test                    # runs the tests
 python3 idiomas/conferir.py   # checks the translations
-scripts/conferir-telas.sh     # checks the layout matrix with an isolated app
+scripts/conferir-telas.sh     # checks 56 layouts in English, Brazilian Portuguese, German and Arabic
+scripts/prints.sh "build/Safari Sidebar.app"  # refreshes public screenshots with sample data
 python3 docs/gerar.py         # updates GitHub Pages, the README FAQ and llms.txt
 python3 scripts/conferir-site.py  # checks page metadata, links and images
 ```
@@ -29,7 +30,7 @@ For anything larger than a small fix, please open an issue first so we can agree
 
 ### Guidelines
 
-- Keep the app light: no third-party libraries, and watch memory and CPU use.
+- Keep memory and CPU use low and avoid adding third-party libraries.
 - Use `@Local` instead of `@State`, so the project builds without Xcode.
 - Keep on-screen text short and easy for anyone to understand.
 - Animate only position, scale and opacity.
@@ -49,7 +50,7 @@ Most names and comments in the code are in Portuguese. English is fine in issues
 
 ## Improve a translation
 
-Each language is a file in `idiomas`, such as `idiomas/fr.txt`. The line numbers match `idiomas/pt-BR.txt`, so edit the text without adding or removing lines. Keep markers such as `%1` and `{app}` as they are.
+Each language is a file in `idiomas`, such as `idiomas/fr.txt`. The line numbers match `idiomas/pt-BR.txt`, so edit the text without adding or removing lines. The last group contains exactly two macOS permission messages. Add new interface strings before that group in every language. Keep markers such as `%1` and `{app}` as they are.
 
 ## Send a pull request
 

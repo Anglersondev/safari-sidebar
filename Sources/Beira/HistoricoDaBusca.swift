@@ -97,6 +97,7 @@ final class HistoricoDaBusca: ObservableObject {
 
 struct AjustesDoHistorico: View {
     @AppStorage("historicoNovaAba") private var ligado = true
+    @AppStorage("novaAba") private var modo = NovaAba.safari
     @ObservedObject private var historico = HistoricoDaBusca.shared
     var body: some View {
         Linha("clock", T("Mostrar histórico na Nova aba"), T("Desligado, só o Google sugere. O navegador continua no modo normal."), direita: {
@@ -105,7 +106,7 @@ struct AjustesDoHistorico: View {
                 Pilula(nome: T("Mostrar histórico na Nova aba"), ligado: $ligado)
             }
         })
-        if ligado {
+        if ligado && modo == .busca {
             Separador()
             Linha("safari", T("Histórico do Safari"), historico.falhou ? T("Arquivo não reconhecido") + " · History.db" : "History.db", direita: {
                 Button(historico.arquivo == nil ? T("Conectar") : T("Desconectar")) {

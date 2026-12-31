@@ -39,16 +39,13 @@ final class Assistente: NSObject, NSWindowDelegate {
             w.isMovableByWindowBackground = true
             w.isReleasedWhenClosed = false
             w.delegate = self
-            let vidro = NSVisualEffectView(frame: NSRect(origin: .zero, size: Self.tamanho))
-            vidro.material = .hudWindow
-            vidro.blendingMode = .behindWindow
-            vidro.state = .active
+            w.isOpaque = true
+            w.backgroundColor = .windowBackgroundColor
             let host = NSHostingView(rootView: AssistenteView().noIdioma().ignoresSafeArea())
             host.sizingOptions = []
-            host.frame = vidro.bounds
+            host.frame = NSRect(origin: .zero, size: Self.tamanho)
             host.autoresizingMask = [.width, .height]
-            vidro.addSubview(host)
-            w.contentView = vidro
+            w.contentView = host
             window = w
         }
         window?.title = passo == .instalar ? T("Instalar") : T("Configuração guiada")
@@ -181,6 +178,7 @@ struct AssistenteView: View {
         .multilineTextAlignment(.center)
         .padding(.horizontal, 44).padding(.top, 34).padding(.bottom, 26)
         .frame(width: Assistente.tamanho.width, height: Assistente.tamanho.height)
+        .background(Color(nsColor: .windowBackgroundColor))
         .animation(.easeOut(duration: 0.2), value: m.passo)
         .task(id: m.passo) { await Assistente.shared.acompanhar() }
     }
@@ -407,7 +405,7 @@ struct TelaBarra: View {
     }
 }
 
-/// Os três modos da barra em cartões com desenho. Usado na instalação e nos Ajustes.
+/// Os dois modos da barra em cartões com desenho. Usado na instalação e nos Ajustes.
 struct CartoesDeModo: View {
     @Binding var modo: ModoBarra
 
@@ -420,7 +418,6 @@ struct CartoesDeModo: View {
         switch x {
         case .aberta: T("Fica ao lado da janela o tempo todo.")
         case .mouse: T("Uma faixa fina com os ícones. Abre quando o mouse passa por cima.")
-        case .recolhida: T("Só a faixa fina. Abre pelo botão ou por %1.", HotKeys.toggleSidebar.label)
         }
     }
 

@@ -4,7 +4,16 @@ import SwiftUI
 @MainActor
 final class FaviconCache {
     static let shared = FaviconCache()
-    private let memory = NSCache<NSString, NSImage>()
+    private let memory: NSCache<NSString, NSImage> = {
+        let cache = NSCache<NSString, NSImage>()
+        cache.countLimit = 128
+        cache.totalCostLimit = 2 * 1024 * 1024
+        return cache
+    }()
+    func liberar() {
+        memory.removeAllObjects()
+        falhou = falhou.filter { Date().timeIntervalSince($0.value) < 300 }
+    }
     private var falhou: [String: Date] = [:]
     private var inflight: [String: Task<NSImage?, Never>] = [:]
     /// Nome novo da pasta: os ícones guardados antes de ler a página do site podiam ser os errados.
@@ -16,11 +25,11 @@ final class FaviconCache {
         return d
     }()
 
-    /// Três buscas por vez: abrir uma pasta com dezenas de sites não pode ocupar o Mac.
+    /// Duas buscas por vez: abrir uma pasta com dezenas de sites não pode ocupar o Mac.
     private var buscando = 0
     private var fila: [CheckedContinuation<Void, Never>] = []
     private func entrar() async {
-        if buscando < 3 { buscando += 1 } else { await withCheckedContinuation { fila.append($0) } }
+        if buscando < 2 { buscando += 1 } else { await withCheckedContinuation { fila.append($0) } }
     }
     private func sair() {
         if fila.isEmpty { buscando -= 1 } else { fila.removeFirst().resume() }
@@ -44,7 +53,13 @@ final class FaviconCache {
         inflight[host] = task
         let img = await task.value
         inflight[host] = nil
-        if let img { memory.setObject(img, forKey: host as NSString); falhou[host] = nil } else { falhou[host] = Date() }
+        if let img {
+            memory.setObject(img, forKey: host as NSString, cost: 64 * 64 * 4)
+            falhou[host] = nil
+        } else {
+            if falhou.count >= 256, let antiga = falhou.min(by: { $0.value < $1.value }) { falhou[antiga.key] = nil }
+            falhou[host] = Date()
+        }
         return img
     }
 }

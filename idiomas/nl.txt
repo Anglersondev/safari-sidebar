@@ -84,8 +84,7 @@ Automatisch (taal van de Mac)
 
 Hoe de balk eruitziet
 Altijd open
-Opent bij aanwijzen
-Vast ingeklapt
+Inklappen tot pictogrammen
 Wanneer tonen
 Als de aanwijzer de rand raakt
 Alleen met de sneltoets
@@ -372,7 +371,6 @@ Open instellingen van %1
 Gaat het niet open? Gebruik dan het menu %1.
 Blijft altijd naast het venster.
 Een smalle strook met symbolen. Opent als je er met de muis overheen gaat.
-Alleen de smalle strook. Opent met de knop of %1.
 Je kunt alles later wijzigen in Instellingen.
 Alles klaar
 Open Instellingen › Toestemmingen om toe te staan wat nog ontbreekt.
@@ -590,6 +588,16 @@ Toon geschiedenis in nieuw tabblad
 Safari-geschiedenis
 Als dit uitstaat, geeft alleen Google suggesties. De browser blijft in de normale modus.
 Opslaan mislukt
+
+Vertraging voor verbergen
+Snel
+Traag
+Safari beheert de geschiedenis en suggesties in de adresbalk.
+
+Randdikte
+Randkleur
+Breedte van de ingeklapte zijbalk
+Groot
 
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

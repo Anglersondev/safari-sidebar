@@ -84,8 +84,7 @@ Automático (idioma del Mac)
 
 Cómo se ve la barra
 Siempre abierta
-Se abre al pasar el ratón
-Fija y contraída
+Contraer a iconos
 Cuándo mostrar
 Al llevar el ratón al borde
 Solo con el atajo
@@ -372,7 +371,6 @@ Abrir los ajustes de %1
 Si no se abre, usa el menú %1.
 Siempre al lado de la ventana.
 Una tira fina con los iconos. Se abre al pasar el ratón por encima.
-Solo la tira fina. Se abre con el botón o con %1.
 Puedes cambiar todo esto después en Ajustes.
 Todo listo
 Para permitir lo que falta, abre Ajustes › Permisos.
@@ -590,6 +588,16 @@ Mostrar el historial en Nueva pestaña
 Historial de Safari
 Si se desactiva, solo Google ofrece sugerencias. El navegador sigue en modo normal.
 No se pudo guardar
+
+Tiempo para ocultar
+Rápido
+Lento
+Safari controla el historial y las sugerencias en la barra de direcciones.
+
+Grosor del borde
+Color del borde
+Ancho de la barra contraída
+Grande
 
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

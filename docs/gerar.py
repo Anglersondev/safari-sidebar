@@ -13,7 +13,7 @@ REPO = "https://github.com/Anglersondev/safari-sidebar"
 VERSAO = plistlib.loads((RAIZ / "Resources/Info.plist").read_bytes())["CFBundleShortVersionString"]
 DATA = "2026-12-30"
 RELEASE = f"{REPO}/releases/tag/v{VERSAO}"
-DMG = f"{REPO}/releases/download/v{VERSAO}/Safari-Sidebar-Installer.dmg"
+DMG = f"{REPO}/releases/download/v{VERSAO}/Safari-Sidebar-Installer-build4.dmg"
 GUIA = "safari-vertical-tabs-mac.html"
 PT = "pt-br.html"
 AUTOR = {"@type": "Person", "name": "Anglerson", "url": "https://anglerson.com.br"}
@@ -24,9 +24,11 @@ FAQ = [
     ("How do I get vertical tabs in Safari on Mac?", "Install Safari Sidebar, open Safari and allow Automation during setup. The app lists your open tabs beside the browser window. Use Option–Command–B to show or collapse the sidebar."),
     ("Is Safari Sidebar a Safari extension?", "It runs as a separate Swift app. You keep using Safari, its window and your existing profiles. Spaces organize tabs inside the sidebar and share your browser’s cookies."),
     ("Can I organize Safari tabs like Arc spaces?", "Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme."),
-    ("How do I use Safari history in New Tab?", "New Tab remembers up to 50 recent choices for the current app session. For visited pages, open Settings → General → Safari history → Connect and choose Safari’s History.db. The app reads up to 500 recent visits locally, subject to macOS permissions. Disconnect to stop reading the file."),
-    ("How do I turn off history and keep Google suggestions?", "Click the clock in the search field or turn off Show history in New Tab under General. History, saved sites and open tabs disappear from that panel. Google supplies suggestions based on the language and region of your Mac when Search suggestions is on. This leaves your browser’s recording of visits unchanged."),
-    ("How do I disable online autocomplete?", "Turn off Search suggestions in Settings → General. The app stops requesting suggestions as you type. Submitting a search still opens the search engine. You can also type a web address to open it directly."),
+    ("Can I keep only the tab icons visible in Safari?", "In Settings → Sidebar, choose Collapse to icons. Hover over the icons to expand the panel. Move away and it returns to icons after 0.15, 0.35 or 1 second. Choose Always open to keep the titles visible."),
+    ("How do I resize the Safari sidebar?", "Choose Compact, Normal or Large in Settings → Sidebar for the open panel. Use Appearance → Sidebar for the icon strip, border thickness and color. The sliders cover 220–380 pt open and 44–92 pt collapsed. With Cover Safari’s vertical tabs enabled on the left, Safari’s own strip sets the minimum width."),
+    ("How do I use Safari history in New Tab?", "Select Address bar · Safari under Settings → General and enable Show history in New Tab. Click + to open a tab and focus Safari’s own address bar. Safari decides which recent visits and suggestions appear for your profile. This mode uses Accessibility and requires no history file."),
+    ("How do I turn off history and keep Google suggestions?", "Right-click New tab or + and turn off Show history in New Tab. Safari Sidebar opens its own field near the toolbar with Google search and optional suggestions in your Mac’s language and region. Local matches are hidden. Browser history recording stays unchanged."),
+    ("How do I disable online autocomplete?", "Turn off Search suggestions in Settings → General for the app’s field. For Safari’s address bar, use Safari’s own search settings. Submitting a query still opens your search engine."),
     ("How do I reopen a closed tab or close duplicates?", "Use Shift–Option–Command–T to reopen the last closed tab. The clock beside New tab lists recent closures. Close copies keeps one tab for each address and prefers the active copy."),
     ("Can Safari Sidebar reduce memory use?", "Suspending a tab closes it in the browser and keeps a link in the sidebar. Opening it again reloads the page. Automatic suspension skips a page when it cannot check for activity. Manual suspension asks for confirmation in that case. Save edits first."),
     ("Can I set suspension times by folder?", "Right-click a space or folder and choose a delay or Never. The space rule applies to sites saved directly in it. A folder rule applies to its own saved sites. A specific tab or website rule takes priority."),
@@ -40,10 +42,12 @@ FAQ = [
 ]
 FAQ_PT = [
     ("O que é o Safari Sidebar?", "É um app gratuito para Mac que reúne abas verticais, favoritos, pastas e espaços ao lado do Safari. Funciona em Macs com Apple silicon e Intel, a partir do macOS 14. A interface está disponível em 35 idiomas."),
-    ("Como mostrar o histórico do Safari na Nova aba?", "O histórico da sessão fica ligado por padrão e guarda até 50 escolhas na memória. Para incluir páginas do Safari, abra Ajustes → Geral → Histórico do Safari → Conectar e escolha History.db. Com permissão do macOS, o app consulta até 500 visitas recentes em modo de leitura."),
-    ("Desligar o histórico abre uma aba anônima?", "O botão de relógio da busca oculta as visitas, os favoritos e as abas abertas. A pesquisa usa o Google e o navegador continua registrando visitas de acordo com o modo da janela. Para navegação privada, abra uma janela privada no navegador."),
-    ("Como desativar as sugestões do Google?", "Desative Sugestões de pesquisa em Ajustes → Geral. O app deixa de enviar o texto ao buscador enquanto você digita. Pressionar Enter ainda abre a pesquisa."),
-    ("Como recuperar uma aba fechada?", "Use ⇧⌥⌘T ou clique no relógio ao lado de Nova aba na barra lateral. O relógio dentro do campo de busca tem outra função e controla o histórico."),
+    ("Como deixar só os ícones das abas?", "Em Ajustes → Barra lateral, escolha Recolher para ícones. Passe o mouse sobre a faixa para abrir a barra. Ao afastar o mouse, ela volta aos ícones em 0,15, 0,35 ou 1 segundo. Sempre aberta mantém os títulos à vista."),
+    ("Como ajustar o tamanho da barra?", "Escolha Compacta, Normal ou Grande. Em Barra lateral, ajuste a largura aberta de 220 a 380 pt. Em Aparência, ajuste a faixa de 44 a 92 pt e escolha a cor e a espessura da borda. Com a cobertura das abas verticais ligada à esquerda, a faixa do Safari define a largura mínima."),
+    ("Como mostrar o histórico do Safari na Nova aba?", "Em Ajustes → Geral, escolha Barra de endereço · Safari e ative Mostrar histórico na Nova aba. Clique em + para abrir a aba com o endereço em foco. O Safari controla as sugestões e visitas recentes do perfil. Esse modo usa a permissão de Acessibilidade e dispensa a conexão ao arquivo de histórico."),
+    ("Desligar o histórico abre uma aba anônima?", "Não. Clique com o botão direito em Nova aba ou + e desative Mostrar histórico na Nova aba. O app oferece só a busca e as sugestões opcionais do Google no idioma do Mac. O navegador mantém o modo de privacidade atual."),
+    ("Como desativar as sugestões do Google?", "Para o campo do app, desative Sugestões de pesquisa em Ajustes → Geral. Para o campo do Safari, use os ajustes de busca do navegador. Pressionar Enter ainda abre a pesquisa."),
+    ("Como recuperar uma aba fechada?", "Use ⇧⌥⌘T ou clique no relógio ao lado de Nova aba na barra lateral. O relógio dentro do campo de busca do app controla o histórico."),
     ("O que vai para o iCloud?", "Com a sincronização ligada, o app compartilha espaços, pastas, favoritos e sites salvos. As novas cópias na nuvem deixam de fora as abas suspensas, a última abertura, a rolagem e a posição da mídia. A lista da Nova aba fica só na memória."),
     ("Como restaurar um backup?", "Em Ajustes → Geral → Cópia de segurança, escolha Restaurar e selecione uma data marcada como Mac ou iCloud. Use Desfazer a restauração para voltar à biblioteca anterior."),
     ("O que acontece ao suspender uma aba?", "A página fecha no navegador e fica disponível na barra para recarregar. Salve o que estiver editando. Se o app não conseguir verificar a atividade, ele pula a suspensão automática e pede confirmação na manual."),
@@ -58,7 +62,8 @@ def dados_app(resumo, url, idioma):
             "dateModified": DATA, "downloadUrl": DMG, "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": RELEASE},
             "image": SITE + "screenshots/hero.jpg", "screenshot": [SITE + "screenshots/" + nome for nome in
-            ("sidebar-light.png", "sidebar-dark.png", "search-pt-br.png" if idioma == "pt-BR" else "search.png",
+            ("sidebar-light.png", "sidebar-dark.png", "sidebar-settings-pt-br.png" if idioma == "pt-BR" else "sidebar-settings.png",
+             "sidebar-border.png", "sidebar-width.png", "search-pt-br.png" if idioma == "pt-BR" else "search.png",
              "google-pt-br.png" if idioma == "pt-BR" else "google.png", "folders.png", "themes.jpg", "light-memory.png")],
             "sameAs": [REPO], "author": AUTOR}
 
@@ -113,13 +118,13 @@ def inicio(pt=False):
     nome = t("index.html", PT)
     perguntas = FAQ_PT if pt else FAQ
     titulo = t("Safari Sidebar – Vertical tabs and spaces for Safari on Mac", "Safari Sidebar – Abas verticais e espaços para Safari no Mac")
-    desc = t("Organize Safari tabs with folders, favorites and workspaces. Search recent pages, suspend idle tabs and sync saved sites with iCloud. Free for macOS 14+.",
+    desc = t("Add a compact vertical tab sidebar to Safari on Mac. Expand icons on hover, organize tabs in folders and spaces, and sync saved sites with iCloud. Free for macOS 14+.",
              "Organize abas do Safari com pastas, favoritos e espaços. Pesquise no histórico, suspenda abas e sincronize sites pelo iCloud. Grátis para macOS 14 ou superior.")
     itens = [
         (t("Folders and favorites","Pastas e favoritos"), t("Keep essential sites above your tabs. Connect Safari bookmarks or import folders from Chrome and spaces from Arc.","Deixe os sites mais usados no topo. Conecte os favoritos do Safari ou importe pastas do Chrome e espaços do Arc."), "folders.png"),
         (t("Close duplicate tabs","Feche abas duplicadas"), t("Keep the active copy. Select several tabs with Command or Shift and save them together in a folder.","Mantenha a aba ativa. Selecione várias com Command ou Shift e salve todas em uma pasta."), "tab-cleanup.jpg"),
         (t("Suspend idle tabs","Suspenda abas ociosas"), t("Give each folder a delay or choose Never. Suspended pages close and stay in the sidebar as links you can reload.","Defina um tempo por pasta ou escolha Nunca. As páginas suspensas fecham e ficam na barra para você recarregar."), "suspend.jpg"),
-        (t("24 themes","24 temas"), t("Choose a light look for daytime and a darker one at night, or save your own colors and fonts.","Combine um tema claro de dia com um escuro à noite ou salve suas próprias cores e fontes."), "themes.jpg"),
+        (t("24 themes","24 temas"), t("Save a custom border, icon strip width and colors. Assign separate themes for day and night.","Salve a cor e a espessura da borda e a largura da faixa. Escolha temas diferentes para o dia e a noite."), "themes.jpg"),
         (t("Keyboard shortcuts","Atalhos de teclado"), t("Search open tabs and saved sites with ⌥⌘K. Reopen the last closed tab with ⇧⌥⌘T.","Use ⌥⌘K para buscar abas e sites salvos. Reabra a última aba fechada com ⇧⌥⌘T."), "shortcuts.png"),
         (t("Local and iCloud backups","Backups no Mac e no iCloud"), t("Choose a dated copy from your Mac or iCloud Drive. Undo a restore if you picked the wrong day.","Escolha uma cópia do Mac ou do iCloud Drive pela data. Se escolher o dia errado, desfaça a restauração."), None),
     ]
@@ -133,7 +138,7 @@ def inicio(pt=False):
 <div class="copy">
 <a class="eyebrow" href="#new">{t("New in","Versão")} {VERSAO} · {t("New Tab history","Histórico na Nova aba")} ↓</a>
 <h1>{t('Vertical tabs for Safari on Mac','Abas verticais para o Safari no Mac')}</h1>
-<p>{t("Keep tabs, folders and favorites in one column beside Safari. Switch between work and personal spaces without losing your place.","Reúna abas, pastas e favoritos em uma coluna ao lado do Safari. Alterne entre os espaços pessoal e de trabalho sem perder a página em que estava.")}</p>
+<p>{t("Keep tabs, folders and favorites beside Safari. Hover over the icons to expand your sidebar, or keep tab titles visible all day.","Mantenha abas, pastas e favoritos ao lado do Safari. Passe o mouse nos ícones para abrir a barra ou deixe os títulos sempre à vista.")}</p>
 <div class="actions"><a class="button" href="{DMG}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{t('Download for Mac','Baixar para Mac')}</a>
 <a href="#install">{t('How to install','Como instalar')} ↓</a></div>
 <small>{t("Free","Grátis")} · macOS 14+ · Apple silicon {t('and','e')} Intel · 35&nbsp;{t("languages","idiomas")}</small>
@@ -145,8 +150,8 @@ def inicio(pt=False):
 <section class="feature" id="new">
 <div class="copy"><span class="eyebrow">{t("New Tab","Nova aba")} · {VERSAO}</span>
 <h2>{t("Pick up a search where you left off","Retome uma pesquisa de onde parou")}</h2>
-<p>{t("Open New Tab to see recent choices from this session. Connect Safari history in General to include visited pages. Press","Abra Nova aba para ver escolhas recentes desta sessão. Conecte o histórico do Safari em Geral para incluir páginas visitadas. Pressione")} <kbd>Tab</kbd> {t("to accept a completion.","para completar o texto.")}</p>
-<p>{t("Click the clock in the field to hide local matches and use only Google suggestions in your Mac’s language. Your browser’s privacy mode stays the same.","Clique no relógio da busca para ocultar resultados locais e ver só sugestões do Google no idioma do Mac. O modo de privacidade do navegador continua o mesmo.")}</p>
+<p>{t("Click + to open a tab with Safari’s address bar in focus. Safari suggests recent visits from your current profile. No history file is required.","Clique em + para abrir a nova aba na barra de endereço do Safari. Ele sugere as visitas recentes do perfil atual sem precisar conectar o arquivo de histórico.")}</p>
+<p>{t("Prefer the app’s field? Choose Address bar · Safari Sidebar in General to search your tabs and saved sites. Turn off Show history in New Tab to use only Google suggestions in your Mac’s language.","Prefere o campo do app? Escolha Barra de endereço · Safari Sidebar em Geral para buscar abas e sites salvos. Desative Mostrar histórico na Nova aba para usar só sugestões do Google no idioma do Mac.")}</p>
 <small><a href="{RELEASE}">{t("Read release notes","Notas da versão")} ↗</a></small></div>
 <div class="preview" role="group" aria-label="{t('Compare New Tab modes','Comparar os modos da busca')}">
 <input name="mode" type="radio" id="on" checked><label for="on">{t("With history","Com histórico")}</label>
@@ -154,7 +159,13 @@ def inicio(pt=False):
 <figure><img class="on" src="screenshots/{t('search.png','search-pt-br.png')}" width="1280" height="{t(758,582)}" alt="{t('Weather suggestions with a matching visit from history','Sugestões de clima com uma página do histórico')}">
 <img class="off" src="screenshots/{t('google.png','google-pt-br.png')}" width="1280" height="{t(670,494)}" alt="{t('Google suggestions without local history','Sugestões do Google sem o histórico local')}"></figure>
 </div></section>
-<section class="feature reverse" id="spaces"><div class="copy">
+<section class="feature reverse" id="sidebar"><div class="copy">
+<span class="eyebrow">{t("Sidebar settings","Barra lateral")}</span><h2>{t("Keep just the icons in view","Deixe só os ícones à vista")}</h2>
+<p>{t("Hover over the icons to read tab titles. Move away and the sidebar collapses at the speed you choose. Prefer to keep titles visible? Select Always open.","Passe o mouse nos ícones para ler os títulos. Ao afastar o mouse, a barra recolhe no tempo escolhido. Para ver os títulos o tempo todo, escolha Sempre aberta.")}</p>
+<p>{t("Choose Compact, Normal or Large, then fine-tune the width, border and icon size. With coverage enabled on the left, the app covers Safari’s vertical tabs even at the smallest size.","Escolha Compacta, Normal ou Grande. Ajuste a largura, a borda e o tamanho dos ícones. Com a cobertura ligada à esquerda, o app cobre as abas verticais do Safari até no tamanho mínimo.")}</p></div>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/{t('sidebar-settings-dark.png','sidebar-settings-dark-pt-br.png')}"><img src="screenshots/{t('sidebar-settings.png','sidebar-settings-pt-br.png')}" width="1640" height="1280" loading="lazy" alt="{t('Collapse to icons, Always open and three auto-hide delays','Recolher para ícones, Sempre aberta e três tempos para recolher')}"></picture></figure>
+</section>
+<section class="feature" id="spaces"><div class="copy">
 <span class="eyebrow">{t('Spaces','Espaços')}</span><h2>{t("Separate projects at a glance","Um espaço para cada projeto")}</h2>
 <p>{t("Keep design references in Work and travel plans in Personal. Each space has its own tabs, theme, color and icon. Shared favorites stay within reach.","Separe as referências de design do trabalho e os planos da próxima viagem. Cada espaço tem abas, tema, cor e ícone próprios. Os favoritos ficam disponíveis em todos.")}</p>
 <p><a href="{GUIA}">{t("Set up vertical tabs in Safari","Leia o guia em inglês")} →</a></p></div>
@@ -163,7 +174,7 @@ def inicio(pt=False):
 <section id="features"><h2>{t("Tools for a busy tab bar","Como organizar suas abas")}</h2><div class="grid">{recursos}</div></section>
 <section class="install" id="install"><div><span class="eyebrow">Safari Sidebar {VERSAO}</span><h2>{t("Install on macOS","Instale no macOS")}</h2></div>
 <div><ol>
-<li><a href="{RELEASE}">{t("Open the GitHub release","Abra a versão no GitHub")}</a> {t("and download","e baixe")} <strong>Safari-Sidebar-Installer.dmg</strong>.</li>
+<li><a href="{RELEASE}">{t("Open the GitHub release","Abra a versão no GitHub")}</a> {t("and download","e baixe")} <strong>Safari-Sidebar-Installer-build4.dmg</strong>.</li>
 <li>{t("Open the disk image and double-click","Abra a imagem de disco e clique duas vezes em")} <strong>Install Safari Sidebar</strong>.</li>
 <li>{t("Follow the setup guide and allow Automation for the browser you want to use.","Siga o assistente e permita a Automação para o navegador escolhido.")}</li>
 </ol><small>{t("The installer is not notarized by Apple. Review the release and its SHA-256 digest before opening.","O instalador ainda não foi notarizado pela Apple. Confira a versão e o resumo SHA-256 antes de abrir.")}</small></div></section>
@@ -183,18 +194,24 @@ pagina(GUIA, TITULO, DESC, f"""
 <h1>{TITULO}</h1>
 <p class="intro">Use this guide to keep a vertical list of tabs beside your Safari window and save pages in project folders. It covers the companion app made by Anglerson.</p>
 <h2>1. Connect Safari</h2>
-<ol><li>On a Mac running macOS 14 or later, <a href="{RELEASE}">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer.dmg.</li>
+<ol><li>On a Mac running macOS 14 or later, <a href="{RELEASE}">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer-build4.dmg.</li>
 <li>Open the disk image and double-click <strong>Install Safari Sidebar</strong>.</li>
 <li>Open Safari. Select it in the setup guide and allow Automation when prompted. If tabs do not appear, check <strong>Settings → Permissions</strong> in Safari Sidebar.</li>
 <li>Press <kbd>⌥⌘B</kbd> to show or collapse the sidebar. In <strong>Settings → Sidebar</strong>, choose its side and when it should appear.</li></ol>
+<h3>Choose a compact or always-open sidebar</h3>
+<p>Choose <strong>Collapse to icons</strong> for a narrow strip. Hover to expand and select Fast (0.15 seconds), Normal (0.35 seconds) or Slow (1 second) for the return to icons. <strong>Always open</strong> keeps the full list visible.</p>
+<p>Set the open width in Sidebar. Under <strong>Appearance → Sidebar</strong>, adjust the icon strip width, border color and thickness from 0 to 6 pt. Use More options → Collapsed sidebar to resize the icons themselves. Save your changes. Keep the sidebar on the left and enable <strong>Cover Safari’s vertical tabs</strong> to cover the native strip. Allow Accessibility for automatic measurement.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/sidebar-border.png"><img src="screenshots/sidebar-width.png" loading="lazy" alt="Icon strip width, border colors and a live preview in Appearance"></picture>
+<p>Settings and setup have an opaque background for legibility. You can still choose glass or a solid fill for the sidebar itself. When you switch away from the browser, the app unloads the hidden sidebar views after three seconds.</p>
 <h2>2. Make a space for a project</h2>
 <p>Click the plus at the bottom and create a space named Work. Pick a color and icon. In the browser, open a project page and press <kbd>⌥⌘S</kbd> to save it. Close the tab. The saved site stays in your space for later.</p>
 <p>Add a folder for reference material and drag saved sites into it. Use favorites for sites that you want in every space. Spaces share browser data such as cookies.</p>
 <img src="screenshots/folders.png" loading="lazy" alt="Safari Sidebar folder layouts, colors and a live sidebar preview">
 <h2>3. Choose what appears in New Tab</h2>
-<p>In <strong>Settings → General → When clicking New Tab</strong>, select the search bar. Type a few letters, press Tab to accept the suggested ending, or use the arrow keys and Return to open a result.</p>
-<p>The clock inside the search field hides local matches and switches web searches to Google. To turn off online completions too, disable <strong>Search suggestions</strong>. The separate shortcut <kbd>⌥⌘K</kbd> still finds open tabs and saved sites.</p>
-<img src="screenshots/settings.png" loading="lazy" alt="General settings for the search engine, suggestions and optional Safari history">
+<p>In <strong>Settings → General → When clicking New Tab</strong>, choose <strong>Address bar · Safari</strong> and leave history on. The + button opens a real Safari tab and focuses its address bar. Safari controls recent matches, suggestions and the search engine. Allow Accessibility for the native commands.</p>
+<p>Choose <strong>Address bar · Safari Sidebar</strong> for the app’s field near the toolbar. It also opens if Safari’s New Tab command is unavailable. Press Tab to complete a suggestion. Optionally connect Safari’s History.db under General for read-only matches from up to 500 recent visits.</p>
+<p>Right-click + and turn off <strong>Show history in New Tab</strong> for Google-only results in the app’s field. This leaves browser privacy settings unchanged. Turn off <strong>Search suggestions</strong> to stop online completions there. The separate shortcut <kbd>⌥⌘K</kbd> still finds open tabs and saved sites.</p>
+<img src="screenshots/settings.png" loading="lazy" alt="General settings for Safari’s address bar and the New Tab history switch">
 <h2>4. Reduce clutter and memory use</h2>
 <p>Choose <strong>Close copies</strong> to keep a single copy of a repeated address. Use <kbd>⇧⌥⌘T</kbd> to reopen your last closed tab. For pages you want later, save your work and choose Suspend. The page closes in the browser and reloads when you open it again.</p>
 <p>Right-click a folder to choose a delay or Never. Automatic suspension needs access to check the page. If the check fails, the app skips that tab.</p>
@@ -202,7 +219,7 @@ pagina(GUIA, TITULO, DESC, f"""
 <p>Under <strong>Settings → General</strong>, switch on iCloud sync if you want the same saved sites on other Macs. Wait for the saved status. Sync also propagates deletions.</p>
 <p>To recover an older library, choose <strong>Backup copy → Restore</strong> and pick a Mac or iCloud entry. Check your spaces before editing. <strong>Undo restore</strong> returns to the previous library. Use Export for a separate copy before a large reorganization.</p>
 <p><a href="./#faq">Read the privacy and backup FAQ</a> · <a href="{REPO}/issues">Report a problem</a></p>
-<a class="button" href="{RELEASE}">Download Safari Sidebar {VERSAO}</a></article>""",
+<a class="button" href="{DMG}">Download Safari Sidebar {VERSAO} (build 4)</a></article>""",
        [{"@type": "TechArticle", "headline": TITULO, "description": DESC, "url": SITE + GUIA, "datePublished": "2026-12-22",
          "dateModified": DATA, "inLanguage": "en", "image": SITE + "screenshots/hero.jpg", "about": {"@id": SITE + "#app"}, "author": AUTOR}])
 
@@ -211,14 +228,15 @@ resumo = f"""# Safari Sidebar
 
 > {RESUMO}
 
-Version {VERSAO} was released on {DATA}. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
+Version {VERSAO} was released on {DATA}. The recommended installer is build 4. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
 
 ## Official links
 
 - [Product and screenshots]({SITE})
 - [Site em português]({SITE}{PT})
 - [Set up vertical tabs in Safari on Mac]({SITE}{GUIA})
-- [Release notes and installer]({RELEASE})
+- [Download Safari Sidebar {VERSAO} build 4 for macOS]({DMG})
+- [Release notes and checksum]({RELEASE})
 - [Latest release]({REPO}/releases/latest)
 - [Swift source code and README]({REPO})
 - [Changes by version]({REPO}/blob/main/CHANGELOG.md)

@@ -51,7 +51,8 @@ section{border-top:1px solid var(--line);padding-block:clamp(42px,6vw,84px);scro
 .feature p{max-width:46ch}
 .feature.reverse{grid-template-columns:1.12fr .88fr}
 .feature.reverse .copy{order:2}
-.feature figure>img,.preview img,.article img{width:100%;border-radius:18px;box-shadow:var(--shadow)}
+.feature picture,.article picture{display:block}
+.feature picture img,.feature figure>img,.preview img,.article img{width:100%;border-radius:18px;box-shadow:var(--shadow)}
 .preview{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:24px;background:var(--wash);border-radius:26px}
 .preview input,.skip{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 .skip:focus{position:static;clip-path:none;height:auto;width:auto}

@@ -136,6 +136,7 @@ struct Tema: Identifiable, Equatable {
     var texto = ""
     /// Número de um tema que a pessoa guardou; nil = pronto.
     var meu: Int?
+    var borda: Visual.Borda?
     var id: String { nome }
     var titulo: String { meu.map { T("Meu tema %1", $0) } ?? T(nome) }
 
@@ -177,7 +178,7 @@ struct Tema: Identifiable, Equatable {
         guardados(dados).map { g in
             let v = g.visual
             return Tema(nome: "meu-\(g.numero)", fundo: Fundo(rawValue: v.fundo) ?? .vidro, cor: v.cor, destaque: v.destaque, pastas: v.pastas,
-                        cor2: v.cor2 ?? "", intensidade: v.intensidade, texto: v.texto, meu: g.numero)
+                        cor2: v.cor2 ?? "", intensidade: v.intensidade, texto: v.texto, meu: g.numero, borda: v.borda)
         }
     }
 
@@ -185,7 +186,7 @@ struct Tema: Identifiable, Equatable {
 
     /// Mesmo desenho na tela (a força da cor não conta).
     func igual(_ v: Visual) -> Bool {
-        fundo.rawValue == v.fundo && cor.caseInsensitiveCompare(v.cor) == .orderedSame && destaque.caseInsensitiveCompare(v.destaque) == .orderedSame
+        borda == v.borda && fundo.rawValue == v.fundo && cor.caseInsensitiveCompare(v.cor) == .orderedSame && destaque.caseInsensitiveCompare(v.destaque) == .orderedSame
             && pastas.caseInsensitiveCompare(v.pastas) == .orderedSame && cor2.caseInsensitiveCompare(v.cor2 ?? "") == .orderedSame && texto.caseInsensitiveCompare(v.texto) == .orderedSame
     }
 
@@ -200,16 +201,29 @@ struct Tema: Identifiable, Equatable {
     }
 
     var emUso: Bool {
-        Prefs.fundo == fundo && Prefs.corFundo.caseInsensitiveCompare(cor) == .orderedSame
+        borda == Visual.Borda.ler(.standard) && Prefs.fundo == fundo && Prefs.corFundo.caseInsensitiveCompare(cor) == .orderedSame
             && Prefs.destaque.caseInsensitiveCompare(destaque) == .orderedSame && Prefs.corPastas.caseInsensitiveCompare(pastas) == .orderedSame
             && Prefs.corFundo2.caseInsensitiveCompare(cor2) == .orderedSame
     }
 
     @MainActor func usar() {
-        Prefs.fundo = fundo; Prefs.corFundo = cor; Prefs.corFundo2 = cor2; Prefs.destaque = destaque; Prefs.corPastas = pastas; Prefs.intensidade = intensidade
-        Prefs.corTexto = texto   // nos prontos, vazio: uma cor escolhida para outro fundo podia sumir
+        Visual(self).usar()
         Aparencia.aplicarTodos()
         AppState.shared.objectWillChange.send()
+    }
+}
+
+/// Desenhada para dentro do painel. Nunca reduz a área que cobre as abas do Safari.
+struct BordaDaBarra: View {
+    @AppStorage("espessuraBorda") private var espessura = 0.0
+    @AppStorage("corBorda") private var cor = ""
+    @AppStorage("side") private var lado: SidebarSide = .left
+    var body: some View {
+        Rectangle().fill(cor.isEmpty ? Color.accentColor : Color(hex: cor))
+            .frame(width: Visual.Borda.espessuraSegura(espessura))
+            .frame(maxWidth: .infinity, alignment: lado == .left ? .trailing : .leading)
+            .environment(\.layoutDirection, .leftToRight)
+            .allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 

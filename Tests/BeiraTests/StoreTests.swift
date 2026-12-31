@@ -404,9 +404,6 @@ struct MemoriaTests {
         let f = SidebarController.flutuante(janela: janela, largura: 248, lado: .left, barra: 52)
         // Flutua dentro da janela, abaixo da barra de ferramentas.
         #expect(f.minX == 6 && f.maxY <= 1410 - 52)
-        let zona = SidebarController.zonaDoMouse(janela: janela, faixa: 54, lado: .left, barra: 52)
-        #expect(zona.contains(NSPoint(x: 0, y: 700)) && zona.contains(NSPoint(x: 50, y: 700)))
-        #expect(!zona.contains(NSPoint(x: 120, y: 700)) && !zona.contains(NSPoint(x: 20, y: 1400)))
     }
 
     @Test @MainActor func barrinhaNoLugarDaFaixa() {
@@ -414,9 +411,9 @@ struct MemoriaTests {
         let f = SidebarController.barrinha(janela: janela, faixa: 53, barra: 52)
         #expect(f.minX == 0 && f.width == 53 - SidebarController.bordaLivre)
         #expect(f.maxY == 1409 - 52 && f.minY > 0)
-        // A cor vai de borda a borda: só fica à vista o traço do Safari, no último ponto da faixa.
+        // A cor vai até o último ponto da faixa, cobrindo também o traço do Safari.
         let fundo = FundoDaFaixa.area(janela: janela, faixa: 53, barra: 52)
-        #expect(fundo == NSRect(x: 0, y: 0, width: 52, height: 1409 - 52) && fundo.contains(f))
+        #expect(fundo == NSRect(x: 0, y: 0, width: 53, height: 1409 - 52) && fundo.contains(f))
     }
 
     /// Desenha o fundo da faixa de verdade: cheio até as bordas, redondo só no canto da janela.

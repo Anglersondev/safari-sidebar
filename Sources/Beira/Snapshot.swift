@@ -228,7 +228,7 @@ enum Snapshot {
         Prefs.historicoNovaAba = false
         NSApp.appearance = NSAppearance(named: .darkAqua)
         render(CommandView(model: m).environmentObject(store), size: NSSize(width: 640, height: m.altura), to: "\(dir)/google.png", appearance: .darkAqua)
-        Prefs.historicoNovaAba = true; Prefs.sugestoes = true
+        Prefs.historicoNovaAba = true; Prefs.sugestoes = true; Prefs.novaAba = .safari
         NSApp.appearance = NSAppearance(named: .aqua)
         for aba in [AbaAjustes.pastas, .aparencia, .geral, .memoria, .atalhos, .sobre] {
             AjustesModelo.shared.aba = aba
@@ -289,9 +289,27 @@ enum Snapshot {
         NSApp.appearance = NSAppearance(named: .darkAqua)
         render(CommandView(model: m).environmentObject(store).noIdioma(), size: NSSize(width: 640, height: m.altura),
                to: "\(dir)/google.png", appearance: .darkAqua)
-        Prefs.historicoNovaAba = true; Prefs.sugestoes = true
+        Prefs.historicoNovaAba = true; Prefs.sugestoes = true; Prefs.novaAba = .safari
         NSApp.appearance = NSAppearance(named: .aqua)
         render(AjustesView().environmentObject(state).noIdioma(), size: SettingsWindow.tamanho, to: "\(dir)/geral.png", appearance: .aqua)
+        Prefs.placement = .attached; Prefs.modoBarra = .mouse
+        AjustesModelo.shared.aba = .barra
+        render(AjustesView().environmentObject(state).noIdioma(), size: SettingsWindow.tamanho, to: "\(dir)/barra.png", appearance: .aqua)
+        NSApp.appearance = NSAppearance(named: .darkAqua)
+        render(AjustesView().environmentObject(state).noIdioma(), size: SettingsWindow.tamanho, to: "\(dir)/barra-escura.png", appearance: .darkAqua)
+        // Exercita a prévia nos ajustes de tema com os dois extremos de largura.
+        for (nome, largura, aparencia) in [("borda", 44.0, NSAppearance.Name.darkAqua), ("largura", 92.0, .aqua)] {
+            Prefs.larguraFaixa = largura
+            UserDefaults.standard.set(3.0, forKey: "espessuraBorda")
+            AjustesModelo.shared.abrir(.aparencia)
+            NSApp.appearance = NSAppearance(named: aparencia)
+            render(AjustesView().environmentObject(state).environmentObject(store).noIdioma(),
+                   size: SettingsWindow.tamanho(.aparencia), to: "\(dir)/\(nome).png", appearance: aparencia)
+        }
+        NSApp.appearance = NSAppearance(named: .aqua)
+        Prefs.larguraFaixa = 52; state.larguraMini = 52
+        render(Barrinha().environmentObject(state).environmentObject(store).noIdioma(), size: NSSize(width: 52, height: 420),
+               to: "\(dir)/compacta.png", appearance: .aqua)
     }
 
     private static var escala: CGFloat = 1
