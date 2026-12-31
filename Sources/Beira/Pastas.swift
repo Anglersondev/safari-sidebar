@@ -20,6 +20,17 @@ struct PastaVista {
     var cor: String?
     var simbolo: String?
     var aberta: Bool
+    var fundo: String?
+
+    func estilo(_ padrao: CorDoConteudo) -> CorDoConteudo {
+        guard let fundo else { return padrao }
+        return fundo.isEmpty ? .pasta : .fundo
+    }
+
+    func fundoDosSites(_ padrao: CorDoConteudo, corPadrao: String) -> String? {
+        guard estilo(padrao) == .fundo else { return nil }
+        return fundo ?? cor ?? (corPadrao.isEmpty ? Theme.azulDasPastas : corPadrao)
+    }
 }
 
 @MainActor
@@ -27,14 +38,18 @@ extension Store {
     func pasta(_ p: PastaRef) -> PastaVista? {
         switch p {
         case .minha(let id):
-            return library.spaces.lazy.compactMap { $0.folders.first { $0.id == id } }.first.map { PastaVista(nome: $0.name, cor: $0.colorHex, simbolo: $0.symbol, aberta: !$0.collapsed) }
+            return library.spaces.lazy.compactMap { $0.folders.first { $0.id == id } }.first.map { PastaVista(nome: $0.name, cor: $0.colorHex, simbolo: $0.symbol, aberta: !$0.collapsed, fundo: $0.backgroundHex) }
         case .safari(PastaRef.dosFavoritos):
             let e = library.pastasDoSafari?[PastaRef.dosFavoritos]
-            return PastaVista(nome: T("Favoritos"), cor: e?.cor, simbolo: e?.simbolo, aberta: !favoritosFechados)
+            return PastaVista(nome: T("Favoritos"), cor: e?.cor, simbolo: e?.simbolo, aberta: !favoritosFechados, fundo: e?.fundo)
         case .safari(let id):
             let e = library.pastasDoSafari?[id]
-            return FavoritosDoSafari.shared.item(id).map { PastaVista(nome: $0.titulo, cor: e?.cor, simbolo: e?.simbolo, aberta: e?.aberta ?? false) }
+            return FavoritosDoSafari.shared.item(id).map { PastaVista(nome: $0.titulo, cor: e?.cor, simbolo: e?.simbolo, aberta: e?.aberta ?? false, fundo: e?.fundo) }
         }
+    }
+
+    var itensDoEspaco: [ItemDePasta] {
+        folders(parent: nil).map { .pasta(.minha($0.id)) } + links(in: nil).map(ItemDePasta.link)
     }
 
     func itens(_ p: PastaRef) -> [ItemDePasta] {
@@ -71,7 +86,7 @@ extension Store {
         guard let p = FavoritosDoSafari.shared.item(id) else { return nil }
         let ja = folders(parent: pai).first { $0.name == p.titulo }, e = library.pastasDoSafari?[id]
         let f = ja ?? addFolder(name: p.titulo, parent: pai)
-        if ja == nil { enfeitar(.minha(f.id)) { $0.cor = e?.cor; $0.simbolo = e?.simbolo; $0.aberta = false } }
+        if ja == nil { enfeitar(.minha(f.id)) { $0.cor = e?.cor; $0.fundo = e?.fundo; $0.simbolo = e?.simbolo; $0.aberta = false } }
         for i in p.filhos ?? [] where !oculto(i.chave) {
             if i.filhos != nil { trazer(pastaDoSafari: i.id, dentroDe: f.id) } else if let u = i.url { copiar(title: i.titulo, url: u, folder: f.id) }
         }
@@ -107,10 +122,10 @@ extension Store {
             guard let e = library.spaces.firstIndex(where: { $0.folders.contains { $0.id == id } }),
                   let i = library.spaces[e].folders.firstIndex(where: { $0.id == id }) else { return }
             let f = library.spaces[e].folders[i]
-            var enfeite = Enfeite(cor: f.colorHex, simbolo: f.symbol, aberta: !f.collapsed)
+            var enfeite = Enfeite(cor: f.colorHex, fundo: f.backgroundHex, simbolo: f.symbol, aberta: !f.collapsed)
             muda(&enfeite)
             var nova = f
-            nova.colorHex = enfeite.cor; nova.symbol = enfeite.simbolo; nova.collapsed = !(enfeite.aberta ?? false)
+            nova.colorHex = enfeite.cor; nova.backgroundHex = enfeite.fundo; nova.symbol = enfeite.simbolo; nova.collapsed = !(enfeite.aberta ?? false)
             library.spaces[e].folders[i] = nova
         case .safari(let id):
             var e = library.pastasDoSafari?[id] ?? Enfeite()
@@ -200,6 +215,7 @@ struct DesenhoDePasta: View {
 
 /// Cor e ícone, no botão direito de um espaço ou de uma pasta: as cores ali mesmo, o resto no painel.
 struct MenuCorEIcone: View {
+    @EnvironmentObject var store: Store
     let alvo: Enfeitado
     let cor: String?
     /// A linha a que o painel se prende.
@@ -208,16 +224,26 @@ struct MenuCorEIcone: View {
 
     var body: some View {
         Button(T("Cor e ícone…")) { FavoritosAoLado.shared.alternar(.icone(alvo), area) }
-        Menu(T("Cor")) {
-            Button(T("Voltar ao padrão")) { mudarCor(nil) }
+        if case .pasta(let ref) = alvo {
+            paleta(T("Cor da pasta"), atual: cor, mudar: mudarCor)
+            paleta(T("Cor do fundo"), atual: store.pasta(ref)?.fundo, fundo: true) { cor in
+                store.enfeitar(ref) { $0.fundo = cor }
+            }
+        } else { paleta(T("Cor"), atual: cor, mudar: mudarCor) }
+    }
+
+    private func paleta(_ titulo: String, atual: String?, fundo: Bool = false, mudar: @escaping (String?) -> Void) -> some View {
+        Menu(titulo) {
+            Button(T("Voltar ao padrão")) { mudar(nil) }
+            if fundo { Button(T("Sem fundo")) { mudar("") } }
             Divider()
             ForEach(Theme.palette, id: \.hex) { p in
-                Button { mudarCor(p.hex) } label: {
-                    Label { Text(T(p.name)) } icon: { Image(nsImage: Self.bola(p.hex, marcada: cor == p.hex)) }
+                Button { mudar(p.hex) } label: {
+                    Label { Text(T(p.name)) } icon: { Image(nsImage: Self.bola(p.hex, marcada: atual == p.hex)) }
                 }
             }
             Divider()
-            Button(T("Outra cor…")) { SeletorCor.shared.abrir(cor.flatMap { $0.isEmpty ? nil : $0 } ?? Theme.palette[0].hex) { mudarCor($0) } }
+            Button(T("Outra cor…")) { SeletorCor.shared.abrir(atual.flatMap { $0.isEmpty ? nil : $0 } ?? Theme.palette[0].hex) { mudar($0) } }
         }
     }
 
@@ -264,18 +290,28 @@ struct SeloSuspender: View {
     }
 }
 
-/// Uma pasta e, aberta, o que tem nela. Clicar ou passar o mouse mostra ao lado; a seta abre embaixo.
+/// A cor é herdada pelos sites e substituída a cada subpasta.
+private struct CorDoGrupo: EnvironmentKey { static let defaultValue: Color? = nil }
+
+extension EnvironmentValues {
+    /// A pasta mais próxima escolhe a cor do ícone.
+    var corDoGrupo: Color? {
+        get { self[CorDoGrupo.self] }
+        set { self[CorDoGrupo.self] = newValue }
+    }
+}
+
 struct NoDePasta: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @ObservedObject private var safari = FavoritosDoSafari.shared
     @AppStorage("pastaAoPassar") private var aoPassar = true
     @AppStorage("linhasNasPastas") private var linhas = false
-    @AppStorage("pastaAoClicar") private var noEspaco = PastaAoClicar.lado
-    @AppStorage("favoritosAbrem") private var nosFavoritos = PastaAoClicar.baixo
-    @AppStorage("favoritosComo") private var favoritosComo = FavoritosComo.icones
+    @AppStorage("corDoConteudo") private var estilo = CorDoConteudo.pasta
+    @AppStorage("corPastas") private var corPastas = ""
     @Environment(\.daLista) private var daLista
     let ref: PastaRef
+    var grade = false
     var altura = Theme.rowHeight
     /// Quem mostra esta pasta ao lado: a barra ou, numa subpasta, a lista em que ela está.
     var lista = FavoritosAoLado.shared
@@ -289,12 +325,18 @@ struct NoDePasta: View {
             VStack(alignment: .leading, spacing: 2) {
                 linha(v)
                 if v.aberta {
+                    let icones = v.estilo(estilo) == .icones
+                    let cor = Color(hex: v.cor ?? (corPastas.isEmpty ? Theme.azulDasPastas : corPastas))
                     VStack(alignment: .leading, spacing: 2) {
-                        ListaDeItens(itens: store.itens(ref), altura: altura, lista: lista, aoAbrir: aoAbrir)
+                        ListaDeItens(itens: store.itens(ref), grade: grade, pasta: v, altura: altura, lista: lista, aoAbrir: aoAbrir)
                     }
                     .padding(.leading, 14)
                     .overlay(alignment: .leading) {
-                        if linhas { Capsule().fill(.primary.opacity(0.18)).frame(width: 1.5).padding(.leading, 9).padding(.vertical, 5) }
+                        if icones || linhas {
+                            Capsule().fill(icones ? cor.opacity(0.72) : Color.primary.opacity(0.18))
+                                .frame(width: icones ? 2 : 1.5).padding(.leading, 9).padding(.vertical, 4)
+                                .allowsHitTesting(false)
+                        }
                     }
                     .transition(.opacity.combined(with: .offset(y: -6)))
                 }
@@ -303,13 +345,13 @@ struct NoDePasta: View {
     }
 
     private var minha: UUID? { if case .minha(let id) = ref { id } else { nil } }
-    /// Na barra, as pastas dos Favoritos em lista (ou como um espaço) têm a sua própria escolha.
-    private var dosFavoritos: Bool { minha == nil && lista.pai == nil && (favoritosComo == .lista || favoritosComo == .espaco) }
-    private var aoClicar: PastaAoClicar { dosFavoritos ? nosFavoritos : noEspaco }
+    // Só linhas dentro de um painel lateral podem abrir outro painel.
+    private var noPainel: Bool { lista.pai != nil }
 
     private func linha(_ v: PastaVista) -> some View {
         // Com a pasta aberta embaixo, o clique só a recolhe.
-        let embaixo = aoClicar == .baixo || v.aberta, aoLado = lista.pai == nil ? state.aoLado == .pasta(ref) : state.aoLadoDentro.contains(.pasta(ref))
+        let lateral = lista.abreSubpainel(aberta: v.aberta)
+        let aoLado = noPainel && state.aoLadoDentro.contains(.pasta(ref))
         return HStack(spacing: 10) {
             IconeDePasta(vista: v).frame(width: 20)
             if let id = minha, state.editingID == id {
@@ -330,18 +372,18 @@ struct NoDePasta: View {
         }
         .miolo(altura)
         .pegavel(minha == nil || state.editingID != minha, item: { state.arrasto(.pasta(ref)) }) {
-            if embaixo { abrirEmbaixo(!v.aberta) } else { lista.alternar(.pasta(ref), area) }
+            if lateral { lista.alternar(.pasta(ref), area) } else { abrirEmbaixo(!v.aberta) }
         }
         .overlay(alignment: .trailing) {
             HStack(spacing: 0) {
                 if !(minha != nil && state.editingID == minha) {
                     BotaoMais { opcoesDaPasta(v) }.opacity(hover ? 1 : 0).allowsHitTesting(hover)
                 }
-                Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
-                    .rotationEffect(.degrees(v.aberta ? (Idioma.direcao == .rightToLeft ? -90 : 90) : 0))
+                Image(systemName: v.aberta ? "chevron.up" : "chevron.down")
+                    .font(.system(size: 9, weight: .semibold)).foregroundStyle(.secondary)
                     .frame(width: 28, height: altura)
                     .botao { abrirEmbaixo(!v.aberta) }
-                    .help(T("Abrir embaixo"))
+                    .accessibilityLabel(v.nome).accessibilityValue(v.aberta ? T("Fechar") : T("Abrir embaixo"))
             }
         }
         .surfaceRow(targeted: targeted || aoLado, height: altura, margem: 0, tinta: v.cor.map { Color(hex: $0) })
@@ -350,7 +392,7 @@ struct NoDePasta: View {
         // Quem prefere abrir embaixo não quer a lista surgindo ao lado só de passar o mouse.
         .onHover {
             hover = $0
-            if (aoPassar && aoClicar == .lado) || !$0 { lista.mouse($0 && !v.aberta, .pasta(ref), area) }
+            if noPainel && (aoPassar || !$0) { lista.mouse($0 && lateral, .pasta(ref), area) }
         }
         .dropDestination(for: Solto.self) { itens, _ in soltar(itens) } isTargeted: { targeted = $0 && minha != nil }
         .contextMenu { opcoesDaPasta(v) }
@@ -378,7 +420,6 @@ struct NoDePasta: View {
                 Divider()
                 Button(T("Apagar pasta (links vão para a lixeira)"), role: .destructive) { store.deleteFolder(id) }
             } else if case .safari(let id) = ref {
-                if dosFavoritos { AbrirNosFavoritos() }
                 Button(T("Mostrar só o que tem dentro")) { FavoritosAoLado.shared.fechar(); withAnimation(Theme.spring) { store.soltar(pastaDoSafari: id) } }
                 if Prefs.espacoVisivel { Button(T("Copiar para o espaço")) { state.guardar([.pasta(ref)]) } }
                 Divider()
@@ -386,7 +427,10 @@ struct NoDePasta: View {
             }
     }
 
-    private func nome(_ v: PastaVista) -> some View { Nome(v.nome).font(daLista ? .lista(13.5, .semibold) : .barra(13.5, .medium)) }
+    private func nome(_ v: PastaVista) -> some View {
+        Text(v.nome).lineLimit(1).truncationMode(.tail)
+            .font(daLista ? .lista(13.5, .semibold) : .barra(13.5, .semibold))
+    }
 
     private func abrirEmbaixo(_ sim: Bool) {
         lista.fechar()
@@ -416,33 +460,79 @@ struct NoDePasta: View {
 /// Sites e pastas, um por linha.
 struct ListaDeItens: View {
     let itens: [ItemDePasta]
+    var grade = false
+    var pasta: PastaVista?
     var altura = Theme.rowHeight
     var lista = FavoritosAoLado.shared
     var aoAbrir: () -> Void = {}
+    @Environment(\.colorScheme) private var esquema
+
+    @AppStorage("corDoConteudo") private var estilo = CorDoConteudo.pasta
+    @AppStorage("corPastas") private var corPastas = ""
+
+    private var tinta: Color? {
+        pasta?.fundoDosSites(estilo, corPadrao: corPastas).map { Color(hex: $0).opacity(esquema == .dark ? 0.105 : 0.065) }
+    }
 
     var body: some View {
-        ForEach(itens) { i in
-            switch i {
-            case .link(let l):
-                if l.pinned { FavoriteRow(link: l, altura: altura, aoAbrir: aoAbrir) } else { LinkRow(link: l, altura: altura, aoAbrir: aoAbrir) }
-            case .pasta(let p): NoDePasta(ref: p, altura: altura, lista: lista, aoAbrir: aoAbrir)
+        let cor = pasta?.cor ?? (corPastas.isEmpty ? Theme.azulDasPastas : corPastas)
+        linhas.environment(\.corDoGrupo, pasta?.estilo(estilo) == .icones ? Color(hex: cor) : nil)
+    }
+
+    @ViewBuilder private var linhas: some View {
+        if grade {
+            let links = itens.compactMap(\.link)
+            if !links.isEmpty {
+                FavoritesGrid(links: links)
+                    .background(tinta ?? .clear, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+                    .padding(.bottom, links.count == itens.count ? 0 : 4)
             }
+            ForEach(itens.filter { $0.link == nil }) { linha($0) }
+        } else if let tinta {
+            // Só os sites diretamente nesta pasta recebem o fundo. Cada subpasta usa sua própria cor.
+            ForEach(Array(itens.enumerated()), id: \.element.id) { indice, item in
+                linha(item).background {
+                    if item.link != nil {
+                        let topo = indice == 0 || itens[indice - 1].link == nil
+                        let fim = indice + 1 == itens.count || itens[indice + 1].link == nil
+                        let a = topo ? Theme.radius : 0, b = fim ? Theme.radius : 0
+                        UnevenRoundedRectangle(topLeadingRadius: a, bottomLeadingRadius: b, bottomTrailingRadius: b, topTrailingRadius: a)
+                            .fill(tinta)
+                            .padding(.top, topo ? 0 : -1).padding(.bottom, fim ? 0 : -1)
+                    }
+                }
+            }
+        } else {
+            ForEach(itens) { linha($0) }
+        }
+    }
+
+    @ViewBuilder private func linha(_ i: ItemDePasta) -> some View {
+        switch i {
+        case .link(let l):
+            if l.pinned { FavoriteRow(link: l, altura: altura, aoAbrir: aoAbrir) } else { LinkRow(link: l, altura: altura, aoAbrir: aoAbrir) }
+        case .pasta(let p): NoDePasta(ref: p, grade: grade, altura: altura, lista: lista, aoAbrir: aoAbrir)
         }
     }
 }
 
 /// Cresce com o conteúdo até um limite; daí em diante rola por dentro, sem empurrar o resto.
 struct Rolavel<C: View>: View {
-    let maximo: CGFloat
+    let maximo: CGFloat?
     let conteudo: C
     @Local private var altura: CGFloat
     @Local private var fim: CGFloat = 0
 
-    init(maximo: CGFloat, estimativa: CGFloat, @ViewBuilder _ conteudo: () -> C) {
+    init(maximo: CGFloat?, estimativa: CGFloat, @ViewBuilder _ conteudo: () -> C) {
         self.maximo = maximo; self.conteudo = conteudo(); _altura = Local(initialValue: estimativa)
     }
 
     var body: some View {
+        if let maximo { compacto(maximo) }
+        else { VStack(alignment: .leading, spacing: 2) { conteudo } }
+    }
+
+    private func compacto(_ maximo: CGFloat) -> some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 2) { conteudo }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .scrollView) } action: {
@@ -454,7 +544,7 @@ struct Rolavel<C: View>: View {
         .mask {
             VStack(spacing: 0) {
                 Color.black
-                if fim > maximo + 2 { LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 12) }
+                if fim > maximo + 2 { LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 5) }
             }
         }
     }

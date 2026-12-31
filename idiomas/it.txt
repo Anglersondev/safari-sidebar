@@ -599,5 +599,13 @@ Colore del bordo
 Larghezza della barra ridotta
 Grande
 
+Altezza dei preferiti
+Altezza dello spazio
+Applica il colore a
+Solo cartella
+Mostra pannelli chiusi
+Colore delle cartelle
+Senza sfondo
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.

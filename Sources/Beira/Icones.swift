@@ -219,9 +219,27 @@ struct PainelDeIcone: View {
                             .buttonStyle(.plain).font(.system(size: 11.5, weight: .medium)).foregroundStyle(.secondary)
                     }
                 }
-                cores(a.cor)
-                if pasta == nil ? a.cor?.caseInsensitiveCompare(Space.corPadrao) != .orderedSame : a.cor != nil {
-                    VoltarAoPadrao { mudar(cor: nil) }
+                if let pasta, let v = store.pasta(pasta) {
+                    HStack {
+                        Text(T("Cor da pasta")).font(.system(size: 12, weight: .semibold))
+                        Spacer()
+                        if a.cor != nil { VoltarAoPadrao { mudar(cor: nil) } }
+                    }
+                    cores(a.cor) { mudar(cor: $0) }
+                    Divider()
+                    HStack {
+                        Text(T("Cor do fundo")).font(.system(size: 12, weight: .semibold))
+                        Spacer(minLength: 4)
+                        Button(T("Padrão")) { store.enfeitar(pasta) { $0.fundo = nil } }
+                            .disabled(v.fundo == nil)
+                        Button(T("Sem fundo")) { store.enfeitar(pasta) { $0.fundo = "" } }
+                            .disabled(v.fundo == "")
+                    }
+                    .controlSize(.small)
+                    cores(v.fundo) { cor in store.enfeitar(pasta) { $0.fundo = cor } }
+                } else {
+                    cores(a.cor) { mudar(cor: $0) }
+                    if a.cor?.caseInsensitiveCompare(Space.corPadrao) != .orderedSame { VoltarAoPadrao { mudar(cor: nil) } }
                 }
             }
             HStack(spacing: 6) {
@@ -247,17 +265,17 @@ struct PainelDeIcone: View {
         .onAppear { DispatchQueue.main.async { if naBarra { SidebarController.shared.focusForTyping() }; digitando = true } }
     }
 
-    private func cores(_ atual: String?) -> some View {
+    private func cores(_ atual: String?, aplicar: @escaping (String) -> Void) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 9), spacing: 5) {
             ForEach(Theme.cores, id: \.self) { h in
                 let sim = atual?.caseInsensitiveCompare(h) == .orderedSame
                 Circle().fill(Color(hex: h)).frame(width: 20, height: 20)
                     .padding(3).overlay(Circle().strokeBorder(Color.primary.opacity(sim ? 0.7 : 0), lineWidth: 2))
-                    .botao { mudar(cor: h) }
+                    .botao { aplicar(h) }
                     .accessibilityLabel(NSColor(hex: h).map { AXNameFromColor($0.cgColor) } ?? h).accessibilityAddTraits(sim ? .isSelected : [])
             }
             Circle().fill(AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)).frame(width: 20, height: 20).padding(3)
-                .botao { SeletorCor.shared.abrir(atual.flatMap { $0.isEmpty ? nil : $0 } ?? Theme.cores[0]) { mudar(cor: $0) } }
+                .botao { SeletorCor.shared.abrir(atual.flatMap { $0.isEmpty ? nil : $0 } ?? Theme.cores[0]) { aplicar($0) } }
                 .help(T("Outra cor…")).accessibilityLabel(T("Outra cor…"))
         }
     }
@@ -286,7 +304,7 @@ struct PainelDeIcone: View {
                     }
                 }
             }
-            .scrollIndicators(.never).frame(height: 214)
+            .scrollIndicators(.never).frame(height: pasta == nil ? 214 : 145)
             .id(busca ? -1 : modelo.grupo.rawValue)
         }
     }

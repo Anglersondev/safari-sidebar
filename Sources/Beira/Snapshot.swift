@@ -203,6 +203,17 @@ enum Snapshot {
         store.enfeitar(.safari("bank")) { $0.cor = "#9D7BFF"; $0.simbolo = "🏦"; $0.aberta = false }
         let soltos = store.pinned
         for l in soltos { store.guardar(l.id) }
+        Prefs.favoritosComo = .lista; Prefs.corDoConteudo = .icones
+        barra("accordion", .aqua, 660)
+        Prefs.corDoConteudo = .pasta; barra("color-header", .aqua, 660)
+        Prefs.corDoConteudo = .fundo; barra("color-background", .aqua, 660)
+        Prefs.corDoConteudo = .icones
+        Prefs.espacoComo = .icones; Prefs.favoritosComo = .icones
+        barra("icon-grid", .darkAqua, 660)
+        Prefs.espacoComo = .lista; Prefs.favoritosComo = .lado
+        Prefs.espacoCompacto = false
+        barra("all-folders", .aqua, 660)
+        Prefs.espacoCompacto = true; Prefs.corDoConteudo = .pasta
         Prefs.favoritosComo = .espaco
         barra("aquece", .aqua, 660); RunLoop.current.run(until: Date().addingTimeInterval(5))
         barra("favorites-light", .aqua, 660); barra("favorites-dark", .darkAqua, 660)
@@ -310,6 +321,54 @@ enum Snapshot {
         Prefs.larguraFaixa = 52; state.larguraMini = 52
         render(Barrinha().environmentObject(state).environmentObject(store).noIdioma(), size: NSSize(width: 52, height: 420),
                to: "\(dir)/compacta.png", appearance: .aqua)
+
+        // As duas listas devem rolar mesmo com subpastas abertas e pouco espaço.
+        UserDefaults.standard.set(1.0, forKey: "tamanhoTexto")
+        for l in store.pinned { store.trash(l.id) }
+        let sites = (1...8).map { ItemDoSafari(id: "site\($0)", titulo: "Resource \($0)", url: "https://r\($0).example") }
+        FavoritosDoSafari.shared.exemplo([ItemDoSafari(id: "design", titulo: "Design", filhos: sites)])
+        Prefs.favoritosDoSafari = true
+        store.enfeitar(.safari("design")) { $0.aberta = true; $0.cor = "#4889F6" }
+        let f = store.addFolder(name: "Projects"), g = store.addFolder(name: "Research", parent: f.id)
+        for pasta in [f, g] { store.enfeitar(.minha(pasta.id)) { $0.aberta = true; $0.cor = "#449979" } }
+        for i in 1...12 { store.save(title: i == 1 ? "Research notes and references for the next design review" : "Notes \(i)", url: "https://n\(i).example", folder: g.id) }
+        state.fechadas = [Fechada(titulo: "Example", url: "https://closed.example")]
+        func secao(_ nome: String, _ altura: CGFloat = 620, _ aparencia: NSAppearance.Name = .aqua) {
+            NSApp.appearance = NSAppearance(named: aparencia)
+            render(SidebarView().environmentObject(state).environmentObject(store).noIdioma(),
+                   size: NSSize(width: 248, height: altura), to: "\(dir)/\(nome).png", appearance: aparencia)
+        }
+        Prefs.espacoComo = .lista; Prefs.corDoConteudo = .icones; Prefs.mostrarFechadas = true
+        secao("acordeao")
+        Prefs.mostrarFechadas = false
+        secao("sem-reabrir")
+        secao("contraste-escuro", 620, .darkAqua)
+        Prefs.corDoConteudo = .pasta
+        secao("sem-cor")
+        Prefs.corDoConteudo = .fundo
+        secao("com-fundo")
+        secao("fundo-escuro", 620, .darkAqua)
+        Prefs.corDoConteudo = .pasta
+        store.enfeitar(.minha(g.id)) { $0.fundo = "#5E8BFF" }
+        secao("fundo-proprio")
+        render(PainelDeIcone(alvo: .pasta(.minha(g.id)), naBarra: false).environmentObject(store).noIdioma(),
+               size: NSSize(width: 316, height: 510), to: "\(dir)/cores.png", appearance: .aqua)
+        store.enfeitar(.minha(g.id)) { $0.fundo = nil }
+        Prefs.corDoConteudo = .icones
+        secao("pequena", 460, .darkAqua)
+        Prefs.favoritosCompactos = false; Prefs.espacoCompacto = false
+        secao("tudo", 1180)
+        Prefs.favoritosCompactos = true; Prefs.espacoCompacto = true
+        Prefs.espacoComo = .icones; Prefs.favoritosComo = .icones
+        secao("grade", 640, .darkAqua)
+        Prefs.espacoComo = .lado; Prefs.favoritosComo = .lado
+        secao("lado")
+        render(PainelAoLado(alvo: .espaco).environmentObject(state).environmentObject(store).noIdioma(),
+               size: NSSize(width: 280, height: 515), to: "\(dir)/painel.png", appearance: .aqua)
+        Prefs.espacoComo = .lista; Prefs.favoritosComo = .lista
+        AjustesModelo.shared.abrir(.pastas)
+        render(AjustesView().environmentObject(state).environmentObject(store).noIdioma(),
+               size: SettingsWindow.tamanho(.pastas), to: "\(dir)/pastas.png", appearance: .aqua)
     }
 
     private static var escala: CGFloat = 1
@@ -325,7 +384,7 @@ enum Snapshot {
                                                                : NSColor(red: 0.86, green: 0.83, blue: 0.79, alpha: 1)).cgColor
         panel.setFrameOrigin(NSPoint(x: -10_000, y: -10_000))
         panel.orderFrontRegardless()
-        RunLoop.current.run(until: Date().addingTimeInterval(CommandLine.arguments.contains("--conferir") ? 0.4 : 1.5)) // deixa favicons e layout carregarem
+        RunLoop.current.run(until: Date().addingTimeInterval(CommandLine.arguments.contains("--conferir") ? 0.4 : 0.8)) // deixa favicons e layout carregarem
         host.layoutSubtreeIfNeeded()
         let b = host.bounds
         guard let rep = escala == 1 ? host.bitmapImageRepForCachingDisplay(in: b)

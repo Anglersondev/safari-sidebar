@@ -599,5 +599,13 @@ Màu đường viền
 Chiều rộng thanh bên thu gọn
 Lớn
 
+Chiều cao mục ưa thích
+Chiều cao không gian
+Áp dụng màu cho
+Chỉ thư mục
+Hiện các tab đã đóng
+Màu thư mục
+Không nền
+
 {app} đọc các tab đang mở của trình duyệt để liệt kê, lưu trang hiện tại và chuyển tab. Không có gì rời khỏi máy Mac của bạn.
 {app} lưu các không gian và trang đã lưu của bạn trong iCloud Drive của bạn.

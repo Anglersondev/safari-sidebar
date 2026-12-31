@@ -599,5 +599,13 @@ Couleur de la bordure
 Largeur de la barre réduite
 Grande
 
+Hauteur des favoris
+Hauteur de l’espace
+Appliquer la couleur à
+Dossier seul
+Afficher les onglets fermés
+Couleur des dossiers
+Sans fond
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

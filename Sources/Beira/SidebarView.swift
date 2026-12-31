@@ -1,7 +1,18 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// Reserva espaço para os títulos, Nova aba e as abas abertas mesmo em janelas baixas.
+enum AlturaDasSecoes {
+    static func limite(altura: CGFloat, duas: Bool, endereco: Bool) -> CGFloat {
+        let livre = altura - (endereco ? 390 : 340)
+        return max(44, min(330, altura * 0.33, livre / (duas ? 2 : 1)))
+    }
+}
+
 struct SidebarView: View {
+    @AppStorage("espacoComo") private var espacoComo = FavoritosComo.lista
+    @AppStorage("espacoCompacto") private var espacoCompacto = true
+    @AppStorage("favoritosCompactos") private var favoritosCompactos = true
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
@@ -32,10 +43,12 @@ struct SidebarView: View {
                     .padding(.horizontal, 8).padding(.bottom, 8)
                     .contextMenu { Button(T("Ocultar daqui")) { withAnimation(Theme.spring) { mostrarEndereco = false } } }
             }
-            // Igual a um espaço, os favoritos rolam junto com o resto.
-            if mostrarFavoritos && favoritosComo != .espaco {
-                PastaFavoritos(maximo: min(330, max(50, alturaDisponivel * 0.33)))
+            if favoritosFixos {
+                PastaFavoritos(maximo: limite)
                     .padding(.horizontal, 8).padding(.bottom, 8)
+            }
+            if espacoFixo && !state.showTrash {
+                conteudoDoEspaco.padding(.horizontal, 8)
             }
             ScrollView {
                 Group {
@@ -43,7 +56,10 @@ struct SidebarView: View {
                         TrashView(open: $state.showTrash)
                     } else {
                         VStack(spacing: 8) {
-                            if mostrarFavoritos && favoritosComo == .espaco { FavoritosComoEspaco() }
+                            if mostrarFavoritos && !favoritosFixos {
+                                if favoritosComo == .espaco { FavoritosComoEspaco() }
+                                else { PastaFavoritos(maximo: nil) }
+                            }
                             spaceContent
                         }
                     }
@@ -69,6 +85,11 @@ struct SidebarView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { alturaDisponivel = $0 }
+        .onChange(of: favoritosComo) { FavoritosAoLado.shared.fechar() }
+        .onChange(of: espacoComo) { FavoritosAoLado.shared.fechar() }
+        .onChange(of: store.active.id) { FavoritosAoLado.shared.fechar() }
+        .onChange(of: mostrarFavoritos) { FavoritosAoLado.shared.fechar() }
+        .onChange(of: mostrarEspaco) { FavoritosAoLado.shared.fechar() }
         .background(SpaceBackground(hex: store.active.colorHex, borda: state.recorte == nil && !state.gaveta))
         .overlay { BordaDaBarra() }
         .clipped()
@@ -103,32 +124,44 @@ struct SidebarView: View {
 
     // MARK: Conteúdo do espaço
 
-    private var spaceContent: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            if !mostrarEspaco && mostrarFavoritos {
-                HStack(spacing: 12) {
-                    Image(systemName: "eye").font(.system(size: 13)).frame(width: 18)
-                    Text(T("Mostrar o espaço")).font(.barra(13.5)).lineLimit(1).minimumScaleFactor(0.8)
-                    Spacer(minLength: 0)
-                }
-                .foregroundStyle(.secondary).miolo()
-                .botao { withAnimation(Theme.spring) { mostrarEspaco = true } }
-                .surfaceRow(margem: 0)
+    private var favoritosFixos: Bool {
+        mostrarFavoritos && (favoritosComo.abreAoLado || (favoritosComo.permiteRolagem && favoritosCompactos))
+    }
+    private var espacoFixo: Bool {
+        (!mostrarFavoritos || favoritosFixos) && (espacoComo.abreAoLado || espacoCompacto) && alturaDisponivel >= 400
+    }
+    private var limite: CGFloat {
+        let duas = mostrarFavoritos && !store.favoritosFechados && favoritosComo.permiteRolagem
+            && (mostrarEspaco || !mostrarFavoritos) && !store.espacoFechado && espacoComo.permiteRolagem
+        return AlturaDasSecoes.limite(altura: alturaDisponivel, duas: duas, endereco: mostrarEndereco)
+    }
+
+    @ViewBuilder private var conteudoDoEspaco: some View {
+        if !mostrarEspaco && mostrarFavoritos {
+            HStack(spacing: 12) {
+                Image(systemName: "eye").font(.system(size: 13)).frame(width: 18)
+                Text(T("Mostrar o espaço")).font(.barra(13.5)).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
             }
-            if mostrarEspaco || !mostrarFavoritos {
+            .foregroundStyle(.secondary).miolo()
+            .botao { withAnimation(Theme.spring) { mostrarEspaco = true } }
+            .surfaceRow(margem: 0)
+        }
+        else {
             VStack(alignment: .leading, spacing: 2) {
                 SpaceTitle()
-                if !store.espacoFechado {
-                    // Mais baixas e recuadas, com um fio na cor do espaço: fica claro que estão dentro dele.
-                    VStack(alignment: .leading, spacing: 1) {
-                        ForEach(store.folders(parent: nil)) { NoDePasta(ref: .minha($0.id), altura: Theme.rowHeight - 4) }
-                        ForEach(store.links(in: nil)) { LinkRow(link: $0, altura: Theme.rowHeight - 4) }
+                if !espacoComo.abreAoLado && !store.espacoFechado {
+                    let itens = store.itensDoEspaco
+                    if !itens.isEmpty {
+                        Rolavel(maximo: espacoCompacto ? limite : nil, estimativa: CGFloat(itens.count) * (Theme.rowHeight - 2)) {
+                            ListaDeItens(itens: itens, grade: espacoComo == .icones, altura: Theme.rowHeight - 4)
+                        }
+                        .padding(.leading, 19)
+                        .overlay(alignment: .leading) {
+                            Capsule().fill(Color(hex: store.active.colorHex).opacity(0.45)).frame(width: 1.5).padding(.leading, 15).padding(.vertical, 5)
+                        }
+                        .transition(.opacity.combined(with: .offset(y: -6)))
                     }
-                    .padding(.leading, 19)
-                    .overlay(alignment: .leading) {
-                        Capsule().fill(Color(hex: store.active.colorHex).opacity(0.45)).frame(width: 1.5).padding(.leading, 15).padding(.vertical, 5)
-                    }
-                    .transition(.opacity.combined(with: .offset(y: -6)))
                 }
             }
             .overlay {
@@ -136,7 +169,14 @@ struct SidebarView: View {
                     .opacity(soltandoAqui ? 1 : 0).allowsHitTesting(false).animation(.easeOut(duration: 0.12), value: soltandoAqui)
             }
             .dropDestination(for: Solto.self) { itens, _ in state.guardar(itens) } isTargeted: { soltandoAqui = $0 }
-            }
+            .id(store.active.id)
+            .transition(spaceTransition)
+        }
+    }
+
+    private var spaceContent: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if !espacoFixo { conteudoDoEspaco }
             TodaySeparator()
             NewTabRow()
             AvisoDasAbas()
@@ -278,6 +318,8 @@ struct AddressPill: View {
 
 /// O nome do espaço. Clicar recolhe ou mostra os sites salvos nele; o que for solto aqui fica salvo.
 struct SpaceTitle: View {
+    @AppStorage("espacoComo") private var como = FavoritosComo.lista
+    @AppStorage("pastaAoPassar") private var aoPassar = true
     @AppStorage("titulosMaiusculos") private var maiusculas = false
     @AppStorage("fundoIcones") private var fundoIcones = false
     @EnvironmentObject var store: Store
@@ -287,7 +329,7 @@ struct SpaceTitle: View {
     @Local private var area = CGRect.zero
 
     var body: some View {
-        let editando = state.editingID == store.active.id, fechado = store.espacoFechado
+        let editando = state.editingID == store.active.id, fechado = como.abreAoLado || store.espacoFechado
         let salvos = store.active.links.reduce(0) { $0 + ($1.isTrashed || $1.pinned ? 0 : 1) }, vazio = salvos == 0 && store.active.folders.isEmpty
         HStack(spacing: 10) {
             // A pasta principal: ícone num quadrado da cor do espaço e nome em negrito.
@@ -297,7 +339,7 @@ struct SpaceTitle: View {
             if editando {
                 InlineRename(initial: store.active.name) { store.renameSpace(store.active.id, to: $0) }
             } else {
-                Nome(store.active.name).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
+                Text(store.active.name).lineLimit(1).truncationMode(.tail).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
             }
             Spacer(minLength: hover ? 40 : 14)
             if !hover && !editando {
@@ -310,26 +352,38 @@ struct SpaceTitle: View {
         }
         .padding(.horizontal, 6).frame(height: 40)
         .background { if store.active.colorHex.isEmpty { FundoNeutro(mouse: hover) } else { FundoDaCor(cor: Color(hex: store.active.colorHex), mouse: hover) } }
-        .botao(!editando) { if !vazio { withAnimation(Theme.spring) { store.alternarEspaco() } } }
+        .botao(!editando) {
+            if como.abreAoLado { FavoritosAoLado.shared.alternar(.espaco, area) }
+            else if !vazio { withAnimation(Theme.spring) { store.alternarEspaco() } }
+        }
+        .onChange(of: state.editingID, initial: true) { _, id in
+            guard como.abreAoLado, let id, state.aoLado != .espaco,
+                  store.folders(parent: nil).contains(where: { $0.id == id }) else { return }
+            DispatchQueue.main.async { FavoritosAoLado.shared.alternar(.espaco, area) }
+        }
         .overlay(alignment: .trailing) {
             HStack(spacing: 1) {
                 // Sempre montado: um menu que some junto com o mouse perderia a escolha.
                 BotaoMais { SpaceMenu(space: store.active, area: area) }
                     .opacity(hover && !editando ? 1 : 0).allowsHitTesting(hover && !editando)
-                Image(systemName: "chevron.forward").font(.system(size: 9, weight: .semibold)).foregroundStyle(.tertiary)
-                    .rotationEffect(.degrees(fechado ? 0 : Idioma.direcao == .rightToLeft ? -90 : 90)).frame(width: 20)
+                SetaDaSecao(aoLado: como.abreAoLado, fechada: fechado).frame(width: 20)
                     .opacity(vazio ? 0 : 1).allowsHitTesting(false)
             }
             .padding(.trailing, 5)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
         .animation(.easeOut(duration: 0.12), value: hover)
-        .onHover { hover = $0 }
+        .onHover {
+            hover = $0
+            if como.abreAoLado && (aoPassar || !$0) { FavoritosAoLado.shared.mouse($0, .espaco, area) }
+        }
         .contextMenu { SpaceMenu(space: store.active, area: area) }
     }
 }
 
 struct SpaceMenu: View {
+    @AppStorage("espacoComo") private var como = FavoritosComo.lista
+    @AppStorage("espacoCompacto") private var compacto = true
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     let space: Space
@@ -338,6 +392,12 @@ struct SpaceMenu: View {
         Button(T("Salvar a aba atual")) { state.selectSpace(space.id); state.smartSave() }
         Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
         Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
+        Divider()
+        Picker(T("Pastas do espaço"), selection: $como) {
+            ForEach(FavoritosComo.modosDoEspaco) { Label($0.nome, systemImage: $0.simbolo).tag($0) }
+        }.pickerStyle(.inline).labelsHidden()
+        if como.permiteRolagem { AlturaDaLista(titulo: T("Altura do espaço"), compacta: $compacto) }
+        EscolhaCorDaPasta()
         Divider()
         MenuCorEIcone(alvo: .espaco(space.id), cor: space.colorHex, area: area) { c in store.setSpace(space.id, color: c ?? Space.corPadrao) }
         MenuDoTema(space: space)
@@ -452,6 +512,7 @@ struct TodaySeparator: View {
 
 /// Nova aba. Enquanto a pessoa arrasta algo salvo ou favorito, mostra que soltar ali o tira do lugar.
 struct NewTabRow: View {
+    @AppStorage("mostrarFechadas") private var mostrarFechadas = true
     @EnvironmentObject var state: AppState
     var body: some View {
         HStack(spacing: 12) {
@@ -463,7 +524,7 @@ struct NewTabRow: View {
         .miolo()
         .pegavel { Buscador.abrirNovaAba() }
         .overlay(alignment: .trailing) {
-            if !state.fechadas.isEmpty && !state.arrastando {
+            if state.exibeFechadas(mostrarFechadas) && !state.arrastando {
                 Menu { MenuDasFechadas() } label: {
                     Image(systemName: "clock.arrow.circlepath").font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary).frame(width: 26, height: 26)
                 }
@@ -482,12 +543,14 @@ struct NewTabRow: View {
 }
 
 struct MenuNovaAba: View {
+    @AppStorage("mostrarFechadas") private var mostrarFechadas = true
     @AppStorage("historicoNovaAba") private var historico = true
     @EnvironmentObject var state: AppState
     var body: some View {
-        if !state.fechadas.isEmpty { Menu(T("Reabrir aba fechada")) { MenuDasFechadas() }; Divider() }
+        if state.exibeFechadas(mostrarFechadas) { Menu(T("Reabrir aba fechada")) { MenuDasFechadas() }; Divider() }
         EscolhaDaNovaAba().pickerStyle(.inline)
         Toggle(T("Mostrar histórico na Nova aba"), isOn: $historico)
+        Toggle(T("Mostrar abas fechadas"), isOn: $mostrarFechadas)
         Divider()
         EscolhaDoBuscador().pickerStyle(.inline)
         Button(T("Ajustes…")) { SettingsWindow.shared.show(.geral) }
@@ -533,7 +596,7 @@ extension View {
     }
 }
 
-/// Aba salva no espaço. Aberta no navegador = normal; suspensa (fechada, sem gastar RAM) = esmaecida.
+/// O ponto no ícone indica uma aba aberta. O título de um site suspenso mantém o mesmo contraste.
 struct LinkRow: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
@@ -554,17 +617,15 @@ struct LinkRow: View {
         let open = aba != nil
         let front = state.activeURL?.urlKey == link.url.urlKey
         HStack(spacing: 12) {
-            // Suspensa: quase igual a uma aba aberta, como no Zen, só um pouco mais apagada.
             Favicon(url: link.url, size: 16)
-                .opacity(open || daLista ? 1 : 0.7)
                 .modifier(BolinhaDeAberto(aberto: open, cor: Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba)))
                 .frame(width: 18)
                 .modifier(FundoDoIcone(url: link.url))
             if state.editingID == link.id {
                 InlineRename(initial: link.title) { new in store.update(link.id) { $0.title = new } }
             } else {
-                Nome(link.title).font(daLista ? .lista(13.5) : .barra(13.5))
-                    .foregroundStyle(Color.primary.opacity(open || daLista ? 1 : 0.7))   // Color, e não .primary: com a máscara do Nome, o estilo do vidro sai branco
+                Text(link.title).lineLimit(1).truncationMode(.tail)
+                    .font(daLista ? .lista(13.5, .medium) : .barra(13.5, .medium))
             }
             Spacer(minLength: botoes)
         }

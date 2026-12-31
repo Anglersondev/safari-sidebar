@@ -599,5 +599,13 @@ Kenarlık rengi
 Daraltılmış kenar çubuğu genişliği
 Büyük
 
+Favorilerin yüksekliği
+Alan yüksekliği
+Rengin uygulanacağı yer
+Yalnız klasör
+Kapatılan sekmeleri göster
+Klasör rengi
+Arka plan yok
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

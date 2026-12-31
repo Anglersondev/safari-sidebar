@@ -599,5 +599,13 @@ Kantfarge
 Bredde på sammenfelt sidepanel
 Stor
 
+Høyde på favoritter
+Områdets høyde
+Bruk fargen på
+Kun mappe
+Vis lukkede faner
+Farge på mapper
+Ingen bakgrunn
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

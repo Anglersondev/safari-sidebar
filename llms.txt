@@ -2,14 +2,14 @@
 
 > Safari Sidebar is a free, native Mac app that puts vertical tabs, saved sites, folders and spaces beside Safari. It runs on macOS 14 or later on Apple silicon and Intel Macs and supports 35 languages.
 
-Version 1.1.2 was released on 2026-12-30. The recommended installer is build 4. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
+Version 1.1.2 was released on 2026-12-30. The recommended installer is build 5, updated on 2026-12-31. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
 
 ## Official links
 
 - [Product and screenshots](https://anglersondev.github.io/safari-sidebar/)
 - [Site em português](https://anglersondev.github.io/safari-sidebar/pt-br.html)
 - [Set up vertical tabs in Safari on Mac](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html)
-- [Download Safari Sidebar 1.1.2 build 4 for macOS](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build4.dmg)
+- [Download Safari Sidebar 1.1.2 build 5 for macOS](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build5.dmg)
 - [Release notes and checksum](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 - [Latest release](https://github.com/Anglersondev/safari-sidebar/releases/latest)
 - [Swift source code and README](https://github.com/Anglersondev/safari-sidebar)
@@ -34,6 +34,26 @@ It runs as a separate Swift app. You keep using Safari, its window and your exis
 ### Can I organize Safari tabs like Arc spaces?
 
 Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme.
+
+### How do I expand Safari bookmark folders in the sidebar?
+
+Open Settings → Folders and select List for Favorites. Click any folder to expand it below the title. Its subfolders also expand in place. The Space layout control works independently for saved sites.
+
+### How do I keep open tabs visible below long folders?
+
+Set Favorites height and Space height to Compact to scroll inside each section. Choose Show All to scroll through expanded folders and open tabs together.
+
+### Can I color only the folder header?
+
+Yes. In Settings → Folders → Apply folder color to, select Folder only. Icons adds a thin color guide and matching icon backgrounds. Background tints the sites inside each folder. Suspended sites keep full text contrast.
+
+### Can I set a different background for each folder?
+
+Right-click a folder and choose Color and icon. Folder color controls the header. Background color applies to the sites inside. Choose No background for neutral rows or Default to inherit the shared setting. These choices are stored in the app’s library.
+
+### How do I hide the recently closed tabs list?
+
+Right-click New tab or + and turn off Show closed tabs, or use Settings → General. This hides the clock and Reopen closed tab menu. Shift–Option–Command–T still works. Your search history preference stays the same.
 
 ### Can I keep only the tab icons visible in Safari?
 
@@ -73,7 +93,11 @@ You can connect Safari favorites for read-only access. Settings → General also
 
 ### What does iCloud sync include?
 
-Optional iCloud Drive sync shares spaces, folders, favorites and saved sites across Macs. New cloud copies omit suspended tabs, last-opened dates, scroll positions and media positions. The New Tab history list stays in memory.
+Optional iCloud Drive sync shares spaces, folders, favorites, saved sites and each folder’s color and background across Macs. Layout preferences stay on the Mac. New cloud copies omit suspended tabs, last-opened dates, scroll positions and media positions. The New Tab history list stays in memory.
+
+### How do automatic iCloud backups work?
+
+Turn on Sync with iCloud in Settings → General. While the app runs, it syncs library changes and keeps a dated copy each day, plus snapshots before deletions. Look for Saved to iCloud to confirm the upload. The Mac keeps local backups too.
 
 ### How do I restore a Safari Sidebar backup?
 

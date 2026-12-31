@@ -599,5 +599,13 @@ Barva obrobe
 Širina strnjene vrstice
 Velika
 
+Višina priljubljenih
+Višina prostora
+Uporabi barvo za
+Samo mapa
+Pokaži zaprte zavihke
+Barva map
+Brez ozadja
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

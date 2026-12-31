@@ -599,5 +599,13 @@ Farba okraja
 Šírka zbaleného panela
 Veľký
 
+Výška obľúbených
+Výška priestoru
+Použiť farbu na
+Len priečinok
+Zobraziť zatvorené karty
+Farba priečinkov
+Bez pozadia
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

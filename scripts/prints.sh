@@ -18,15 +18,21 @@ capa $I/tab-cleanup.jpg "Clean up your tabs" "Close duplicates, pick several tab
 capa $I/social-preview.jpg "Safari Sidebar" "Vertical tabs for Safari on Mac. Keep just the icons or the full list." 2B3A67 7A4FA3 2400 1200 860 "$F/theme-8.png:1920:130:380" "$F/light.png:1550:95:380" "$F/dark.png:1180:60:380"
 sips -z 640 1280 $I/social-preview.jpg >/dev/null
 capa $I/styles.jpg "Customize your sidebar" "Choose a style, then adjust icon size, borders and spacing." EDEFF5 DDE1EE 2400 1300 760 "$F/style-classico.png:850:150:350:Classic" "$F/style-limpo.png:1230:150:350:Clean" "$F/style-colorido.png:1610:150:350:Colorful" "$F/style-projetos.png:1990:150:350:Projects"
+capa $I/folder-layouts.jpg "Keep tabs in reach" "Scroll inside a list, switch to icons or let every open folder use the full sidebar." 203854 337679 2400 1300 815 "$F/accordion.png:990:90:410:Compact lists" "$F/icon-grid.png:1440:90:410:Icons" "$F/all-folders.png:1890:90:410:Show All"
 capa $I/favorites.jpg "Favorites that work like a space" "Your Safari folders with their own colors and icons." 1F4D45 3F7F8C 2400 1300 860 "$F/favorites-light.png:990:90:410:Favorites and space" "$F/favorites-only.png:1440:90:410:Favorites only" "$F/favorites-dark.png:1890:90:410:Dark"
 capa $I/suspend.jpg "Suspend tabs on your own schedule" "Give each space and each folder its own suspend time." 24324F 4C6FA5 2400 1300 860 "$F/suspend-light.png:1270:90:410" "$F/suspend-dark.png:1790:90:410"
+capa $I/folder-colors.jpg "Folder colors" "Keep the color on the header, use it behind icons or add a subtle background to saved sites." 273855 4B6785 2400 1300 815 "$F/color-header.png:990:90:410:Folder only" "$F/accordion.png:1440:90:410:Icons" "$F/color-background.png:1890:90:410:Background"
+cp "$F/accordion.png" "$F/icon-grid.png" "$F/all-folders.png" "$I/"
 cp "$F/settings-pastas.png" $I/folders.png; cp "$F/settings-aparencia.png" $I/appearance.png; cp "$F/settings-geral.png" $I/settings.png; cp "$F/settings-memoria.png" $I/light-memory.png; cp "$F/settings-atalhos.png" $I/shortcuts.png
 cp "$F/google.png" $I/google.png; cp "$F/search.png" $I/search.png; cp "$F/light.png" $I/sidebar-light.png; cp "$F/dark.png" $I/sidebar-dark.png
 # A vitrine termina com um tema claro. Cada idioma precisa partir de um perfil limpo.
 mkdir -p "$T/en/perfil" "$T/pt-BR/perfil"
 CFFIXED_USER_HOME="$T/en/perfil" BEIRA_DATA_DIR="$T/en" BEIRA_ICLOUD_DIR="$T/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$F" --conferir -idioma en -AppleLanguages '(en)'
+cp "$F/cores.png" "$I/folder-picker.png"
 cp "$F/barra-escura.png" "$I/sidebar-settings-dark.png"; cp "$F/barra.png" "$I/sidebar-settings.png"; cp "$F/largura.png" "$I/sidebar-width.png"; cp "$F/borda.png" "$I/sidebar-border.png"
 CFFIXED_USER_HOME="$T/pt-BR/perfil" BEIRA_DATA_DIR="$T/pt-BR" BEIRA_ICLOUD_DIR="$T/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$F" --conferir -idioma pt-BR -AppleLanguages '(pt-BR)'
+cp "$F/cores.png" "$I/folder-picker-pt-br.png"
+cp "$F/pastas.png" "$I/folders-pt-br.png"
 cp "$F/barra.png" "$I/sidebar-settings-pt-br.png"; cp "$F/barra-escura.png" "$I/sidebar-settings-dark-pt-br.png"
 cp "$F/nova-aba.png" "$I/search-pt-br.png"; cp "$F/google.png" "$I/google-pt-br.png"
 echo "Prints em $I; as telas soltas ficaram em $F"

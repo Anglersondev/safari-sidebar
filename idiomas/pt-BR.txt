@@ -599,5 +599,13 @@ Cor da borda
 Largura da barra recolhida
 Grande
 
+Altura dos favoritos
+Altura do espaço
+Onde aplicar a cor
+Só na pasta
+Mostrar abas fechadas
+Cor da pasta
+Sem fundo
+
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

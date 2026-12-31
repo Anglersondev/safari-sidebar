@@ -46,10 +46,11 @@ enum Prefs {
     @Ajuste("abasPorEspaco") static var abasPorEspaco = true
     /// Sincroniza a biblioteca pelo iCloud Drive da pessoa.
     @Ajuste("nuvem") static var nuvem = false
-    /// O que o clique numa pasta faz.
-    @Ajuste("pastaAoClicar") static var pastaAoClicar: PastaAoClicar = .lado
-    /// Nos Favoritos em lista ou como um espaço, onde as pastas abrem.
-    @Ajuste("favoritosAbrem") static var favoritosAbrem: PastaAoClicar = .baixo
+    @Ajuste("espacoComo") static var espacoComo: FavoritosComo = .lista
+    @Ajuste("espacoCompacto") static var espacoCompacto = true
+    @Ajuste("favoritosCompactos") static var favoritosCompactos = true
+    @Ajuste("corDoConteudo") static var corDoConteudo: CorDoConteudo = .pasta
+    @Ajuste("mostrarFechadas") static var mostrarFechadas = true
     /// Partes da barra que a pessoa pode tirar.
     @Ajuste("mostrarSetas") static var mostrarSetas = true
     @Ajuste("mostrarEndereco") static var mostrarEndereco = false
@@ -113,12 +114,6 @@ enum Prefs {
     @Ajuste("avisarVersao") static var avisarVersao = true
 }
 
-enum PastaAoClicar: String, CaseIterable, Identifiable {
-    case lado, baixo
-    var id: String { rawValue }
-    var nome: String { switch self { case .lado: T("Abrir ao lado"); case .baixo: T("Abrir embaixo") } }
-}
-
 enum AbrirFavorito: String, CaseIterable, Identifiable {
     case aberta, nova, atual
     var id: String { rawValue }
@@ -134,6 +129,9 @@ enum AbrirFavorito: String, CaseIterable, Identifiable {
 /// Como a pasta de favoritos mostra os sites: ícones ou lista dentro da barra, ou uma lista que abre ao lado.
 enum FavoritosComo: String, CaseIterable, Identifiable {
     case icones, lista, lado, espaco
+    static let modosDoEspaco: [Self] = [.icones, .lista, .lado]
+    var abreAoLado: Bool { self == .lado }
+    var permiteRolagem: Bool { self == .lista || self == .icones }
     var id: String { rawValue }
     var nome: String {
         switch self {
@@ -149,6 +147,18 @@ enum FavoritosComo: String, CaseIterable, Identifiable {
         case .lista: "list.bullet"
         case .lado: Prefs.side == .left ? "rectangle.righthalf.inset.filled" : "rectangle.lefthalf.inset.filled"
         case .espaco: "list.bullet.indent"
+        }
+    }
+}
+
+enum CorDoConteudo: String, CaseIterable, Identifiable {
+    case pasta, icones, fundo
+    var id: String { rawValue }
+    var nome: String {
+        switch self {
+        case .pasta: T("Só na pasta")
+        case .icones: T("Ícones")
+        case .fundo: T("Fundo")
         }
     }
 }
@@ -188,6 +198,7 @@ final class AppState: ObservableObject {
     @Published var toast: String?
     /// As últimas abas fechadas, a mais nova primeiro.
     @Published var fechadas: [Fechada] = []
+    func exibeFechadas(_ mostrar: Bool) -> Bool { mostrar && !fechadas.isEmpty }
     /// Endereços repetidos que a pessoa disse para deixar assim.
     @Published var repetidasIgnoradas: Set<String> = []
     /// Abas escolhidas para fechar, salvar ou mover juntas, pelo número de cada uma.

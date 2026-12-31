@@ -599,5 +599,13 @@ Warna sempadan
 Lebar bar sisi yang diruntuhkan
 Besar
 
+Tinggi kegemaran
+Tinggi ruang
+Gunakan warna pada
+Folder sahaja
+Tunjukkan tab ditutup
+Warna folder
+Tiada latar
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

@@ -599,5 +599,13 @@ Color de la vora
 Amplada de la barra reduïda
 Gran
 
+Alçada dels favorits
+Alçada de l’espai
+Aplica el color a
+Només carpeta
+Mostra les pestanyes tancades
+Color de les carpetes
+Sense fons
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

@@ -20,7 +20,7 @@ cd safari-sidebar
 ./build.sh                    # builds the app in the "build" folder
 swift test                    # runs the tests
 python3 idiomas/conferir.py   # checks the translations
-scripts/conferir-telas.sh     # checks 56 layouts in English, Brazilian Portuguese, German and Arabic
+scripts/conferir-telas.sh     # checks 112 layouts in English, Brazilian Portuguese, German and Arabic
 scripts/prints.sh "build/Safari Sidebar.app"  # refreshes public screenshots with sample data
 python3 docs/gerar.py         # updates GitHub Pages, the README FAQ and llms.txt
 python3 scripts/conferir-site.py  # checks page metadata, links and images

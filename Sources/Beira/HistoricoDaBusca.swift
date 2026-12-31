@@ -96,6 +96,7 @@ final class HistoricoDaBusca: ObservableObject {
 }
 
 struct AjustesDoHistorico: View {
+    @AppStorage("mostrarFechadas") private var mostrarFechadas = true
     @AppStorage("historicoNovaAba") private var ligado = true
     @AppStorage("novaAba") private var modo = NovaAba.safari
     @ObservedObject private var historico = HistoricoDaBusca.shared
@@ -105,6 +106,10 @@ struct AjustesDoHistorico: View {
                 if !historico.recentes.isEmpty { Button(T("Limpar a lista")) { historico.limpar() } }
                 Pilula(nome: T("Mostrar histórico na Nova aba"), ligado: $ligado)
             }
+        })
+        Separador()
+        Linha("clock.arrow.circlepath", T("Mostrar abas fechadas"), T("Reabrir aba fechada") + " · " + T("Nova aba"), direita: {
+            Pilula(nome: T("Mostrar abas fechadas"), ligado: $mostrarFechadas)
         })
         if ligado && modo == .busca {
             Separador()

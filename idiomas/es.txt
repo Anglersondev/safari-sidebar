@@ -599,5 +599,13 @@ Color del borde
 Ancho de la barra contraída
 Grande
 
+Altura de los favoritos
+Altura del espacio
+Dónde aplicar el color
+Solo carpeta
+Mostrar pestañas cerradas
+Color de las carpetas
+Sin fondo
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

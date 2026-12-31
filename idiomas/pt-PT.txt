@@ -599,5 +599,13 @@ Cor do contorno
 Largura da barra recolhida
 Grande
 
+Altura dos favoritos
+Altura do espaço
+Onde aplicar a cor
+Só na pasta
+Mostrar separadores fechados
+Cor da pasta
+Sem fundo
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

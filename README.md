@@ -6,7 +6,7 @@
 
 **Vertical tabs, folders and spaces for Safari on Mac**
 
-[**Download 1.1.2 (build 4) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build4.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
+[**Download 1.1.2 (build 5) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build5.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 
 Free · macOS 14+ · Apple silicon and Intel · 35 languages
 
@@ -20,7 +20,7 @@ Safari Sidebar is a native Swift app that puts a vertical tab manager beside you
 
 ## Install
 
-1. Download **[Safari-Sidebar-Installer-build4.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build4.dmg)** from the official GitHub release. To update an earlier 1.1.2 installation, use the same steps.
+1. Download **[Safari-Sidebar-Installer-build5.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build5.dmg)** from the official GitHub release. If you already have 1.1.2, install build 5 manually. The app checks for new version numbers and won’t announce a new build of the same version.
 2. Open the disk image and double-click **Install Safari Sidebar**.
 3. Open Safari and follow the setup guide. Allow **Automation** so the app can list and switch tabs. See **Settings → Permissions** if the sidebar stays empty.
 4. Press **⌥⌘B** to show or collapse the sidebar. Choose its position and when it appears in **Settings → Sidebar**.
@@ -31,6 +31,32 @@ Safari Sidebar is a native Swift app that puts a vertical tab manager beside you
 The app runs beside Safari and needs no browser extension. To remove it, choose **Settings → General → Uninstall**. Deleting saved sites and settings is a separate choice.
 
 ## New in 1.1.2
+
+### Open folders without losing your tabs
+
+Choose **Settings → Folders**. Set **Favorites layout** and **Space layout** independently. For example, keep pinned sites as icons and project folders in a list.
+
+| Layout | What happens |
+| --- | --- |
+| **List** | Click a folder or its chevron to expand it in place. Nested folders stay in the sidebar, even on hover. |
+| **Icons** | See saved sites in a grid. Expand a named folder to see its icons. |
+| **Open to the side** | Click the section title to open a panel. Enable hover in Folders if you prefer. |
+
+Choose **Compact** to scroll inside each section and keep open tabs in reach. **Show All** lets expanded folders grow with the sidebar. You can also right-click the section title to change its layout.
+
+<img src="docs/screenshots/folder-layouts.jpg" alt="Compact lists with folder color guides, a grid of site icons and expanded folders in Show All" width="100%">
+
+### Choose where folder colors appear
+
+In **Settings → Folders → Apply folder color to**, choose **Folder only** for a colored header and neutral rows. **Icons** adds a thin guide and matching icon backgrounds. **Background** softly shades the sites in each folder. Subfolders use their own color. Suspended site titles keep full contrast, and long names end in an ellipsis.
+
+<img src="docs/screenshots/folder-colors.jpg" alt="The same folders with color on headers only, behind icons and behind saved sites" width="100%">
+
+To give one folder its own background, right-click it and choose [**Color and icon…**](docs/screenshots/folder-picker.png). Set **Folder color** for the header and **Background color** for its sites. Choose **No background** to keep that folder neutral or **Default** to follow the shared setting. The same controls work with connected Safari bookmark folders. Safari Sidebar stores these choices in its own library.
+
+### Hide the recently closed tabs list
+
+Right-click **New tab** or **+** and turn off **Show closed tabs**. You can also change it in [Settings → General](docs/screenshots/settings.png). The clock and the **Reopen closed tab** menu disappear. **⇧⌥⌘T** still reopens the last tab. This setting leaves search history and the in-memory list intact.
 
 ### Choose how the sidebar opens
 
@@ -142,6 +168,8 @@ Safari is the main focus and gets the most testing. The sidebar can also list ta
 
 ## Backup and restore
 
+Enable **Settings → General → Sync with iCloud**. While Safari Sidebar runs, changes to spaces, folders, saved sites and individual folder colors sync automatically. Wait for **Saved to iCloud** to confirm the upload. Layout choices such as Compact and Show All stay on each Mac.
+
 The library is stored in **~/Library/Application Support/Safari Sidebar**. Daily copies and snapshots before deletions live in **Backups**. With optional iCloud sync on, look in **iCloud Drive → Safari Sidebar → Backups** for cloud copies.
 
 1. Open **Settings → General → Backup copy → Restore**.
@@ -174,6 +202,26 @@ It runs as a separate Swift app. You keep using Safari, its window and your exis
 ### Can I organize Safari tabs like Arc spaces?
 
 Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme.
+
+### How do I expand Safari bookmark folders in the sidebar?
+
+Open Settings → Folders and select List for Favorites. Click any folder to expand it below the title. Its subfolders also expand in place. The Space layout control works independently for saved sites.
+
+### How do I keep open tabs visible below long folders?
+
+Set Favorites height and Space height to Compact to scroll inside each section. Choose Show All to scroll through expanded folders and open tabs together.
+
+### Can I color only the folder header?
+
+Yes. In Settings → Folders → Apply folder color to, select Folder only. Icons adds a thin color guide and matching icon backgrounds. Background tints the sites inside each folder. Suspended sites keep full text contrast.
+
+### Can I set a different background for each folder?
+
+Right-click a folder and choose Color and icon. Folder color controls the header. Background color applies to the sites inside. Choose No background for neutral rows or Default to inherit the shared setting. These choices are stored in the app’s library.
+
+### How do I hide the recently closed tabs list?
+
+Right-click New tab or + and turn off Show closed tabs, or use Settings → General. This hides the clock and Reopen closed tab menu. Shift–Option–Command–T still works. Your search history preference stays the same.
 
 ### Can I keep only the tab icons visible in Safari?
 
@@ -213,7 +261,11 @@ You can connect Safari favorites for read-only access. Settings → General also
 
 ### What does iCloud sync include?
 
-Optional iCloud Drive sync shares spaces, folders, favorites and saved sites across Macs. New cloud copies omit suspended tabs, last-opened dates, scroll positions and media positions. The New Tab history list stays in memory.
+Optional iCloud Drive sync shares spaces, folders, favorites, saved sites and each folder’s color and background across Macs. Layout preferences stay on the Mac. New cloud copies omit suspended tabs, last-opened dates, scroll positions and media positions. The New Tab history list stays in memory.
+
+### How do automatic iCloud backups work?
+
+Turn on Sync with iCloud in Settings → General. While the app runs, it syncs library changes and keeps a dated copy each day, plus snapshots before deletions. Look for Saved to iCloud to confirm the upload. The Mac keeps local backups too.
 
 ### How do I restore a Safari Sidebar backup?
 
@@ -245,7 +297,7 @@ cd safari-sidebar
 ./build.sh        # creates "build/Safari Sidebar.app"
 swift test        # runs the tests
 python3 idiomas/conferir.py
-scripts/conferir-telas.sh  # renders 56 example screens in an isolated profile
+scripts/conferir-telas.sh  # renders 112 example screens in an isolated profile
 ./empacotar.sh    # creates the .dmg installer
 ```
 

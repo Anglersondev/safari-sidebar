@@ -599,5 +599,13 @@ Boja obruba
 Širina sažete bočne trake
 Velika
 
+Visina favorita
+Visina prostora
+Primijeni boju na
+Samo mapa
+Prikaži zatvorene kartice
+Boja mapa
+Bez pozadine
+
 {app} čita otvorene kartice preglednika kako bi ih prikazao, spremio trenutačnu stranicu i mijenjao kartice. Ništa ne napušta vaš Mac.
 {app} čuva vaše prostore i spremljene web-stranice na vašem iCloud Driveu.

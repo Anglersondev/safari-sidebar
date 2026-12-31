@@ -179,8 +179,9 @@ extension View {
     }
 }
 
-/// Clicar abre a lista ao lado da barrinha.
 private struct PastaNaBarrinha: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var state: AppState
     let alvo: AlvoAoLado
     let links: [Link]
     let nome: String
@@ -191,7 +192,14 @@ private struct PastaNaBarrinha: View {
     var body: some View {
         MiniPasta(links: links, lado: lado, vista: vista).help(nome)
             .frame(width: lado + 12, height: lado)
-            .botao { FavoritosAoLado.shared.alternar(alvo, area) }
+            .botao {
+                if Prefs.favoritosComo.abreAoLado { FavoritosAoLado.shared.alternar(alvo, area) }
+                else {
+                    if store.favoritosFechados { store.alternarFavoritos() }
+                    if case .pasta(let p) = alvo { store.enfeitar(p) { $0.aberta = true } }
+                    if state.mini { SidebarController.shared.toggle() }
+                }
+            }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
             .accessibilityElement().accessibilityLabel(nome).accessibilityAddTraits(.isButton)
     }

@@ -114,12 +114,16 @@ enum Estilo: String, CaseIterable, Identifiable {
 
 /// O quadrinho pastel atrás do ícone de um site, para quem liga. Não muda o tamanho da linha.
 struct FundoDoIcone: ViewModifier {
+    @Environment(\.corDoGrupo) private var grupo
     let url: String
     @AppStorage("fundoIcones") private var ligado = false
 
     func body(content: Content) -> some View {
         content.background {
-            if ligado {
+            if let grupo {
+                RoundedRectangle(cornerRadius: min(Theme.radius, 7), style: .continuous)
+                    .fill(grupo.opacity(0.15)).frame(width: 24, height: 24)
+            } else if ligado {
                 let c = Color(hex: Theme.corDoSite(url)), f = RoundedRectangle(cornerRadius: min(Theme.radius, 8), style: .continuous)
                 f.fill(c.opacity(0.2)).overlay(f.strokeBorder(c.opacity(0.5), lineWidth: 1)).frame(width: 25, height: 25)
             }

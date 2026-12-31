@@ -21,5 +21,12 @@ for idioma in en pt-BR de ar; do
   [[ -s "$P/fotos/borda.png" && -s "$P/fotos/largura.png" ]]
   [[ -s "$P/fotos/barra-escura.png" && -s "$P/fotos/barra.png" && -s "$P/fotos/compacta.png" ]]
   [[ -s "$P/fotos/nova-aba.png" && -s "$P/fotos/google.png" && -s "$P/fotos/geral.png" ]]
+  for caso in acordeao sem-reabrir contraste-escuro sem-cor com-fundo fundo-escuro fundo-proprio cores pequena tudo grade lado painel pastas; do
+    [[ -s "$P/fotos/$caso.png" ]]
+  done
+  if cmp -s "$P/fotos/acordeao.png" "$P/fotos/sem-reabrir.png"; then
+    echo "A opção Mostrar abas fechadas não mudou a barra" >&2
+    exit 1
+  fi
 done
-echo "56 telas em $T"
+echo "112 telas em $T"

@@ -599,5 +599,13 @@ Barva okraje
 Šířka sbaleného panelu
 Velký
 
+Výška oblíbených
+Výška prostoru
+Použít barvu na
+Jen složka
+Zobrazit zavřené panely
+Barva složek
+Bez pozadí
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

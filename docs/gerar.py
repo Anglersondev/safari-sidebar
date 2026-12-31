@@ -10,10 +10,11 @@ DOCS = Path(__file__).resolve().parent
 RAIZ = DOCS.parent
 SITE = "https://anglersondev.github.io/safari-sidebar/"
 REPO = "https://github.com/Anglersondev/safari-sidebar"
-VERSAO = plistlib.loads((RAIZ / "Resources/Info.plist").read_bytes())["CFBundleShortVersionString"]
-DATA = "2026-12-30"
+INFO = plistlib.loads((RAIZ / "Resources/Info.plist").read_bytes())
+VERSAO, BUILD = INFO["CFBundleShortVersionString"], INFO["CFBundleVersion"]
+DATA = "2026-12-31"
 RELEASE = f"{REPO}/releases/tag/v{VERSAO}"
-DMG = f"{REPO}/releases/download/v{VERSAO}/Safari-Sidebar-Installer-build4.dmg"
+DMG = f"{REPO}/releases/download/v{VERSAO}/Safari-Sidebar-Installer-build{BUILD}.dmg"
 GUIA = "safari-vertical-tabs-mac.html"
 PT = "pt-br.html"
 AUTOR = {"@type": "Person", "name": "Anglerson", "url": "https://anglerson.com.br"}
@@ -24,6 +25,11 @@ FAQ = [
     ("How do I get vertical tabs in Safari on Mac?", "Install Safari Sidebar, open Safari and allow Automation during setup. The app lists your open tabs beside the browser window. Use Option–Command–B to show or collapse the sidebar."),
     ("Is Safari Sidebar a Safari extension?", "It runs as a separate Swift app. You keep using Safari, its window and your existing profiles. Spaces organize tabs inside the sidebar and share your browser’s cookies."),
     ("Can I organize Safari tabs like Arc spaces?", "Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme."),
+    ("How do I expand Safari bookmark folders in the sidebar?", "Open Settings → Folders and select List for Favorites. Click any folder to expand it below the title. Its subfolders also expand in place. The Space layout control works independently for saved sites."),
+    ("How do I keep open tabs visible below long folders?", "Set Favorites height and Space height to Compact to scroll inside each section. Choose Show All to scroll through expanded folders and open tabs together."),
+    ("Can I color only the folder header?", "Yes. In Settings → Folders → Apply folder color to, select Folder only. Icons adds a thin color guide and matching icon backgrounds. Background tints the sites inside each folder. Suspended sites keep full text contrast."),
+    ("Can I set a different background for each folder?", "Right-click a folder and choose Color and icon. Folder color controls the header. Background color applies to the sites inside. Choose No background for neutral rows or Default to inherit the shared setting. These choices are stored in the app’s library."),
+    ("How do I hide the recently closed tabs list?", "Right-click New tab or + and turn off Show closed tabs, or use Settings → General. This hides the clock and Reopen closed tab menu. Shift–Option–Command–T still works. Your search history preference stays the same."),
     ("Can I keep only the tab icons visible in Safari?", "In Settings → Sidebar, choose Collapse to icons. Hover over the icons to expand the panel. Move away and it returns to icons after 0.15, 0.35 or 1 second. Choose Always open to keep the titles visible."),
     ("How do I resize the Safari sidebar?", "Choose Compact, Normal or Large in Settings → Sidebar for the open panel. Use Appearance → Sidebar for the icon strip, border thickness and color. The sliders cover 220–380 pt open and 44–92 pt collapsed. With Cover Safari’s vertical tabs enabled on the left, Safari’s own strip sets the minimum width."),
     ("How do I use Safari history in New Tab?", "Select Address bar · Safari under Settings → General and enable Show history in New Tab. Click + to open a tab and focus Safari’s own address bar. Safari decides which recent visits and suggestions appear for your profile. This mode uses Accessibility and requires no history file."),
@@ -33,7 +39,8 @@ FAQ = [
     ("Can Safari Sidebar reduce memory use?", "Suspending a tab closes it in the browser and keeps a link in the sidebar. Opening it again reloads the page. Automatic suspension skips a page when it cannot check for activity. Manual suspension asks for confirmation in that case. Save edits first."),
     ("Can I set suspension times by folder?", "Right-click a space or folder and choose a delay or Never. The space rule applies to sites saved directly in it. A folder rule applies to its own saved sites. A specific tab or website rule takes priority."),
     ("Can I import bookmarks?", "You can connect Safari favorites for read-only access. Settings → General also supports importing Chrome bookmarks and Arc spaces and folders."),
-    ("What does iCloud sync include?", "Optional iCloud Drive sync shares spaces, folders, favorites and saved sites across Macs. New cloud copies omit suspended tabs, last-opened dates, scroll positions and media positions. The New Tab history list stays in memory."),
+    ("What does iCloud sync include?", "Optional iCloud Drive sync shares spaces, folders, favorites, saved sites and each folder’s color and background across Macs. Layout preferences stay on the Mac. New cloud copies omit suspended tabs, last-opened dates, scroll positions and media positions. The New Tab history list stays in memory."),
+    ("How do automatic iCloud backups work?", "Turn on Sync with iCloud in Settings → General. While the app runs, it syncs library changes and keeps a dated copy each day, plus snapshots before deletions. Look for Saved to iCloud to confirm the upload. The Mac keeps local backups too."),
     ("How do I restore a Safari Sidebar backup?", "In Settings → General → Backup copy, select Restore and pick a date marked Mac or iCloud. Undo restore brings back the previous library. The app keeps ten recent daily copies, then up to eight weekly and twelve monthly copies, plus up to fifteen snapshots before deletions."),
     ("Which browsers does it support?", "Safari is the primary browser. The app can also list tabs from Safari Technology Preview, Chrome, Brave, Microsoft Edge, Vivaldi and Arc. Browser-specific capabilities vary."),
     ("What network connections does the app make?", "The app requests icons from websites, checks GitHub for updates if enabled, and sends eligible typed queries to the search engine when suggestions are enabled. Suggestion requests use an ephemeral session without cookies. Optional sync uses your iCloud Drive. The app has no analytics or account."),
@@ -42,13 +49,19 @@ FAQ = [
 ]
 FAQ_PT = [
     ("O que é o Safari Sidebar?", "É um app gratuito para Mac que reúne abas verticais, favoritos, pastas e espaços ao lado do Safari. Funciona em Macs com Apple silicon e Intel, a partir do macOS 14. A interface está disponível em 35 idiomas."),
+    ("Como abrir as pastas para baixo?", "Em Ajustes → Pastas, escolha Lista para os favoritos ou para o espaço. Clique na pasta para expandir ali mesmo. As subpastas também ficam na barra, mesmo ao passar o mouse."),
+    ("Como manter as abas abertas à vista?", "Em Altura dos favoritos e Altura do espaço, escolha Compacta para rolar dentro de cada seção. Mostrar Tudo deixa as pastas crescerem junto com o conteúdo."),
+    ("Posso deixar a cor só no título da pasta?", "Sim. Em Ajustes → Pastas → Onde aplicar a cor, escolha Só na pasta. Ícones colore a linha lateral e o fundo dos ícones. Fundo aplica uma cor suave aos sites da pasta. Até os sites suspensos mantêm o texto com contraste total."),
+    ("Como mudar só o fundo de uma pasta?", "Clique com o botão direito na pasta e abra Cor e ícone. Cor da pasta controla o cabeçalho. Cor do fundo vale para os sites dentro dela. Sem fundo deixa as linhas neutras. Padrão volta a seguir o ajuste geral."),
+    ("Como esconder as abas fechadas?", "Clique com o botão direito em Nova aba ou + e desative Mostrar abas fechadas. A opção também fica em Ajustes → Geral. O relógio e o menu Reabrir aba fechada somem. O atalho ⇧⌥⌘T continua funcionando e o histórico da busca fica como estava."),
     ("Como deixar só os ícones das abas?", "Em Ajustes → Barra lateral, escolha Recolher para ícones. Passe o mouse sobre a faixa para abrir a barra. Ao afastar o mouse, ela volta aos ícones em 0,15, 0,35 ou 1 segundo. Sempre aberta mantém os títulos à vista."),
     ("Como ajustar o tamanho da barra?", "Escolha Compacta, Normal ou Grande. Em Barra lateral, ajuste a largura aberta de 220 a 380 pt. Em Aparência, ajuste a faixa de 44 a 92 pt e escolha a cor e a espessura da borda. Com a cobertura das abas verticais ligada à esquerda, a faixa do Safari define a largura mínima."),
     ("Como mostrar o histórico do Safari na Nova aba?", "Em Ajustes → Geral, escolha Barra de endereço · Safari e ative Mostrar histórico na Nova aba. Clique em + para abrir a aba com o endereço em foco. O Safari controla as sugestões e visitas recentes do perfil. Esse modo usa a permissão de Acessibilidade e dispensa a conexão ao arquivo de histórico."),
     ("Desligar o histórico abre uma aba anônima?", "Não. Clique com o botão direito em Nova aba ou + e desative Mostrar histórico na Nova aba. O app oferece só a busca e as sugestões opcionais do Google no idioma do Mac. O navegador mantém o modo de privacidade atual."),
     ("Como desativar as sugestões do Google?", "Para o campo do app, desative Sugestões de pesquisa em Ajustes → Geral. Para o campo do Safari, use os ajustes de busca do navegador. Pressionar Enter ainda abre a pesquisa."),
     ("Como recuperar uma aba fechada?", "Use ⇧⌥⌘T ou clique no relógio ao lado de Nova aba na barra lateral. O relógio dentro do campo de busca do app controla o histórico."),
-    ("O que vai para o iCloud?", "Com a sincronização ligada, o app compartilha espaços, pastas, favoritos e sites salvos. As novas cópias na nuvem deixam de fora as abas suspensas, a última abertura, a rolagem e a posição da mídia. A lista da Nova aba fica só na memória."),
+    ("O que vai para o iCloud?", "Com a sincronização ligada, o app compartilha espaços, pastas, favoritos, sites salvos e as cores de cada pasta. As preferências de visualização ficam no Mac. As novas cópias na nuvem deixam de fora as abas suspensas, a última abertura, a rolagem e a posição da mídia. A lista da Nova aba fica só na memória."),
+    ("Como funciona o backup automático no iCloud?", "Ative Sincronizar com o iCloud em Ajustes → Geral. Com o app aberto, as alterações da biblioteca são sincronizadas. O app mantém cópias diárias e cópias antes de exclusões. A indicação Salvo no iCloud confirma o envio. O Mac também mantém cópias locais."),
     ("Como restaurar um backup?", "Em Ajustes → Geral → Cópia de segurança, escolha Restaurar e selecione uma data marcada como Mac ou iCloud. Use Desfazer a restauração para voltar à biblioteca anterior."),
     ("O que acontece ao suspender uma aba?", "A página fecha no navegador e fica disponível na barra para recarregar. Salve o que estiver editando. Se o app não conseguir verificar a atividade, ele pula a suspensão automática e pede confirmação na manual."),
     ("Por que o macOS mostra um aviso?", "O instalador ainda não foi notarizado pela Apple. Baixe pelo GitHub oficial e confira o resumo SHA-256. Se confiar na origem do arquivo, procure Abrir Mesmo Assim nos Ajustes do Sistema, em Privacidade e Segurança."),
@@ -64,7 +77,7 @@ def dados_app(resumo, url, idioma):
             "image": SITE + "screenshots/hero.jpg", "screenshot": [SITE + "screenshots/" + nome for nome in
             ("sidebar-light.png", "sidebar-dark.png", "sidebar-settings-pt-br.png" if idioma == "pt-BR" else "sidebar-settings.png",
              "sidebar-border.png", "sidebar-width.png", "search-pt-br.png" if idioma == "pt-BR" else "search.png",
-             "google-pt-br.png" if idioma == "pt-BR" else "google.png", "folders.png", "themes.jpg", "light-memory.png")],
+             "google-pt-br.png" if idioma == "pt-BR" else "google.png", "folders-pt-br.png" if idioma == "pt-BR" else "folders.png", "folder-layouts.jpg", "folder-colors.jpg", "folder-picker-pt-br.png" if idioma == "pt-BR" else "folder-picker.png", "themes.jpg", "light-memory.png")],
             "sameAs": [REPO], "author": AUTOR}
 
 def faq(perguntas):
@@ -136,7 +149,7 @@ def inicio(pt=False):
     corpo = f"""
 <div class="hero">
 <div class="copy">
-<a class="eyebrow" href="#new">{t("New in","Versão")} {VERSAO} · {t("New Tab history","Histórico na Nova aba")} ↓</a>
+<a class="eyebrow" href="#folders">{t("New in","Versão")} {VERSAO} · {t("Folder layouts","Visualização das pastas")} ↓</a>
 <h1>{t('Vertical tabs for Safari on Mac','Abas verticais para o Safari no Mac')}</h1>
 <p>{t("Keep tabs, folders and favorites beside Safari. Hover over the icons to expand your sidebar, or keep tab titles visible all day.","Mantenha abas, pastas e favoritos ao lado do Safari. Passe o mouse nos ícones para abrir a barra ou deixe os títulos sempre à vista.")}</p>
 <div class="actions"><a class="button" href="{DMG}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{t('Download for Mac','Baixar para Mac')}</a>
@@ -147,11 +160,27 @@ def inicio(pt=False):
 <img src="screenshots/sidebar-light.png" width="496" height="1320" fetchpriority="high" alt="{t('Light Safari Sidebar with pinned sites and colored folders','Barra clara com favoritos e pastas coloridas')}">
 <img src="screenshots/sidebar-dark.png" width="496" height="1320" fetchpriority="high" alt="{t('Dark Safari Sidebar with open tabs and space switcher','Barra escura com abas abertas e seletor de espaços')}">
 </div></div>
+<section class="feature reverse" id="folders"><div class="copy">
+<span class="eyebrow">{t("Favorites and spaces","Favoritos e espaços")}</span><h2>{t("Open a folder and keep your tabs in view","Abra as pastas sem perder as abas de vista")}</h2>
+<p>{t("Choose a layout for each section. Expand a folder in place with List, browse sites in a grid with Icons or choose Open to the side for a separate panel.","Escolha como cada seção aparece. Lista expande as pastas para baixo. Ícones organiza os sites em uma grade. Abrir ao lado mostra um painel separado.")}</p>
+<p>{t("Choose Compact to scroll inside a section or Show All to see expanded folders together. Keep the color on the folder header, behind the icons or across the background.","Use Compacta para rolar dentro de cada seção ou Mostrar Tudo para ver as pastas expandidas juntas. Deixe a cor só no título, atrás dos ícones ou no fundo dos sites.")}</p>
+<p>{t("To give one folder its own background, right-click it and choose","Para escolher um fundo diferente para uma pasta, clique nela com o botão direito e abra")} <a href="screenshots/{t('folder-picker.png','folder-picker-pt-br.png')}">{t('Color and icon','Cor e ícone')}</a>.</p>
+<p><a href="screenshots/{t('folders.png','folders-pt-br.png')}">{t("See folder settings","Veja os ajustes de pastas")} →</a> · <a href="screenshots/folder-colors.jpg">{t("Compare folder colors","Compare as cores")} →</a></p></div>
+<div class="preview layouts" role="group" aria-label="{t('Compare folder layouts','Compare as pastas')}">
+<input name="layout" type="radio" id="list" checked><label for="list">{t("List","Lista")}</label>
+<input name="layout" type="radio" id="icons"><label for="icons">{t("Icons","Ícones")}</label>
+<input name="layout" type="radio" id="all"><label for="all">{t("Show All","Mostrar Tudo")}</label>
+<figure>
+<img class="list" src="screenshots/accordion.png" width="496" height="1320" loading="lazy" alt="{t('Nested folders with colored guides above open tabs','Pastas com guias coloridas acima das abas abertas')}">
+<img class="icons" src="screenshots/icon-grid.png" width="496" height="1320" loading="lazy" alt="{t('Grid of icons inside a folder in dark mode','Grade de ícones dentro da pasta no modo escuro')}">
+<img class="all" src="screenshots/all-folders.png" width="496" height="1320" loading="lazy" alt="{t('All expanded space folders and saved links in one list','Todas as pastas expandidas e sites salvos em uma lista')}">
+</figure></div></section>
 <section class="feature" id="new">
 <div class="copy"><span class="eyebrow">{t("New Tab","Nova aba")} · {VERSAO}</span>
 <h2>{t("Pick up a search where you left off","Retome uma pesquisa de onde parou")}</h2>
 <p>{t("Click + to open a tab with Safari’s address bar in focus. Safari suggests recent visits from your current profile. No history file is required.","Clique em + para abrir a nova aba na barra de endereço do Safari. Ele sugere as visitas recentes do perfil atual sem precisar conectar o arquivo de histórico.")}</p>
 <p>{t("Prefer the app’s field? Choose Address bar · Safari Sidebar in General to search your tabs and saved sites. Turn off Show history in New Tab to use only Google suggestions in your Mac’s language.","Prefere o campo do app? Escolha Barra de endereço · Safari Sidebar em Geral para buscar abas e sites salvos. Desative Mostrar histórico na Nova aba para usar só sugestões do Google no idioma do Mac.")}</p>
+<p>{t("To hide the closed tabs list, right-click New tab and turn off Show closed tabs. The reopen shortcut still works.","Para esconder a lista de abas fechadas, clique com o botão direito em Nova aba e desative Mostrar abas fechadas. O atalho para reabrir continua funcionando.")}</p>
 <small><a href="{RELEASE}">{t("Read release notes","Notas da versão")} ↗</a></small></div>
 <div class="preview" role="group" aria-label="{t('Compare New Tab modes','Comparar os modos da busca')}">
 <input name="mode" type="radio" id="on" checked><label for="on">{t("With history","Com histórico")}</label>
@@ -174,7 +203,7 @@ def inicio(pt=False):
 <section id="features"><h2>{t("Tools for a busy tab bar","Como organizar suas abas")}</h2><div class="grid">{recursos}</div></section>
 <section class="install" id="install"><div><span class="eyebrow">Safari Sidebar {VERSAO}</span><h2>{t("Install on macOS","Instale no macOS")}</h2></div>
 <div><ol>
-<li><a href="{RELEASE}">{t("Open the GitHub release","Abra a versão no GitHub")}</a> {t("and download","e baixe")} <strong>Safari-Sidebar-Installer-build4.dmg</strong>.</li>
+<li><a href="{RELEASE}">{t("Open the GitHub release","Abra a versão no GitHub")}</a> {t("and download","e baixe")} <strong>Safari-Sidebar-Installer-build{BUILD}.dmg</strong>.</li>
 <li>{t("Open the disk image and double-click","Abra a imagem de disco e clique duas vezes em")} <strong>Install Safari Sidebar</strong>.</li>
 <li>{t("Follow the setup guide and allow Automation for the browser you want to use.","Siga o assistente e permita a Automação para o navegador escolhido.")}</li>
 </ol><small>{t("The installer is not notarized by Apple. Review the release and its SHA-256 digest before opening.","O instalador ainda não foi notarizado pela Apple. Confira a versão e o resumo SHA-256 antes de abrir.")}</small></div></section>
@@ -194,7 +223,7 @@ pagina(GUIA, TITULO, DESC, f"""
 <h1>{TITULO}</h1>
 <p class="intro">Use this guide to keep a vertical list of tabs beside your Safari window and save pages in project folders. It covers the companion app made by Anglerson.</p>
 <h2>1. Connect Safari</h2>
-<ol><li>On a Mac running macOS 14 or later, <a href="{RELEASE}">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer-build4.dmg.</li>
+<ol><li>On a Mac running macOS 14 or later, <a href="{RELEASE}">open the official release</a>. Review the installation notes and download Safari-Sidebar-Installer-build{BUILD}.dmg.</li>
 <li>Open the disk image and double-click <strong>Install Safari Sidebar</strong>.</li>
 <li>Open Safari. Select it in the setup guide and allow Automation when prompted. If tabs do not appear, check <strong>Settings → Permissions</strong> in Safari Sidebar.</li>
 <li>Press <kbd>⌥⌘B</kbd> to show or collapse the sidebar. In <strong>Settings → Sidebar</strong>, choose its side and when it should appear.</li></ol>
@@ -206,6 +235,10 @@ pagina(GUIA, TITULO, DESC, f"""
 <h2>2. Make a space for a project</h2>
 <p>Click the plus at the bottom and create a space named Work. Pick a color and icon. In the browser, open a project page and press <kbd>⌥⌘S</kbd> to save it. Close the tab. The saved site stays in your space for later.</p>
 <p>Add a folder for reference material and drag saved sites into it. Use favorites for sites that you want in every space. Spaces share browser data such as cookies.</p>
+<p>In Settings → Folders, choose List to expand a folder underneath its title. Choose Icons for a grid or Open to the side for a separate panel. Favorites and spaces can use different layouts. Compact lets each section scroll independently. Show All lets folders grow.</p>
+<p>Under Apply folder color to, use Folder only for neutral site rows. Icons adds matching icon backgrounds and a thin vertical guide. Background applies a light tint to each folder’s sites. <a href="screenshots/folder-colors.jpg">Compare the three color options</a>.</p>
+<p>To hide recently closed tabs, turn off Show closed tabs in General or right-click New tab. Shift–Option–Command–T still reopens the most recent tab.</p>
+<p>Right-click a folder and choose <a href="screenshots/folder-picker.png">Color and icon</a> to set the header and site background separately. Choose No background to remove a tint from one folder. Default returns to the shared setting.</p>
 <img src="screenshots/folders.png" loading="lazy" alt="Safari Sidebar folder layouts, colors and a live sidebar preview">
 <h2>3. Choose what appears in New Tab</h2>
 <p>In <strong>Settings → General → When clicking New Tab</strong>, choose <strong>Address bar · Safari</strong> and leave history on. The + button opens a real Safari tab and focuses its address bar. Safari controls recent matches, suggestions and the search engine. Allow Accessibility for the native commands.</p>
@@ -219,7 +252,7 @@ pagina(GUIA, TITULO, DESC, f"""
 <p>Under <strong>Settings → General</strong>, switch on iCloud sync if you want the same saved sites on other Macs. Wait for the saved status. Sync also propagates deletions.</p>
 <p>To recover an older library, choose <strong>Backup copy → Restore</strong> and pick a Mac or iCloud entry. Check your spaces before editing. <strong>Undo restore</strong> returns to the previous library. Use Export for a separate copy before a large reorganization.</p>
 <p><a href="./#faq">Read the privacy and backup FAQ</a> · <a href="{REPO}/issues">Report a problem</a></p>
-<a class="button" href="{DMG}">Download Safari Sidebar {VERSAO} (build 4)</a></article>""",
+<a class="button" href="{DMG}">Download Safari Sidebar {VERSAO} (build {BUILD})</a></article>""",
        [{"@type": "TechArticle", "headline": TITULO, "description": DESC, "url": SITE + GUIA, "datePublished": "2026-12-22",
          "dateModified": DATA, "inLanguage": "en", "image": SITE + "screenshots/hero.jpg", "about": {"@id": SITE + "#app"}, "author": AUTOR}])
 
@@ -228,14 +261,14 @@ resumo = f"""# Safari Sidebar
 
 > {RESUMO}
 
-Version {VERSAO} was released on {DATA}. The recommended installer is build 4. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
+Version {VERSAO} was released on 2026-12-30. The recommended installer is build {BUILD}, updated on {DATA}. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
 
 ## Official links
 
 - [Product and screenshots]({SITE})
 - [Site em português]({SITE}{PT})
 - [Set up vertical tabs in Safari on Mac]({SITE}{GUIA})
-- [Download Safari Sidebar {VERSAO} build 4 for macOS]({DMG})
+- [Download Safari Sidebar {VERSAO} build {BUILD} for macOS]({DMG})
 - [Release notes and checksum]({RELEASE})
 - [Latest release]({REPO}/releases/latest)
 - [Swift source code and README]({REPO})

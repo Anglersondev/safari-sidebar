@@ -560,7 +560,7 @@ When off, it is marked in a neutral tone.
 
 Folders
 Favorites folders
-Space folders
+Space layout
 Spaces and folders…
 Color, icon and suspending
 Click an icon to change its color and picture. The time is when its tabs are suspended.
@@ -598,6 +598,14 @@ Border thickness
 Border color
 Collapsed sidebar width
 Large
+
+Favorites height
+Space height
+Apply folder color to
+Folder only
+Show closed tabs
+Folder color
+No background
 
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

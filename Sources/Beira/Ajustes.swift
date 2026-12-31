@@ -61,8 +61,10 @@ final class AjustesModelo: ObservableObject {
             controle = T("Posição")
         case T("Jeito dos favoritos") where !Prefs.mostrarFavoritos:
             controle = T("Mostrar os favoritos")
-        case T("Pastas dos Favoritos") where ![.lista, .espaco].contains(Prefs.favoritosComo):
+        case T("Altura dos favoritos") where !Prefs.mostrarFavoritos || !Prefs.favoritosComo.permiteRolagem:
             controle = Prefs.mostrarFavoritos ? T("Jeito dos favoritos") : T("Mostrar os favoritos")
+        case T("Altura do espaço") where !Prefs.espacoComo.permiteRolagem:
+            controle = T("Pastas do espaço")
         case T("Destaque") where !Prefs.corNaAba:
             controle = T("Mostrar cor na aba atual")
         case T("Intensidade da cor") where Prefs.fundo != .vidro:
@@ -512,8 +514,9 @@ private struct AjustesDosFavoritos: View {
     @AppStorage("favoritosComo") private var como = FavoritosComo.icones
     @AppStorage("favoritosDoSafari") private var doSafari = false
     @AppStorage("pastaAoPassar") private var aoPassar = true
-    @AppStorage("pastaAoClicar") private var aoClicarNaPasta = PastaAoClicar.lado
-    @AppStorage("favoritosAbrem") private var favoritosAbrem = PastaAoClicar.baixo
+    @AppStorage("espacoComo") private var espaco = FavoritosComo.lista
+    @AppStorage("espacoCompacto") private var espacoCompacto = true
+    @AppStorage("favoritosCompactos") private var favoritosCompactos = true
     @AppStorage("abrirFavorito") private var abrir = AbrirFavorito.aberta
     @AppStorage("mostrarEspaco") private var mostrarEspaco = true
     @Local private var passos = false
@@ -537,6 +540,28 @@ private struct AjustesDosFavoritos: View {
                 Separador()
                 Linha("rectangle.grid.1x2", T("Jeito dos favoritos"), T("Escolha pelo desenho. A prévia ao lado mostra na hora."), baixo: {
                     Cartoes(opcoes: FavoritosComo.allCases.map { ($0, $0.nome) }, escolha: $como) { DesenhoDosFavoritos(como: $0) }.padding(.top, 6)
+                })
+                if como.permiteRolagem {
+                    Separador()
+                    altura(T("Altura dos favoritos"), $favoritosCompactos)
+                }
+            }
+            Separador()
+            Linha("folder", T("Pastas do espaço"), baixo: {
+                Cartoes(opcoes: FavoritosComo.modosDoEspaco.map { ($0, $0.nome) }, escolha: $espaco) { DesenhoDosFavoritos(como: $0) }.padding(.top, 6)
+            })
+            if espaco.permiteRolagem {
+                Separador()
+                altura(T("Altura do espaço"), $espacoCompacto)
+            }
+            Separador()
+            Linha("paintpalette", T("Onde aplicar a cor"), direita: {
+                EscolhaCorDaPasta().pickerStyle(.segmented).labelsHidden().fixedSize()
+            })
+            if espaco.abreAoLado || (mostrar && como.abreAoLado) {
+                Separador()
+                Linha("cursorarrow.rays", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado, sem clicar."), direita: {
+                    Pilula(nome: T("Abrir pastas ao passar o mouse"), ligado: $aoPassar)
                 })
             }
             Separador()
@@ -562,31 +587,37 @@ private struct AjustesDosFavoritos: View {
                 .padding(.leading, 58).padding(.trailing, 14).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
             }
             Separador()
-            if como == .lista || como == .espaco {
-                Linha("folder", T("Pastas dos Favoritos"), T("A seta da pasta sempre abre embaixo."), direita: {
-                    Picker(T("Pastas dos Favoritos"), selection: $favoritosAbrem) {
-                        ForEach(PastaAoClicar.allCases) { Text($0.nome).tag($0) }
-                    }.labelsHidden().fixedSize()
-                })
-                Separador()
-            }
-            Linha("folder.badge.gearshape", T("Pastas do espaço"), direita: {
-                Picker(T("Pastas do espaço"), selection: $aoClicarNaPasta) {
-                    ForEach(PastaAoClicar.allCases) { Text($0.nome).tag($0) }
-                }.labelsHidden().fixedSize()
-            })
-            if aoClicarNaPasta == .lado || como == .lado || ((como == .lista || como == .espaco) && favoritosAbrem == .lado) {
-                Separador()
-                Linha("cursorarrow.rays", T("Abrir pastas ao passar o mouse"), T("A pasta abre ao lado, sem clicar."), direita: {
-                    Pilula(nome: T("Abrir pastas ao passar o mouse"), ligado: $aoPassar)
-                })
-            }
-            Separador()
             Linha("cursorarrow.click", T("Ao clicar num favorito"), direita: {
                 Picker(T("Ao clicar num favorito"), selection: $abrir) {
                     ForEach(AbrirFavorito.allCases) { Text($0.nome).tag($0) }
                 }.labelsHidden().fixedSize()
             })
+        }
+    }
+
+    private func altura(_ titulo: String, _ compacta: Binding<Bool>) -> some View {
+        Linha("arrow.up.and.down", titulo, direita: {
+            AlturaDaLista(titulo: titulo, compacta: compacta).pickerStyle(.segmented).labelsHidden().fixedSize()
+        })
+    }
+}
+
+struct EscolhaCorDaPasta: View {
+    @AppStorage("corDoConteudo") private var cor = CorDoConteudo.pasta
+    var body: some View {
+        Picker(T("Onde aplicar a cor"), selection: $cor) {
+            ForEach(CorDoConteudo.allCases) { Text($0.nome).tag($0) }
+        }
+    }
+}
+
+struct AlturaDaLista: View {
+    let titulo: String
+    @Binding var compacta: Bool
+    var body: some View {
+        Picker(titulo, selection: $compacta) {
+            Text(T("Compacta")).tag(true)
+            Text(T("Mostrar Tudo")).tag(false)
         }
     }
 }

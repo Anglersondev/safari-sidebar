@@ -2,6 +2,15 @@
 
 ## 1.1.2 (December 30, 2026)
 
+### Build 5 (December 31, 2026)
+
+- Choose List, Icons or Open to the side separately for Favorites and Spaces. List rows expand in place, including nested Safari bookmark folders. Earlier click and hover preferences cannot override List.
+- Choose Compact or Show All for each list or icon grid. Compact scrolls within the section, leaving room for open tabs.
+- Choose Folder only, Icons or Background for folder colors. Nested folders use their own color without stacking backgrounds. Keep titles at full contrast, including suspended sites, and truncate long names with an ellipsis.
+- Set independent folder and background colors under Color and icon. A folder can override the shared setting or inherit it. Save this choice with local and imported folders in the library and iCloud copies.
+- Hide the New Tab clock and the Reopen closed tab menu in General or by right-clicking New tab. The keyboard shortcut and search history remain independent.
+- Add nine regression tests and expand the isolated screenshot checks to 112 layouts.
+
 ### Build 4
 
 - Keep the app’s icons visible when the pointer leaves, even without Safari’s vertical tabs. Choose a return delay of 0.15, 0.35 or 1 second, or keep the sidebar open.

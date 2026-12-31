@@ -10,6 +10,8 @@ struct Library: Codable, Equatable {
 
 struct Enfeite: Codable, Equatable {
     var cor: String?
+    /// nil segue o ajuste geral, vazio deixa o fundo neutro, hex escolhe uma cor independente.
+    var fundo: String?
     var simbolo: String?
     var aberta: Bool?
     /// Tirado dos favoritos daqui; no Safari continua como está.
@@ -67,6 +69,8 @@ struct Folder: Codable, Identifiable, Equatable {
     var order: Int = 0
     var collapsed = false
     var colorHex: String?
+    /// Mesmo formato de Enfeite.fundo. Bibliotecas antigas herdam o ajuste geral.
+    var backgroundHex: String?
     var symbol: String?
     /// "Suspender após" dos links desta pasta (0 = nunca; nil = igual ao geral). Não passa para as subpastas.
     var suspender: Int?

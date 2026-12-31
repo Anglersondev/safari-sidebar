@@ -599,5 +599,13 @@ Kolor obramowania
 Szerokość zwiniętego paska
 Duży
 
+Wysokość ulubionych
+Wysokość przestrzeni
+Zastosuj kolor do
+Tylko folder
+Pokaż zamknięte karty
+Kolor folderów
+Bez tła
+
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

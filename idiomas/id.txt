@@ -599,5 +599,13 @@ Warna garis tepi
 Lebar bar samping yang diciutkan
 Besar
 
+Tinggi favorit
+Tinggi ruang
+Terapkan warna ke
+Folder saja
+Tampilkan tab yang ditutup
+Warna folder
+Tanpa latar
+
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

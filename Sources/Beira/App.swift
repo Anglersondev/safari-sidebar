@@ -28,6 +28,7 @@ enum BeiraMain {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var trocaDeIdioma: AnyCancellable?
+    private var visibilidadeDasFechadas: AnyCancellable?
 
     private var ligado = false
 
@@ -38,6 +39,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         trocaDeIdioma = AppState.shared.$idioma.dropFirst().receive(on: RunLoop.main).sink { [weak self] _ in
             MainActor.assumeIsolated { self?.montarMenus() }
         }
+        visibilidadeDasFechadas = NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification, object: UserDefaults.standard)
+            .map { _ in Prefs.mostrarFechadas }.prepend(Prefs.mostrarFechadas).removeDuplicates().dropFirst()
+            .receive(on: RunLoop.main).sink { [weak self] _ in
+                MainActor.assumeIsolated { self?.montarMenus() }
+            }
         // Aberto do instalador: só mostra a janela de instalar, sem ligar a barra.
         if Instalador.precisa { return Assistente.shared.mostrar(.instalar) }
         // Primeira vez (ou vindo do instalador): a barra só liga depois do primeiro passo,
@@ -151,7 +157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         add(T("Salvar a aba atual"), .salvar) { AppState.shared.smartSave() }
         add(T("Copiar o link atual"), .copiar) { AppState.shared.smartCopy() }
         add(T("Salvar todas as abas"), .salvarTodas) { AppState.shared.saveAllTabs() }
-        add(T("Reabrir aba fechada"), .reabrir) { AppState.shared.reabrirFechada() }
+        if Prefs.mostrarFechadas { add(T("Reabrir aba fechada"), .reabrir) { AppState.shared.reabrirFechada() } }
         m.addItem(.separator())
         add(T("Importar cópia de segurança…")) { AppState.shared.importBackup() }
         add(T("Exportar biblioteca…")) { AppState.shared.exportLibrary() }

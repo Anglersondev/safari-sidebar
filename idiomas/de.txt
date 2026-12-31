@@ -599,5 +599,13 @@ Rahmenfarbe
 Breite der eingeklappten Leiste
 Groß
 
+Höhe der Favoriten
+Höhe des Bereichs
+Ordnerfarbe anwenden auf
+Nur Ordner
+Geschlossene Tabs anzeigen
+Farbe der Ordner
+Ohne Hintergrund
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.
