@@ -617,5 +617,13 @@ Top-level folders in the space
 No space icon or folders
 Applies to all spaces. Favorites stay as they are.
 
+Open sites in this space
+Line
+Dot
+No marker
+Marker color
+Neutral
+Open
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

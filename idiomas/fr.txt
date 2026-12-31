@@ -617,5 +617,13 @@ Dossiers à la racine de l’espace
 Ni icône ni dossiers de l’espace
 S’applique à tous les espaces. Les favoris restent inchangés.
 
+Sites ouverts dans l’espace
+Trait
+Point
+Aucun repère
+Couleur du repère
+Neutre
+Ouvert
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

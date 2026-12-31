@@ -617,5 +617,13 @@ Alandaki en üst düzey klasörler
 Alan simgesini ve klasörleri gizle
 Tüm alanlara uygulanır. Favoriler değişmez.
 
+Alanda açık olan siteler
+Çizgi
+Nokta
+İşaret yok
+İşaret rengi
+Nötr
+Açık
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

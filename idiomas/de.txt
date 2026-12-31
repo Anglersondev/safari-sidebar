@@ -617,5 +617,13 @@ Ordner auf oberster Ebene im Bereich
 Ohne Bereichssymbol und Ordner
 Gilt für alle Bereiche. Favoriten bleiben unverändert.
 
+Offene Websites im Bereich
+Strich
+Punkt
+Keine Markierung
+Farbe der Markierung
+Neutral
+Geöffnet
+
 {app} liest die offenen Tabs deines Browsers, um sie aufzulisten, die aktuelle Seite zu sichern und Tabs zu wechseln. Nichts verlässt deinen Mac.
 {app} sichert deine Bereiche und gesicherten Websites in deinem iCloud Drive.

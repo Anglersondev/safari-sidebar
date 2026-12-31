@@ -2,6 +2,12 @@
 
 ## 1.1.2 (December 30, 2026)
 
+### Open sites in a space
+
+- Show a neutral line next to open sites in lists and below icons in a grid. Choose a dot, a custom color or no marker in Settings → Folders or the ••• menu.
+- Check open pages once per list using the tabs already available in the app. Switching tabs keeps the marker visible, and closing the last matching tab removes it.
+- Keep shortcuts in Always open a new tab mode separate from tab controls.
+
 ### Space icon controls
 
 - Keep the **•••** menu visible beside each space and its folders. Choose which icons appear when the sidebar collapses and how saved links open from the same menu.
@@ -28,7 +34,7 @@
 - Choose Folder only, Icons or Background for folder colors. Nested folders use their own color without stacking backgrounds. Keep titles at full contrast, including suspended sites, and truncate long names with an ellipsis.
 - Set independent folder and background colors under Color and icon. A folder can override the shared setting or inherit it. Save this choice with local and imported folders in the library and iCloud copies.
 - Hide the New Tab clock and the Reopen closed tab menu in General or by right-clicking New tab. The keyboard shortcut and search history remain independent.
-- Test the interface with 140 screenshots across English, Portuguese, German and Arabic.
+- Test the interface with 164 screenshots across English, Portuguese, German and Arabic.
 
 ### Sidebar layout and Safari integration
 

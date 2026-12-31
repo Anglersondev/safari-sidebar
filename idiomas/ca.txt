@@ -617,5 +617,13 @@ Carpetes principals de l’espai
 Sense icona ni carpetes de l’espai
 S’aplica a tots els espais. Els favorits no canvien.
 
+Llocs oberts a l’espai
+Línia
+Punt
+Sense marca
+Color de la marca
+Neutre
+Obert
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

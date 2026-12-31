@@ -47,6 +47,16 @@ for url, tela in telas.items():
             modo = opcao["id"].removeprefix("strip-")
             assert any(a.get("class") == modo and a["src"] == f"screenshots/space-{modo}.png"
                        and a.get("alt") for a in tela.atributos("img")), modo
+        marcas = [a for a in tela.atributos("input") if a.get("name") == "marker"]
+        assert [a["id"] for a in marcas if "checked" in a] == ["mark-line"], url
+        assert {a["id"] for a in marcas} == {"mark-line", "mark-dot", "mark-none", "mark-color"}, url
+        sufixo = "-pt-br" if url.endswith("pt-br.html") else ""
+        for marca in marcas:
+            assert marca["type"] == "radio" and any(a.get("for") == marca["id"] for a in tela.atributos("label"))
+            tipo = marca["id"].removeprefix("mark-")
+            imagem = f"screenshots/open-{tipo}{sufixo}.png"
+            assert any(a.get("class") == tipo and a.get("alt") and a["src"] == imagem
+                       for a in tela.atributos("img")), imagem
     for source in tela.atributos("source"):
         assert (docs / source["srcset"]).is_file(), source
     for img in tela.atributos("img"):

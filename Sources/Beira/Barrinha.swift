@@ -134,7 +134,7 @@ private struct BotaoDoEspaco<Conteudo: View>: View {
         } label: { conteudo() }
         .buttonStyle(.plain).help(nome).accessibilityLabel(nome)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
-        .contextMenu { MenuEspacoNaFaixa(); MenuSitesDoEspaco() }
+        .contextMenu { MenuEspacoNaFaixa(); MenuSitesDoEspaco(); MenuSitesAbertos() }
     }
 }
 

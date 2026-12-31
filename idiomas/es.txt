@@ -617,5 +617,13 @@ Carpetas principales del espacio
 Sin icono ni carpetas del espacio
 Se aplica a todos los espacios. Los favoritos no cambian.
 
+Sitios abiertos en el espacio
+Línea
+Punto
+Sin marca
+Color de la marca
+Neutro
+Abierto
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

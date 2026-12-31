@@ -53,6 +53,10 @@ for idioma in en pt-BR; do
     cp "$fotos/nova-aba.png" "$I/search-pt-br.png"
     cp "$fotos/google.png" "$I/google-pt-br.png"
   fi
+  cp "$fotos/marca-traco.png" "$I/open-line$sufixo.png"
+  cp "$fotos/marca-ponto.png" "$I/open-dot$sufixo.png"
+  cp "$fotos/marca-nenhuma.png" "$I/open-none$sufixo.png"
+  cp "$fotos/marca-cor.png" "$I/open-color$sufixo.png"
   cp "$fotos/cores.png" "$I/folder-picker$sufixo.png"
   cp "$fotos/pastas.png" "$I/folders$sufixo.png"
   cp "$fotos/barra.png" "$I/sidebar-settings$sufixo.png"

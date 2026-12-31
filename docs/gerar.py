@@ -21,6 +21,7 @@ AUTOR = {"@type": "Person", "name": "Anglerson", "url": "https://anglerson.com.b
 RESUMO = ("Safari Sidebar is a free, native Mac app that puts vertical tabs, saved sites, folders and spaces beside Safari. "
           "It runs on macOS 14 or later on Apple silicon and Intel Macs and supports 35 languages.")
 FAQ = [
+    ("How do I see which saved sites are open in Safari?", "Click ••• next to Work or one of its folders and choose Open sites in this space. Line adds a small stroke beside the icon, Dot uses a dot and No marker hides both. Choose Marker color for a different accent. Favorites keep their own appearance."),
     ("What is Safari Sidebar?", RESUMO),
     ("How do I get vertical tabs in Safari on Mac?", "Install Safari Sidebar, open Safari and allow Automation during setup. The app lists your open tabs beside the browser window. Use Option–Command–B to show or collapse the sidebar."),
     ("Is Safari Sidebar a Safari extension?", "It runs as a separate Swift app. You keep using Safari, its window and your existing profiles. Spaces organize tabs inside the sidebar and share your browser’s cookies."),
@@ -51,6 +52,7 @@ FAQ = [
     ("Why does macOS show a warning?", "The installer is not notarized by Apple. Download from the official GitHub release and check the file digest before opening. If you trust the download, look for Open Anyway in System Settings → Privacy & Security."),
 ]
 FAQ_PT = [
+    ("Quais sites salvos estão abertos no Safari?", "Clique em ••• ao lado do Work ou de uma pasta e escolha Sites abertos no espaço. Escolha Traço, Ponto ou Sem marca. Em Cor da marca, mantenha Neutra ou escolha uma cor. Os Favoritos continuam como estão."),
     ("O que é o Safari Sidebar?", "É um app gratuito para Mac que reúne abas verticais, favoritos, pastas e espaços ao lado do Safari. Funciona em Macs com Apple silicon e Intel, a partir do macOS 14. A interface está disponível em 35 idiomas."),
     ("Como abrir os sites do Work sempre em uma nova aba?", "Em Ajustes → Pastas → Ao clicar em um site do espaço, escolha Sempre abrir nova aba. Cada clique cria uma guia normal abaixo de Nova aba. O site salvo continua na pasta como atalho. O ajuste vale para todos os espaços e é independente dos Favoritos."),
     ("Como ocultar a maleta do Work e as pastas na barra recolhida?", "Em Ajustes → Barra lateral, escolha Recolher para ícones. Abra a barra e vá em Work → ••• → Espaço na barra recolhida. Escolha Ícone do espaço (padrão), Pastas ou Ocultar. A escolha vale para todos os espaços. Ocultar mantém os Favoritos e as abas à vista e preserva os sites salvos. Para voltar a mostrar os ícones, use ••• ao lado do Work ou de uma pasta na barra aberta, ou clique com o botão direito em + na barra recolhida."),
@@ -83,6 +85,7 @@ def dados_app(resumo, url, idioma):
             "image": SITE + "screenshots/hero.jpg", "screenshot": [SITE + "screenshots/" + nome for nome in
             ("sidebar-light.png", "sidebar-dark.png", "sidebar-settings-pt-br.png" if idioma == "pt-BR" else "sidebar-settings.png",
              "space-icon.png", "space-folders.png", "space-hidden.png",
+             "open-line-pt-br.png" if idioma == "pt-BR" else "open-line.png",
              "space-tab-pt-br.png" if idioma == "pt-BR" else "space-tab.png",
              "sidebar-border.png", "sidebar-width.png", "search-pt-br.png" if idioma == "pt-BR" else "search.png",
              "google-pt-br.png" if idioma == "pt-BR" else "google.png", "folders-pt-br.png" if idioma == "pt-BR" else "folders.png", "folder-layouts.jpg", "folder-colors.jpg", "folder-picker-pt-br.png" if idioma == "pt-BR" else "folder-picker.png", "themes.jpg", "light-memory.png")],
@@ -222,7 +225,7 @@ def inicio(pt=False):
 <section class="feature" id="spaces"><div class="copy">
 <span class="eyebrow">{t('Spaces','Espaços')}</span><h2>{t("Separate projects at a glance","Um espaço para cada projeto")}</h2>
 <p>{t("Keep design references in Work and travel plans in Personal. Each space has its own tabs, theme, color and icon. Shared favorites stay within reach.","Separe as referências de design do trabalho e os planos da próxima viagem. Cada espaço tem abas, tema, cor e ícone próprios. Os favoritos ficam disponíveis em todos.")}</p>
-<p>{t("Compare the two views of Design review in Work. By default, the folder highlights the open page. Choose Always open a new tab to keep the link as a shortcut. Each click adds a separate tab below New tab.","Compare as duas formas de abrir Design review no Work. Por padrão, a pasta destaca a página ativa. Com Sempre abrir nova aba, o link salvo vira um atalho. Cada clique cria uma guia abaixo de Nova aba.")}</p>
+<p>{t("Compare the two views of Design review in Work. By default, the folder highlights the active page. Choose Always open a new tab to keep the link as a shortcut. Each click adds a separate tab below New tab.","Compare as duas formas de abrir Design review no Work. Por padrão, a pasta destaca a página ativa. Com Sempre abrir nova aba, o link salvo vira um atalho. Cada clique cria uma guia abaixo de Nova aba.")}</p>
 <p>{t("Choose ••• → When clicking a site in a space beside Work or a folder. This applies to all spaces. Favorites have their own setting.","Ao lado do Work ou de uma pasta, escolha ••• → Ao clicar em um site do espaço. Isso vale para todos os espaços. Os Favoritos têm um ajuste próprio.")}</p>
 <p><a href="screenshots/spaces.jpg">{t("Compare three spaces","Compare três espaços")}</a> · <a href="{GUIA}">{t("Set up vertical tabs in Safari","Leia o guia em inglês")} →</a></p></div>
 <div class="preview layouts" role="group" aria-label="{t('Compare how a saved site opens','Compare como um site salvo abre')}">
@@ -231,6 +234,27 @@ def inicio(pt=False):
 <figure>
 <img class="grouped" src="screenshots/{t('space-grouped.png','space-grouped-pt-br.png')}" width="496" height="1140" loading="lazy" alt="{t('Design review selected in the Projects folder in Work','Design review selecionado na pasta Projects do Work')}">
 <img class="regular" src="screenshots/{t('space-tab.png','space-tab-pt-br.png')}" width="496" height="1140" loading="lazy" alt="{t('Design review open below New tab with its shortcut still in Projects','Design review aberto abaixo de Nova aba com o atalho na pasta Projects')}">
+</figure></div>
+</section>
+<section class="feature reverse" id="open-sites">
+<div class="copy">
+<span class="eyebrow">{t("Open sites","Sites abertos")}</span>
+<h2>{t("Which sites are still open?","Quais sites continuam abertos?")}</h2>
+<p>{t("Look at Design review in Work. The small line beside its icon means the page is open in the background. Team calendar is the active tab. Project notes is saved for later.", "Veja o site Design review no Work. O traço ao lado do ícone indica que a página está aberta em segundo plano. Team calendar é a aba atual. Project notes está salvo para depois.")}</p>
+<p>{t("Click <strong>•••</strong> beside Work or a folder and choose <strong>Open sites in this space</strong>. Pick Line, Dot or No marker. Want a little color? Change <strong>Marker color</strong> without tinting the row.", "Clique em <strong>•••</strong> ao lado do Work ou de uma pasta e abra <strong>Sites abertos no espaço</strong>. Escolha Traço, Ponto ou Sem marca. Use <strong>Cor da marca</strong> para mudar só esse detalhe.")}</p>
+<p>{t("This setting applies to all spaces. In an icon grid, the line sits below the icon. Favorites stay as they are.", "A escolha vale para todos os espaços. Na grade, o traço fica embaixo do ícone. Os Favoritos continuam como estão.")}</p>
+<p><a href="screenshots/{t('folders.png','folders-pt-br.png')}">{t("See the controls in Settings → Folders","Ver os controles em Ajustes → Pastas")} →</a></p>
+</div>
+<div class="preview layouts markers" role="radiogroup" aria-label="{t('Compare markers on the same open site', 'Compare as marcas no mesmo site aberto')}">
+<input name="marker" type="radio" id="mark-line" checked><label for="mark-line">{t("Line","Traço")}</label>
+<input name="marker" type="radio" id="mark-dot"><label for="mark-dot">{t("Dot","Ponto")}</label>
+<input name="marker" type="radio" id="mark-color"><label for="mark-color">{t("Custom color","Com cor")}</label>
+<input name="marker" type="radio" id="mark-none"><label for="mark-none">{t("No marker","Sem marca")}</label>
+<figure>
+<img class="line" src="screenshots/{t('open-line.png','open-line-pt-br.png')}" width="496" height="980" loading="lazy" alt="{t('A neutral line beside Design review','Traço neutro ao lado de Design review')}">
+<img class="dot" src="screenshots/{t('open-dot.png','open-dot-pt-br.png')}" width="496" height="980" loading="lazy" alt="{t('A small dot on the Design review icon','Um ponto no ícone de Design review')}">
+<img class="color" src="screenshots/{t('open-color.png','open-color-pt-br.png')}" width="496" height="980" loading="lazy" alt="{t('A green line beside Design review','Traço verde ao lado de Design review')}">
+<img class="none" src="screenshots/{t('open-none.png','open-none-pt-br.png')}" width="496" height="980" loading="lazy" alt="{t('Design review is open with its marker hidden','Design review aberto com a marca oculta')}">
 </figure></div>
 </section>
 <section id="features"><h2>{t("Tools for a busy tab bar","Como organizar suas abas")}</h2><div class="grid">{recursos}</div></section>
@@ -268,6 +292,7 @@ pagina(GUIA, TITULO, DESC, f"""
 <h2>2. Make a space for a project</h2>
 <p>Click the plus at the bottom and create a space named Work. Pick a color and icon. In the browser, open a project page and press <kbd>⌥⌘S</kbd> to save it. Close the tab. The saved site stays in your space for later.</p>
 <p>By default, clicking a saved site takes you to its open tab. To keep the site as a shortcut, go to <strong>Settings → Folders → When clicking a site in a space</strong> and choose <strong>Always open a new tab</strong>. Click it twice. You should see two regular tabs below New tab and one shortcut in Work.</p>
+<p>Look for the short line beside a saved site to see whether it is still open. Click <strong>••• → Open sites in this space</strong> beside Work or a folder to switch to a dot or hide the marker. <a href="./#open-sites">Compare the three choices</a>. Changing the color affects only the marker.</p>
 <p>Expand the sidebar and open <strong>Work → ••• → Space in the collapsed sidebar</strong>. You can also use <strong>•••</strong> beside a folder. The setting applies to all spaces.</p>
 <ul>
 <li><strong>Space icon</strong> (default) groups the sites under one icon, such as the Work briefcase.</li>
@@ -307,6 +332,7 @@ Version {VERSAO} was released on 2026-12-30. The installer was updated on {DATA}
 ## Official links
 
 - [Product and screenshots]({SITE})
+- [Compare open site markers in a Safari space]({SITE}#open-sites)
 - [Compare Space icon, Folders and Hide in the collapsed sidebar]({SITE}#sidebar)
 - [Space icon (default)]({SITE}screenshots/space-icon.png) · [Folders]({SITE}screenshots/space-folders.png) · [Hide]({SITE}screenshots/space-hidden.png)
 - [Site em português]({SITE}{PT})

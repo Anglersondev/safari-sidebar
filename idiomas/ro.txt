@@ -617,5 +617,13 @@ Dosarele principale din spațiu
 Fără pictograma și dosarele spațiului
 Se aplică tuturor spațiilor. Favoritele rămân neschimbate.
 
+Site-uri deschise în spațiu
+Linie
+Punct
+Fără marcaj
+Culoarea marcajului
+Neutră
+Deschis
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

@@ -347,7 +347,7 @@ struct PainelAoLado: View {
     nonisolated static let espaco = "listaAoLado"
 
     var body: some View {
-        if case .icone(let e) = alvo { PainelDeIcone(alvo: e) } else { lista }
+        if case .icone(let e) = alvo { PainelDeIcone(alvo: e) } else { lista.modifier(IndicesDeSites()) }
     }
 
     private var lista: some View {
@@ -600,6 +600,7 @@ struct FavoriteRow: View {
 }
 
 struct FavoriteTile: View {
+    @Environment(\.sitesAbertos) private var sites
     @Environment(\.corDoGrupo) private var grupo
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
@@ -617,13 +618,15 @@ struct FavoriteTile: View {
 
     var body: some View {
         let atalho = !link.pinned && abrirSite == .nova
-        let active = !atalho && state.activeURL?.urlKey == link.url.urlKey
-        let open = !atalho && !state.liveMatches(link).isEmpty
+        let encontrada = sites[link]
+        let active = link.pinned ? state.activeURL?.urlKey == link.url.urlKey : !atalho && encontrada?.active == true
+        let open = link.pinned ? !state.liveMatches(link).isEmpty : encontrada != nil
+        let marca: MarcaDeSite = !open ? .nenhuma : (link.pinned ? .ponto : sites.marca)
         let tint = Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba)
         let pastel = grupo ?? Color(hex: Theme.corDoSite(link.url))
         return Favicon(url: link.url, size: 18)
             .opacity(open || active || grupo != nil ? 1 : 0.85)
-            .modifier(BolinhaDeAberto(aberto: open, cor: tint))
+            .modifier(SinalDeSite(marca: marca, cor: link.pinned ? tint : sites.cor, grade: true))
             .frame(maxWidth: .infinity).frame(height: 44)
             .background {
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
@@ -644,8 +647,9 @@ struct FavoriteTile: View {
             .animation(.easeOut(duration: 0.12), value: hover)
             .animation(.spring(response: 0.2, dampingFraction: 0.6), value: pressed)
             .onHover { hover = $0 }
-            .help("\(link.title)\n\(link.host)")
+            .help(link.title + "\n" + (open && !link.pinned ? T("Aberto") + " · " : "") + link.host)
             .accessibilityElement().accessibilityLabel(link.title).accessibilityAddTraits(.isButton)
+            .accessibilityValue(open && !link.pinned ? T("Aberto") : "")
             .pegavel(item: { state.arrasto(link) }) {
                 pressed = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { pressed = false }

@@ -617,5 +617,13 @@ Pastas principais do espaço
 Sem ícone nem pastas do espaço
 Aplica-se a todos os espaços. Os Favoritos mantêm-se inalterados.
 
+Sites abertos no espaço
+Traço
+Ponto
+Sem marca
+Cor da marca
+Neutra
+Aberto
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

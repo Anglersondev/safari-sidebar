@@ -403,6 +403,28 @@ enum Snapshot {
         secao("site-salvo", 570)
         Prefs.abrirSiteEspaco = .nova
         secao("site-nova-aba", 570)
+        Prefs.abrirSiteEspaco = .aberta
+        // Mesmo site em segundo plano em todas as variações. Só a marca deve mudar.
+        state.liveTabs = [
+            LiveTab(browser: .safari, window: 1, index: 1, title: "Team calendar", url: "https://team.example", active: true),
+            LiveTab(browser: .safari, window: 1, index: 2, title: "Design review", url: links[0].url, active: false)
+        ]
+        let padroes = UserDefaults.standard
+        for marca in MarcaDeSite.allCases {
+            padroes.set(marca.rawValue, forKey: "marcaSiteAberto")
+            secao("marca-" + marca.rawValue, 490, .darkAqua)
+        }
+        padroes.set(MarcaDeSite.traco.rawValue, forKey: "marcaSiteAberto")
+        padroes.set("#3DC98A", forKey: "corSiteAberto")
+        secao("marca-cor", 490, .darkAqua)
+        secao("marca-clara", 490)
+        store.save(title: "Weekly report", url: "https://reports.example")
+        state.liveTabs.append(LiveTab(browser: .safari, window: 1, index: 3, title: "Weekly report", url: "https://reports.example", active: false))
+        Prefs.espacoComo = .icones
+        secao("marca-grade", 570)
+        padroes.removeObject(forKey: "corSiteAberto")
+        padroes.removeObject(forKey: "marcaSiteAberto")
+        Prefs.espacoComo = .lista
         AjustesModelo.shared.abrir(.pastas)
         render(AjustesView().environmentObject(state).environmentObject(store).noIdioma(),
                size: SettingsWindow.tamanho(.pastas), to: "\(dir)/pastas.png", appearance: .aqua)

@@ -84,6 +84,7 @@ struct SidebarView: View {
             bottomBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .modifier(IndicesDeSites())
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { alturaDisponivel = $0 }
         .onChange(of: favoritosComo) { FavoritosAoLado.shared.fechar() }
         .onChange(of: espacoComo) { FavoritosAoLado.shared.fechar() }
@@ -393,6 +394,7 @@ struct SpaceMenu: View {
     var body: some View {
         MenuEspacoNaFaixa()
         MenuSitesDoEspaco()
+        MenuSitesAbertos()
         Divider()
         Button(T("Salvar a aba atual")) { state.selectSpace(space.id); state.smartSave() }
         Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
@@ -606,8 +608,9 @@ extension View {
     }
 }
 
-/// O ponto no ícone indica uma aba aberta. O título de um site suspenso mantém o mesmo contraste.
+/// A marca de aberto é independente da seleção da aba atual.
 struct LinkRow: View {
+    @Environment(\.sitesAbertos) private var sites
     @EnvironmentObject var store: Store
     @EnvironmentObject var state: AppState
     @Environment(\.colorScheme) private var cs
@@ -625,12 +628,16 @@ struct LinkRow: View {
 
     var body: some View {
         let atalho = !link.pinned && abrirSite == .nova
-        let aba = state.abaParaSuspender(link)
+        let encontrada = sites[link]
+        let aba = sites.abaVinculada(encontrada, favorito: link.pinned, modo: abrirSite)
         let open = aba != nil
         let front = aba?.active == true
+        let marca: MarcaDeSite = encontrada == nil ? .nenhuma : (link.pinned ? .ponto : sites.marca)
+        let cor = link.pinned ? Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba) : sites.cor
         HStack(spacing: 12) {
             Favicon(url: link.url, size: 16)
-                .modifier(BolinhaDeAberto(aberto: open, cor: Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba)))
+                .modifier(SinalDeSite(marca: marca, cor: cor))
+                .accessibilityValue(encontrada != nil && !link.pinned ? T("Aberto") : "")
                 .frame(width: 18)
                 .modifier(FundoDoIcone(url: link.url))
             if state.editingID == link.id {
@@ -660,7 +667,8 @@ struct LinkRow: View {
         }
         .surfaceRow(selected: front, targeted: alvo, height: altura, margem: 0)
         .onHover { hover = $0 }
-        .help(link.title + "\n" + (atalho || open ? link.url : T("Suspensa") + " · \(link.url)"))
+        .help(link.title + "\n" + (encontrada != nil && !link.pinned ? T("Aberto") + " · " + link.url :
+                                      atalho || open ? link.url : T("Suspensa") + " · " + link.url))
         // Soltar em cima: fica no lugar deste. Os favoritos cuidam disso na própria linha.
         .dropDestination(for: Solto.self) { itens, _ in state.guardar(itens, noLugarDe: link.id) } isTargeted: { alvo = $0 && !link.pinned }
         .contextMenu { LinkMenu(link: link) }
@@ -689,6 +697,7 @@ struct LinkMenu: View {
         let aba = state.abaParaSuspender(link)
         if let aba { Button(T("Suspender")) { MemoriaLeve.shared.suspender(aba) } }
         MemoriaMenu(url: aba?.url ?? link.url, tab: aba)
+        if !link.pinned && !link.isTrashed { MenuSitesAbertos() }
         Button(T("Copiar link")) { state.copy(link) }
         if store.tem(link.id) {
             if mostrarFavoritos {

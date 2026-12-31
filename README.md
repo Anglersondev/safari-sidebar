@@ -32,6 +32,18 @@ The app runs beside Safari and needs no browser extension. To remove it, choose 
 
 ## New in 1.1.2
 
+### See which saved sites are open
+
+A short line beside a site icon means the page is open in Safari. It stays visible when you switch tabs and disappears when you close the last matching tab in that space. In the icon grid the line sits below the icon.
+
+Click **•••** beside **Work** or a folder and choose **Open sites in this space**. Choose **Line** (default), **Dot** or **No marker**. **Marker color** starts neutral and can use a color of your choice. The setting applies to all spaces and leaves Favorites unchanged.
+
+| Line | Dot | Custom color | No marker |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/open-line.png" width="200" alt="Neutral line beside Design review"> | <img src="docs/screenshots/open-dot.png" width="200" alt="Dot on the Design review icon"> | <img src="docs/screenshots/open-color.png" width="200" alt="Green line beside Design review"> | <img src="docs/screenshots/open-none.png" width="200" alt="Design review open without a marker"> |
+
+[Try the markers](https://anglersondev.github.io/safari-sidebar/#open-sites) · [See Settings → Folders](docs/screenshots/folders.png)
+
 ### Show or hide the Work icon
 
 Click **•••** beside **Work** or any folder inside it. Choose **Space in the collapsed sidebar**. The same three choices are in **Settings → Sidebar** and **Settings → Folders** when **Collapse to icons** is on.
@@ -217,6 +229,10 @@ Sync carries edits and deletions between Macs. For a separate archive, use **Set
 
 ## FAQ
 
+### How do I see which saved sites are open in Safari?
+
+Click ••• next to Work or one of its folders and choose Open sites in this space. Line adds a small stroke beside the icon, Dot uses a dot and No marker hides both. Choose Marker color for a different accent. Favorites keep their own appearance.
+
 ### What is Safari Sidebar?
 
 Safari Sidebar is a free, native Mac app that puts vertical tabs, saved sites, folders and spaces beside Safari. It runs on macOS 14 or later on Apple silicon and Intel Macs and supports 35 languages.
@@ -339,7 +355,7 @@ cd safari-sidebar
 ./build.sh        # creates "build/Safari Sidebar.app"
 swift test        # runs the tests
 python3 idiomas/conferir.py
-scripts/conferir-telas.sh  # renders 140 example screens in an isolated profile
+scripts/conferir-telas.sh  # renders 164 example screens in an isolated profile
 ./empacotar.sh    # creates the .dmg installer
 ```
 

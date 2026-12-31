@@ -617,5 +617,13 @@ Priečinky najvyššej úrovne v priestore
 Bez ikony a priečinkov priestoru
 Platí pre všetky priestory. Obľúbené zostanú bez zmeny.
 
+Otvorené stránky v priestore
+Čiarka
+Bodka
+Bez značky
+Farba značky
+Neutrálna
+Otvorené
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

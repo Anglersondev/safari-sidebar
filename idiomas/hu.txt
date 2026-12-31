@@ -617,5 +617,13 @@ A tér legfelső szintű mappái
 A tér ikonja és mappái nélkül
 Minden térre érvényes. A Kedvencek változatlanok maradnak.
 
+A térben megnyitott webhelyek
+Vonal
+Pont
+Nincs jelölés
+Jelölés színe
+Semleges
+Megnyitva
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

@@ -631,6 +631,7 @@ struct AlturaDaLista: View {
 struct AbaPastas: View {
     var body: some View {
         OpcoesDaFaixa()
+        AjustesSitesAbertos()
         AjustesDosFavoritos()
         AjustesDosIcones()
         AjustesDosEspacos()

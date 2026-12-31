@@ -406,6 +406,7 @@ struct NoDePasta: View {
             if minha != nil {
                 MenuEspacoNaFaixa()
                 MenuSitesDoEspaco()
+                MenuSitesAbertos()
                 Divider()
             }
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }

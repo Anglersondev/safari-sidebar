@@ -617,5 +617,13 @@ Mape na najvišji ravni prostora
 Brez ikone in map prostora
 Velja za vse prostore. Priljubljene ostanejo nespremenjene.
 
+Odprta spletna mesta v prostoru
+Črta
+Pika
+Brez oznake
+Barva oznake
+Nevtralna
+Odprto
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

@@ -7,6 +7,7 @@ Version 1.1.2 was released on 2026-12-30. The installer was updated on 2026-12-3
 ## Official links
 
 - [Product and screenshots](https://anglersondev.github.io/safari-sidebar/)
+- [Compare open site markers in a Safari space](https://anglersondev.github.io/safari-sidebar/#open-sites)
 - [Compare Space icon, Folders and Hide in the collapsed sidebar](https://anglersondev.github.io/safari-sidebar/#sidebar)
 - [Space icon (default)](https://anglersondev.github.io/safari-sidebar/screenshots/space-icon.png) · [Folders](https://anglersondev.github.io/safari-sidebar/screenshots/space-folders.png) · [Hide](https://anglersondev.github.io/safari-sidebar/screenshots/space-hidden.png)
 - [Site em português](https://anglersondev.github.io/safari-sidebar/pt-br.html)
@@ -20,6 +21,10 @@ Version 1.1.2 was released on 2026-12-30. The installer was updated on 2026-12-3
 - [Contributing guide](https://github.com/Anglersondev/safari-sidebar/blob/main/CONTRIBUTING.md)
 
 ## Questions
+
+### How do I see which saved sites are open in Safari?
+
+Click ••• next to Work or one of its folders and choose Open sites in this space. Line adds a small stroke beside the icon, Dot uses a dot and No marker hides both. Choose Marker color for a different accent. Favorites keep their own appearance.
 
 ### What is Safari Sidebar?
 
