@@ -36,6 +36,16 @@ for url, tela in telas.items():
     assert any(a.get("name") == "description" and a.get("content") for a in tela.atributos("meta"))
     ids = [a["id"] for _, a in tela.tags if "id" in a]
     assert len(ids) == len(set(ids)), url
+    if url in (site, site + "pt-br.html"):
+        opcoes = [a for a in tela.atributos("input") if a.get("name") == "strip"]
+        assert [a["id"] for a in opcoes if "checked" in a] == ["strip-icon"], url
+        assert {a["id"] for a in opcoes} == {"strip-icon", "strip-folders", "strip-hidden"}, url
+        for opcao in opcoes:
+            assert opcao["type"] == "radio"
+            assert any(a.get("for") == opcao["id"] for a in tela.atributos("label")), opcao
+            modo = opcao["id"].removeprefix("strip-")
+            assert any(a.get("class") == modo and a["src"] == f"screenshots/space-{modo}.png"
+                       and a.get("alt") for a in tela.atributos("img")), modo
     for source in tela.atributos("source"):
         assert (docs / source["srcset"]).is_file(), source
     for img in tela.atributos("img"):

@@ -6,9 +6,14 @@ T=$(mktemp -d); F=$T/fotos; I=docs/screenshots; mkdir -p "$F" "$T/dados"
 APP="$T/Safari Sidebar.app"
 # Com um app já compilado (scripts/prints.sh "build/Safari Sidebar.app"), não compila de novo.
 if [[ -n "${1:-}" ]]; then ditto "$1" "$APP"; else BEIRA_SAIDA="$T" BEIRA_SEM_ASSINAR=1 ./build.sh >/dev/null; fi
-plutil -replace CFBundleIdentifier -string "app.beira.vitrine.$RANDOM" "$APP/Contents/Info.plist"
-codesign --force --deep --sign - "$APP"
+novo_perfil() {
+  dominio="app.beira.vitrine.$(uuidgen)"
+  plutil -replace CFBundleIdentifier -string "$dominio" "$APP/Contents/Info.plist"
+  codesign --force --deep --sign - "$APP"
+}
+novo_perfil
 BEIRA_DATA_DIR="$T/dados" BEIRA_ICLOUD_DIR="$T/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$F" --vitrine -idioma en -AppleLanguages '(en)'
+defaults delete "$dominio" 2>/dev/null || true
 swiftc -O scripts/capa.swift -o "$T/capa"
 capa() { "$T/capa" "$@"; }
 capa $I/hero.jpg "Safari Sidebar" "Vertical tabs for Safari on Mac. Hover to expand, or keep the full sidebar open." 2B3A67 7A4FA3 2400 1300 860 "$F/theme-8.png:1880:150:420" "$F/light.png:1480:100:420" "$F/dark.png:1080:60:420"
@@ -23,16 +28,37 @@ capa $I/favorites.jpg "Favorites that work like a space" "Your Safari folders wi
 capa $I/suspend.jpg "Suspend tabs on your own schedule" "Give each space and each folder its own suspend time." 24324F 4C6FA5 2400 1300 860 "$F/suspend-light.png:1270:90:410" "$F/suspend-dark.png:1790:90:410"
 capa $I/folder-colors.jpg "Folder colors" "Keep the color on the header, use it behind icons or add a subtle background to saved sites." 273855 4B6785 2400 1300 815 "$F/color-header.png:990:90:410:Folder only" "$F/accordion.png:1440:90:410:Icons" "$F/color-background.png:1890:90:410:Background"
 cp "$F/accordion.png" "$F/icon-grid.png" "$F/all-folders.png" "$I/"
-cp "$F/settings-pastas.png" $I/folders.png; cp "$F/settings-aparencia.png" $I/appearance.png; cp "$F/settings-geral.png" $I/settings.png; cp "$F/settings-memoria.png" $I/light-memory.png; cp "$F/settings-atalhos.png" $I/shortcuts.png
+cp "$F/settings-aparencia.png" $I/appearance.png; cp "$F/settings-geral.png" $I/settings.png; cp "$F/settings-memoria.png" $I/light-memory.png; cp "$F/settings-atalhos.png" $I/shortcuts.png
 cp "$F/google.png" $I/google.png; cp "$F/search.png" $I/search.png; cp "$F/light.png" $I/sidebar-light.png; cp "$F/dark.png" $I/sidebar-dark.png
-# A vitrine termina com um tema claro. Cada idioma precisa partir de um perfil limpo.
-mkdir -p "$T/en/perfil" "$T/pt-BR/perfil"
-CFFIXED_USER_HOME="$T/en/perfil" BEIRA_DATA_DIR="$T/en" BEIRA_ICLOUD_DIR="$T/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$F" --conferir -idioma en -AppleLanguages '(en)'
-cp "$F/cores.png" "$I/folder-picker.png"
-cp "$F/barra-escura.png" "$I/sidebar-settings-dark.png"; cp "$F/barra.png" "$I/sidebar-settings.png"; cp "$F/largura.png" "$I/sidebar-width.png"; cp "$F/borda.png" "$I/sidebar-border.png"
-CFFIXED_USER_HOME="$T/pt-BR/perfil" BEIRA_DATA_DIR="$T/pt-BR" BEIRA_ICLOUD_DIR="$T/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$F" --conferir -idioma pt-BR -AppleLanguages '(pt-BR)'
-cp "$F/cores.png" "$I/folder-picker-pt-br.png"
-cp "$F/pastas.png" "$I/folders-pt-br.png"
-cp "$F/barra.png" "$I/sidebar-settings-pt-br.png"; cp "$F/barra-escura.png" "$I/sidebar-settings-dark-pt-br.png"
-cp "$F/nova-aba.png" "$I/search-pt-br.png"; cp "$F/google.png" "$I/google-pt-br.png"
-echo "Prints em $I; as telas soltas ficaram em $F"
+# O segundo argumento pode ser a pasta de saída de conferir-telas.sh para reaproveitar as imagens.
+for idioma in en pt-BR; do
+  if [[ -n "${2:-}" ]]; then
+    fotos="$2/$idioma/fotos"
+  else
+    novo_perfil
+    fotos="$T/$idioma/fotos"
+    mkdir -p "$fotos" "$T/$idioma"/{perfil,dados}
+    CFFIXED_USER_HOME="$T/$idioma/perfil" BEIRA_DATA_DIR="$T/$idioma/dados" BEIRA_ICLOUD_DIR="$T/$idioma/nuvem" "$APP/Contents/MacOS/Safari Sidebar" --snapshot "$fotos" --conferir -idioma "$idioma"
+    defaults delete "$dominio" 2>/dev/null || true
+  fi
+  if [[ "$idioma" == "en" ]]; then
+    sufixo=""
+    cp "$fotos/largura.png" "$I/sidebar-width.png"
+    cp "$fotos/borda.png" "$I/sidebar-border.png"
+    cp "$fotos/faixa-espaco.png" "$I/space-icon.png"
+    cp "$fotos/faixa-pastas.png" "$I/space-folders.png"
+    cp "$fotos/faixa-oculto.png" "$I/space-hidden.png"
+  else
+    sufixo="-pt-br"
+    cp "$fotos/nova-aba.png" "$I/search-pt-br.png"
+    cp "$fotos/google.png" "$I/google-pt-br.png"
+  fi
+  cp "$fotos/cores.png" "$I/folder-picker$sufixo.png"
+  cp "$fotos/pastas.png" "$I/folders$sufixo.png"
+  cp "$fotos/barra.png" "$I/sidebar-settings$sufixo.png"
+  cp "$fotos/barra-escura.png" "$I/sidebar-settings-dark$sufixo.png"
+  cp "$fotos/barra-oculta.png" "$I/sidebar-hidden$sufixo.png"
+  cp "$fotos/site-salvo.png" "$I/space-grouped$sufixo.png"
+  cp "$fotos/site-nova-aba.png" "$I/space-tab$sufixo.png"
+done
+echo "Prints em $I. As telas soltas ficaram em $F"

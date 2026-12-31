@@ -612,5 +612,10 @@ Ikon ruang
 Sembunyikan
 Saat mengeklik situs di ruang
 
+Hanya ikon ruang
+Folder tingkat teratas di ruang
+Tanpa ikon atau folder ruang
+Berlaku untuk semua ruang. Favorit tetap sama.
+
 {app} membaca tab browser yang terbuka untuk menampilkannya, menyimpan halaman saat ini, dan berpindah tab. Tidak ada yang keluar dari Mac Anda.
 {app} menyimpan ruang dan situs tersimpan Anda di iCloud Drive Anda.

@@ -612,5 +612,10 @@ Ikona priestoru
 Skryť
 Pri kliknutí na web v priestore
 
+Iba ikona priestoru
+Priečinky najvyššej úrovne v priestore
+Bez ikony a priečinkov priestoru
+Platí pre všetky priestory. Obľúbené zostanú bez zmeny.
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

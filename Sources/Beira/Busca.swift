@@ -16,13 +16,23 @@ struct ResultadosDaBusca: View {
         (.sobre, [T("Avisar quando sair versão nova"), T("Procurar versão nova")]),
     ] }
 
-    static func achar(_ busca: String) -> [(aba: AbaAjustes, titulo: String)] {
+    static func achar(_ busca: String, espacos: [String] = []) -> [(aba: AbaAjustes, titulo: String)] {
         let q = busca.trimmingCharacters(in: .whitespaces)
-        return indice.flatMap { g in g.titulos.filter { $0.localizedStandardContains(q) || g.aba.nome.localizedStandardContains(q) }.map { (g.aba, $0) } }
+        let faixa = T("Espaço na barra recolhida")
+        let termos = ["Work", "maleta", "malinha", "pastas", "pastinhas", "ocultar", "esconder", "ícones", "briefcase", "hide", "folders", "icons", "💼", faixa]
+            + espacos + EspacoNaFaixa.allCases.flatMap { [$0.nome, $0.explicacao] }
+        let palavras = q.split(whereSeparator: \.isWhitespace)
+        let buscaFaixa = !palavras.isEmpty && palavras.allSatisfy { palavra in
+            termos.contains { $0.localizedStandardContains(String(palavra)) }
+        }
+        return indice.flatMap { g in
+            g.titulos.filter { $0.localizedStandardContains(q) || g.aba.nome.localizedStandardContains(q)
+                || ($0 == faixa && buscaFaixa) }.map { (g.aba, $0) }
+        }
     }
 
     var body: some View {
-        let achados = Self.achar(modelo.busca)
+        let achados = Self.achar(modelo.busca, espacos: Store.shared.library.spaces.map(\.name))
         VStack(alignment: .leading, spacing: 6) {
             if achados.isEmpty { Text(T("Nada encontrado")).foregroundStyle(.secondary) }
             ForEach(Array(achados.enumerated()), id: \.offset) { _, a in

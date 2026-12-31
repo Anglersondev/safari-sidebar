@@ -2,6 +2,12 @@
 
 ## 1.1.2 (December 30, 2026)
 
+### Build 8 (December 31, 2026)
+
+- Keep the **•••** menu visible beside each space and its folders. Choose which icons appear when the sidebar collapses and how saved links open from the same menu.
+- Show **Space icon**, **Folders** and **Hide** as illustrated choices in Sidebar and Folders settings. Hide removes the space and folder icons together. Right-click **+** to bring them back.
+- Find the option by searching for a space name, “briefcase” or “hide” in Settings. Existing choices are preserved.
+
 ### Build 7 (December 31, 2026)
 
 - Choose how saved sites open across spaces, independently of Favorites. Reuse an open tab by default, always create a regular tab below New tab or navigate in the current tab.

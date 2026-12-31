@@ -612,5 +612,10 @@ Ikona prostoru
 Skrýt
 Při kliknutí na web v prostoru
 
+Pouze ikona prostoru
+Hlavní složky prostoru
+Bez ikony a složek prostoru
+Platí pro všechny prostory. Oblíbené se nezmění.
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

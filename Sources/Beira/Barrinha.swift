@@ -45,11 +45,29 @@ struct Barrinha: View {
     }
 }
 
-struct EscolhaEspacoNaFaixa: View {
+/// Mesmo ajuste no espaço, em qualquer subpasta e no +, inclusive quando o atalho está oculto.
+struct MenuEspacoNaFaixa: View {
     @AppStorage("espacoNaFaixa") private var escolha = EspacoNaFaixa.icone
     var body: some View {
-        Picker(T("Espaço na barra recolhida"), selection: $escolha) {
-            ForEach(EspacoNaFaixa.allCases) { Text($0.nome).tag($0) }
+        Menu {
+            Picker(T("Espaço na barra recolhida"), selection: $escolha) {
+                ForEach(EspacoNaFaixa.allCases) { opcao in
+                    Label(opcao.nome, systemImage: opcao.simbolo).tag(opcao)
+                }
+            }.pickerStyle(.inline).labelsHidden()
+            Divider()
+            Text(T("Aplica-se a todos os espaços. Os Favoritos continuam como estão."))
+        } label: {
+            Label(T("Espaço na barra recolhida"), systemImage: "sidebar.left")
+        }
+    }
+}
+
+struct MenuSitesDoEspaco: View {
+    @AppStorage("abrirSiteEspaco") private var abrir = AbrirFavorito.aberta
+    var body: some View {
+        Picker(T("Ao clicar em um site do espaço"), selection: $abrir) {
+            ForEach(AbrirFavorito.allCases) { Text($0.nome).tag($0) }
         }
     }
 }
@@ -116,7 +134,7 @@ private struct BotaoDoEspaco<Conteudo: View>: View {
         } label: { conteudo() }
         .buttonStyle(.plain).help(nome).accessibilityLabel(nome)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { area = $0 }
-        .contextMenu { EscolhaEspacoNaFaixa() }
+        .contextMenu { MenuEspacoNaFaixa(); MenuSitesDoEspaco() }
     }
 }
 
@@ -382,6 +400,7 @@ struct RaizDaBarra: View {
                             Prefs.modoBarra = $0
                             SidebarController.shared.hide(); SidebarController.shared.relayout()
                         })) { ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) } }.pickerStyle(.inline)
+                        MenuEspacoNaFaixa()
                         Button(T("Ajustes…")) { SettingsWindow.shared.show(.barra) }
                     }
             }

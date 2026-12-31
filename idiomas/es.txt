@@ -612,5 +612,10 @@ Icono del espacio
 Ocultar
 Al hacer clic en un sitio del espacio
 
+Solo el icono del espacio
+Carpetas principales del espacio
+Sin icono ni carpetas del espacio
+Se aplica a todos los espacios. Los favoritos no cambian.
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

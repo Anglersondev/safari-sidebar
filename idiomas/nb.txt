@@ -612,5 +612,10 @@ Områdeikon
 Skjul
 Ved klikk på et nettsted i området
 
+Bare områdeikonet
+Mapper på øverste nivå i området
+Uten områdeikon og mapper
+Gjelder alle områder. Favoritter forblir uendret.
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

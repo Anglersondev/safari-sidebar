@@ -10,6 +10,48 @@ struct EspacoNaFaixaTests {
         LiveTab(browser: .safari, window: 1, index: n, title: "Test", url: url, active: ativa)
     }
 
+    @Test func encontrarFaixaPorNomeOuAcao() {
+        let titulo = T("Espaço na barra recolhida")
+        for q in ["Work", "maleta", "malinha", "ocultar", "esconder pastinhas", "HIDE BRIEFCASE",
+                  "hide folders", "💼", "Meu projeto", "ícones", T("Ocultar")] {
+            let resultados = ResultadosDaBusca.achar(q, espacos: ["Meu projeto"])
+            #expect(resultados.filter { $0.aba == .barra && $0.titulo == titulo }.count == 1, "\(q)")
+        }
+        #expect(!ResultadosDaBusca.achar("unrelated query").contains { $0.titulo == titulo })
+    }
+
+    @Test func irAoControleDaFaixa() {
+        let anterior = (Prefs.placement, Prefs.autoEsconder)
+        defer { Prefs.placement = anterior.0; Prefs.autoEsconder = anterior.1 }
+        let modelo = AjustesModelo(), titulo = T("Espaço na barra recolhida")
+        Prefs.placement = .attached; Prefs.autoEsconder = true
+        modelo.abrirResultado(.barra, titulo: titulo)
+        #expect(modelo.alvo == titulo)
+        Prefs.autoEsconder = false
+        modelo.abrirResultado(.barra, titulo: titulo)
+        #expect(modelo.alvo == T("Como a barra fica"))
+        Prefs.placement = .screenEdge
+        modelo.abrirResultado(.barra, titulo: titulo)
+        #expect(modelo.alvo == T("Posição"))
+    }
+
+    @Test func ocultarERestaurarEspacoComPastaESitesSoltos() {
+        let pasta = Folder(name: "Design")
+        let links = [Link(title: "Docs", url: "https://docs.example", folderID: pasta.id),
+                     Link(title: "Mail", url: "https://mail.example")]
+        let work = Space(name: "Work", folders: [pasta], links: links)
+        let antes = Prefs.espacoNaFaixa
+        defer { Prefs.espacoNaFaixa = antes }
+        let abas = [aba(1, links[0].url, ativa: true), aba(2, links[1].url)]
+        for (modo, esperado) in [(EspacoNaFaixa.pastas, [work.id, pasta.id]), (.oculto, []), (.icone, [work.id])] {
+            Prefs.espacoNaFaixa = modo
+            let itens = AtalhoDoEspaco.itens(work, abas: abas, modo: Prefs.espacoNaFaixa, abrir: .aberta)
+            #expect(itens.map(\.id) == esperado)
+            #expect(itens.filter(\.ativo).count == (modo == .oculto ? 0 : 1))
+            #expect(work.links == links)
+        }
+    }
+
     @Test func gruposEAtalhos() {
         let pasta = Folder(name: "Projects", order: 2)
         let sub = Folder(name: "2026", parentID: pasta.id)

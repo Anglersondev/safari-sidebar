@@ -612,5 +612,10 @@ Områdessymbol
 Göm
 Vid klick på en webbplats i området
 
+Endast områdessymbolen
+Mappar på översta nivån i området
+Utan områdessymbol och mappar
+Gäller alla områden. Favoriter ändras inte.
+
 {app} läser webbläsarens öppna flikar för att visa dem, spara aktuell sida och byta flik. Inget lämnar din dator.
 {app} förvarar dina utrymmen och sparade webbplatser i din iCloud Drive.

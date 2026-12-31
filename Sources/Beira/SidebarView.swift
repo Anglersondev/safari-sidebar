@@ -199,6 +199,7 @@ struct SidebarView: View {
                     set: { Prefs.modoBarra = $0; SidebarController.shared.hide(); SidebarController.shared.relayout() })) {
                     ForEach(ModoBarra.allCases) { Text($0.nome).tag($0) }
                 }
+                MenuEspacoNaFaixa()
                 Toggle(T("Mostrar os favoritos"), isOn: $mostrarFavoritos.animation(Theme.spring))
                 Toggle(T("Mostrar o espaço"), isOn: Binding(
                     get: { mostrarEspaco || !mostrarFavoritos },
@@ -341,13 +342,13 @@ struct SpaceTitle: View {
             } else {
                 Text(store.active.name).lineLimit(1).truncationMode(.tail).font(.barra(maiusculas ? 12.5 : 15, .bold)).textCase(maiusculas ? .uppercase : nil).foregroundStyle(Color.primary)
             }
-            Spacer(minLength: hover ? 40 : 14)
-            if !hover && !editando {
-                HStack(spacing: 8) {
-                    if let t = store.active.suspender { SeloSuspender(segundos: t) }
-                    if fechado && salvos > 0 { Text("\(salvos)").font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.tertiary) }
+            Spacer(minLength: 4)
+            if !editando {
+                HStack(spacing: 6) {
+                    if let t = store.active.suspender { SeloSuspender(segundos: t, curto: true) }
+                    if fechado && salvos > 0 { Text("\(salvos)").font(.system(size: 11, weight: .semibold)).monospacedDigit().foregroundStyle(.secondary) }
                 }
-                .padding(.trailing, 16)
+                .padding(.trailing, 47)
             }
         }
         .padding(.horizontal, 6).frame(height: 40)
@@ -365,7 +366,8 @@ struct SpaceTitle: View {
             HStack(spacing: 1) {
                 // Sempre montado: um menu que some junto com o mouse perderia a escolha.
                 BotaoMais { SpaceMenu(space: store.active, area: area) }
-                    .opacity(hover && !editando ? 1 : 0).allowsHitTesting(hover && !editando)
+                    .opacity(editando ? 0 : 1).allowsHitTesting(!editando)
+                    .accessibilityHidden(editando)
                 SetaDaSecao(aoLado: como.abreAoLado, fechada: fechado).frame(width: 20)
                     .opacity(vazio ? 0 : 1).allowsHitTesting(false)
             }
@@ -389,6 +391,9 @@ struct SpaceMenu: View {
     let space: Space
     let area: CGRect
     var body: some View {
+        MenuEspacoNaFaixa()
+        MenuSitesDoEspaco()
+        Divider()
         Button(T("Salvar a aba atual")) { state.selectSpace(space.id); state.smartSave() }
         Button(T("Nova pasta")) { state.selectSpace(space.id); state.novaPasta() }
         Button(T("Renomear")) { state.selectSpace(space.id); state.editingID = space.id }
@@ -548,6 +553,8 @@ struct MenuNovaAba: View {
     @EnvironmentObject var state: AppState
     var body: some View {
         if state.exibeFechadas(mostrarFechadas) { Menu(T("Reabrir aba fechada")) { MenuDasFechadas() }; Divider() }
+        MenuEspacoNaFaixa()
+        Divider()
         EscolhaDaNovaAba().pickerStyle(.inline)
         Toggle(T("Mostrar histórico na Nova aba"), isOn: $historico)
         Toggle(T("Mostrar abas fechadas"), isOn: $mostrarFechadas)

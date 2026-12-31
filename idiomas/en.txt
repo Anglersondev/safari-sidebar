@@ -612,5 +612,10 @@ Space icon
 Hide
 When clicking a site in a space
 
+Only the space icon
+Top-level folders in the space
+No space icon or folders
+Applies to all spaces. Favorites stay as they are.
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

@@ -612,5 +612,10 @@ Ruimtesymbool
 Verberg
 Bij klikken op een site in de ruimte
 
+Alleen het ruimtesymbool
+Mappen op het hoogste niveau in de ruimte
+Geen ruimtesymbool of mappen
+Geldt voor alle ruimtes. Favorieten blijven ongewijzigd.
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

@@ -519,7 +519,6 @@ private struct AjustesDosFavoritos: View {
     @AppStorage("espacoComo") private var espaco = FavoritosComo.lista
     @AppStorage("espacoCompacto") private var espacoCompacto = true
     @AppStorage("favoritosCompactos") private var favoritosCompactos = true
-    @AppStorage("abrirSiteEspaco") private var abrirSite = AbrirFavorito.aberta
     @AppStorage("abrirFavorito") private var abrir = AbrirFavorito.aberta
     @AppStorage("mostrarEspaco") private var mostrarEspaco = true
     @Local private var passos = false
@@ -559,9 +558,7 @@ private struct AjustesDosFavoritos: View {
             }
             Separador()
             Linha("cursorarrow.click", T("Ao clicar em um site do espaço"), direita: {
-                Picker(T("Ao clicar em um site do espaço"), selection: $abrirSite) {
-                    ForEach(AbrirFavorito.allCases) { Text($0.nome).tag($0) }
-                }.labelsHidden().fixedSize()
+                MenuSitesDoEspaco().labelsHidden().fixedSize()
             })
             Separador()
             Linha("paintpalette", T("Onde aplicar a cor"), direita: {
@@ -633,6 +630,7 @@ struct AlturaDaLista: View {
 
 struct AbaPastas: View {
     var body: some View {
+        OpcoesDaFaixa()
         AjustesDosFavoritos()
         AjustesDosIcones()
         AjustesDosEspacos()
@@ -841,6 +839,63 @@ private struct AjustesDaNuvem: View {
     }
 }
 
+/// Nos dois caminhos naturais dos Ajustes, as três opções ficam sempre à vista ao usar a faixa.
+private struct OpcoesDaFaixa: View {
+    @AppStorage("placement") private var posicao = Placement.attached
+    @AppStorage("autoEsconder") private var recolher = true
+    @AppStorage("espacoNaFaixa") private var escolha = EspacoNaFaixa.icone
+    @ObservedObject private var store = Store.shared
+
+    var body: some View {
+        if posicao == .attached && recolher {
+            VStack(alignment: .leading, spacing: 9) {
+                Text(T("Espaço na barra recolhida")).font(.system(size: 19, weight: .semibold))
+                HStack(spacing: 10) {
+                    ForEach(EspacoNaFaixa.allCases) { opcao in cartao(opcao) }
+                }.fixedSize(horizontal: false, vertical: true)
+                Text(T("Aplica-se a todos os espaços. Os Favoritos continuam como estão."))
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            .modifier(DestaqueDaBusca(nome: T("Espaço na barra recolhida")))
+        }
+    }
+
+    private func cartao(_ opcao: EspacoNaFaixa) -> some View {
+        let selecionada = escolha == opcao
+        let forma = RoundedRectangle(cornerRadius: 11, style: .continuous)
+        return Button { escolha = opcao } label: {
+            HStack(spacing: 9) {
+                Group {
+                    switch opcao {
+                    case .icone:
+                        SpaceIcon(symbol: store.active.symbol, size: 20,
+                                  tint: store.active.colorHex.isEmpty ? .primary : Color(hex: store.active.colorHex))
+                    case .pastas:
+                        DesenhoDePasta(cor: Color(hex: Theme.azulDasPastas), aberta: true, altura: 17)
+                    case .oculto:
+                        Image(systemName: opcao.simbolo).font(.system(size: 18, weight: .medium))
+                    }
+                }
+                .frame(width: 26).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(opcao.nome).font(.system(size: 13, weight: .semibold))
+                    Text(opcao.explicacao).font(.system(size: 12)).foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: selecionada ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 17)).foregroundStyle(selecionada ? Color.accentColor : .secondary)
+                    .accessibilityHidden(true)
+            }
+            .padding(12).frame(maxWidth: .infinity, minHeight: 68, maxHeight: .infinity)
+            .background(forma.fill(selecionada ? Color.accentColor.opacity(0.1) : Color.primary.opacity(0.04)))
+            .overlay(forma.strokeBorder(selecionada ? Color.accentColor : Color.primary.opacity(0.1), lineWidth: selecionada ? 1.5 : 1))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityAddTraits(selecionada ? .isSelected : [])
+    }
+}
+
 struct AbaBarra: View {
     @AppStorage("side") private var side: SidebarSide = .left
     @AppStorage("trigger") private var trigger: TriggerMode = .edge
@@ -869,6 +924,7 @@ struct AbaBarra: View {
                 }))
             }
         }
+        OpcoesDaFaixa()
         if (placement == .attached && autoEsconder) || (placement == .screenEdge && trigger == .edge) {
             Linha("timer", T("Tempo para recolher"), direita: {
                 HStack(spacing: 4) {
@@ -883,12 +939,6 @@ struct AbaBarra: View {
             .onChange(of: tempoRecolher) { SidebarController.shared.relayout() }
         }
         Secao(T("O que aparece na barra")) {
-            if placement == .attached && autoEsconder {
-                Linha("sidebar.left", T("Espaço na barra recolhida"), direita: {
-                    EscolhaEspacoNaFaixa().pickerStyle(.segmented).labelsHidden().fixedSize()
-                })
-                Separador()
-            }
             Linha("star", T("Favoritos"), direita: { Pilula(nome: T("Favoritos"), ligado: $mostrarFavoritos) })
             Separador()
             Linha("link", T("Barra de endereço"), direita: { Pilula(nome: T("Barra de endereço"), ligado: $mostrarEndereco) })

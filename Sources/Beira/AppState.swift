@@ -119,6 +119,20 @@ enum Prefs {
 enum EspacoNaFaixa: String, CaseIterable, Identifiable {
     case icone, pastas, oculto
     var id: Self { self }
+    var simbolo: String {
+        switch self {
+        case .icone: "briefcase.fill"
+        case .pastas: "folder.fill"
+        case .oculto: "eye.slash"
+        }
+    }
+    var explicacao: String {
+        switch self {
+        case .icone: T("Só o ícone do espaço")
+        case .pastas: T("Pastas principais do espaço")
+        case .oculto: T("Sem ícone nem pastas do espaço")
+        }
+    }
     var nome: String {
         switch self {
         case .icone: T("Ícone do espaço")

@@ -612,5 +612,10 @@ Icona de l’espai
 Amaga
 En fer clic en un lloc de l’espai
 
+Només la icona de l’espai
+Carpetes principals de l’espai
+Sense icona ni carpetes de l’espai
+S’aplica a tots els espais. Els favorits no canvien.
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

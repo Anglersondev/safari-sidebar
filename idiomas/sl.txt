@@ -612,5 +612,10 @@ Ikona prostora
 Skrij
 Ob kliku na spletno mesto v prostoru
 
+Samo ikona prostora
+Mape na najvišji ravni prostora
+Brez ikone in map prostora
+Velja za vse prostore. Priljubljene ostanejo nespremenjene.
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

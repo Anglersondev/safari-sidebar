@@ -612,5 +612,10 @@ Ikon ruang
 Sembunyikan
 Apabila mengklik tapak dalam ruang
 
+Ikon ruang sahaja
+Folder peringkat teratas dalam ruang
+Tanpa ikon atau folder ruang
+Digunakan untuk semua ruang. Kegemaran kekal seperti sedia ada.
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

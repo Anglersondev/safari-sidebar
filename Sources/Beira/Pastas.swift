@@ -363,11 +363,11 @@ struct NoDePasta: View {
                     HStack(spacing: 6) { nome(v).fixedSize(); Spacer(minLength: 6); SeloSuspender(segundos: t) }
                     HStack(spacing: 6) { nome(v); Spacer(minLength: 6); SeloSuspender(segundos: t, curto: true) }
                 }
-                .padding(.trailing, 20)
+                .padding(.trailing, 45)
             } else {
                 nome(v)
-                // Com o mouse em cima, o botão ocupa o lugar do tempo.
-                Spacer(minLength: hover ? 40 : 14)
+                // Reserva o espaço do menu e da seta, sem deslocar o título ao passar o mouse.
+                Spacer(minLength: minha != nil || hover ? 36 : 14)
             }
         }
         .miolo(altura)
@@ -377,7 +377,9 @@ struct NoDePasta: View {
         .overlay(alignment: .trailing) {
             HStack(spacing: 0) {
                 if !(minha != nil && state.editingID == minha) {
-                    BotaoMais { opcoesDaPasta(v) }.opacity(hover ? 1 : 0).allowsHitTesting(hover)
+                    BotaoMais { opcoesDaPasta(v) }
+                        .opacity(minha != nil || hover ? 1 : 0)
+                        .allowsHitTesting(minha != nil || hover)
                 }
                 Image(systemName: v.aberta ? "chevron.up" : "chevron.down")
                     .font(.system(size: 9, weight: .semibold)).foregroundStyle(.secondary)
@@ -396,11 +398,16 @@ struct NoDePasta: View {
         }
         .dropDestination(for: Solto.self) { itens, _ in soltar(itens) } isTargeted: { targeted = $0 && minha != nil }
         .contextMenu { opcoesDaPasta(v) }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 
     /// As mesmas no botão \"...\" e no botão direito.
     @ViewBuilder private func opcoesDaPasta(_ v: PastaVista) -> some View {
+            if minha != nil {
+                MenuEspacoNaFaixa()
+                MenuSitesDoEspaco()
+                Divider()
+            }
             Button(T("Abrir todos os links")) { store.itens(ref).compactMap(\.link).forEach(state.open) }
             Divider()
             MenuCorEIcone(alvo: .pasta(ref), cor: v.cor, area: lista.pai == nil ? area : FavoritosAoLado.shared.area) { c in store.enfeitar(ref) { $0.cor = c } }

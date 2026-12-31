@@ -272,6 +272,7 @@ enum Snapshot {
         Prefs.sugestoes = false; Prefs.historicoNovaAba = true
         Prefs.mostrarFavoritos = true; Prefs.favoritosComo = .lista
         let inicial = store.active.id
+        store.setSpace(inicial, symbol: "💼")
         store.renameSpace(inicial, to: "Design & Development · 2026")
         for i in 1...14 { store.favoritar(title: "Reference document \(i)", url: "https://s\(i).example") }
         store.park(title: "Documentation", url: "https://docs.example", scrollY: 5)
@@ -306,6 +307,9 @@ enum Snapshot {
         Prefs.placement = .attached; Prefs.modoBarra = .mouse
         AjustesModelo.shared.aba = .barra
         render(AjustesView().environmentObject(state).noIdioma(), size: SettingsWindow.tamanho, to: "\(dir)/barra.png", appearance: .aqua)
+        Prefs.espacoNaFaixa = .oculto
+        render(AjustesView().environmentObject(state).noIdioma(), size: SettingsWindow.tamanho, to: "\(dir)/barra-oculta.png", appearance: .aqua)
+        Prefs.espacoNaFaixa = .icone
         NSApp.appearance = NSAppearance(named: .darkAqua)
         render(AjustesView().environmentObject(state).noIdioma(), size: SettingsWindow.tamanho, to: "\(dir)/barra-escura.png", appearance: .darkAqua)
         // Exercita a prévia nos ajustes de tema com os dois extremos de largura.
@@ -334,7 +338,6 @@ enum Snapshot {
         for i in 1...12 { store.save(title: i == 1 ? "Research notes and references for the next design review" : "Notes \(i)", url: "https://n\(i).example", folder: g.id) }
         // Duas abas do mesmo endereço numa subpasta e uma terceira solta.
         let abas = state.liveTabs
-        store.setSpace(inicial, symbol: "💼")
         store.renameSpace(inicial, to: "Work")
         UserDefaults.standard.set(0.0, forKey: "espessuraBorda")
         state.liveTabs += (2...3).map {

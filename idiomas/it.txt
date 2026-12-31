@@ -612,5 +612,10 @@ Icona dello spazio
 Nascondi
 Al clic su un sito dello spazio
 
+Solo l’icona dello spazio
+Cartelle di primo livello dello spazio
+Senza icona né cartelle dello spazio
+Si applica a tutti gli spazi. I preferiti restano invariati.
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.
