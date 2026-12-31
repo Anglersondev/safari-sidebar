@@ -607,5 +607,10 @@ Gesloten tabbladen tonen
 Kleur van mappen
 Geen achtergrond
 
+Ruimte in ingeklapte balk
+Ruimtesymbool
+Verberg
+Bij klikken op een site in de ruimte
+
 {app} leest de geopende tabbladen van je browser om ze te tonen, de huidige pagina te bewaren en van tabblad te wisselen. Niets verlaat je Mac.
 {app} bewaart je ruimtes en bewaarde sites in je iCloud Drive.

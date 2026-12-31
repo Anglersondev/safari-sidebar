@@ -607,5 +607,10 @@ Mostra les pestanyes tancades
 Color de les carpetes
 Sense fons
 
+Espai a la barra plegada
+Icona de l’espai
+Amaga
+En fer clic en un lloc de l’espai
+
 {app} llegeix les pestanyes obertes del navegador per mostrar-les, desar la pàgina actual i canviar de pestanya. Res no surt del teu Mac.
 {app} guarda els teus espais i llocs desats a l’iCloud Drive.

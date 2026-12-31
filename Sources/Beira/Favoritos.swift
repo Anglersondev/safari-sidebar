@@ -613,9 +613,12 @@ struct FavoriteTile: View {
     @AppStorage("destaque") private var destaque = ""
     @AppStorage("corNaAba") private var corNaAba = false
 
+    @AppStorage("abrirSiteEspaco") private var abrirSite = AbrirFavorito.aberta
+
     var body: some View {
-        let active = state.activeURL?.urlKey == link.url.urlKey
-        let open = !state.liveMatches(link).isEmpty
+        let atalho = !link.pinned && abrirSite == .nova
+        let active = !atalho && state.activeURL?.urlKey == link.url.urlKey
+        let open = !atalho && !state.liveMatches(link).isEmpty
         let tint = Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba)
         let pastel = grupo ?? Color(hex: Theme.corDoSite(link.url))
         return Favicon(url: link.url, size: 18)

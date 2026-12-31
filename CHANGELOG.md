@@ -2,6 +2,12 @@
 
 ## 1.1.2 (December 30, 2026)
 
+### Build 7 (December 31, 2026)
+
+- Choose how saved sites open across spaces, independently of Favorites. Reuse an open tab by default, always create a regular tab below New tab or navigate in the current tab.
+- Keep the same tab list when the sidebar collapses. Show the space icon, show top-level folders or hide the shortcut. Highlight the active group and scroll to the active tab when the strip is long.
+- Show suspended regular tabs in the icon strip with a moon badge. In Always open a new tab mode, keep their scroll positions separate from saved shortcuts.
+
 ### Build 6 (December 31, 2026)
 
 - High mode reduces background work on ChatGPT while keeping its network connection and embedded frames intact. It delays new short timers and lets WebKit skip rendering hidden panels on supported versions. The app defers cleanup when it detects a response, draft or attachment.

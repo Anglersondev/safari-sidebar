@@ -607,5 +607,10 @@ Pokaži zaprte zavihke
 Barva map
 Brez ozadja
 
+Prostor v strnjeni vrstici
+Ikona prostora
+Skrij
+Ob kliku na spletno mesto v prostoru
+
 {app} bere odprte zavihke brskalnika, da jih prikaže, shrani trenutno stran in preklaplja zavihke. Nič ne zapusti vašega Maca.
 {app} hrani vaše prostore in shranjena mesta v vašem iCloud Drive.

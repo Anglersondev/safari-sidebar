@@ -344,7 +344,10 @@ final class Store: ObservableObject {
 
     func park(title: String, url: String, scrollY: Int?, midia: Int? = nil, espaco: UUID? = nil) {
         let k = url.urlKey, e = library.spaces.firstIndex { $0.id == espaco } ?? activeIndex, links = library.spaces[e].links
-        if links.contains(where: { $0.url.urlKey == k && !$0.isTrashed && ($0.pinned || Prefs.espacoVisivel) }) {
+        let salvos = links.filter { !$0.isTrashed && $0.url.urlKey == k }
+        let noEspaco = Prefs.espacoVisivel && salvos.contains { !$0.pinned }
+        let nosFavoritos = Prefs.mostrarFavoritos && salvos.contains { $0.pinned }
+        if noEspaco ? Prefs.abrirSiteEspaco != .nova : nosFavoritos {
             // Já é uma aba salva: só guarda a rolagem.
             for l in links.indices where links[l].url.urlKey == k { library.spaces[e].links[l].scrollY = scrollY; library.spaces[e].links[l].midia = midia }
             return

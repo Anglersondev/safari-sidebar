@@ -607,5 +607,10 @@ Vis lukkede faner
 Farge på mapper
 Ingen bakgrunn
 
+Område i innfelt sidepanel
+Områdeikon
+Skjul
+Ved klikk på et nettsted i området
+
 {app} leser de åpne fanene i nettleseren for å vise dem, arkivere gjeldende side og bytte fane. Ingenting forlater Macen din.
 {app} oppbevarer områdene og de arkiverte nettstedene dine i iCloud Drive.

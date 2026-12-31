@@ -607,5 +607,10 @@ Afficher les onglets fermés
 Couleur des dossiers
 Sans fond
 
+Espace dans la barre réduite
+Icône de l’espace
+Masquer
+Au clic sur un site de l’espace
+
 {app} lit les onglets ouverts du navigateur pour les lister, enregistrer la page actuelle et changer d’onglet. Rien ne quitte votre Mac.
 {app} conserve vos espaces et sites enregistrés dans votre iCloud Drive.

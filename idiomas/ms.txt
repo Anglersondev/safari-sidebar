@@ -607,5 +607,10 @@ Tunjukkan tab ditutup
 Warna folder
 Tiada latar
 
+Ruang dalam bar sisi ringkas
+Ikon ruang
+Sembunyikan
+Apabila mengklik tapak dalam ruang
+
 {app} membaca tab pelayar yang terbuka untuk menyenaraikannya, menyimpan halaman semasa dan menukar tab. Tiada apa-apa meninggalkan Mac anda.
 {app} menyimpan ruang dan laman tersimpan anda dalam iCloud Drive anda.

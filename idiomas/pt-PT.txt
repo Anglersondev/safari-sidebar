@@ -607,5 +607,10 @@ Mostrar separadores fechados
 Cor da pasta
 Sem fundo
 
+Espaço na barra recolhida
+Ícone do espaço
+Ocultar
+Ao clicar num site do espaço
+
 O {app} lê os separadores abertos do navegador para os listar, guardar a página atual e trocar de separador. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites guardados na sua iCloud Drive.

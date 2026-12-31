@@ -401,6 +401,40 @@ enum BrowserBridge {
         queue.async { _ = run("tell application id \"\(b.rawValue)\" to set bounds of front window to {\(l), \(t), \(rr), \(bb)}") }
     }
 
+    /// Pede uma aba na própria janela do Safari, inclusive quando o endereço já está aberto.
+    /// A URL vai como argumento do evento, nunca como parte do código do script.
+    @MainActor static func abrirEmNovaAba(_ u: String) {
+        guard !snapshotMode else { return }
+        guard let b = preferred, b.isSafari, b.isRunning, normal(u) else { return open(u) }
+        queue.async {
+            let script = NSAppleScript(source: """
+            on run argv
+              tell application id "\(b.rawValue)"
+                if (count of windows) = 0 then return false
+                set w to front window
+                set destino to item 1 of argv
+                set nova to make new tab at end of tabs of w with properties {URL:destino}
+                try
+                  set current tab of w to nova
+                  activate
+                end try
+                return true
+              end tell
+            end run
+            """)
+            let evento = Eventos.D(eventClass: AEEventClass(kCoreEventClass), eventID: AEEventID(kAEOpenApplication),
+                                   targetDescriptor: nil, returnID: AEReturnID(kAutoGenerateReturnID), transactionID: AETransactionID(kAnyTransactionID))
+            let args = Eventos.D.list()
+            args.insert(Eventos.D(string: u), at: 1)
+            evento.setParam(args, forKeyword: AEKeyword(keyDirectObject))
+            var erro: NSDictionary?
+            let abriu = script?.executeAppleEvent(evento, error: &erro).booleanValue == true
+            if !abriu && (erro?[NSAppleScript.errorNumber] as? Int) != -1712 {
+                Task { @MainActor in open(u) }
+            }
+        }
+    }
+
     /// Troca o site da aba da frente. Sem janela aberta, abre uma.
     @MainActor static func abrirNaAtual(_ u: String) {
         guard let b = preferred, Browser.running.contains(b), Self.normal(u) else { return open(u) }

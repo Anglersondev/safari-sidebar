@@ -607,5 +607,10 @@ Show closed tabs
 Folder color
 No background
 
+Space in the collapsed sidebar
+Space icon
+Hide
+When clicking a site in a space
+
 {app} reads your browser’s open tabs to list them, save the current page and switch tabs. Nothing leaves your Mac.
 {app} keeps your spaces and saved sites in your iCloud Drive.

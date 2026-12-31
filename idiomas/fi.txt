@@ -607,5 +607,10 @@ Näytä suljetut välilehdet
 Kansioiden väri
 Ei taustaa
 
+Tila supistetussa palkissa
+Tilan kuvake
+Kätke
+Kun klikkaat tilan sivustoa
+
 {app} lukee selaimen avoimet välilehdet näyttääkseen ne, tallentaakseen nykyisen sivun ja vaihtaakseen välilehteä. Mikään ei poistu Macistasi.
 {app} säilyttää tilasi ja tallennetut sivustosi iCloud Drivessasi.

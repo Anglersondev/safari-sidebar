@@ -607,5 +607,10 @@ Zobraziť zatvorené karty
 Farba priečinkov
 Bez pozadia
 
+Priestor na zbalenom paneli
+Ikona priestoru
+Skryť
+Pri kliknutí na web v priestore
+
 {app} číta otvorené taby prehliadača, aby ich zobrazil, uložil aktuálnu stránku a prepínal taby. Nič neopúšťa váš Mac.
 {app} ukladá vaše priestory a uložené stránky na váš iCloud Drive.

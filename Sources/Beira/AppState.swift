@@ -60,6 +60,8 @@ enum Prefs {
     @Ajuste("iconesRecentes") static var iconesRecentes: [String] = []
     @Ajuste("tomDePele") static var tomDePele = 0
     @Ajuste("estiloIcone") static var estiloIcone: EstiloIcone = .sozinho
+    @Ajuste("espacoNaFaixa") static var espacoNaFaixa: EspacoNaFaixa = .icone
+    @Ajuste("abrirSiteEspaco") static var abrirSiteEspaco: AbrirFavorito = .aberta
     @Ajuste("abrirFavorito") static var abrirFavorito: AbrirFavorito = .aberta
     /// O que a Nova aba abre e quem faz as pesquisas; `novaAbaSite` só vale com "Outro site…".
     @Ajuste("buscador") static var buscador: Buscador = .google
@@ -114,7 +116,23 @@ enum Prefs {
     @Ajuste("avisarVersao") static var avisarVersao = true
 }
 
+enum EspacoNaFaixa: String, CaseIterable, Identifiable {
+    case icone, pastas, oculto
+    var id: Self { self }
+    var nome: String {
+        switch self {
+        case .icone: T("Ícone do espaço")
+        case .pastas: T("Pastas")
+        case .oculto: T("Ocultar")
+        }
+    }
+}
+
 enum AbrirFavorito: String, CaseIterable, Identifiable {
+    static func destino(_ link: Link, comando: Bool = false) -> Self {
+        comando ? .nova : (link.pinned ? Prefs.abrirFavorito : Prefs.abrirSiteEspaco)
+    }
+
     case aberta, nova, atual
     var id: String { rawValue }
     var nome: String {
@@ -315,27 +333,29 @@ final class AppState: ObservableObject {
         return liveTabs.filter { $0.url.urlKey == k }
     }
 
-    /// Abas abertas que não estão salvas no espaço atual (aparecem abaixo da divisória).
+    /// Lista única para a barra inteira, a faixa de ícones e a seleção múltipla.
+    /// Em “Sempre abrir nova aba” o site do espaço funciona só como atalho, mesmo se for favorito também.
     var unsavedTabs: [LiveTab] {
-        // Favoritos ocultos não escondem a aba aberta: ela volta para a lista. O mesmo com o espaço oculto.
-        let daqui = Prefs.espacoVisivel ? store.active.links.filter { !$0.isTrashed && !$0.pinned } : []
-        let saved = Set((daqui + (Prefs.mostrarFavoritos ? store.pinned : [])).map { $0.url.urlKey })
-        return abasDaqui.filter { !saved.contains($0.url.urlKey) }
+        let salvos = Prefs.espacoVisivel ? store.active.links.filter { !$0.isTrashed && !$0.pinned } : []
+        var agrupadas = Prefs.mostrarFavoritos ? Set(store.pinned.map { $0.url.urlKey }) : []
+        if Prefs.abrirSiteEspaco == .nova {
+            for link in salvos { agrupadas.remove(link.url.urlKey) }
+        } else {
+            for link in salvos { agrupadas.insert(link.url.urlKey) }
+        }
+        return abasDaqui.filter { !agrupadas.contains($0.url.urlKey) }
     }
 
-    /// Clique numa aba salva: se já está aberta, vai até ela; se está suspensa, abre.
+    /// A regra do espaço independe da dos favoritos. ⌘ sempre cria uma aba.
     func activate(_ link: Link) {
-        // Favoritos seguem a escolha dos Ajustes; com ⌘, sempre uma nova aba.
-        if link.pinned {
-            let como: AbrirFavorito = NSEvent.modifierFlags.contains(.command) ? .nova : Prefs.abrirFavorito
-            if como != .aberta {
-                store.markOpened(link.id)
-                if como == .nova { BrowserBridge.open(link.url) } else { BrowserBridge.abrirNaAtual(link.url) }
-                Task { try? await Task.sleep(for: .milliseconds(500)); await refreshTabs() }
-                return
-            }
-        }
+        let como = AbrirFavorito.destino(link, comando: NSEvent.modifierFlags.contains(.command))
         store.markOpened(link.id)
+        if como != .aberta {
+            if como == .nova { BrowserBridge.abrirEmNovaAba(link.url) }
+            else { BrowserBridge.abrirNaAtual(link.url) }
+            Task { try? await Task.sleep(for: .milliseconds(500)); await refreshTabs() }
+            return
+        }
         let matches = liveMatches(link)
         if let t = matches.first(where: \.active) ?? matches.first {
             levar(t, para: store.active.id)   // aberta em outro espaço: agora é usada neste
@@ -359,6 +379,7 @@ final class AppState: ObservableObject {
 
     /// O menu de um link age em uma única aba do espaço, mesmo com cópias em outras janelas.
     func abaParaSuspender(_ link: Link) -> LiveTab? {
+        guard link.pinned || Prefs.abrirSiteEspaco != .nova else { return nil }
         let chave = link.url.urlKey
         let alvos = abasDaqui.filter { $0.url.urlKey == chave }
         return alvos.first { $0.active && $0.window == 1 } ?? alvos.first
@@ -651,7 +672,7 @@ final class AppState: ObservableObject {
 
     func open(_ link: Link) {
         store.markOpened(link.id)
-        BrowserBridge.open(link.url)
+        BrowserBridge.abrirEmNovaAba(link.url)
     }
 
     func openPinned(number n: Int) {

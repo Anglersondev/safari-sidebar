@@ -607,5 +607,10 @@ Mostrar abas fechadas
 Cor da pasta
 Sem fundo
 
+Espaço na barra recolhida
+Ícone do espaço
+Ocultar
+Ao clicar em um site do espaço
+
 O {app} lê as abas abertas do seu navegador para listá-las, salvar a página atual e trocar de aba. Nada sai do seu Mac.
 O {app} guarda os seus espaços e sites salvos no seu iCloud Drive.

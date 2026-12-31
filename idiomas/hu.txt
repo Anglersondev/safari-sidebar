@@ -607,5 +607,10 @@ Bezárt lapok megjelenítése
 Mappák színe
 Háttér nélkül
 
+Tér az összecsukott sávon
+Tér ikonja
+Elrejtés
+A tér webhelyére kattintva
+
 A(z) {app} beolvassa a böngésző megnyitott lapjait, hogy megjelenítse őket, mentse az aktuális oldalt, és lapot váltson. Semmi sem hagyja el a Macet.
 A(z) {app} az iCloud Drive-odban tárolja a tereidet és a mentett webhelyeidet.

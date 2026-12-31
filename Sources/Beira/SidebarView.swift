@@ -559,6 +559,9 @@ struct MenuNovaAba: View {
 
 struct LiveTabsList: View {
     @EnvironmentObject var state: AppState
+    @EnvironmentObject var store: Store
+    @AppStorage("abrirSiteEspaco") private var abrirSite = AbrirFavorito.aberta
+    @AppStorage("mostrarEspaco") private var mostrarEspaco = true
     @AppStorage("mostrarFavoritos") private var mostrarFavoritos = true  // mudam quais abas aparecem aqui
     @AppStorage("abasPorEspaco") private var abasPorEspaco = true
     @Environment(\.colorScheme) private var cs
@@ -579,7 +582,7 @@ struct LiveTabsList: View {
             .padding(.top, 4)
         } else {
             ForEach(state.comNumero(state.unsavedTabs)) { TabRow(tab: $0.aba, numero: $0.id).transition(.deslizando) }
-            ForEach(Store.shared.parked) { ParkedRow(link: $0).transition(.deslizando) }
+            ForEach(store.parked) { ParkedRow(link: $0).transition(.deslizando) }
         }
     }
 }
@@ -604,6 +607,7 @@ struct LinkRow: View {
     @Environment(\.daLista) private var daLista
     @AppStorage("destaque") private var destaque = ""
     @AppStorage("corNaAba") private var corNaAba = false
+    @AppStorage("abrirSiteEspaco") private var abrirSite = AbrirFavorito.aberta
     let link: Link
     var altura = Theme.rowHeight
     var aoAbrir: () -> Void = {}
@@ -613,9 +617,10 @@ struct LinkRow: View {
     @Local private var botoes: CGFloat = 0
 
     var body: some View {
+        let atalho = !link.pinned && abrirSite == .nova
         let aba = state.abaParaSuspender(link)
         let open = aba != nil
-        let front = state.activeURL?.urlKey == link.url.urlKey
+        let front = aba?.active == true
         HStack(spacing: 12) {
             Favicon(url: link.url, size: 16)
                 .modifier(BolinhaDeAberto(aberto: open, cor: Theme.marcaDaAba(destaque, store.active.colorHex, comCor: corNaAba)))
@@ -648,7 +653,7 @@ struct LinkRow: View {
         }
         .surfaceRow(selected: front, targeted: alvo, height: altura, margem: 0)
         .onHover { hover = $0 }
-        .help(link.title + "\n" + (open ? link.url : T("Suspensa") + " · \(link.url)"))
+        .help(link.title + "\n" + (atalho || open ? link.url : T("Suspensa") + " · \(link.url)"))
         // Soltar em cima: fica no lugar deste. Os favoritos cuidam disso na própria linha.
         .dropDestination(for: Solto.self) { itens, _ in state.guardar(itens, noLugarDe: link.id) } isTargeted: { alvo = $0 && !link.pinned }
         .contextMenu { LinkMenu(link: link) }
@@ -674,10 +679,9 @@ struct LinkMenu: View {
     var body: some View {
         Button(T("Abrir")) { state.activate(link) }
         Button(T("Nova aba")) { state.open(link) }
-        if let aba = state.abaParaSuspender(link) {
-            Button(T("Suspender")) { MemoriaLeve.shared.suspender(aba) }
-        }
-        MemoriaMenu(url: state.abaParaSuspender(link)?.url ?? link.url, tab: state.abaParaSuspender(link))
+        let aba = state.abaParaSuspender(link)
+        if let aba { Button(T("Suspender")) { MemoriaLeve.shared.suspender(aba) } }
+        MemoriaMenu(url: aba?.url ?? link.url, tab: aba)
         Button(T("Copiar link")) { state.copy(link) }
         if store.tem(link.id) {
             if mostrarFavoritos {

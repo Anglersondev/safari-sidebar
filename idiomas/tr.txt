@@ -607,5 +607,10 @@ Kapatılan sekmeleri göster
 Klasör rengi
 Arka plan yok
 
+Daraltılmış çubukta alan
+Alan simgesi
+Gizle
+Alandaki bir siteye tıklandığında
+
 {app}, tarayıcınızın açık sekmelerini listelemek, geçerli sayfayı kaydetmek ve sekme değiştirmek için okur. Mac’inizden hiçbir şey çıkmaz.
 {app}, alanlarınızı ve kaydettiğiniz siteleri iCloud Drive’ınızda saklar.

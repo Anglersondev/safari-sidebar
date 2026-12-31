@@ -2,14 +2,14 @@
 
 > Safari Sidebar is a free, native Mac app that puts vertical tabs, saved sites, folders and spaces beside Safari. It runs on macOS 14 or later on Apple silicon and Intel Macs and supports 35 languages.
 
-Version 1.1.2 was released on 2026-12-30. The recommended installer is build 6, updated on 2026-12-31. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
+Version 1.1.2 was released on 2026-12-30. The recommended installer is build 7, updated on 2026-12-31. Anglerson develops this independent project. The app runs alongside the browser. Apple did not develop it.
 
 ## Official links
 
 - [Product and screenshots](https://anglersondev.github.io/safari-sidebar/)
 - [Site em português](https://anglersondev.github.io/safari-sidebar/pt-br.html)
 - [Set up vertical tabs in Safari on Mac](https://anglersondev.github.io/safari-sidebar/safari-vertical-tabs-mac.html)
-- [Download Safari Sidebar 1.1.2 build 6 for macOS](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build6.dmg)
+- [Download Safari Sidebar 1.1.2 build 7 for macOS](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build7.dmg)
 - [Release notes and checksum](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 - [Latest release](https://github.com/Anglersondev/safari-sidebar/releases/latest)
 - [Swift source code and README](https://github.com/Anglersondev/safari-sidebar)
@@ -34,6 +34,14 @@ It runs as a separate Swift app. You keep using Safari, its window and your exis
 ### Can I organize Safari tabs like Arc spaces?
 
 Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme.
+
+### How can I open a saved site in a new Safari tab every time?
+
+In Settings → Folders → When clicking a site in a space, select Always open a new tab. Each click creates a regular tab below New tab. The saved site stays in its folder as a shortcut. This setting applies across spaces and leaves Favorites unchanged.
+
+### Why do some sites appear under a single icon when I collapse the sidebar?
+
+By default, saved sites stay grouped under the space icon. In Settings → Sidebar → Space in the collapsed sidebar, choose Folders to see top-level folders or Hide to remove the space shortcut. Regular tabs stay below the plus button.
 
 ### How do I expand Safari bookmark folders in the sidebar?
 

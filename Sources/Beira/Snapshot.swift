@@ -332,6 +332,23 @@ enum Snapshot {
         let f = store.addFolder(name: "Projects"), g = store.addFolder(name: "Research", parent: f.id)
         for pasta in [f, g] { store.enfeitar(.minha(pasta.id)) { $0.aberta = true; $0.cor = "#449979" } }
         for i in 1...12 { store.save(title: i == 1 ? "Research notes and references for the next design review" : "Notes \(i)", url: "https://n\(i).example", folder: g.id) }
+        // Duas abas do mesmo endereço numa subpasta e uma terceira solta.
+        let abas = state.liveTabs
+        store.setSpace(inicial, symbol: "💼")
+        store.renameSpace(inicial, to: "Work")
+        UserDefaults.standard.set(0.0, forKey: "espessuraBorda")
+        state.liveTabs += (2...3).map {
+            LiveTab(browser: .safari, window: 1, index: $0, title: "Notes", url: "https://n1.example", active: $0 == 3)
+        }
+        state.liveTabs[0] = LiveTab(browser: .safari, window: 1, index: 1, title: "Safari Sidebar", url: "https://test.example", active: false)
+        for (nome, modo, abrir) in [("espaco", EspacoNaFaixa.icone, AbrirFavorito.aberta), ("pastas", .pastas, .aberta),
+                                     ("oculto", .oculto, .aberta), ("atalhos", .pastas, .nova)] {
+            Prefs.espacoNaFaixa = modo; Prefs.abrirSiteEspaco = abrir
+            render(Barrinha().environmentObject(state).environmentObject(store).noIdioma(), size: NSSize(width: 52, height: 420),
+                   to: "\(dir)/faixa-\(nome).png", appearance: .aqua)
+        }
+        Prefs.espacoNaFaixa = .icone; Prefs.abrirSiteEspaco = .aberta
+        state.liveTabs = abas
         state.fechadas = [Fechada(titulo: "Example", url: "https://closed.example")]
         func secao(_ nome: String, _ altura: CGFloat = 620, _ aparencia: NSAppearance.Name = .aqua) {
             NSApp.appearance = NSAppearance(named: aparencia)
@@ -366,6 +383,23 @@ enum Snapshot {
         render(PainelAoLado(alvo: .espaco).environmentObject(state).environmentObject(store).noIdioma(),
                size: NSSize(width: 280, height: 515), to: "\(dir)/painel.png", appearance: .aqua)
         Prefs.espacoComo = .lista; Prefs.favoritosComo = .lista
+        // Exemplo para a documentação: uma pasta, o mesmo endereço aberto e uma aba sem vínculo.
+        let links = [Link(title: "Design review", url: "https://design.example", folderID: f.id),
+                     Link(title: "Project notes", url: "https://notes.example", folderID: f.id)]
+        store.library = Library(spaces: [Space(name: "Work", symbol: "💼", folders: [f], links: links)])
+        store.enfeitar(.minha(f.id)) { $0.aberta = true; $0.cor = "#449979" }
+        Prefs.favoritosDoSafari = false
+        store.favoritar(title: "Calendar", url: "https://calendar.example")
+        store.favoritar(title: "Mail", url: "https://mail.example")
+        Prefs.favoritosComo = .icones
+        Prefs.espacoCompacto = false
+        state.liveTabs = [
+            LiveTab(browser: .safari, window: 1, index: 1, title: "Team calendar", url: "https://team.example", active: false),
+            LiveTab(browser: .safari, window: 1, index: 2, title: "Design review", url: links[0].url, active: true)
+        ]
+        secao("site-salvo", 570)
+        Prefs.abrirSiteEspaco = .nova
+        secao("site-nova-aba", 570)
         AjustesModelo.shared.abrir(.pastas)
         render(AjustesView().environmentObject(state).environmentObject(store).noIdioma(),
                size: SettingsWindow.tamanho(.pastas), to: "\(dir)/pastas.png", appearance: .aqua)

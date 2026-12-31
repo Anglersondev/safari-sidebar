@@ -25,6 +25,8 @@ FAQ = [
     ("How do I get vertical tabs in Safari on Mac?", "Install Safari Sidebar, open Safari and allow Automation during setup. The app lists your open tabs beside the browser window. Use Option–Command–B to show or collapse the sidebar."),
     ("Is Safari Sidebar a Safari extension?", "It runs as a separate Swift app. You keep using Safari, its window and your existing profiles. Spaces organize tabs inside the sidebar and share your browser’s cookies."),
     ("Can I organize Safari tabs like Arc spaces?", "Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme."),
+    ("How can I open a saved site in a new Safari tab every time?", "In Settings → Folders → When clicking a site in a space, select Always open a new tab. Each click creates a regular tab below New tab. The saved site stays in its folder as a shortcut. This setting applies across spaces and leaves Favorites unchanged."),
+    ("Why do some sites appear under a single icon when I collapse the sidebar?", "By default, saved sites stay grouped under the space icon. In Settings → Sidebar → Space in the collapsed sidebar, choose Folders to see top-level folders or Hide to remove the space shortcut. Regular tabs stay below the plus button."),
     ("How do I expand Safari bookmark folders in the sidebar?", "Open Settings → Folders and select List for Favorites. Click any folder to expand it below the title. Its subfolders also expand in place. The Space layout control works independently for saved sites."),
     ("How do I keep open tabs visible below long folders?", "Set Favorites height and Space height to Compact to scroll inside each section. Choose Show All to scroll through expanded folders and open tabs together."),
     ("Can I color only the folder header?", "Yes. In Settings → Folders → Apply folder color to, select Folder only. Icons adds a thin color guide and matching icon backgrounds. Background tints the sites inside each folder. Suspended sites keep full text contrast."),
@@ -50,6 +52,8 @@ FAQ = [
 ]
 FAQ_PT = [
     ("O que é o Safari Sidebar?", "É um app gratuito para Mac que reúne abas verticais, favoritos, pastas e espaços ao lado do Safari. Funciona em Macs com Apple silicon e Intel, a partir do macOS 14. A interface está disponível em 35 idiomas."),
+    ("Como abrir os sites do Work sempre em uma nova aba?", "Em Ajustes → Pastas → Ao clicar em um site do espaço, escolha Sempre abrir nova aba. Cada clique cria uma guia normal abaixo de Nova aba. O site salvo continua na pasta como atalho. O ajuste vale para todos os espaços e é independente dos Favoritos."),
+    ("Como ocultar o ícone do Work na barra recolhida?", "Em Ajustes → Barra lateral → Espaço na barra recolhida, escolha Ocultar. O espaço continua na barra aberta. Você também pode mostrar o ícone do espaço ou as pastas principais. As abas normais ficam abaixo do botão de mais."),
     ("Como abrir as pastas para baixo?", "Em Ajustes → Pastas, escolha Lista para os favoritos ou para o espaço. Clique na pasta para expandir ali mesmo. As subpastas também ficam na barra, mesmo ao passar o mouse."),
     ("Como manter as abas abertas à vista?", "Em Altura dos favoritos e Altura do espaço, escolha Compacta para rolar dentro de cada seção. Mostrar Tudo deixa as pastas crescerem junto com o conteúdo."),
     ("Posso deixar a cor só no título da pasta?", "Sim. Em Ajustes → Pastas → Onde aplicar a cor, escolha Só na pasta. Ícones colore a linha lateral e o fundo dos ícones. Fundo aplica uma cor suave aos sites da pasta. Até os sites suspensos mantêm o texto com contraste total."),
@@ -78,6 +82,7 @@ def dados_app(resumo, url, idioma):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": RELEASE},
             "image": SITE + "screenshots/hero.jpg", "screenshot": [SITE + "screenshots/" + nome for nome in
             ("sidebar-light.png", "sidebar-dark.png", "sidebar-settings-pt-br.png" if idioma == "pt-BR" else "sidebar-settings.png",
+             "space-tab-pt-br.png" if idioma == "pt-BR" else "space-tab.png",
              "sidebar-border.png", "sidebar-width.png", "search-pt-br.png" if idioma == "pt-BR" else "search.png",
              "google-pt-br.png" if idioma == "pt-BR" else "google.png", "folders-pt-br.png" if idioma == "pt-BR" else "folders.png", "folder-layouts.jpg", "folder-colors.jpg", "folder-picker-pt-br.png" if idioma == "pt-BR" else "folder-picker.png", "themes.jpg", "light-memory.png")],
             "sameAs": [REPO], "author": AUTOR}
@@ -151,7 +156,7 @@ def inicio(pt=False):
     corpo = f"""
 <div class="hero">
 <div class="copy">
-<a class="eyebrow" href="#folders">{t("New in","Versão")} {VERSAO} · {t("Folder layouts","Visualização das pastas")} ↓</a>
+<a class="eyebrow" href="#spaces">{t("New in","Versão")} {VERSAO} · {t("Open saved sites in new tabs","Abra sites salvos em novas abas")} ↓</a>
 <h1>{t('Vertical tabs for Safari on Mac','Abas verticais para o Safari no Mac')}</h1>
 <p>{t("Keep tabs, folders and favorites beside Safari. Hover over the icons to expand your sidebar, or keep tab titles visible all day.","Mantenha abas, pastas e favoritos ao lado do Safari. Passe o mouse nos ícones para abrir a barra ou deixe os títulos sempre à vista.")}</p>
 <div class="actions"><a class="button" href="{DMG}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>{t('Download for Mac','Baixar para Mac')}</a>
@@ -193,14 +198,23 @@ def inicio(pt=False):
 <section class="feature reverse" id="sidebar"><div class="copy">
 <span class="eyebrow">{t("Sidebar settings","Barra lateral")}</span><h2>{t("Keep just the icons in view","Deixe só os ícones à vista")}</h2>
 <p>{t("Hover over the icons to read tab titles. Move away and the sidebar collapses at the speed you choose. Prefer to keep titles visible? Select Always open.","Passe o mouse nos ícones para ler os títulos. Ao afastar o mouse, a barra recolhe no tempo escolhido. Para ver os títulos o tempo todo, escolha Sempre aberta.")}</p>
+<p>{t("Show a single space icon, display your top-level folders or hide the shortcut. The collapsed sidebar keeps your regular tabs in the same order.","Mostre o ícone do espaço, exiba as pastas principais ou oculte o atalho. A barra recolhida mantém a ordem das abas normais.")}</p>
 <p>{t("Choose Compact, Normal or Large, then fine-tune the width, border and icon size. With coverage enabled on the left, the app covers Safari’s vertical tabs even at the smallest size.","Escolha Compacta, Normal ou Grande. Ajuste a largura, a borda e o tamanho dos ícones. Com a cobertura ligada à esquerda, o app cobre as abas verticais do Safari até no tamanho mínimo.")}</p></div>
 <figure><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/{t('sidebar-settings-dark.png','sidebar-settings-dark-pt-br.png')}"><img src="screenshots/{t('sidebar-settings.png','sidebar-settings-pt-br.png')}" width="1640" height="1280" loading="lazy" alt="{t('Collapse to icons, Always open and three auto-hide delays','Recolher para ícones, Sempre aberta e três tempos para recolher')}"></picture></figure>
 </section>
 <section class="feature" id="spaces"><div class="copy">
 <span class="eyebrow">{t('Spaces','Espaços')}</span><h2>{t("Separate projects at a glance","Um espaço para cada projeto")}</h2>
 <p>{t("Keep design references in Work and travel plans in Personal. Each space has its own tabs, theme, color and icon. Shared favorites stay within reach.","Separe as referências de design do trabalho e os planos da próxima viagem. Cada espaço tem abas, tema, cor e ícone próprios. Os favoritos ficam disponíveis em todos.")}</p>
-<p><a href="{GUIA}">{t("Set up vertical tabs in Safari","Leia o guia em inglês")} →</a></p></div>
-<figure><img src="screenshots/spaces.jpg" width="2400" height="1300" loading="lazy" alt="{t('Personal, Work and Study spaces with different themes','Espaços pessoal, trabalho e estudo em temas diferentes')}"></figure>
+<p>{t("Compare the two views of Design review in Work. By default, the folder highlights the open page. Choose Always open a new tab to keep the link as a shortcut. Each click adds a separate tab below New tab.","Compare as duas formas de abrir Design review no Work. Por padrão, a pasta destaca a página ativa. Com Sempre abrir nova aba, o link salvo vira um atalho. Cada clique cria uma guia abaixo de Nova aba.")}</p>
+<p>{t("Change this for all spaces in Settings → Folders → When clicking a site in a space. Favorites have their own setting.","Mude isso para todos os espaços em Ajustes → Pastas → Ao clicar em um site do espaço. Os Favoritos têm um ajuste próprio.")}</p>
+<p><a href="screenshots/spaces.jpg">{t("Compare three spaces","Compare três espaços")}</a> · <a href="{GUIA}">{t("Set up vertical tabs in Safari","Leia o guia em inglês")} →</a></p></div>
+<div class="preview layouts" role="group" aria-label="{t('Compare how a saved site opens','Compare como um site salvo abre')}">
+<input name="space" type="radio" id="grouped" checked><label for="grouped">{t("In the folder","Na pasta")}</label>
+<input name="space" type="radio" id="regular"><label for="regular">{t("In a new tab","Em nova aba")}</label>
+<figure>
+<img class="grouped" src="screenshots/{t('space-grouped.png','space-grouped-pt-br.png')}" width="496" height="1140" loading="lazy" alt="{t('Design review selected in the Projects folder in Work','Design review selecionado na pasta Projects do Work')}">
+<img class="regular" src="screenshots/{t('space-tab.png','space-tab-pt-br.png')}" width="496" height="1140" loading="lazy" alt="{t('Design review open below New tab with its shortcut still in Projects','Design review aberto abaixo de Nova aba com o atalho na pasta Projects')}">
+</figure></div>
 </section>
 <section id="features"><h2>{t("Tools for a busy tab bar","Como organizar suas abas")}</h2><div class="grid">{recursos}</div></section>
 <section class="install" id="install"><div><span class="eyebrow">Safari Sidebar {VERSAO}</span><h2>{t("Install on macOS","Instale no macOS")}</h2></div>
@@ -236,6 +250,8 @@ pagina(GUIA, TITULO, DESC, f"""
 <p>Settings and setup have an opaque background for legibility. You can still choose glass or a solid fill for the sidebar itself. When you switch away from the browser, the app unloads the hidden sidebar views after three seconds.</p>
 <h2>2. Make a space for a project</h2>
 <p>Click the plus at the bottom and create a space named Work. Pick a color and icon. In the browser, open a project page and press <kbd>⌥⌘S</kbd> to save it. Close the tab. The saved site stays in your space for later.</p>
+<p>By default, clicking a saved site takes you to its open tab. To keep the site as a shortcut, go to <strong>Settings → Folders → When clicking a site in a space</strong> and choose <strong>Always open a new tab</strong>. Click it twice. You should see two regular tabs below New tab and one shortcut in Work.</p>
+<p>In <strong>Settings → Sidebar → Space in the collapsed sidebar</strong>, choose Space icon, Folders or Hide. With Folders, a nested site appears under its top-level folder. A dot indicates an open site and the highlight follows your active tab.</p>
 <p>Add a folder for reference material and drag saved sites into it. Use favorites for sites that you want in every space. Spaces share browser data such as cookies.</p>
 <p>In Settings → Folders, choose List to expand a folder underneath its title. Choose Icons for a grid or Open to the side for a separate panel. Favorites and spaces can use different layouts. Compact lets each section scroll independently. Show All lets folders grow.</p>
 <p>Under Apply folder color to, use Folder only for neutral site rows. Icons adds matching icon backgrounds and a thin vertical guide. Background applies a light tint to each folder’s sites. <a href="screenshots/folder-colors.jpg">Compare the three color options</a>.</p>

@@ -607,5 +607,10 @@ Afișează filele închise
 Culoarea dosarelor
 Fără fundal
 
+Spațiu în bara restrânsă
+Pictograma spațiului
+Ascunde
+La clic pe un site din spațiu
+
 {app} citește filele deschise ale browserului pentru a le lista, a salva pagina curentă și a schimba fila. Nimic nu părăsește Mac-ul tău.
 {app} păstrează spațiile și site-urile tale salvate în iCloud Drive.

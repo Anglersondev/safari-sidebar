@@ -607,5 +607,10 @@ Mostrar pestañas cerradas
 Color de las carpetas
 Sin fondo
 
+Espacio en la barra contraída
+Icono del espacio
+Ocultar
+Al hacer clic en un sitio del espacio
+
 {app} lee las pestañas abiertas del navegador para mostrarlas, guardar la página actual y cambiar de pestaña. Nada sale de tu Mac.
 {app} guarda tus espacios y sitios guardados en tu iCloud Drive.

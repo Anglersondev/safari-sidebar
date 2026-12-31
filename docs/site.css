@@ -64,6 +64,7 @@ section{border-top:1px solid var(--line);padding-block:clamp(42px,6vw,84px);scro
 .layouts{background:linear-gradient(140deg,var(--wash),#5eacac55)}
 .layouts figure{flex-basis:100%;aspect-ratio:auto;justify-items:center}
 .layouts img{display:none;width:min(100%,205px);border-radius:12px}
+#grouped:checked~figure .grouped,#regular:checked~figure .regular,
 #list:checked~figure .list,#icons:checked~figure .icons,#all:checked~figure .all{display:block}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px}
 .grid p{font-size:.96rem}

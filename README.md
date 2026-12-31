@@ -6,7 +6,7 @@
 
 **Vertical tabs, folders and spaces for Safari on Mac**
 
-[**Download 1.1.2 (build 6) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build6.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
+[**Download 1.1.2 (build 7) for macOS**](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build7.dmg) · [Website](https://anglersondev.github.io/safari-sidebar/) · [Português do Brasil](https://anglersondev.github.io/safari-sidebar/pt-br.html) · [Release notes](https://github.com/Anglersondev/safari-sidebar/releases/tag/v1.1.2)
 
 Free · macOS 14+ · Apple silicon and Intel · 35 languages
 
@@ -20,7 +20,7 @@ Safari Sidebar is a native Swift app that puts a vertical tab manager beside you
 
 ## Install
 
-1. Download **[Safari-Sidebar-Installer-build6.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build6.dmg)** from the official GitHub release. If you already have 1.1.2, install build 6 manually. The app checks for new version numbers and won’t announce a new build of the same version.
+1. Download **[Safari-Sidebar-Installer-build7.dmg](https://github.com/Anglersondev/safari-sidebar/releases/download/v1.1.2/Safari-Sidebar-Installer-build7.dmg)** from the official GitHub release. If you already have 1.1.2, install build 7 manually. The app checks for new version numbers and won’t announce a new build of the same version.
 2. Open the disk image and double-click **Install Safari Sidebar**.
 3. Open Safari and follow the setup guide. Allow **Automation** so the app can list and switch tabs. See **Settings → Permissions** if the sidebar stays empty.
 4. Press **⌥⌘B** to show or collapse the sidebar. Choose its position and when it appears in **Settings → Sidebar**.
@@ -31,6 +31,24 @@ Safari Sidebar is a native Swift app that puts a vertical tab manager beside you
 The app runs beside Safari and needs no browser extension. To remove it, choose **Settings → General → Uninstall**. Deleting saved sites and settings is a separate choice.
 
 ## New in 1.1.2
+
+### Open a saved site in a new Safari tab
+
+In **[Settings → Folders](docs/screenshots/folders.png) → When clicking a site in a space**, choose what happens when you click a link in Work or any other space. Favorites have their own setting.
+
+| Choice | Where the page appears |
+| --- | --- |
+| **Go to the tab if it’s open** (default) | The saved site represents the open page inside its folder. Click again to switch to it. |
+| **Always open a new tab** | Every click adds a regular tab below **New tab**, even for the same URL. The saved site stays in its folder as a shortcut. |
+| **Open in the current tab** | The page replaces the one you’re viewing. |
+
+| Grouped in Work | Opened as a regular tab |
+| --- | --- |
+| <img src="docs/screenshots/space-grouped.png" width="220" alt="Design review selected in the Projects folder"> | <img src="docs/screenshots/space-tab.png" width="220" alt="Design review selected below New tab, with its shortcut still in Projects"> |
+
+[Try the two layouts on the website](https://anglersondev.github.io/safari-sidebar/#spaces).
+
+Under **Settings → Sidebar → Space in the collapsed sidebar**, choose [**Space icon**](docs/screenshots/space-icon.png), [**Folders**](docs/screenshots/space-folders.png) or [**Hide**](docs/screenshots/space-hidden.png). The default space icon groups saved sites together. Choose **Folders** to group nested sites under each top-level folder. **Hide** removes the shortcut from the strip while keeping the space in the full sidebar. Your regular tabs stay below **+**.
 
 ### Open folders without losing your tabs
 
@@ -64,7 +82,7 @@ In **Settings → Sidebar**, choose **Collapse to icons** or **Always open**. Ho
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sidebar-settings-dark.png">
-  <img src="docs/screenshots/sidebar-settings.png" alt="Settings with two sidebar modes and three auto-hide delays" width="760">
+  <img src="docs/screenshots/sidebar-settings.png" alt="Sidebar modes, collapse delay and space icon options" width="760">
 </picture>
 
 | Customize | Where to find it |
@@ -204,6 +222,14 @@ It runs as a separate Swift app. You keep using Safari, its window and your exis
 
 Create a space for each project and give it a name, icon and color. Move tabs between spaces, save related sites in folders and keep shared favorites at the top. Each space can have its own theme.
 
+### How can I open a saved site in a new Safari tab every time?
+
+In Settings → Folders → When clicking a site in a space, select Always open a new tab. Each click creates a regular tab below New tab. The saved site stays in its folder as a shortcut. This setting applies across spaces and leaves Favorites unchanged.
+
+### Why do some sites appear under a single icon when I collapse the sidebar?
+
+By default, saved sites stay grouped under the space icon. In Settings → Sidebar → Space in the collapsed sidebar, choose Folders to see top-level folders or Hide to remove the space shortcut. Regular tabs stay below the plus button.
+
 ### How do I expand Safari bookmark folders in the sidebar?
 
 Open Settings → Folders and select List for Favorites. Click any folder to expand it below the title. Its subfolders also expand in place. The Space layout control works independently for saved sites.
@@ -302,7 +328,7 @@ cd safari-sidebar
 ./build.sh        # creates "build/Safari Sidebar.app"
 swift test        # runs the tests
 python3 idiomas/conferir.py
-scripts/conferir-telas.sh  # renders 112 example screens in an isolated profile
+scripts/conferir-telas.sh  # renders 136 example screens in an isolated profile
 ./empacotar.sh    # creates the .dmg installer
 ```
 

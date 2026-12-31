@@ -607,5 +607,10 @@ Zobrazit zavřené panely
 Barva složek
 Bez pozadí
 
+Prostor ve sbaleném panelu
+Ikona prostoru
+Skrýt
+Při kliknutí na web v prostoru
+
 {app} čte otevřené panely prohlížeče, aby je zobrazil, uložil aktuální stránku a přepínal panely. Nic neopouští váš Mac.
 {app} ukládá vaše prostory a uložené weby na váš iCloud Drive.

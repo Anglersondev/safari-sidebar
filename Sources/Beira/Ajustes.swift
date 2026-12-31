@@ -46,6 +46,8 @@ final class AjustesModelo: ObservableObject {
             controle = T("Ao clicar em Nova aba")
         case T("Histórico do Safari") where !Prefs.historicoNovaAba:
             controle = T("Mostrar histórico na Nova aba")
+        case T("Espaço na barra recolhida") where Prefs.placement != .attached || !Prefs.autoEsconder:
+            controle = Prefs.placement == .attached ? T("Como a barra fica") : T("Posição")
         case T("Tempo para recolher") where Prefs.placement == .attached && Prefs.modoBarra == .aberta:
             controle = T("Como a barra fica")
         case T("Tempo para recolher") where Prefs.placement == .screenEdge && Prefs.trigger != .edge:
@@ -517,6 +519,7 @@ private struct AjustesDosFavoritos: View {
     @AppStorage("espacoComo") private var espaco = FavoritosComo.lista
     @AppStorage("espacoCompacto") private var espacoCompacto = true
     @AppStorage("favoritosCompactos") private var favoritosCompactos = true
+    @AppStorage("abrirSiteEspaco") private var abrirSite = AbrirFavorito.aberta
     @AppStorage("abrirFavorito") private var abrir = AbrirFavorito.aberta
     @AppStorage("mostrarEspaco") private var mostrarEspaco = true
     @Local private var passos = false
@@ -554,6 +557,12 @@ private struct AjustesDosFavoritos: View {
                 Separador()
                 altura(T("Altura do espaço"), $espacoCompacto)
             }
+            Separador()
+            Linha("cursorarrow.click", T("Ao clicar em um site do espaço"), direita: {
+                Picker(T("Ao clicar em um site do espaço"), selection: $abrirSite) {
+                    ForEach(AbrirFavorito.allCases) { Text($0.nome).tag($0) }
+                }.labelsHidden().fixedSize()
+            })
             Separador()
             Linha("paintpalette", T("Onde aplicar a cor"), direita: {
                 EscolhaCorDaPasta().pickerStyle(.segmented).labelsHidden().fixedSize()
@@ -874,6 +883,12 @@ struct AbaBarra: View {
             .onChange(of: tempoRecolher) { SidebarController.shared.relayout() }
         }
         Secao(T("O que aparece na barra")) {
+            if placement == .attached && autoEsconder {
+                Linha("sidebar.left", T("Espaço na barra recolhida"), direita: {
+                    EscolhaEspacoNaFaixa().pickerStyle(.segmented).labelsHidden().fixedSize()
+                })
+                Separador()
+            }
             Linha("star", T("Favoritos"), direita: { Pilula(nome: T("Favoritos"), ligado: $mostrarFavoritos) })
             Separador()
             Linha("link", T("Barra de endereço"), direita: { Pilula(nome: T("Barra de endereço"), ligado: $mostrarEndereco) })

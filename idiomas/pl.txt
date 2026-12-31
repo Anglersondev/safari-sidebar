@@ -607,5 +607,10 @@ Pokaż zamknięte karty
 Kolor folderów
 Bez tła
 
+Przestrzeń na zwiniętym pasku
+Ikona przestrzeni
+Ukryj
+Po kliknięciu witryny w przestrzeni
+
 {app} odczytuje otwarte karty przeglądarki, aby je wyświetlić, zachować bieżącą stronę i przełączać karty. Nic nie opuszcza Twojego Maca.
 {app} przechowuje Twoje przestrzenie i zachowane witryny w Twoim iCloud Drive.

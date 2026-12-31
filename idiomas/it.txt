@@ -607,5 +607,10 @@ Mostra pannelli chiusi
 Colore delle cartelle
 Senza sfondo
 
+Spazio nella barra ridotta
+Icona dello spazio
+Nascondi
+Al clic su un sito dello spazio
+
 {app} legge i pannelli aperti del browser per elencarli, salvare la pagina attuale e cambiare pannello. Nulla lascia il tuo Mac.
 {app} conserva i tuoi spazi e i siti salvati nel tuo iCloud Drive.
